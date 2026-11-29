@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.2","round":1,
+"subtask":"Dev score of the five-term model 1,a,b,a^2,a*b written as inline constants (reference for the extra-curvature comparison)",
+"result":"Five-term OLS constants (0.005765, a 2.044261, b -0.779693, a^2 0.297825, a*b 0.899875) scored on the dev split, which is the fitting data, so this is in-sample. Lint clean, health ok. The evaluator flags it as a behaviour twin (correlation 1.0) of a candidate already scored by another seat.",
+"rationale":"E000005 is the dev evaluation. Coefficients are those of M000004, refitted in analysis.txt (E1 [five]).",
+"refs":["E000005","M000004"],"evidence":{"eval_id":"E000005"},"tags":["reference","five-term"]}

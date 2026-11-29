@@ -1,0 +1,6 @@
+c1 {'1': np.float64(0.3206), 'a': np.float64(2.0911), 'b': np.float64(-0.7717), 'c': np.float64(-0.0481)}
+c2 {'1': np.float64(0.332), 'a': np.float64(2.0281), 'b': np.float64(-0.7916), 'ab': np.float64(0.8924)}
+c3 {'1': np.float64(0.0058), 'a': np.float64(2.0443), 'b': np.float64(-0.7797), 'ab': np.float64(0.8999), 'aa': np.float64(0.2978)}
+c4 {'1': np.float64(0.0186), 'a': np.float64(2.0399), 'b': np.float64(-0.7734), 'c': np.float64(0.042), 'aa': np.float64(0.2975), 'bb': np.float64(0.0097), 'cc': np.float64(-0.022), 'ab': np.float64(0.9074), 'ac': np.float64(0.0199), 'bc': np.float64(-0.0411)}
+c5 {'1': np.float64(-0.0134), 'a': np.float64(1.8226), 'b': np.float64(-0.7593), 'c': np.float64(0.0578), 'aa': np.float64(0.3136), 'bb': np.float64(0.0118), 'cc': np.float64(-0.002), 'ab': np.float64(0.9216), 'ac': np.float64(0.0023), 'bc': np.float64(-0.0234), 'aaa': np.float64(0.0691), 'bbb': np.float64(0.0071), 'ccc': np.float64(-0.0205), 'aab': np.float64(-0.0275), 'aac': np.float64(0.0444), 'abb': np.float64(0.0163), 'bbc': np.float64(-0.0226), 'acc': np.float64(-0.0139), 'bcc': np.float64(-0.0011), 'abc': np.float64(0.0409)}
+c6 {'1': np.float64(-0.0061), 'a': np.float64(1.8032), 'b': np.float64(-0.7793), 'ab': np.float64(0.9121), 'aa': np.float64(0.3089), 'aaa': np.float64(0.0768)}

@@ -1,0 +1,16 @@
+A. ALL 220 TRIPLE PRODUCTS of within-day z-scores (distinct features) against the residual label
+  tests 220; |t|>2: 9 (chance 10.0); |t|>3: 0 (chance 0.59); top 4:
+    f02*f03*f07 IC +0.0120 t +2.84
+    f00*f05*f10 IC -0.0104 t -2.45
+    f02*f05*f07 IC -0.0097 t -2.35
+    f01*f08*f11 IC +0.0094 t +2.27
+B. DAY-LEVEL GATING: correlation over days of the daily IC of a signal with a day-level state known at the close
+  tests 95; 95% band +/-0.0506; outside band: 4 (chance 4.8); top 4:
+    IC f01 x mean f09: corr +0.0682
+    IC f05 x std f06: corr -0.0673
+    IC f05 x mean f05: corr +0.0537
+    IC f07*f10 x mean f01: corr -0.0525
+C. PRODUCT TERM: mean daily IC of the raw f07*f10 product in ten 150-day blocks
+   +0.0446 +0.0195 +0.0305 +0.0350 +0.0182 +0.0431 +0.0495 +0.0328 +0.0342 +0.0129 | block se about 0.0132
+D. SIZE: pooled OLS, day-demeaned, standardised coefficients in bp of next-day return per cross-sectional std (full file)
+   f01 10.88 | f03 4.42 | f05 12.03 | f07*f10 5.65

@@ -1,0 +1,1189 @@
+{
+  "evals": [
+    {
+      "id": "E000001",
+      "round": 0,
+      "stage": "init",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": -7.413662700929898,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "baseline",
+      "error": null
+    },
+    {
+      "id": "E000002",
+      "round": 0,
+      "stage": "init",
+      "seat": "host",
+      "split": "selection",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "baseline",
+      "error": null
+    },
+    {
+      "id": "E000003",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "A.1",
+      "split": "train",
+      "cand_id": "b085845745b4",
+      "valid": true,
+      "public_score": -1.0331917451932897,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000004",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "A.1",
+      "split": "train",
+      "cand_id": "b98765a83775",
+      "valid": true,
+      "public_score": -2.101034549151335,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000005",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "A.2",
+      "split": "train",
+      "cand_id": "b607d16e03ca",
+      "valid": true,
+      "public_score": -1.0331917451932897,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000006",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "A.2",
+      "split": "train",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": -0.9927113299048823,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000007",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "A.2",
+      "split": "selection",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000008",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "A.1",
+      "split": "selection",
+      "cand_id": "b085845745b4",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000009",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "ce4abb5d162b",
+      "valid": true,
+      "public_score": -2.101034549151335,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000010",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "A.1",
+      "split": "train",
+      "cand_id": "9f88318e8af7",
+      "valid": true,
+      "public_score": -0.992711332030035,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000011",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "A.1",
+      "split": "selection",
+      "cand_id": "9f88318e8af7",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000012",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "86b78d962e04",
+      "valid": true,
+      "public_score": -0.9898262406008154,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000013",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "selection",
+      "cand_id": "86b78d962e04",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000014",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "a0d0323e6b45",
+      "valid": true,
+      "public_score": -0.9959266322026785,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000015",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "a52a0bd2fd60",
+      "valid": true,
+      "public_score": -0.9884815815486422,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000016",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "selection",
+      "cand_id": "a0d0323e6b45",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000017",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "1de60990d14b",
+      "valid": true,
+      "public_score": -0.9860126096411516,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000018",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "b607d16e03ca",
+      "valid": true,
+      "public_score": -1.0331917451932897,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000019",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": -0.9927113299048823,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000020",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "selection",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000021",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000022",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000023",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "b085845745b4",
+      "valid": true,
+      "public_score": -1.0331917451932897,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000024",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "b98765a83775",
+      "valid": true,
+      "public_score": -2.101034549151335,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000025",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "selection",
+      "cand_id": "b085845745b4",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000026",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000027",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "b085845745b4",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000028",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "ce4abb5d162b",
+      "valid": true,
+      "public_score": -2.101034549151335,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000029",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "9f88318e8af7",
+      "valid": true,
+      "public_score": -0.992711332030035,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000030",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "selection",
+      "cand_id": "9f88318e8af7",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000031",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000032",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "9f88318e8af7",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000033",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "86b78d962e04",
+      "valid": true,
+      "public_score": -0.9898262406008154,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000034",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "selection",
+      "cand_id": "86b78d962e04",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000035",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000036",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "86b78d962e04",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000037",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "a0d0323e6b45",
+      "valid": true,
+      "public_score": -0.9959266322026785,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000038",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "selection",
+      "cand_id": "a0d0323e6b45",
+      "valid": true,
+      "public_score": -0.6718285301,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000039",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000040",
+      "round": 1,
+      "stage": "placebo",
+      "seat": "host",
+      "split": "placebo",
+      "cand_id": "a0d0323e6b45",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000041",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "1de60990d14b",
+      "valid": true,
+      "public_score": -0.9860126096411516,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000042",
+      "round": 1,
+      "stage": "verify",
+      "seat": "host",
+      "split": "train",
+      "cand_id": "a52a0bd2fd60",
+      "valid": true,
+      "public_score": -0.9884815815486422,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "replicate",
+      "error": null
+    },
+    {
+      "id": "E000043",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "86b78d962e04",
+      "valid": true,
+      "public_score": -0.9898262406008154,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000044",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "72e777ce5832",
+      "valid": true,
+      "public_score": -1.0036883174533464,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000045",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "cf12311a75ab",
+      "valid": true,
+      "public_score": -1.0151679627652228,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000046",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "fc5ef44a9707",
+      "valid": true,
+      "public_score": -1.005825355942692,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000047",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "a262ea241e7e",
+      "valid": true,
+      "public_score": -1.0019498994456184,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000048",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "e478b29b3143",
+      "valid": true,
+      "public_score": -8.240593569479762,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000049",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "47ec0b4ae746",
+      "valid": true,
+      "public_score": -0.9894427730330726,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000050",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "c222be9b3039",
+      "valid": true,
+      "public_score": -0.9913146786620547,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000051",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "d4bd367413c4",
+      "valid": true,
+      "public_score": -0.992031297024832,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000052",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "c9cb3d2a6717",
+      "valid": true,
+      "public_score": -1.0020412046234917,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000053",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "ae009be3ad08",
+      "valid": true,
+      "public_score": -0.9918929955764281,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000054",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "637f141a33fb",
+      "valid": true,
+      "public_score": -7.522970238123761,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000055",
+      "round": 1,
+      "stage": "r1verify",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "e35307d86318",
+      "valid": true,
+      "public_score": -6.857867264834078,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000056",
+      "round": 1,
+      "stage": "gate-r1",
+      "seat": "gatekeeper",
+      "split": "confirm_1",
+      "cand_id": "58928fec40af",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "gate",
+      "error": null
+    },
+    {
+      "id": "E000057",
+      "round": 1,
+      "stage": "gate-r1",
+      "seat": "gatekeeper",
+      "split": "confirm_1",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": null,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "gate",
+      "error": null
+    },
+    {
+      "id": "E000058",
+      "round": 0,
+      "stage": "certify",
+      "seat": "scribe",
+      "split": "train",
+      "cand_id": "0002b20e656a",
+      "valid": true,
+      "public_score": -0.9927113299048823,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000059",
+      "round": 1,
+      "stage": "replicate",
+      "seat": "replicator",
+      "split": "train",
+      "cand_id": "01d15d50a7f1",
+      "valid": true,
+      "public_score": -0.9927113299048823,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000060",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "55855c6b16cb",
+      "valid": true,
+      "public_score": -0.9944678447006806,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000061",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "c999e225fe65",
+      "valid": true,
+      "public_score": -0.9972597915135889,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000062",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "82395c0ce3f3",
+      "valid": true,
+      "public_score": -0.996225709387902,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000063",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "efb746019d5e",
+      "valid": true,
+      "public_score": -0.99950002392837,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000064",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "2c3d81fe8be1",
+      "valid": true,
+      "public_score": -0.9975574003976917,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000065",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "55855c6b16cb",
+      "valid": true,
+      "public_score": -0.9944678447006806,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000066",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "c999e225fe65",
+      "valid": true,
+      "public_score": -0.9972597915135889,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000067",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "82395c0ce3f3",
+      "valid": true,
+      "public_score": -0.996225709387902,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000068",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "efb746019d5e",
+      "valid": true,
+      "public_score": -0.99950002392837,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000069",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "74b96489f002",
+      "valid": true,
+      "public_score": -0.9967448288615046,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000070",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "5ec34f2a9654",
+      "valid": true,
+      "public_score": -1.0343546599905502,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000071",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "698cad849ae4",
+      "valid": true,
+      "public_score": -1.0346428523439835,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000072",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "9e455c1f75e6",
+      "valid": true,
+      "public_score": -1.0357455543058773,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000073",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "7321287e5e5d",
+      "valid": true,
+      "public_score": -1.0395199910475235,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000074",
+      "round": 1,
+      "stage": "redteam",
+      "seat": "skeptic.leakage",
+      "split": "train",
+      "cand_id": "57474be952a2",
+      "valid": true,
+      "public_score": -1.0366101297005272,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    }
+  ],
+  "count": 74
+}

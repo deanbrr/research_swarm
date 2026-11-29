@@ -1,0 +1,14 @@
+ORIGINAL 86b78d962e04 (E000043): per-unit score mean on its 400 support rows -0.9573 (se 0.0721, n 400)
+ORIGINAL 86b78d962e04 (E000043): per-unit score mean on the 100 rows it never fitted -1.1199 (se 0.1604, n 100)
+ORIGINAL gap never-fitted minus support -0.1626, unpaired se 0.1759, z -0.92
+fold0 E000049: left-out rows -0.9028 (se 0.1525, n 100); fitted rows -1.0111 (n 400)
+fold1 E000050: left-out rows -0.9303 (se 0.1264, n 100); fitted rows -1.0066 (n 400)
+fold2 E000051: left-out rows -1.0950 (se 0.1475, n 100); fitted rows -0.9663 (n 400)
+fold3 E000052: left-out rows -1.1332 (se 0.1567, n 100); fitted rows -0.9692 (n 400)
+fold4 E000053: left-out rows -1.0857 (se 0.1799, n 100); fitted rows -0.9684 (n 400)
+POOLED out-of-fold per-unit score over all 500 dev rows: -1.0294 (se 0.0685)
+mean in-fit score across the five refits: -0.9843; optimism (in-fit minus out-of-fold) 0.0451
+on the 400 support rows, out-of-fold refit score minus original in-fit score: -0.0431 (paired se 0.0101)
+on the 100 never-fitted rows, out-of-fold refit score minus original score: -0.0256 (paired se 0.0183)
+PLACEBO shuffled-y refit E000054: support rows -7.9845 (se 0.7238); never-fitted rows -5.6769 (se 0.9466)
+PLACEBO shuffled-y refit E000055: support rows -7.3309 (se 0.6964); never-fitted rows -4.9657 (se 0.8826)

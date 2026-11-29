@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-11-28T15:52:17Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Dev split returns: distribution, tails, cross-sectional dependence, autocorrelation and volatility clustering of fwd_returns?",
+  "result": "Pooled daily returns: std 2.09%, skew -0.05, excess kurtosis 1.92; 0.96% of cells beyond 3 sd (normal 0.27%), largest |z| 7.8, range -14.4% to +16.3%. Per-asset daily vol runs 1.52%-2.79% (ratio 1.84). Equal-weight market: daily std 0.95%, mean -0.7 bp/day. Cross-section: mean pairwise correlation 0.197 (min 0.05, max 0.38); the first eigenvalue of the correlation matrix carries 22.4% and the next seven 2.4-2.7% each; after removing the daily cross-sectional mean the top eigenvalue share is 3.5% (flat spectrum), i.e. one common factor and no visible sector blocks. Time: lag-1..21 autocorrelations of the market, of single assets and of cross-sectionally demeaned assets are inside the +/-0.051 band except market lag 10 = -0.065; autocorrelation of |market return|, of the daily cross-sectional dispersion and of |demeaned asset return| is inside the band at every lag tested except |market| lag 5 = +0.057 (two exceedances among 36 cells), so there is no volatility clustering. Cross-sectional rank autocorrelation of returns is small and positive: +0.009 (t 2.2) at lag 1, +0.012 (t 2.8) at lag 2, zero by lag 10. recon2.txt section G adds: by 250-day block the market daily std is 0.0088-0.0099 and the mean cross-sectional dispersion 0.0182-0.0186; 60-day rolling pooled std has max/min 1.12; per-asset vol and beta rank-persist between halves (Spearman 0.96 and 0.83), per-asset mean return does not (0.13, p 0.44). All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+  "rationale": "recon1.py sections 3-5 produced the quoted lines of recon1.txt; the block/half comparisons are in recon2.txt section G (file ref).",
+  "refs": [
+    "file:groups/scout/seat-1/recon1.txt",
+    "file:groups/scout/seat-1/recon2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/recon1.txt",
+    "artifact_sha256": "09754f4d8211a493d3b63dba2677cb13ae6571b86f7b65440cd2deb176a028e3",
+    "quotes": [
+      "pooled returns: skew=-0.049 excess_kurtosis=1.918",
+      "share of |z|>3 = 0.00960 (normal 0.00270) ; share of |z|>5 = 0.000750 (normal 5.7e-07) ; max |z| = 7.79",
+      "per-asset daily vol: min=0.01517 median=0.02113 max=0.02792 ratio max/min=1.84",
+      "pairwise return correlation: mean=0.1966 median=0.1949 min=0.0511 max=0.3802",
+      "top 8 eigenvalue shares of return correlation matrix: 0.2238 0.0270 0.0264 0.0260 0.0256 0.0248 0.0244 0.0239",
+      "top 8 eigenvalue shares after removing the daily cross-sectional mean: 0.0350 0.0332 0.0323 0.0318 0.0312 0.0309 0.0305 0.0301",
+      "lag 1: market_acf=-0.0118 mean_asset_acf=+0.0036 mean_demeaned_asset_acf=+0.0068 abs_market_acf=+0.0088 xs_dispersion_acf=+0.0001 mean_abs_demeaned_asset_acf=-0.0033",
+      "lag 2: mean_rank_corr=+0.01163 t=+2.84"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon1.py <public data dir>/train.npz > groups/scout/seat-1/recon1.txt"
+  },
+  "tags": [
+    "returns",
+    "tails",
+    "autocorrelation",
+    "volatility-clustering",
+    "correlation"
+  ]
+}

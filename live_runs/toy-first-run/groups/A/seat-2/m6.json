@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.2","round":1,
+"subtask":"Dev score of five-term model plus tanh(a), with a clipped to the training range inside the tanh term",
+"result":"y = 0.000795 + 2.740128 a - 0.777365 b + 0.302787 a^2 + 0.904555 a*b - 1.175607 tanh(clip(a, -3.2591, 2.7343)). Lint clean, health ok. Dev is the fitting data, so the score is in-sample and one extra parameter is flattered; the same-seat five-term reference is E000005. The out-of-fold estimate of the gain is the offline CV diagnostic (tanh minus five-term -0.0405, sd across repeats 0.0033, row-level se about 0.020).",
+"rationale":"E000006 is the dev evaluation; E000005 the five-term reference on the same split. Form chosen from the three alternatives of M000007 by out-of-fold error and the held-out-tail test in groups/A/seat-2/analysis.txt.",
+"refs":["E000006","E000005","M000007","file:groups/A/seat-2/analysis.txt"],"evidence":{"eval_id":"E000006"},"tags":["tanh","candidate"]}

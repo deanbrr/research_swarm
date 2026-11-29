@@ -1,0 +1,34 @@
+A. full dev and from day 250
+FROM250 H040: net sharpe days 250-1499 +4.1924; incumbent +0.3352; w250 +4.0710
+PAIR H040 minus inc days 0-1499: sharpe +4.325 vs +0.267, sharpe diff +4.058 (block-bootstrap se 0.514); mean diff +8.972 bp/day, se 1.074, t +8.35
+PAIR H040 minus inc days 250-1499: sharpe +4.192 vs +0.335, sharpe diff +3.857 (block-bootstrap se 0.589); mean diff +8.494 bp/day, se 1.143, t +7.43
+PAIR H040 minus w250 days 0-1499: sharpe +4.325 vs +4.102, sharpe diff +0.223 (block-bootstrap se 0.316); mean diff +0.872 bp/day, se 0.714, t +1.22
+PAIR H040 minus w250 days 250-1499: sharpe +4.192 vs +4.071, sharpe diff +0.121 (block-bootstrap se 0.349); mean diff +0.579 bp/day, se 0.773, t +0.75
+FROM250 H080: net sharpe days 250-1499 +4.5313; incumbent +0.3352; w250 +4.0710
+PAIR H080 minus inc days 0-1499: sharpe +4.627 vs +0.267, sharpe diff +4.360 (block-bootstrap se 0.499); mean diff +9.573 bp/day, se 1.056, t +9.06
+PAIR H080 minus inc days 250-1499: sharpe +4.531 vs +0.335, sharpe diff +4.196 (block-bootstrap se 0.576); mean diff +9.155 bp/day, se 1.121, t +8.17
+PAIR H080 minus w250 days 0-1499: sharpe +4.627 vs +4.102, sharpe diff +0.525 (block-bootstrap se 0.289); mean diff +1.473 bp/day, se 0.631, t +2.34
+PAIR H080 minus w250 days 250-1499: sharpe +4.531 vs +4.071, sharpe diff +0.460 (block-bootstrap se 0.322); mean diff +1.240 bp/day, se 0.673, t +1.84
+FROM250 H160: net sharpe days 250-1499 +4.7682; incumbent +0.3352; w250 +4.0710
+PAIR H160 minus inc days 0-1499: sharpe +4.829 vs +0.267, sharpe diff +4.562 (block-bootstrap se 0.488); mean diff +9.956 bp/day, se 1.047, t +9.51
+PAIR H160 minus inc days 250-1499: sharpe +4.768 vs +0.335, sharpe diff +4.433 (block-bootstrap se 0.565); mean diff +9.591 bp/day, se 1.109, t +8.65
+PAIR H160 minus w250 days 0-1499: sharpe +4.829 vs +4.102, sharpe diff +0.728 (block-bootstrap se 0.269); mean diff +1.856 bp/day, se 0.584, t +3.18
+PAIR H160 minus w250 days 250-1499: sharpe +4.768 vs +4.071, sharpe diff +0.697 (block-bootstrap se 0.300); mean diff +1.676 bp/day, se 0.616, t +2.72
+PAIR H160 minus H080 days 0-1499: sharpe +4.829 vs +4.627, sharpe diff +0.202 (block-bootstrap se 0.076); mean diff +0.383 bp/day, se 0.154, t +2.48
+PAIR H080 minus H040 days 0-1499: sharpe +4.627 vs +4.325, sharpe diff +0.302 (block-bootstrap se 0.094); mean diff +0.600 bp/day, se 0.213, t +2.82
+B. (c) SLICE POWER: 355-day windows starting 80/435/790/1145, rule minus incumbent
+PAIR H040 minus inc days 80-434: sharpe +5.094 vs +0.743, sharpe diff +4.351 (block-bootstrap se 0.857); mean diff +9.806 bp/day, se 2.272, t +4.32
+PAIR H040 minus inc days 435-789: sharpe +4.715 vs +0.573, sharpe diff +4.142 (block-bootstrap se 1.020); mean diff +9.014 bp/day, se 2.147, t +4.20
+PAIR H040 minus inc days 790-1144: sharpe +3.535 vs +0.921, sharpe diff +2.614 (block-bootstrap se 0.976); mean diff +5.931 bp/day, se 2.025, t +2.93
+PAIR H040 minus inc days 1145-1499: sharpe +4.037 vs -0.975, sharpe diff +5.012 (block-bootstrap se 1.322); mean diff +10.881 bp/day, se 2.310, t +4.71
+SLICEMIN H040: smallest paired sharpe gain over incumbent in the four windows +2.614, gains +4.351 +4.142 +2.614 +5.012
+PAIR H080 minus inc days 80-434: sharpe +5.287 vs +0.743, sharpe diff +4.544 (block-bootstrap se 0.859); mean diff +10.078 bp/day, se 2.264, t +4.45
+PAIR H080 minus inc days 435-789: sharpe +5.133 vs +0.573, sharpe diff +4.559 (block-bootstrap se 0.991); mean diff +9.885 bp/day, se 2.115, t +4.67
+PAIR H080 minus inc days 790-1144: sharpe +4.100 vs +0.921, sharpe diff +3.179 (block-bootstrap se 0.975); mean diff +7.016 bp/day, se 1.964, t +3.57
+PAIR H080 minus inc days 1145-1499: sharpe +4.131 vs -0.975, sharpe diff +5.105 (block-bootstrap se 1.276); mean diff +11.128 bp/day, se 2.253, t +4.94
+SLICEMIN H080: smallest paired sharpe gain over incumbent in the four windows +3.179, gains +4.544 +4.559 +3.179 +5.105
+PAIR H160 minus inc days 80-434: sharpe +5.188 vs +0.743, sharpe diff +4.444 (block-bootstrap se 0.887); mean diff +9.736 bp/day, se 2.277, t +4.28
+PAIR H160 minus inc days 435-789: sharpe +5.472 vs +0.573, sharpe diff +4.899 (block-bootstrap se 0.995); mean diff +10.566 bp/day, se 2.121, t +4.98
+PAIR H160 minus inc days 790-1144: sharpe +4.589 vs +0.921, sharpe diff +3.668 (block-bootstrap se 0.958); mean diff +7.815 bp/day, se 1.932, t +4.05
+PAIR H160 minus inc days 1145-1499: sharpe +4.279 vs -0.975, sharpe diff +5.253 (block-bootstrap se 1.203); mean diff +11.593 bp/day, se 2.183, t +5.31
+SLICEMIN H160: smallest paired sharpe gain over incumbent in the four windows +3.668, gains +4.444 +4.899 +3.668 +5.253

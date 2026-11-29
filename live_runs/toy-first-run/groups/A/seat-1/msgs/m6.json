@@ -1,0 +1,32 @@
+{
+ "kind": "fact",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "Are the a*b and a^2 terms of the five-term model carried only by the few tail and corner rows (|a|>2 or |b|>2)?",
+ "result": "No. Refit on the 457 rows with |a|<=2 and |b|<=2: a^2 +0.3205 (se 0.0500), a*b +0.9855 (se 0.0594), a +1.9532, b -0.7403, versus all 500 rows a^2 +0.2978, a*b +0.8999, a +2.0443, b -0.7797. The a*b coefficient is 0.086 larger without the tails (about 1.4 core standard errors). The 43 removed rows, predicted by fits that never saw them: five-term MSE 1.3408, linear MSE 5.6566 (all-row five-term fit on the same rows: 0.9857). Per-row dev squared errors from the evaluator unit files (five-term E000003 vs linear E000004): core 457 rows linear 1.8039 vs five-term 1.0377, 65.6% of the total gain; tail 43 rows 5.2585 vs 0.9857, 34.4% of the gain; corner (|a|>2 and |b|>1) 9 rows 9.1354 vs 2.3421, 11.5% of the gain; inner (|a|<=1 and |b|<=1) 247 rows 1.1811 vs 1.0469, 6.2% of the gain. The five-term error on the 9 corner rows (2.3421) is about twice its error elsewhere.",
+ "rationale": "redteam.py output redteam.txt, using per-unit scores of E000003 (five-term) and E000004 (linear). Tests the corner-support concern raised in M000008.",
+ "refs": [
+  "E000003",
+  "E000004",
+  "M000008",
+  "file:groups/A/seat-1/redteam.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/A/seat-1/redteam.txt",
+  "command": "uv run groups/A/seat-1/redteam.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json ledger/series/E000003.json ledger/series/E000004.json > groups/A/seat-1/redteam.txt",
+  "quotes": [
+   "n=457 const=-0.0132(se 0.0628) a=+1.9532(se 0.0529) b=-0.7403(se 0.0575) a^2=+0.3205(se 0.0500) a*b=+0.9855(se 0.0594)",
+   "five-term mse=1.3408 linear mse=5.6566 ; same rows under all-row five-term fit mse=0.9857",
+   "n=457 mse_linear=1.8039 mse_five=1.0377 gain=0.7663 share_of_total_gain=0.656",
+   "n= 43 mse_linear=5.2585 mse_five=0.9857 gain=4.2728 share_of_total_gain=0.344",
+   "n=  9 mse_linear=9.1354 mse_five=2.3421 gain=6.7932 share_of_total_gain=0.115",
+   "n=247 mse_linear=1.1811 mse_five=1.0469 gain=0.1342 share_of_total_gain=0.062"
+  ]
+ },
+ "tags": [
+  "red-team",
+  "corners",
+  "interaction",
+  "support"
+ ]
+}

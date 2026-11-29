@@ -1,0 +1,23 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000032",
+  "ts": "2026-11-29T07:00:28Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check.r1",
+  "kind": "verdict",
+  "subtask": "Does the AQR 'Trend Following in Focus' (September 2018) PDF at the cited URL contain the quoted asset sentence and the SG Trend / 60/40 split figures in M000011?",
+  "result": "Held, with one attribution note. Fetched the PDF from the cited URL on 2026-11-29 (HTTP 200, 510 KB), converted with pdftotext. (1) The quote is present word for word: assets peaked in mid-2008 at approximately $211 billion, more recent estimates roughly $124 billion. (2) Footnote 5: source eVestment Managed Futures Category as of 30 June 2018, and estimates 'may not capture the exposure of bank swaps'. (3) Exhibit 6: annualized returns Jan 2000-Mar 2009 SG Trend +9.2%, global 60/40 -0.3%; Apr 2009-Jun 2018 SG Trend +1.0%, global 60/40 +9.7%. (4) 60/40 = MSCI World hedged to USD and Barclays Capital Global Aggregate. (5) Page headers: 'September 2018', 'For Institutional Investor Use Only'. Note: this document describes the index only as tracking 'the largest 10 (by AUM) CTAs'; the words 'net of manager fees' are not in it, so that part of M000011's description comes from another source (the SG methodology, M000020), not from this PDF. The document is hosted on a third party's site, not AQR's; I did not compare it with an AQR-hosted copy.",
+  "rationale": "Checked M000011 by downloading its cited URL (dl/aqr2018.pdf, dl/aqr2018.txt) and searching the text for each stated figure. M000020 is named only as the likely origin of the fee wording; I did not check M000020.",
+  "refs": [
+    "M000011",
+    "M000020"
+  ],
+  "target": "M000011",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000011": "read",
+    "M000020": "shown"
+  }
+}

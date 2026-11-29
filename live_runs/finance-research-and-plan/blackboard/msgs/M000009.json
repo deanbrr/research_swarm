@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-11-29T05:55:33Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Does any dev feature contain information from after the decision time (look-ahead), is any built from past returns, and are features pre-normalised with whole-file statistics?",
+  "result": "Look-ahead: no feature shows the signature of containing its own label or later returns. The regression of each day-demeaned feature on the label and the two following returns gives R^2 of 0.0092 for f01, 0.0043 for f05, 0.0018 for f03, 0.0007 for f06 and at most 0.00013 for the other eight (noise level 0.00005); these four are the features with a genuine forward relation, and for f01, f03 and f06 the relation to returns already realised is equally large (f01: R^2 0.028 on the 20 previous returns, largest coefficient at lag 1; timing map symmetric: IC 0.055 at shift -1, 0.058 at shift 0, 0.054 at shift +1), which is what a slow-moving characteristic looks like and not what a leaked label looks like (a leaked label would peak sharply at one shift). f05 peaks sharply at shift 0 (IC 0.037; 0.006 at -1; 0.008 at +1): it is a genuine one-day-ahead relation by the file's stated timing, and the only feature whose value depends entirely on the row alignment being exactly as documented. A candidate that mis-indexes by one row (pairs features_hist[s] with returns_hist[s-1] or [s+1]) loses f05 completely and keeps most of f01. Built from past returns: none of f00, f02, f04, f05, f07-f11 is explained by the previous 20 returns (R^2 <= 0.0006, noise 0.0003); f03 0.0018, f06 0.0010, f01 0.028. So no feature is a disguised momentum or reversal series. Whole-file normalisation: no feature has pooled mean exactly 0 and std exactly 1 in the dev file beyond what its construction gives (f10 pooled std 1.00001 and f11 1.00005, means 0.045 and 0.007; f09 mean 0.121, std 0.936), and none is standardised per day (daily cross-sectional std of the unit-scale features other than f08 and f09 ranges about 0.63-1.42). No edge effect: feature and return scales in the first and last 20 days match the middle of the file, except f05 (std 1.01 and 0.99 against 2.60), which is the absence of burst days in those windows. Common components: the daily mean of every feature except f04 and f05 is highly autocorrelated (0.63-0.98), and none of the daily means correlates with the same-row market return beyond 0.072 (f04, band 0.051).",
+  "rationale": "Computed by recon.py on the public file only; output in 04_timing_and_leakage.txt (sections TIMING MAP, IS ANY FEATURE BUILT FROM PAST RETURNS, FULL-SAMPLE NORMALISATION CHECK, EDGE EFFECTS). This cannot rule out look-ahead in how the features were built upstream; it shows that the file carries no detectable trace of one. No references.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/04_timing_and_leakage.txt",
+    "artifact_sha256": "26f921111bfc0e581c81cb6b215c4bdb500465cbe4d2d1bd26aa4c1399d69450",
+    "quotes": [
+      "f01: R^2 on 20 past returns 0.02843 (largest coefficient at lag 1) | R^2 on label and next two returns 0.00920",
+      "f05: R^2 on 20 past returns 0.00025 (largest coefficient at lag 20) | R^2 on label and next two returns 0.00428",
+      "f10: R^2 on 20 past returns 0.00002 (largest coefficient at lag 20) | R^2 on label and next two returns 0.00001",
+      "R^2 expected from pure noise: about 0.00034 for the 20 past returns and 0.00005 for the 3 future ones",
+      "f05 -0.0062 -0.0020 0.0027 0.0015 0.0022 0.0061 0.0370 0.0078 -0.0068 0.0090 0.0001 0.0066 -0.0021",
+      "f01 0.0263 0.0368 0.0504 0.0537 0.0538 0.0551 0.0583 0.0536 0.0506 0.0496 0.0460 0.0332 0.0229",
+      "f05: std first 20 days 1.0071 middle 2.6041 last 20 days 0.9862",
+      "f10: daily cross-sectional mean ranges -0.3765 to 0.5174; daily cross-sectional std ranges 0.6482 to 1.2519; pooled mean 0.04472 pooled std 1.00001"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/scout/seat-1/recon.py <public data dir>/train.npz groups/scout/seat-1"
+  },
+  "tags": [
+    "leakage",
+    "look-ahead",
+    "timing",
+    "alignment",
+    "normalisation",
+    "f05",
+    "f01"
+  ]
+}

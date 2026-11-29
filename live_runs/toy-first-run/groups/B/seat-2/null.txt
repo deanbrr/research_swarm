@@ -1,0 +1,32 @@
+== OBSERVED on real y (one 10-fold partition, seed 0): gain = six-term minus five-term MSE, negative = better ==
+OBS sixth term tanh(a): insample_gain=-0.0405 oof_gain=-0.0310
+OBS sixth term a^3: insample_gain=-0.0337 oof_gain=-0.0237
+OBS sixth term sin(a): insample_gain=-0.0364 oof_gain=-0.0260
+OBS sixth term b^2: insample_gain=-0.0001 oof_gain=+0.0036
+OBS sixth term c: insample_gain=-0.0010 oof_gain=+0.0029
+OBS sixth term tanh(b): insample_gain=-0.0001 oof_gain=+0.0027
+OBS best oof_gain among a-curvature terms (tanh(a), a^3, sin(a))=-0.0310; best among all six searched terms=-0.0310
+signal variance of the fitted tanh six-term surface beyond the five-term fit: var(f6-f5)=0.0405; residual variance five-term=1.0436 six-term=1.0048
+
+== NULL truth=five-term, noise variance 1.0436, 1000 simulated outcome vectors on the real inputs ==
+SIM NULL truth=five-term: tanh(a) term alone: mean insample_gain=-0.0019 mean oof_gain=+0.0026 sd oof_gain=0.0037
+SIM NULL truth=five-term: P(tanh(a) oof_gain <= observed -0.0310) = 0.0000
+SIM NULL truth=five-term: best of 3 a-curvature terms: mean best oof_gain=+0.0017; P(best <= observed -0.0310) = 0.0000; P(best < 0) = 0.2360
+SIM NULL truth=five-term: best of all 6 searched terms: mean best oof_gain=-0.0017; P(best <= observed -0.0310) = 0.0000; P(best < 0) = 0.5680
+SIM NULL truth=five-term: insample_gain of the term chosen by oof (best of 6): mean=-0.0048
+
+== ALT truth=five-term+tanh(a), noise variance 1.0048, 1000 simulated outcome vectors on the real inputs ==
+SIM ALT truth=five-term+tanh(a): tanh(a) term alone: mean insample_gain=-0.0427 mean oof_gain=-0.0406 sd oof_gain=0.0189
+SIM ALT truth=five-term+tanh(a): P(tanh(a) oof_gain <= observed -0.0310) = 0.6630
+SIM ALT truth=five-term+tanh(a): best of 3 a-curvature terms: mean best oof_gain=-0.0418; P(best <= observed -0.0310) = 0.6820; P(best < 0) = 0.9990
+SIM ALT truth=five-term+tanh(a): best of all 6 searched terms: mean best oof_gain=-0.0418; P(best <= observed -0.0310) = 0.6820; P(best < 0) = 0.9990
+SIM ALT truth=five-term+tanh(a): insample_gain of the term chosen by oof (best of 6): mean=-0.0435
+
+== FLOOR ESTIMATORS ON ROUGHER SURFACES (real inputs, known noise variance 1.00, 200 replications; ripple = amp*sin(freq*a) added to the five-term fit) ==
+ROUGH five-term only: structure variance not expressible by five-term=0.0000 | NN1 mean=1.0597 (sd 0.0880) | local-linear k=20 mean=1.0043 (sd 0.0616) | five-term residual variance mean=0.9981 (sd 0.0578) | residual minus local-linear=-0.0062 sd_of_difference=0.0222
+ROUGH five-term + fitted tanh(a) term: structure variance not expressible by five-term=0.0405 | NN1 mean=1.0684 (sd 0.0883) | local-linear k=20 mean=1.0048 (sd 0.0615) | five-term residual variance mean=1.0395 (sd 0.0595) | residual minus local-linear=+0.0347 sd_of_difference=0.0279
+ROUGH ripple freq=3 var~0.05: structure variance not expressible by five-term=0.0515 | NN1 mean=1.0674 (sd 0.0886) | local-linear k=20 mean=1.0123 (sd 0.0619) | five-term residual variance mean=1.0505 (sd 0.0607) | residual minus local-linear=+0.0382 sd_of_difference=0.0294
+ROUGH ripple freq=3 var~0.10: structure variance not expressible by five-term=0.1031 | NN1 mean=1.0718 (sd 0.0889) | local-linear k=20 mean=1.0192 (sd 0.0622) | five-term residual variance mean=1.1028 (sd 0.0639) | residual minus local-linear=+0.0836 sd_of_difference=0.0350
+ROUGH ripple freq=6 var~0.10: structure variance not expressible by five-term=0.0969 | NN1 mean=1.0684 (sd 0.0888) | local-linear k=20 mean=1.0522 (sd 0.0650) | five-term residual variance mean=1.0957 (sd 0.0677) | residual minus local-linear=+0.0435 sd_of_difference=0.0303
+ROUGH kink 0.5*|a|: structure variance not expressible by five-term=0.0106 | NN1 mean=1.0662 (sd 0.0878) | local-linear k=20 mean=1.0063 (sd 0.0620) | five-term residual variance mean=1.0096 (sd 0.0592) | residual minus local-linear=+0.0033 sd_of_difference=0.0239
+REAL: NN1=1.0285 local-linear k=20=0.9589 five-term residual variance=1.0436 | residual minus local-linear=+0.0848

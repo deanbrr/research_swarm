@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000066",
+  "ts": "2026-11-29T05:58:22Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "Do cost-mitigated anomaly returns survive out of sample (post-publication, post-2005)? Negative result (Chen and Velikov).",
+  "result": "Chen and Velikov, FEDS 2020-039, May 2020 (published JFQA 2023 with 204 anomalies; I read the working paper, 120 anomalies). US equities, long-short, cost = half the effective bid-ask spread on every weight change (no impact, no short fees). Average anomaly, bp per month: gross in-sample 66. Academic implementation: net about zero in-sample (cost 61) and -3 post-publication (gross 30; two-sided turnover 30%/month times 111 bp spread paid = 32). Cost-optimised implementation (buy/hold exit threshold and equal/value weighting chosen in-sample): net in-sample 38 (turnover -35%, spreads paid -38%, gross given up only 7), but net post-publication 13 and net post-publication and post-2005 only 8 (s.e. 4). Out-of-sample selection: sorting anomalies on in-sample net Sharpe gives a top quartile of 21 bp/month post-publication and post-2005, non-monotonic and called very fragile by the authors; 11 bp at best when value-weighted. Buy/hold spreads help high-turnover anomalies and not low-turnover ones; the top turnover quartile gains significantly from a 20/50 band yet still has no positive net return on average (equal-weighted quintiles). The authors decline to optimise over more implementation choices because the extra in-sample gain would be overfitting. The published-version abstract (seen in a search record only, not read in full) gives 4 bp/month for the average anomaly.",
+  "rationale": "Read: abstract, introduction, Section 2 (cost optimisation), Section 3, appendix A.4 text (2020 working-paper version). Reference: https://www.federalreserve.gov/econres/feds/files/2020039pap.pdf",
+  "refs": [
+    "https://www.federalreserve.gov/econres/feds/files/2020039pap.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.federalreserve.gov/econres/feds/files/2020039pap.pdf",
+    "quote": "This improvement comes from a 35% decrease in turnover and a 38% decrease in the spreads paid, while the lost returns are just"
+  },
+  "tags": [
+    "net-of-costs",
+    "out-of-sample",
+    "decay",
+    "buy-hold-spread",
+    "negative-result",
+    "data-snooping"
+  ]
+}

@@ -1,0 +1,4 @@
+s2_pa_z2_R1.py cold_first_call_at_t=1499 gross=1.000000 abs_mean=3.47e-19 sum_abs_diff_vs_daily_calls=0.00e+00
+s2_pa_z2_R2.py cold_first_call_at_t=1499 gross=1.000000 abs_mean=0.00e+00 sum_abs_diff_vs_daily_calls=0.00e+00
+s2_band_R1.py cold_first_call_at_t=1499 gross=1.000000 abs_mean=6.94e-19 sum_abs_diff_vs_daily_calls=2.64e-16
+s2_band_R2.py cold_first_call_at_t=1499 gross=1.000000 abs_mean=6.94e-19 sum_abs_diff_vs_daily_calls=1.79e-16

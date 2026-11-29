@@ -1,0 +1,17 @@
+{
+  "id": "R000042",
+  "ts": "2026-11-29T05:37:57Z",
+  "seat": "A.1",
+  "stage": "r2e2",
+  "mode": "shown",
+  "ids": [
+    "M000103",
+    "M000104",
+    "M000087",
+    "M000110",
+    "M000099",
+    "M000086",
+    "M000100"
+  ],
+  "query": "f01 dead permuted ridge base f03 slow book no signal"
+}

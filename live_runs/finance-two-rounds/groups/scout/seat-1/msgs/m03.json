@@ -1,0 +1,33 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "Dev split features: scaling, tails, common components, persistence over time and correlation between the 12 features?",
+ "result": "Scaling: ten features are roughly unit-normal pooled (std 0.94-1.01, |skew| < 0.12, excess kurtosis < 0.2). Exceptions: f05 has pooled std 2.57, range -36..+34, excess kurtosis 35; f08 has excess kurtosis 3.9 and range -9.7..+12.4. Features are NOT cross-sectionally standardised: the daily cross-sectional mean has std 0.15-0.17 over days (about 1/sqrt(40)) for ten features (f05: 0.375, a consequence of its scale). f09 is different: its daily cross-sectional mean has std 0.83 while its average within-day std is only 0.43, so f09 is mostly a market-wide (common to all assets) series; its within-day ranking has no persistence (rank autocorrelation 0.01 at lag 1). Persistence (per-asset lag-1 / lag-5 / lag-21 autocorrelation): f00 0.98/0.89/0.60, f07 0.97/0.84/0.48, f10 0.97/0.84/0.48, f01 0.95/0.77/0.32, f11 0.93/0.67/0.19, f06 0.90/0.58/0.08, f03 0.90/0.57/0.10, f02 0.80/0.32/0.00, f08 0.60/0.08/-0.02; f04 and f05 are serially independent (0.01/0.00/0.00). Between-feature dependence: the only correlated pair is f03-f06 (mean daily cross-sectional Spearman +0.677); every other pair is within +/-0.045. Share of pooled variance that is between assets (fixed asset effects) is at most 5.5% (f10) and 5% (f00), in line with their slow decay. All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+ "rationale": "recon1.py sections 2, 6 and 7 produced the quoted lines of recon1.txt.",
+ "refs": [
+  "file:groups/scout/seat-1/recon1.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon1.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon1.py <public data dir>/train.npz > groups/scout/seat-1/recon1.txt",
+  "quotes": [
+   "f05    0.0177   2.5743  -36.156   -9.062    0.016    9.656   34.188    0.077  34.999",
+   "f08    0.0069   0.9892   -9.672   -2.482    0.002    2.553   12.398    0.116   3.915",
+   "f09      0.1210      0.4268         0.8313         0.0001",
+   "f03     -0.0084      0.9761         0.1464         0.0111",
+   "f09   0.7384   0.5703   0.2274        0.0117        0.0120         0.0036",
+   "f04   0.0061   0.0033   0.0047        0.0038        0.0050        -0.0033",
+   "f01   0.9481   0.7653   0.3153        0.9350        0.7467         0.3173",
+   "largest |corr| feature pairs: f03-f06 +0.677 ; f07-f10 +0.044 ; f00-f01 +0.031 ; f01-f06 -0.025 ; f01-f11 -0.025 ; f02-f10 +0.024"
+  ]
+ },
+ "tags": [
+  "features",
+  "scaling",
+  "persistence",
+  "f09",
+  "f05",
+  "collinearity"
+ ]
+}

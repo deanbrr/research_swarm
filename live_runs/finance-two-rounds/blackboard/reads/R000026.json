@@ -1,0 +1,18 @@
+{
+  "id": "R000026",
+  "ts": "2026-11-28T17:04:34Z",
+  "seat": "skeptic.leakage.M000039",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000007",
+    "M000025",
+    "M000024",
+    "M000006",
+    "M000003",
+    "M000027",
+    "M000002",
+    "M000016"
+  ],
+  "query": "leakage lag f01 look-ahead perturbation"
+}

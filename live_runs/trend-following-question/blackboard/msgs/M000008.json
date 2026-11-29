@@ -1,0 +1,49 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-11-29T06:53:16Z",
+  "round": 1,
+  "channel": "C",
+  "author": "C.1",
+  "kind": "fact",
+  "subtask": "How large are the ways a trend-following allocation disappoints that public documents can price: fees and costs, long losing stretches, dispersion between managers, bonds hedging or failing to hedge?",
+  "result": "Transcribed from public sources, each with period and fee basis (full list in failure_modes.txt). FEES: in the 1880-2016 simulation a hypothetical 2/20 fee took 3.7 points a year (11.0% to 7.3% excess return) and 2.9 points in 2010-2016 (6.2% to 3.3%); futures roll costs are outside the simulation. One publicly offered US managed-futures mutual fund (Class I; shown as a vehicle, not as the class) lists a 1.05% management fee and a 1.25% adjusted expense ratio (3.09% gross including 1.84% dividend and interest expense), and reports 4.28% a year since 5 Jan 2010 to 30 Oct 2026 net of expenses against 1.50% for 3-month T-bills on the same page: 2.78 points a year over cash for 16.8 years, which clears the 20%-weight break-evens of M000007 (0.42 / 1.47 / 2.14 at correlation 0.0 / 0.3 / 0.5) by 2.36, 1.31 and 0.64 points. LOSING STRETCHES: simulated strategy, gross of fee, 1880-2016: largest drawdown -24.7%; longest peak-to-recovery 54 months (Feb 1937 - Aug 1941), then 42 months (Aug 1947 - Feb 1951). Live-fund index net of fees: SG Trend Index -20.4% from May 2024 through May 2025, its second largest drawdown since 2000, and 16 drawdowns over 10% since 2000 (Cambridge Associates, 19 Aug 2025). DISPERSION: cross-sectional standard deviation of monthly returns among SG CTA Index constituents averages 2% a month since 2010 (CFM, 7 Mar 2025; fee basis not stated; taken from a page summary, not re-verified); about 6.9% a year if monthly deviations are independent, which is my assumption. No primary best-versus-worst fund spread for a named year was found. BONDS: bond excess return was negative in 2 of the 8 S&P 500 drawdowns of 1985-2018 (1987, 1990) and positive in all 5 after 2000 (Harvey et al. 2019); a Federal Reserve note of 16 Oct 2026 reports that the low-inflation-era safe-haven behaviour of bonds broke down after 2021; the SG Trend Index returned +27.35% in 2022, when stocks and bonds fell together (Hedgeweek, 10 Jan 2023).",
+  "rationale": "M000007 gives the break-even returns; M000004 gives the bond returns by drawdown; M000005 gives the simulated fee drag and the strategy's own drawdowns. The remaining figures are from the web pages listed in refs, saved under dl/web and checked against the raw HTML except the CFM figures.",
+  "refs": [
+    "M000004",
+    "M000007",
+    "M000005",
+    "https://funds.aqr.com/funds/aqr-managed-futures-strategy-fund",
+    "https://publishedresearch.cambridgeassociates.com/?p=19140",
+    "https://www.cfm.com/steady-trends-the-reality-of-cta-return-dispersion/",
+    "https://www.federalreserve.gov/econres/notes/feds-notes/government-bonds-safe-haven-property-and-inflationary-pressures-20261016.html",
+    "https://www.hedgeweek.com/flat-december-sees-ctas-complete-record-year-2022/"
+  ],
+  "evidence": {
+    "artifact": "groups/C/seat-1/failure_modes.txt",
+    "artifact_sha256": "620dc800be1692ea41a594dd9d84e7d57cbc11651874f167bd24f803320c2edb",
+    "quotes": [
+      "A3. computed from A1, A2: the hypothetical 2/20 fee removed 3.7 points a year in 1880-2016 and 2.9 points a year in 2010-2016; net Sharpe in 2010-2016 (0.41) is about half the full-sample figure (0.76)",
+      "A9. computed from A8: net return in excess of cash = 4.28 - 1.50 = 2.78 points a year since 1/5/2010 (16.8 years); 5.43 - 2.45 = 2.98 points a year over 10 years. One fund, not the class.",
+      "A10. computed, against thresholds.txt: break-even net excess return at a 20% weight is 0.42 (correlation 0.0), 1.47 (correlation 0.3), 2.14 (correlation 0.5). The 2.78 of A9 clears them by 2.36, 1.31 and 0.64 points; the simulated 3.3 of A2 by 2.88, 1.83 and 1.16 points.",
+      "B2. computed from B1: longest peak-to-recovery in that table = 40 + 14 = 54 months (Feb 1937 to Aug 1941); second = 16 + 26 = 42 months (Aug 1947 to Feb 1951)",
+      "B5. Same source: \"Since 2000, the SG Trend Index has experienced 16 drawdowns greater than 10%, occurring roughly every 18-24 months\"",
+      "C2. computed from C1, assuming manager deviations from the index are independent month to month: 2% a month x sqrt(12) = 6.9% a year standard deviation of one manager around the index",
+      "D4. Index of live trend funds in the year stocks and bonds fell together: SG Trend Index +27.35% in calendar 2022"
+    ],
+    "quotes_verified": true,
+    "command": "hand transcription from the sources named on each line; computed lines are marked"
+  },
+  "tags": [
+    "trend-following",
+    "fees",
+    "drawdown-length",
+    "dispersion",
+    "stock-bond-correlation"
+  ],
+  "provenance": {
+    "M000004": "own",
+    "M000007": "own",
+    "M000005": "own"
+  }
+}

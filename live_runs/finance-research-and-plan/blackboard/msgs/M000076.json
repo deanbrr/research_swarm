@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000076",
+  "ts": "2026-11-29T05:58:37Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.1",
+  "kind": "source",
+  "subtask": "Far field criticism (online optimisation with predictions): when the target is only known through noisy forecasts, how much does lookahead help a switching-cost tracker, and what limits it?",
+  "result": "Chen, Agarwal, Wierman, Barman, Andrew, 'Online convex optimization using predictions' (arXiv 1504.06681, April 2015; SIGMETRICS 2015). SETTING: tracking cost on (y_t - K x_t) plus a norm charge on x_t - x_{t-1} ('often the one-norm'; their worked case is an online LASSO); the target y_t is seen only through forecasts whose errors are a filtered noise process, so errors grow with horizon and are correlated across horizons. FINDINGS: (Thm 1) with exact forecasts inside a constant window and an adversary outside, no online algorithm gets both sublinear regret and a constant competitive ratio; (Thm 3) any online algorithm whose choices depend only on the forecasts has expected cost at least a term linear in T proportional to the one-step forecast error variance: unforecastable noise in the target sets a cost floor that no adjustment rule removes; (Thm 4) an algorithm beating that floor would amount to a better forecaster; (Thm 2, 5) Averaging Fixed Horizon Control (average the plans of w+1 staggered fixed-horizon optimisers) is constant-competitive in expectation with a constant window; (Cor. 6) the window that minimises the bound is finite when forecast errors correlate strongly across horizons and is the whole horizon when errors are i.i.d.; what decides it is the correlation structure of the errors, not their variance. The paper also recalls that plain receding-horizon control with exact lookahead w is 1 + O(1/w) competitive in one dimension but 1 + Omega(1) in higher dimensions (cited from Lin, Liu, Wierman, Andrew 2012). MAPPING: y_t = ideal allocation (unknown; a daily estimate plays the forecast), x_t = held allocation, charge = L1 change. CONDITIONS FOR TRANSFER: lookahead is only worth coding if future targets are forecastable beyond 'tomorrow's target = today's'; if the visible record shows the target estimate's innovations are close to white, the result predicts no gain from multi-step planning over a memoryless rule, and a noise-driven floor on cost; averaging several staggered plans is itself a smoothing device, cheap for 40 coordinates.",
+  "rationale": "Primary source (arXiv v1); abstract, sections 1, 3-5 read, appendices skimmed. Numbers in Theorem 2/5 are bounds in the paper's notation and are not reproduced.",
+  "refs": [
+    "https://arxiv.org/abs/1504.06681"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/abs/1504.06681",
+    "quote": "the prediction window should be long or short in AFHC is not the variance of the noise, but rather the correlation structure of the noise"
+  },
+  "tags": [
+    "far-field",
+    "switching-cost",
+    "lookahead",
+    "prediction-error",
+    "criticism"
+  ]
+}

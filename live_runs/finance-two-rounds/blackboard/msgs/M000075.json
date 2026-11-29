@@ -1,0 +1,48 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000075",
+  "ts": "2026-11-28T17:06:10Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.leakage.M000039",
+  "kind": "verdict",
+  "subtask": "Does the candidate behind M000039 (pa_R2_a0p25.py, 0d09b3933d43) use information not available at decision time?",
+  "result": "No leakage found. Code: no fit, no module state, returns_hist never read; the only normalisation is a per-day cross-sectional z-score and rank of features_hist[-49:], nothing fitted on the full sample. Attacks run on dev (inv.py, output inv_out.txt): (1) future-perturbation invariance: all features after day t0 and all returns from t0 replaced by noise for 10 cut days (0..1498), max change in any weight up to t0 = 0.000e+00; (2) returns scrambled: max |dw| 0.000e+00; (3) features older than K=49 days replaced by noise: 0.000e+00; (4) K=49 window vs recursion over full history: 4.437e-07 (so the held-out first call, warmed from 49 earlier days of past data, is equivalent to the dev path); (5) reversed call order: 0.000e+00 (stateless). (6) One- and two-day execution lag scored by the evaluator: dev net Sharpe 4.9519 (E000035) -> 4.7113 (E000095, lag 1) -> 4.4083 (E000096, lag 2): costs a little, not everything. (7) Data level: rank IC of the R2 score with fwd_returns[t+h] is 0.0564 / 0.0591 / 0.0564 at h=-1/0/+1 and 0.0446 / 0.0424 at h=-5/+5: no spike at the label, the profile of a slow signal (agrees with M000007). Not tested, outside what dev can show: whether the anonymised features were built point-in-time by the data provider; the evaluator's truncation was taken from PROBLEM.md, not audited. The selection score itself (one coarse look) was not re-examined; that is not a leakage question.",
+  "rationale": "Checked M000039 by reading its snapshot and running inv.py on the public dev data; E000095 and E000096 are my lagged variants; E000035 (via M000028) is the unlagged dev score; M000007 is the scout's lead/lag profile that my IC table reproduces.",
+  "refs": [
+    "M000039",
+    "E000095",
+    "E000096",
+    "M000028",
+    "M000007"
+  ],
+  "evidence": {
+    "eval_id": "E000095",
+    "split": "train",
+    "cand_id": "5c0712c53fd0",
+    "valid": true,
+    "score": 4.711275846754977,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.1369253375215211,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.021112066780741623,
+      "hit_rate": 0.612,
+      "gross_sharpe": 5.338683994100133,
+      "annual_return": 0.259882064971423,
+      "annual_volatility": 0.05516171700080437,
+      "annual_cost": 0.03450518505542332,
+      "n_days": 1500.0
+    }
+  },
+  "target": "M000039",
+  "verdict": "verified",
+  "lens": "leakage",
+  "provenance": {
+    "M000039": "read",
+    "M000028": "read",
+    "M000007": "shown"
+  }
+}

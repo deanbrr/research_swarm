@@ -1,0 +1,49 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000148",
+  "ts": "2026-11-29T05:46:56Z",
+  "round": 2,
+  "channel": "skeptic",
+  "author": "skeptic.leakage.M000099",
+  "kind": "verdict",
+  "subtask": "Does the candidate behind M000099 (d922e555e22e, f03 rank book with partial adjustment a=0.25) use information not available at decision time?",
+  "result": "No leak found; five attacks, all held. (1) Code trace: no fit, no module state, returns_hist never read; the only input is features_hist[-49:, :, 3], i.e. f03 rows dated t-48..t, each ranked within its own day. No full-sample normalisation, no centred window, no parameter estimated from data (A and K are constants). (2) Future-perturbation invariance on the dev file (invariance.txt): features after day c and returns from day c on replaced by noise for 10 cuts c from 0 to 1498; max |dw| on every day <= c is exactly 0 at every cut, while the next 5 days move by 0.02-0.09, so the perturbation was live. Replacing returns_hist by noise, replacing the 11 other features by noise, and calling the days in reverse order each change the weights by exactly 0. (3) The 49-day replay equals an explicit day-by-day recursion from day 0 to 1.1e-6 in weights; scored by the evaluator that recursion (which sees only today's f03 row and its own previous weights) gives dev net 1.589144, gross 2.307523, turnover 0.156755 (E000162) against 1.589146 / 2.307526 / 0.156755 for the claim's file (M000027). (4) Feature holding the label: the cross-sectional IC of f03[t] with fwd_returns[t+h] is flat around the label (h=-1 +0.0236, 0 +0.0248, +1 +0.0257, +2 +0.0258), no spike at h=0. (5) One-day-stale features (the book decided at t uses f03 up to t-1 only): dev net 1.4590, gross 2.1805, turnover 0.15666 (E000163), a fall of 0.13 against a standard error of 0.41, so the dev result does not rest on same-day alignment. Not covered: the f03 values of the held-out days are not visible to this seat, so the absence of a look-ahead inside the anonymised feature is shown on dev days only; and the selection figure itself (bucket, bit) was not re-measured here.",
+  "rationale": "Checked M000099 by reading snapshot d922e555e22e, running inv.py on it (output invariance.txt) and scoring two variants on dev: E000162 (explicit causal recursion) and E000163 (features lagged one day). M000027 is the dev result of the claim's file used for comparison; M000007 is the scout's lead/lag table that item (4) agrees with.",
+  "refs": [
+    "M000099",
+    "E000162",
+    "E000163",
+    "M000027",
+    "M000007",
+    "file:groups/skeptic/seat-leakage_M000099/invariance.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000162",
+    "split": "train",
+    "cand_id": "e1a720e4ca7e",
+    "valid": true,
+    "score": 1.5891438140697258,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.15675481317717166,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.060440261117783334,
+      "hit_rate": 0.526,
+      "gross_sharpe": 2.3075234011199286,
+      "annual_return": 0.08728216520855389,
+      "annual_volatility": 0.05492401910751438,
+      "annual_cost": 0.039502212920647255,
+      "n_days": 1500.0
+    }
+  },
+  "target": "M000099",
+  "verdict": "verified",
+  "lens": "leakage",
+  "provenance": {
+    "M000099": "read",
+    "M000027": "read",
+    "M000007": "read"
+  }
+}

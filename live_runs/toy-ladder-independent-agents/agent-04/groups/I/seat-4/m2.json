@@ -1,0 +1,5 @@
+{"kind":"dead_end","author":"I.4","round":1,
+ "subtask":"Is a purely linear model in a, b, c enough to predict y?",
+ "result":"No. Linear least squares with intercept scores dev mse 2.0986 (E000003); adding a*b and a^2 (4 terms, no intercept, no c) gives 1.0332 (E000004). c carries no signal: linear coefficient -0.048, and adding c, c^2, |c|, sin c, a*b*c to the 4-term model never lowered 10-fold CV mse.",
+ "rationale":"E000003 is the linear run, E000004 the quadratic run with a*b and a^2.",
+ "refs":["E000003","E000004"],"evidence":{"eval_id":"E000003"},"tags":["linear","c-irrelevant"]}

@@ -1,0 +1,11 @@
+{
+  "id": "R000053",
+  "ts": "2026-11-29T05:50:04Z",
+  "seat": "consolidator",
+  "stage": "none",
+  "round": null,
+  "mode": "read",
+  "ids": [
+    "M000083"
+  ]
+}

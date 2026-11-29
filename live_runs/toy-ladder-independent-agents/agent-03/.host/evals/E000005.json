@@ -1,0 +1,54 @@
+{
+  "id": "E000005",
+  "ts": "2026-11-28T13:15:12Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.3",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "b23900c4062f",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 4.938,
+  "public_score": -1.0331917492884495,
+  "score_se": 0.06856868288633051,
+  "public_metrics": {
+    "mse": 1.0331917492884495,
+    "max_abs_prediction": 9.639031898860488
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "c05d14048b48",
+      "eval_id": "E000004",
+      "correlation": 0.99635,
+      "seat": "I.3"
+    }
+  ],
+  "score": -1.0331917492884495,
+  "reported_score": -1.0331917492884495,
+  "metrics": {
+    "mse": 1.0331917492884495,
+    "max_abs_prediction": 9.639031898860488
+  },
+  "diagnostics": {
+    "rmse": 1.0164604022235444,
+    "mean_prediction": 0.18071501795488387
+  },
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 4.938,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

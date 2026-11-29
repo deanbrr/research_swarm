@@ -1,0 +1,39 @@
+burst days 84
+pooled OLS bp per raw unit f01,f03,f05: [10.862  4.65   4.737]
+
+== A. products and squares of within-day z-scores vs label (78 tests) and vs residual label
+
+== B. time changes and time-series deviations (per feature: 1d change, 5d change, minus trailing 60d mean)
+
+== C. past return x feature interactions (past 1d and 5d day-demeaned return times z-feature) vs residual label
+
+== D. |feature| and sign asymmetry vs |residual| (does a feature predict the size of the move) : skipped, scouts did 24 tests
+
+TOTAL TESTS 152; expected count with |t|>2 by chance 6.9, |t|>3 0.41
+observed |t|>2: 11  |t|>3: 1  |t|>4: 1
+TOP 25 by |t|:
+   prod f07*f10  label IC +0.0318 t +7.64 | residual-label IC +0.0312 t +7.51
+   prod f08*f08  label IC +0.0117 t +2.82 | residual-label IC +0.0118 t +2.84
+   past1d ret * f09  residual-label IC -0.0116 t -2.64
+   change1d f08  residual-label IC +0.0103 t +2.49
+   prod f04*f11  label IC +0.0093 t +2.27 | residual-label IC +0.0094 t +2.29
+   prod f00*f01  label IC -0.0078 t -1.86 | residual-label IC -0.0092 t -2.22
+   past5d return alone  residual-label IC +0.0095 t +2.19
+   prod f01*f04  label IC -0.0097 t -2.26 | residual-label IC -0.0094 t -2.18
+   prod f01*f10  label IC -0.0073 t -1.66 | residual-label IC -0.0093 t -2.12
+   prod f04*f04  label IC +0.0083 t +2.02 | residual-label IC +0.0087 t +2.12
+   change1d f06  residual-label IC -0.0089 t -2.10
+   prod f02*f03  label IC +0.0081 t +2.01 | residual-label IC +0.0081 t +1.99
+   prod f00*f05  label IC +0.0079 t +1.90 | residual-label IC +0.0079 t +1.91
+   change1d f04  residual-label IC +0.0081 t +1.89
+   past5d ret * f07  residual-label IC +0.0080 t +1.81
+   prod f00*f10  label IC -0.0089 t -2.13 | residual-label IC -0.0071 t -1.71
+   past1d ret * f04  residual-label IC -0.0070 t -1.65
+   change1d f03  residual-label IC -0.0067 t -1.63
+   past1d ret * f02  residual-label IC +0.0067 t +1.59
+   past5d ret * f08  residual-label IC +0.0062 t +1.45
+   past1d return alone  residual-label IC +0.0060 t +1.37
+   prod f05*f10  label IC -0.0063 t -1.51 | residual-label IC -0.0057 t -1.36
+   prod f06*f07  label IC +0.0048 t +1.13 | residual-label IC +0.0057 t +1.35
+   prod f02*f07  label IC +0.0060 t +1.45 | residual-label IC +0.0053 t +1.29
+   past1d ret * f00  residual-label IC +0.0056 t +1.27

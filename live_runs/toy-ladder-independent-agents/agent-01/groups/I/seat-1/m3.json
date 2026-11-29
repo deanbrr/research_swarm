@@ -1,0 +1,5 @@
+{"kind":"result","author":"I.1","round":1,
+"subtask":"Is the odd nonlinearity in a better captured by tanh(a) than by a^3?",
+"result":"Not distinguishable. 1,a,b,a^2,ab + tanh(a) (coef on a 2.740, on tanh -1.176): dev mse 0.9927 (E000007) vs a^3 variant 0.9995 (E000006), se 0.066 each, both in-sample. Repeated 5-fold CV 1.0192 vs 1.0271; sin(1.5a) 1.0246; no odd term 1.0573 (scan_out.txt). Not taken to selection.",
+"rationale":"E000007 is the tanh variant on dev; E000006 the cubic variant it is compared with.",
+"refs":["E000007","E000006"],"evidence":{"eval_id":"E000007"},"tags":["nonlinearity-a"]}

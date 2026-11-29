@@ -1,0 +1,43 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000046",
+  "ts": "2026-11-28T12:20:33Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Dev score of a semi-parametric candidate: restricted cubic spline in a (4 knots, linear tails) + b + a*b, fitted on all 500 rows, inputs clipped to the training box",
+  "result": "cand_spline4.py: y = w0 + f(a) + w_b*b + w_ab*a*b with f a 4-knot restricted cubic spline (knots at the 5/35/65/95% quantiles of a: -1.6910 -0.4178 0.3882 1.7294), 6 fitted parameters, c unused, a and b clipped to the training box. Lint clean, health ok, scored on dev as E000014. Dev is the fitting data, so that score is in-sample. Offline diagnostics of the same procedure (build2.txt, fresh folds, 20 repeats of 10-fold, nothing tuned in that script): in-sample MSE 0.9959, out-of-fold MSE 1.0201 (se over rows 0.0679), ratio 0.976. The knot count 4 was the value most often picked by inner CV in M000043 (127 of 200 fits), so the out-of-fold figure for this fixed choice is slightly optimistic; with the knot count chosen inside each fold M000043 gives 1.0278. Predictions at (a,b)=(+-50,+-50) lie between -16.63 and +13.35.",
+  "rationale": "E000014 is the dev evaluation. Built from M000043 (form-free a-curvature replicates M000011). Comparable group A candidate: M000016 (five-term + tanh, 6 parameters).",
+  "refs": [
+    "E000014",
+    "M000043",
+    "M000011",
+    "M000016",
+    "file:groups/B/seat-1/build2.txt",
+    "file:groups/B/seat-1/cand_spline4.py"
+  ],
+  "evidence": {
+    "eval_id": "E000014",
+    "split": "train",
+    "cand_id": "a0d0323e6b45",
+    "valid": true,
+    "score": -0.9959266322026785,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 0.9959266322026786,
+      "max_abs_prediction": 10.28305107238942
+    }
+  },
+  "tags": [
+    "spline",
+    "candidate",
+    "semi-parametric"
+  ],
+  "provenance": {
+    "M000043": "own",
+    "M000011": "read",
+    "M000016": "read"
+  }
+}

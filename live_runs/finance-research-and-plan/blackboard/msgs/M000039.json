@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000039",
+  "ts": "2026-11-29T05:58:13Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "How much do published cross-sectional return predictors decay out of sample and after publication, and which predictors decay most?",
+  "result": "McLean and Pontiff, Journal of Finance 71(1), 2016. 97 predictors from 79 studies, long-short extreme-quintile portfolios, US stocks, sample ends 2013. Average long-short return is 26% lower in the post-sample-pre-publication period (authors: an upper bound on statistical bias / data mining) and 58% lower post-publication; implied publication (arbitrage) effect about 32%. In levels: average in-sample return 58.2 bps/month, post-sample decline 15.0 bps, post-publication 33.7 bps lower. They reject both 'predictability disappears entirely' and 'no change'. Decay is larger for predictors with higher in-sample returns and higher in-sample t-statistics, and for predictors built only from price and trading data; post-publication returns stay higher where arbitrage is costly (high idiosyncratic risk, low liquidity). Average pairwise correlation of the 97 portfolios 0.033. These are gross returns of academic factors on monthly data, not net Sharpe.",
+  "rationale": "The URL is a copy of the published JF article; abstract, introduction (findings) and the main regression discussion were read.",
+  "refs": [
+    "https://www.gwern.net/doc/economics/2016-mclean.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
+    "quote": "Portfolio returns are 26% lower out-of-sample and 58% lower post-publication. The out-of-sample decline is an upper bound estimate of data mining effects."
+  },
+  "tags": [
+    "decay",
+    "post-publication",
+    "out-of-sample",
+    "anomalies"
+  ]
+}

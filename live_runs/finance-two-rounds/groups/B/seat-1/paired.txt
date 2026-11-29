@@ -1,0 +1,10 @@
+pa_R1_a0p5 minus pa_R1_a1p0 (E000029, E000041): sharpe_diff=1.0253 block_bootstrap_se=0.1101 mean_daily_diff_bp=2.2312 t_mean_diff=9.10 sharpe_diff_by_third=[0.843, 0.989, 1.247] corr=0.962
+pa_R1_a0p25 minus pa_R1_a1p0 (E000033, E000041): sharpe_diff=1.3220 block_bootstrap_se=0.1982 mean_daily_diff_bp=2.8914 t_mean_diff=6.36 sharpe_diff_by_third=[1.220, 0.972, 1.758] corr=0.868
+pa_R1_a0p1 minus pa_R1_a1p0 (E000036, E000041): sharpe_diff=0.8203 block_bootstrap_se=0.3760 mean_daily_diff_bp=1.8116 t_mean_diff=2.41 sharpe_diff_by_third=[0.660, 0.211, 1.583] corr=0.642
+ema_R1_a0p2 minus pa_R1_a1p0 (E000043, E000041): sharpe_diff=1.2212 block_bootstrap_se=0.2124 mean_daily_diff_bp=2.6076 t_mean_diff=5.41 sharpe_diff_by_third=[1.083, 0.856, 1.702] corr=0.849
+pa_R1_a0p25 minus ema_R1_a0p2 (E000033, E000043): sharpe_diff=0.1009 block_bootstrap_se=0.0602 mean_daily_diff_bp=0.2838 t_mean_diff=2.13 sharpe_diff_by_third=[0.137, 0.116, 0.055] corr=0.989
+pa_R2_a0p5 minus pa_R2_a1p0 (E000031, E000027): sharpe_diff=0.8579 block_bootstrap_se=0.0932 mean_daily_diff_bp=1.9121 t_mean_diff=8.93 sharpe_diff_by_third=[0.673, 1.002, 0.926] corr=0.972
+pa_R2_a0p25 minus pa_R2_a1p0 (E000035, E000027): sharpe_diff=1.0324 block_bootstrap_se=0.1660 mean_daily_diff_bp=2.3500 t_mean_diff=5.82 sharpe_diff_by_third=[0.992, 0.868, 1.241] corr=0.899
+pa_R2_a0p1 minus pa_R2_a1p0 (E000037, E000027): sharpe_diff=0.4414 block_bootstrap_se=0.3016 mean_daily_diff_bp=1.0361 t_mean_diff=1.52 sharpe_diff_by_third=[0.470, -0.167, 0.984] corr=0.713
+ema_R2_a0p2 minus pa_R2_a1p0 (E000044, E000027): sharpe_diff=0.8888 block_bootstrap_se=0.1858 mean_daily_diff_bp=1.8224 t_mean_diff=4.17 sharpe_diff_by_third=[0.870, 0.877, 0.945] corr=0.880
+pa_R2_a0p25 minus ema_R2_a0p2 (E000035, E000044): sharpe_diff=0.1436 block_bootstrap_se=0.0594 mean_daily_diff_bp=0.5276 t_mean_diff=4.13 sharpe_diff_by_third=[0.122, -0.009, 0.296] corr=0.990

@@ -1,0 +1,11 @@
+{
+  "id": "S000007",
+  "ts": "2026-11-29T06:24:07Z",
+  "event": "host_command",
+  "command": "gate",
+  "role": "host",
+  "seat": "host",
+  "granted": true,
+  "auth": "host_key",
+  "round": 1
+}

@@ -1,0 +1,10 @@
+{
+  "id": "S000003",
+  "ts": "2026-11-29T07:15:21Z",
+  "event": "host_command",
+  "command": "panel publish",
+  "role": "host",
+  "seat": "host",
+  "granted": true,
+  "auth": "token"
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "swarm-run/1",
+  "run_id": "trend-following-in-a-balanced-portfolio-20261129T064031Z",
+  "created": "2026-11-29T06:40:31Z",
+  "label": null,
+  "kit_root": "C:/Users/dean/ai_envs/swarm_research/swarm-research",
+  "contract_name": "trend-following-in-a-balanced-portfolio",
+  "contract_sha256": "428fde556ea832a96d57023d8566f39995b5858ddb6a0a5cf8311591b7318bc6",
+  "domain": "finance",
+  "regime": "judgment",
+  "host_token_sha256": "11b7ee13337304511e6e74a044944e5be0a83c668934082532938afd838dc69e",
+  "seat_keys": true,
+  "selection_step": null,
+  "baseline_selection_public": null,
+  "seat_key_fingerprint": "ece63cef"
+}

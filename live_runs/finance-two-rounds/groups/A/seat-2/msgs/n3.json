@@ -1,0 +1,5 @@
+{"kind":"dead_end","author":"A.2","round":1,
+"subtask":"Is judging the books on labels one day staler a usable leakage control for a trailing-window weighting rule?",
+"result":"No, the control cannot fail and so shows nothing. The trailing-250-day rule of E000048 with its judging window shifted one further day into the past (EXTRA_LAG=1) scores 4.1097 on dev against 4.1016; paired daily net +0.011 bp (se 0.026, t 0.42), 523 days differ. One day out of 250 does not change which books pass. A control that can fail for this rule has to act on the positions (stale feature row) or on the labels (scrambled returns, as in the host's placebo), not on the judging window. Not run here: a stale-feature-row version of the adaptive rule.",
+"rationale":"E000051 is the control, E000048 the rule it is paired with (summary2.txt). M000016 holds the control that did bite for the fixed burst tilt (lagged f05).",
+"refs":["E000051","E000048","M000016"],"evidence":{"eval_id":"E000051"},"tags":["red-team","control","adaptive"]}

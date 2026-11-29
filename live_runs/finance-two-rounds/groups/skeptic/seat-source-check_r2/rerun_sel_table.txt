@@ -1,0 +1,9 @@
+selection cell f01_daily: eval=E000045 cand=1504cd413fee coarse=-0.8417732501 bucket=-1 buckets_above_incumbent=0 beats_incumbent_by_one_paired_se=False health_ok=True
+selection cell f01_a025: eval=E000119 cand=4846eaa7f970 coarse=0.0000000000 bucket=0 buckets_above_incumbent=1 beats_incumbent_by_one_paired_se=False health_ok=True
+selection cell R2_daily: eval=E000120 cand=74673be95b84 coarse=0.0000000000 bucket=0 buckets_above_incumbent=1 beats_incumbent_by_one_paired_se=False health_ok=True
+selection cell R2_a025: eval=E000047 cand=0d09b3933d43 coarse=0.8417732501 bucket=1 buckets_above_incumbent=2 beats_incumbent_by_one_paired_se=True health_ok=True
+trade-rate step in buckets: f01 1 ; R2 1
+forecast step in buckets (R2 minus f01): daily 1 ; a=0.25 1
+both a=0.25 cells strictly above both daily cells: False
+both R2 cells strictly above both f01 cells: False
+both trade-rate steps >= 2 buckets: False ; both forecast steps >= 2 buckets: False

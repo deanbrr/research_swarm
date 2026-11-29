@@ -1,0 +1,21 @@
+{
+  "id": "E000144",
+  "ts": "2026-11-29T05:44:14Z",
+  "round": 2,
+  "stage": "verify",
+  "seat": "host",
+  "purpose": "replicate",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "74673be95b84",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.863,
+  "public_score": 0.0
+}

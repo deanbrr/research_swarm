@@ -1,0 +1,62 @@
+{
+  "id": "E000010",
+  "ts": "2026-11-28T16:03:37Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "fa650444672b",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 20.519,
+  "public_score": 2.080470652921889,
+  "score_se": 0.4088898317733266,
+  "public_metrics": {
+    "turnover": 0.4198766666666667,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.05410092623074181,
+    "hit_rate": 0.5453333333333333,
+    "gross_sharpe": 4.016095828649725,
+    "annual_return": 0.1138976212329991,
+    "annual_volatility": 0.05474608405220094,
+    "annual_cost": 0.10580892,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.80478,
+    "max_abs_unit_difference": 0.011626378171617397
+  },
+  "diagnostics": {
+    "net_sharpe": 2.080470652921889,
+    "gross_sharpe": 4.016095828649725,
+    "mean_daily_gross_bp": 8.718513540992028,
+    "mean_daily_cost_bp": 4.198766666666667,
+    "mean_daily_net_bp": 4.519746874325361,
+    "breakeven_cost_bp": 20.764463074852205,
+    "net_sharpe_at_cost_multiple": {
+      "0": 4.016095828649725,
+      "1": 2.080470652921889,
+      "2": 0.14756275607957048,
+      "3": -1.779509692170945
+    },
+    "net_sharpe_by_third": [
+      1.9461339292729247,
+      2.9005000156262937,
+      1.4207071160056675
+    ],
+    "share_of_net_return_from_best_5_days": 0.08218363906719557,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 11.5
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-1/ledger/series/E000010.json"
+}

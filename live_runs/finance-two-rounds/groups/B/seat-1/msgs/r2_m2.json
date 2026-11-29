@@ -1,0 +1,12 @@
+{"kind": "fact", "author": "B.1", "round": 2,
+ "subtask": "On dev, what are the paired differences along each axis of the 2x2 (f01, R2) x (rebuilt daily, partial adjustment a=0.25), before any selection look on the two missing cells?",
+ "result": "Dev net Sharpe of the four cells (evaluator): f01 daily 4.2932, f01 a=0.25 4.8804, R2 daily 3.9195 (re-evaluated this round as E000103, identical to M000026), R2 a=0.25 4.9519. Paired differences from the evaluator daily series, se by 21-day block bootstrap (4,000 draws, seed 0). Trade-rate axis: f01 +0.5872 (se 0.1746, t of mean daily difference 4.13); R2 +1.0324 (se 0.1660, t 5.82). Forecast axis (R2 minus f01): daily -0.3737 (se 0.3341, t -1.05); a=0.25 +0.0715 (se 0.3215, t 0.30). Diagonal R2 a=0.25 minus f01 daily, the two cells that had been on selection: +0.6587 (se 0.3292, t 2.22). On dev the trade-rate step is more than 3 paired se on both rows and the forecast step is inside 1.2 paired se at either trade rate. The selection bucket is 0.8418: the dev trade-rate steps are below it on f01 and above it by 0.19 on R2.",
+ "rationale": "Computed by paired_r2.py from the series of E000104, E000102, E000103, E000035. M000026 and M000028 are the round-1 dev results of the two R2 cells; M000037 holds the same R2 trade-rate difference.",
+ "refs": ["E000104", "E000102", "E000103", "E000035", "M000026", "M000028", "M000037", "file:groups/B/seat-1/paired_r2.txt"],
+ "evidence": {"artifact": "groups/B/seat-1/paired_r2.txt", "command": "cd groups/B/seat-1 && uv run --with numpy paired_r2.py > paired_r2.txt",
+  "quotes": ["full dev f01_a025 minus f01_daily [trade-rate axis at f01]: sharpe_diff=0.5872 block_bootstrap_se=0.1746 mean_daily_diff_bp=1.4026 t_mean_diff=4.13 corr=0.928",
+             "full dev R2_a025 minus R2_daily [trade-rate axis at R2]: sharpe_diff=1.0324 block_bootstrap_se=0.1660 mean_daily_diff_bp=2.3500 t_mean_diff=5.82 corr=0.899",
+             "full dev R2_daily minus f01_daily [forecast axis at daily]: sharpe_diff=-0.3737 block_bootstrap_se=0.3341 mean_daily_diff_bp=-0.7451 t_mean_diff=-1.05 corr=0.685",
+             "full dev R2_a025 minus f01_a025 [forecast axis at a=0.25]: sharpe_diff=0.0715 block_bootstrap_se=0.3215 mean_daily_diff_bp=0.2023 t_mean_diff=0.30 corr=0.726",
+             "full dev R2_a025 minus f01_daily [diagonal: the two cells measured on selection in round 1]: sharpe_diff=0.6587 block_bootstrap_se=0.3292 mean_daily_diff_bp=1.6049 t_mean_diff=2.22 corr=0.674"]},
+ "tags": ["2x2", "attribution", "paired-test", "trade-rate", "forecast", "dev"]}

@@ -1,0 +1,16 @@
+{
+  "id": "R000006",
+  "ts": "2026-11-29T06:21:27Z",
+  "seat": "skeptic.source-check.r1",
+  "stage": "r1verify",
+  "round": null,
+  "mode": "read",
+  "ids": [
+    "M000008",
+    "M000011",
+    "M000012",
+    "M000013",
+    "M000014",
+    "M000004"
+  ]
+}

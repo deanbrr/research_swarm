@@ -1,0 +1,56 @@
+1. FORM OF THE SIGNAL (daily cross-sectional IC against the label)
+  product of within-day z-scores  pearson IC +0.0318 t  +7.64 n 1500 | rank IC +0.0266 t  +6.40 n 1500
+  product of raw values           pearson IC +0.0320 t  +7.69 n 1500 | rank IC +0.0268 t  +6.39 n 1500
+  product of day-demeaned values  pearson IC +0.0318 t  +7.64 n 1500 | rank IC +0.0266 t  +6.40 n 1500
+  sign(f07)*f10 raw               pearson IC +0.0256 t  +6.08 n 1500
+  f07*sign(f10) raw               pearson IC +0.0197 t  +4.75 n 1500
+  sign(f07)*sign(f10) raw         pearson IC +0.0166 t  +3.93 n 1500
+  f07 alone                       pearson IC -0.0033 t  -0.82 n 1500 | f10 alone IC -0.0008 t  -0.18 n 1500
+2. STABILITY: mean daily pearson IC of the raw product in five 300-day blocks and two halves
+  blocks: +0.0321 +0.0328 +0.0307 +0.0412 +0.0235 | block se about 0.0093
+  first half IC +0.0296 t  +5.29 n 750 | second half IC +0.0345 t  +5.58 n 750
+3. DECAY AND TIMING: IC of the raw product at day t against the return s rows after its label (s=0 is the label; negative = already realised)
+  s=-20: IC +0.0032 t  +0.74 n 1480
+  s=-10: IC +0.0069 t  +1.64 n 1490
+  s= -5: IC +0.0164 t  +3.96 n 1495
+  s= -2: IC +0.0252 t  +6.13 n 1498
+  s= -1: IC +0.0285 t  +6.82 n 1499
+  s= +0: IC +0.0320 t  +7.69 n 1500
+  s= +1: IC +0.0311 t  +7.47 n 1499
+  s= +2: IC +0.0302 t  +7.23 n 1498
+  s= +3: IC +0.0301 t  +7.25 n 1497
+  s= +5: IC +0.0257 t  +6.27 n 1495
+  s=+10: IC +0.0160 t  +3.92 n 1490
+  s=+20: IC +0.0091 t  +2.21 n 1480
+  s=+40: IC +0.0042 t  +0.99 n 1460
+4. PERSISTENCE AND TURNOVER of the raw product
+  cross-sectional rank autocorrelation lag 1: 0.899
+  cross-sectional rank autocorrelation lag 5: 0.648
+  cross-sectional rank autocorrelation lag 20: 0.222
+  mean daily sum|w_t - w_t-1| of a gross-1 demeaned-rank book on the product: 0.352
+  same for f01: 0.301
+  same for f03: 0.423
+5. SHAPE: mean day-demeaned label (bp) by sign quadrant of raw f07 and f10, and by quintile of the raw product
+  f07 <0 f10 <0: mean  +3.26 bp  se 1.48  cells 15671
+  f07 <0 f10 >0: mean  -1.91 bp  se 1.50  cells 15205
+  f07 >0 f10 <0: mean  -4.39 bp  se 1.61  cells 13413
+  f07 >0 f10 >0: mean  +2.35 bp  se 1.50  cells 15711
+  product quintiles Q1..Q5 (bp):  -8.59  -0.10  +0.85  +2.72  +5.12 | se about 1.7
+6. OVERLAP WITH KNOWN SIGNALS: mean daily cross-sectional correlation of the raw product with
+  f00: +0.0006  f01: -0.0098  f02: +0.0115  f03: +0.0208  f04: +0.0061  f05: +0.0061  f06: +0.0242  f07: +0.0271  f08: +0.0019  f09: -0.0061  f10: +0.0046  f11: +0.0036
+7. POOLED OLS on day-demeaned data: R^2 with f01,f03,f05 = 0.00820; adding the raw product = 0.00912; product coefficient 5.742 bp per unit (sd of demeaned product 0.983)
+   fitted on days 0-749, R^2 on days 750-1499: without product 0.00696; with product 0.00799; first-half coefficients bp [11.326  5.338  5.141  5.515]
+8. BURST vs ORDINARY days (f05 daily std > 3): product IC
+  burst IC +0.0213 t  +1.37 n 84 | ordinary IC +0.0327 t  +7.57 n 1416
+9. PLACEBO: product IC against the label of a randomly permuted day (seed 0), 20 permutations: mean |t| and max |t|
+  mean |t| 0.90 max |t| 2.09
+10. OTHER PAIRS among the eight features with no marginal relation (f00,f02,f04,f07,f08,f09,f10,f11): raw-product pearson IC, all 28 pairs
+   f07*f10 IC +0.0318 t  +7.64 n 1500
+   f04*f11 IC +0.0093 t  +2.27 n 1500
+   f00*f10 IC -0.0089 t  -2.13 n 1500
+   f02*f07 IC +0.0060 t  +1.45 n 1500
+   f02*f11 IC -0.0059 t  -1.37 n 1500
+11. THREE-WAY: does a third feature modulate the product? IC of product*z(fk) against label residualised on the product, top 3 by |t|
+   f07*f10*f09 IC -0.0081 t  -1.83 n 1500
+   f07*f10*f10 IC +0.0059 t  +1.36 n 1500
+   f07*f10*f08 IC -0.0051 t  -1.23 n 1500

@@ -1,0 +1,44 @@
+== X0 full-sample fits (n=500) ==
+fit=five-term              insample_mse=1.0332 coefs=+0.005765 +2.044261 -0.779693 +0.297825 +0.899875 last_t=+20.59
+fit=six = five + tanh(a)   insample_mse=0.9927 coefs=+0.000795 +2.740128 -0.777365 +0.302787 +0.904555 -1.175607 last_t=-4.49
+
+== X1-X3 REPEATED 10-FOLD CV, 20 repeats (seeds 0..19), out-of-fold MSE; diagnostic, not a score ==
+form=five-term                k=5 oof_mse=1.0597 diff_vs_five=+0.0000 diff_vs_six=+0.0403 (min +0.0360 max +0.0462) repeats_better_than_six=0/20
+form=six = five + tanh(a)     k=6 oof_mse=1.0194 diff_vs_five=-0.0403 diff_vs_six=+0.0000 (min +0.0000 max +0.0000) repeats_better_than_six=0/20
+form=six minus a^2            k=5 oof_mse=1.2311 diff_vs_five=+0.1714 diff_vs_six=+0.2117 (min +0.1998 max +0.2303) repeats_better_than_six=0/20
+form=six minus a*b            k=5 oof_mse=1.9553 diff_vs_five=+0.8957 diff_vs_six=+0.9360 (min +0.9086 max +0.9812) repeats_better_than_six=0/20
+form=six minus b              k=5 oof_mse=1.5390 diff_vs_five=+0.4794 diff_vs_six=+0.5197 (min +0.5120 max +0.5283) repeats_better_than_six=0/20
+form=six + c                  k=7 oof_mse=1.0217 diff_vs_five=-0.0380 diff_vs_six=+0.0023 (min +0.0007 max +0.0054) repeats_better_than_six=0/20
+form=six + b^2                k=7 oof_mse=1.0232 diff_vs_five=-0.0364 diff_vs_six=+0.0039 (min +0.0003 max +0.0096) repeats_better_than_six=0/20
+form=six + a^3                k=7 oof_mse=1.0305 diff_vs_five=-0.0292 diff_vs_six=+0.0111 (min +0.0067 max +0.0203) repeats_better_than_six=0/20
+form=six + sin(a)             k=7 oof_mse=1.0266 diff_vs_five=-0.0331 diff_vs_six=+0.0072 (min +0.0038 max +0.0138) repeats_better_than_six=0/20
+form=six + b*tanh(a)          k=7 oof_mse=1.0175 diff_vs_five=-0.0422 diff_vs_six=-0.0019 (min -0.0071 max +0.0063) repeats_better_than_six=15/20
+form=six + c*tanh(a)          k=7 oof_mse=1.0227 diff_vs_five=-0.0370 diff_vs_six=+0.0033 (min +0.0009 max +0.0062) repeats_better_than_six=0/20
+form=five, a*b -> b*tanh(a)   k=5 oof_mse=1.0897 diff_vs_five=+0.0300 diff_vs_six=+0.0703 (min +0.0629 max +0.0767) repeats_better_than_six=0/20
+form=five + a/(1+|a|)         k=6 oof_mse=1.0194 diff_vs_five=-0.0402 diff_vs_six=+0.0001 (min -0.0011 max +0.0011) repeats_better_than_six=8/20
+form=five + tanh(0.5a)        k=6 oof_mse=1.0223 diff_vs_five=-0.0374 diff_vs_six=+0.0029 (min +0.0016 max +0.0048) repeats_better_than_six=0/20
+form=five + tanh(0.75a)       k=6 oof_mse=1.0203 diff_vs_five=-0.0393 diff_vs_six=+0.0010 (min +0.0004 max +0.0018) repeats_better_than_six=0/20
+form=five + tanh(1.5a)        k=6 oof_mse=1.0195 diff_vs_five=-0.0401 diff_vs_six=+0.0002 (min -0.0009 max +0.0011) repeats_better_than_six=8/20
+form=five + tanh(2a)          k=6 oof_mse=1.0207 diff_vs_five=-0.0389 diff_vs_six=+0.0014 (min -0.0003 max +0.0028) repeats_better_than_six=1/20
+form=five + tanh(3a)          k=6 oof_mse=1.0230 diff_vs_five=-0.0367 diff_vs_six=+0.0036 (min +0.0013 max +0.0057) repeats_better_than_six=0/20
+
+== X4 RED TEAM: fit on a subset, predict the excluded rows (never fitted to them) ==
+held=|a|>2 or |b|>2             n_held= 43 five_mse=1.3408 six_mse=0.9923 diff=-0.3485 paired_se=0.2607 rows_six_better=22 tanh_coef_on_kept=-1.3034
+held=|a|>2                      n_held= 28 five_mse=1.4507 six_mse=0.9991 diff=-0.4516 paired_se=0.3885 rows_six_better=14 tanh_coef_on_kept=-1.3265
+held=|b|>2                      n_held= 16 five_mse=0.8381 six_mse=0.9383 diff=+0.1002 paired_se=0.1322 rows_six_better=6 tanh_coef_on_kept=-1.2403
+held=|a|>2 and |b|>1 (corner)   n_held=  9 five_mse=3.1575 six_mse=1.9682 diff=-1.1893 paired_se=0.5943 rows_six_better=7 tanh_coef_on_kept=-0.9464
+held=|a|>1.5                    n_held= 85 five_mse=1.5577 six_mse=1.0806 diff=-0.4770 paired_se=0.1755 rows_six_better=55 tanh_coef_on_kept=-1.3464
+
+== X5 coefficient stability of six-term: random halves (seed 0) and core-only ==
+fit=all                      n=500 const=+0.0008 a=+2.7401 b=-0.7774 a^2=+0.3028 a*b=+0.9046 tanh=-1.1756
+fit=half 1                   n=250 const=+0.0297 a=+2.5889 b=-0.8374 a^2=+0.3182 a*b=+0.9704 tanh=-0.9710
+fit=half 2                   n=250 const=-0.0277 a=+2.8256 b=-0.7361 a^2=+0.2971 a*b=+0.8650 tanh=-1.3006
+fit=core |a|<=2 and |b|<=2   n=457 const=-0.0051 a=+2.8224 b=-0.7518 a^2=+0.3082 a*b=+0.9780 tanh=-1.3034
+
+== X6 one partition (seed 0), row-paired OOF squared-error diff six minus five by region ==
+region=all        n=500 five=1.0603 six=1.0157 diff=-0.0446 se_over_rows=0.0208 share_of_total_gain=1.000
+region=|a|<=1     n=337 five=1.0743 six=1.0394 diff=-0.0349 se_over_rows=0.0192 share_of_total_gain=0.528
+region=1<|a|<=2   n=135 five=0.9738 six=0.9554 diff=-0.0183 se_over_rows=0.0220 share_of_total_gain=0.111
+region=|a|>2      n= 28 five=1.3082 six=1.0205 diff=-0.2877 se_over_rows=0.2697 share_of_total_gain=0.361
+region=a<0        n=251 five=1.1100 six=1.0612 diff=-0.0488 se_over_rows=0.0322 share_of_total_gain=0.549
+region=a>=0       n=249 five=1.0102 six=0.9698 diff=-0.0404 se_over_rows=0.0262 share_of_total_gain=0.451

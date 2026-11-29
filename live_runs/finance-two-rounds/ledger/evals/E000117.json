@@ -1,0 +1,39 @@
+{
+  "id": "E000117",
+  "ts": "2026-11-29T05:32:18Z",
+  "round": 2,
+  "stage": "r2e1",
+  "seat": "A.2",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "489ad4326169",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.854,
+  "public_score": 5.37780073920911,
+  "score_se": 0.4197963448213618,
+  "public_metrics": {
+    "turnover": 0.2501035656495502,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.017709919525016327,
+    "hit_rate": 0.6226666666666667,
+    "gross_sharpe": 6.4247869741751575,
+    "annual_return": 0.3031075783760916,
+    "annual_volatility": 0.05636273879881023,
+    "annual_cost": 0.06302609854368667,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.52934,
+    "max_abs_unit_difference": 0.014954116409437264
+  }
+}

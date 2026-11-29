@@ -1,0 +1,23 @@
+{
+ "kind": "result",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Lag control: does the burst tilt on the slow f03 base keep its gain when it uses yesterday's f05 row and flag?",
+ "result": "No, it loses, as it should. r2_R1_k050_lag1.py (tilt applied the day after a flagged day, with that day's f05 ranks; sign learning unchanged): dev net Sharpe 1.2792 against 1.5891 for the base (E000108) and 2.1374 for the same-day tilt (E000110); same turnover as the same-day tilt (0.2166). Paired lag-control minus base: -0.678 bp/day, se 0.165, t -4.12, negative in each third (-0.572 / -0.964 / -0.498). The gain of E000110 therefore comes from the same-day f05 row on burst days and lasts one day; the lagged version only pays the round-trip cost.",
+ "rationale": "E000118 is the control; E000110 the candidate; E000108 the base. Replicates on a slow base the round-1 control in M000016 (t -3.07 on the daily f01 book).",
+ "refs": [
+  "E000118",
+  "E000110",
+  "E000108",
+  "M000016"
+ ],
+ "evidence": {
+  "eval_id": "E000118"
+ },
+ "tags": [
+  "f05",
+  "burst",
+  "lag-control",
+  "red-team"
+ ]
+}

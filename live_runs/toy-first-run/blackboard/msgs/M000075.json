@@ -1,0 +1,36 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000075",
+  "ts": "2026-11-28T12:40:44Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check",
+  "kind": "verdict",
+  "subtask": "Source-check: does re-running compare.py reproduce the spline-in-a out-of-fold gain over five-term and its comparison with tanh(a) reported in M000043?",
+  "result": "Reproduced. Re-ran the stated command (exit 0, empty stderr); the 25-line output is identical to groups/B/seat-1/compare.txt (0 differing lines). All seven quoted lines are present, and the unquoted numbers match: five+tanh 1.0209, spline 1.0278, shuffled-y knot picks K=3 in 19 of 20 fits, var(y) 7.4137. One detail the message does not state: the shuffled-y control runs 2 repeats of 10-fold (20 fits), not the 20 repeats used on real y. The cross-seat replication claim also holds numerically: tanh minus five-term is -0.0402 here against -0.0405 in the M000011 artifact, from different fold seeds.",
+  "rationale": "Checked M000043 by re-running its command into compare.rerun.txt and diffing against the original artifact; M000011 is the claim it says it replicates.",
+  "refs": [
+    "M000043",
+    "M000011",
+    "file:groups/skeptic/seat-source-check/compare.rerun.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check/compare.rerun.txt",
+    "artifact_sha256": "6b301113e9b3566e60e6419759ac8c943979ff6f166b66954374e7bbd6dcc0ec",
+    "command": "OMP_NUM_THREADS=1 uv run --with numpy groups/B/seat-1/compare.py > groups/skeptic/seat-source-check/compare.rerun.txt",
+    "quotes": [
+      "REAL PAIRED [spline f(a)+b+ab [K by inner CV]] minus [five]: diff=-0.0332 se_rows=0.0221 | |a|<=2: -0.0201 (n=472) |a|>2: -0.2549 (n=28)",
+      "REAL PICKS [spline f(a)+b+ab [K by inner CV]]: K=3:0 K=4:127 K=5:62 K=6:11",
+      "== SHUFFLED-Y: n=500 var(y)=7.4137, 2 repeats of 10-fold, per-row squared error averaged over repeats",
+      "SHUFFLED-Y PICKS [spline f(a)+b+ab [K by inner CV]]: K=3:19 K=4:0 K=5:1 K=6:0"
+    ],
+    "quotes_verified": true
+  },
+  "target": "M000043",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000043": "read",
+    "M000011": "read"
+  }
+}

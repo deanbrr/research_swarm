@@ -1,0 +1,32 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-11-28T13:20:02Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.1",
+  "kind": "dead_end",
+  "subtask": "Does input c, or any quadratic term beyond a^2 and a*b, help predict y?",
+  "result": "No. Full 10-term quadratic (E000004) dev mse 1.0294 vs 5-term 1,a,b,a^2,ab (E000005) 1.0332, in-sample, se 0.069; 5-fold CV favours the 5-term form (1.0762 vs 1.0948, gen_out.txt). Fitted coefficients on c, c^2, ac, bc, b^2 are all below 0.05 in absolute value. Adding c^2, abc, sin/cos(kc), |c|, b^3, ab^2, a^2b to the 5-term form each left CV mse unchanged or worse (resid_out.txt, scan_out.txt).",
+  "rationale": "E000004 is the full quadratic, E000005 the sparse 5-term form it is compared with.",
+  "refs": [
+    "E000004",
+    "E000005"
+  ],
+  "evidence": {
+    "eval_id": "E000004",
+    "split": "train",
+    "cand_id": "54550dbe637d",
+    "valid": true,
+    "score": -1.0293557115184253,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 1.029355711518425,
+      "max_abs_prediction": 9.525035784230429
+    }
+  },
+  "tags": [
+    "c-irrelevant"
+  ]
+}

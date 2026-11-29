@@ -1,0 +1,66 @@
+{
+  "id": "E000074",
+  "ts": "2026-11-28T12:56:21Z",
+  "round": 1,
+  "stage": "redteam",
+  "seat": "skeptic.leakage",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "57474be952a2",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.104,
+  "public_score": -1.0366101297005272,
+  "score_se": 0.06880369867968299,
+  "public_metrics": {
+    "mse": 1.0366101297005272,
+    "max_abs_prediction": 9.90425677441475
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "5ec34f2a9654",
+      "eval_id": "E000070",
+      "correlation": 0.99598,
+      "seat": "skeptic.leakage"
+    },
+    {
+      "cand_id": "b085845745b4",
+      "eval_id": "E000023",
+      "correlation": 0.99556,
+      "seat": "host"
+    },
+    {
+      "cand_id": "b607d16e03ca",
+      "eval_id": "E000018",
+      "correlation": 0.99556,
+      "seat": "host"
+    }
+  ],
+  "score": -1.0366101297005272,
+  "reported_score": -1.0366101297005272,
+  "metrics": {
+    "mse": 1.0366101297005272,
+    "max_abs_prediction": 9.90425677441475
+  },
+  "diagnostics": {
+    "rmse": 1.0181405255172427,
+    "mean_prediction": 0.16876508099132384
+  },
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 2.104,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

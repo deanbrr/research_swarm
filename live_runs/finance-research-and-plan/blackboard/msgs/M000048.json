@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000048",
+  "ts": "2026-11-29T05:58:16Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "What is the expected maximum Sharpe ratio among N independent zero-skill trials (the hurdle a selected backtest must beat)?",
+  "result": "Bailey and Lopez de Prado, 'The False Strategy Theorem', American Mathematical Monthly 128(9), 2021 (formula first used in their 2014 Deflated Sharpe Ratio paper). If K estimated Sharpe ratios are iid Gaussian with mean 0 and variance V, then E[max] / sqrt(V) ~ (1-g)*Zinv(1-1/K) + g*Zinv(1-1/(K*e)), g = Euler-Mascheroni constant 0.5772, Zinv the inverse standard normal CDF. V is the variance of the Sharpe estimates across trials, so the hurdle is in units of the standard error of a Sharpe ratio on the backtest length. Monte Carlo check in the paper: for K=1000 the expected maximum is 3.26 standard deviations although every true Sharpe is zero; approximation error is small across the K studied. Worked example: a Sharpe of 2.5 on 5 years of daily Gaussian returns has confidence 0.9999 as a single trial, but falls below 0.95 after 89 independent trials. Requires independent trials; correlated trials reduce the effective K.",
+  "rationale": "The URL is the eScholarship accepted manuscript; the theorem, its proof sketch and the Monte Carlo section were read. Same formula appears in the Notices AMS 2014 paper posted separately by this seat (same authors, so not an independent source).",
+  "refs": [
+    "https://escholarship.org/content/qt95t7k79q/qt95t7k79q.pdf"
+  ],
+  "evidence": {
+    "url": "https://escholarship.org/content/qt95t7k79q/qt95t7k79q.pdf",
+    "quote": "However, after 89 independent trials, the confidence level drops below 0.95"
+  },
+  "tags": [
+    "multiple-testing",
+    "expected-max-sharpe",
+    "deflated-sharpe",
+    "selection-bias"
+  ]
+}

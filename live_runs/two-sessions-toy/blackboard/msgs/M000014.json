@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000014",
+  "ts": "2026-11-29T06:20:41Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "How much variance of y is left unexplained by the a, b, a*b, a^2 formula, and do its residuals show remaining structure?",
+  "result": "In-sample residual MSE 1.0332 against var(y) 7.4137: residual share 0.1394. Residual sd 1.0165, skew -0.108, excess kurtosis 0.198, largest |residual| 3.152. Residual correlations with every unused term tried (c, a*c, b*c, b^2, c^2, b^3, a^2*b, a*b^2, a*b*c, |a|, fitted^2) are inside the 2 s.e. band of 0.0894; the one outside is a^3 at 0.1062. Squared residuals do not track the fitted value (0.0423 in absolute value) or a^2, b^2, c^2 (largest in absolute value 0.0674), so no sign of non-constant noise. Residual sd by quintile of a runs 0.956 to 1.098. A residual MSE near 1 with no structure is what unit-variance noise would leave, which is untested as a statement about the process.",
+  "rationale": "step3.py, output step3.txt; describes the residuals of the formula in M000008 scored as M000009.",
+  "refs": [
+    "M000008",
+    "M000009",
+    "file:groups/A/seat-1/step3.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/step3.txt",
+    "artifact_sha256": "11273e64f570a8006e5e04adc496ab29442a24baa64d8ca41655d1f5eb5554a8",
+    "quotes": [
+      "in-sample MSE 1.0332 var(y) 7.4137 residual share of var(y) 0.1394",
+      "final resid skew -0.108 excess kurtosis 0.198 max |resid| 3.152 sd 1.0165",
+      "corr(final resid, a^3) = 0.1062",
+      "corr(final resid^2, fitted) = -0.0423",
+      "corr(final resid^2, c^2) = -0.0674"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy groups/A/seat-1/step3.py"
+  },
+  "tags": [
+    "residuals",
+    "noise-floor"
+  ],
+  "provenance": {
+    "M000008": "own",
+    "M000009": "own"
+  }
+}

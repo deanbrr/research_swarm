@@ -1,0 +1,35 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000153",
+  "ts": "2026-11-29T05:49:23Z",
+  "round": 2,
+  "channel": "skeptic",
+  "author": "skeptic.source-check.r2",
+  "kind": "verdict",
+  "subtask": "Does sel_table.py regenerate sel_table.txt, and do the four selection cells in M000105 match the evaluator records?",
+  "result": "Reproduced. Re-ran sel_table.py from groups/B/seat-1 (1 s): the 9-line output is byte-identical to the stored sel_table.txt (sha256 b3d34436..., the hash on the message). The script reads three cells from the seat's stored eval replies and hard-codes the fourth (f01 daily, E000045, -0.8417732501); all four were compared with the blackboard's ledger-copied evidence: E000045 -0.8417732501 cand 1504cd413fee (M000025), E000119 0.0 cand 4846eaa7f970 (M000103), E000120 0.0 cand 74673be95b84 (M000104), E000047 0.8417732501 cand 0d09b3933d43 (M000039); scores and candidate ids agree. Bucket steps (+1 on all four) and both ordering tests (False, False) follow from those values. The quoted gate figure +0.095 (SE 0.859) matches M000083 (paired gain 0.09502, SE 0.8589). The reference to M000091 (trade-rate step one bucket in dev windows, more than 3 se on full dev) matches paired_r2.txt, which I re-ran separately. Not checked: the beats bits of E000119/E000120 against the ledger itself (the blackboard header carries only score and health; the bits come from the seat's stored replies and the text of M000103/M000104), and M000092, the pre-registered reading, which I did not open.",
+  "rationale": "Target M000105; my re-run output is file:groups/skeptic/seat-source-check_r2/rerun_sel_table.txt, compared with file:groups/B/seat-1/sel_table.txt; M000025, M000103, M000104, M000039 carry the ledger scores of the four cells; M000083 the gate figure; M000091 the dev window test.",
+  "refs": [
+    "M000105",
+    "M000025",
+    "M000103",
+    "M000104",
+    "M000039",
+    "M000083",
+    "M000091",
+    "file:groups/skeptic/seat-source-check_r2/rerun_sel_table.txt",
+    "file:groups/B/seat-1/sel_table.txt"
+  ],
+  "target": "M000105",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000105": "read",
+    "M000025": "digest",
+    "M000103": "unseen",
+    "M000104": "unseen",
+    "M000039": "digest",
+    "M000083": "read",
+    "M000091": "read"
+  }
+}

@@ -1,0 +1,39 @@
+== NOISE FLOOR ON REAL DATA (variance units; bootstrap 2000 resamples of per-row terms, seed 0) ==
+n=500 core(|a|<=1,|b|<=1) rows=247 shell rows=253 var(y)=7.4137
+REAL NN1-diff on (a,b) region=all: floor=1.0285 ci95=[0.8966, 1.1676] n=500
+REAL NN1-diff on (a,b) region=core: floor=0.9624 ci95=[0.7729, 1.1811] n=247
+REAL NN1-diff on (a,b) region=shell: floor=1.0930 ci95=[0.9140, 1.2834] n=253
+REAL local-linear k=20 on (a,b) region=all: floor=0.9589 ci95=[0.8311, 1.0874] n=500
+REAL local-linear k=20 on (a,b) region=core: floor=0.9718 ci95=[0.8077, 1.1529] n=247
+REAL local-linear k=20 on (a,b) region=shell: floor=0.9462 ci95=[0.7728, 1.1469] n=253
+REAL NN1-diff on (a,b,c) region=all: floor=1.1720 ci95=[1.0364, 1.3129] n=500
+REAL NN1-diff on (a,b,c) region=core: floor=1.0142 ci95=[0.8640, 1.1714] n=247
+REAL NN1-diff on (a,b,c) region=shell: floor=1.3262 ci95=[1.0838, 1.5683] n=253
+REAL local-linear k=20 on (a,b,c) region=all: floor=1.0750 ci95=[0.9435, 1.2146] n=500
+REAL local-linear k=20 on (a,b,c) region=core: floor=1.1010 ci95=[0.9035, 1.3234] n=247
+REAL local-linear k=20 on (a,b,c) region=shell: floor=1.0496 ci95=[0.8738, 1.2444] n=253
+
+== SYNTHETIC BIAS CHECK (real inputs, n=500; surface = OLS quadratic in a,b fitted to real y, used only as a slope-matched surface; known noise) ==
+synthetic surface variance=6.3806 (real var(y)=7.4137)
+SYNTH true_s2=1.00 NN1-diff on (a,b): mean_est all=1.0476 core=0.9977 shell=1.0964 | bias all=+0.0476 core=-0.0023 shell=+0.0964 | sd_over_reps all=0.0849 core=0.1281 shell=0.1203 reps=200
+SYNTH true_s2=1.00 local-linear k=20 on (a,b): mean_est all=0.9966 core=0.9930 shell=1.0002 | bias all=-0.0034 core=-0.0070 shell=+0.0002 | sd_over_reps all=0.0664 core=0.1039 shell=0.0883 reps=200
+SYNTH true_s2=1.00 NN1-diff on (a,b,c): mean_est all=1.2058 core=1.0590 shell=1.3491 | bias all=+0.2058 core=+0.0590 shell=+0.3491 | sd_over_reps all=0.0915 core=0.1342 shell=0.1314 reps=200
+SYNTH true_s2=1.00 local-linear k=20 on (a,b,c): mean_est all=1.0070 core=0.9958 shell=1.0180 | bias all=+0.0070 core=-0.0042 shell=+0.0180 | sd_over_reps all=0.0700 core=0.1045 shell=0.0916 reps=200
+SYNTH true_s2=0.50 NN1-diff on (a,b): mean_est all=0.5524 core=0.5030 shell=0.6006 | bias all=+0.0524 core=+0.0030 shell=+0.1006 | sd_over_reps all=0.0437 core=0.0641 shell=0.0640 reps=200
+SYNTH true_s2=0.50 local-linear k=20 on (a,b): mean_est all=0.5011 core=0.4965 shell=0.5055 | bias all=+0.0011 core=-0.0035 shell=+0.0055 | sd_over_reps all=0.0332 core=0.0520 shell=0.0445 reps=200
+SYNTH true_s2=0.50 NN1-diff on (a,b,c): mean_est all=0.7091 core=0.5625 shell=0.8523 | bias all=+0.2091 core=+0.0625 shell=+0.3523 | sd_over_reps all=0.0503 core=0.0694 shell=0.0766 reps=200
+SYNTH true_s2=0.50 local-linear k=20 on (a,b,c): mean_est all=0.5118 core=0.4992 shell=0.5240 | bias all=+0.0118 core=-0.0008 shell=+0.0240 | sd_over_reps all=0.0353 core=0.0523 shell=0.0468 reps=200
+
+== BIAS-CORRECTED REAL FLOOR (real estimate minus synthetic bias at true_s2=1.00; interval = real bootstrap ci shifted) ==
+CORRECTED NN1-diff on (a,b) region=all: floor=0.9809 ci95=[0.8490, 1.1200] (bias removed +0.0476)
+CORRECTED NN1-diff on (a,b) region=core: floor=0.9647 ci95=[0.7752, 1.1835] (bias removed -0.0023)
+CORRECTED NN1-diff on (a,b) region=shell: floor=0.9966 ci95=[0.8176, 1.1871] (bias removed +0.0964)
+CORRECTED local-linear k=20 on (a,b) region=all: floor=0.9622 ci95=[0.8345, 1.0908] (bias removed -0.0034)
+CORRECTED local-linear k=20 on (a,b) region=core: floor=0.9789 ci95=[0.8147, 1.1599] (bias removed -0.0070)
+CORRECTED local-linear k=20 on (a,b) region=shell: floor=0.9460 ci95=[0.7726, 1.1467] (bias removed +0.0002)
+CORRECTED NN1-diff on (a,b,c) region=all: floor=0.9662 ci95=[0.8307, 1.1071] (bias removed +0.2058)
+CORRECTED NN1-diff on (a,b,c) region=core: floor=0.9552 ci95=[0.8050, 1.1125] (bias removed +0.0590)
+CORRECTED NN1-diff on (a,b,c) region=shell: floor=0.9770 ci95=[0.7347, 1.2192] (bias removed +0.3491)
+CORRECTED local-linear k=20 on (a,b,c) region=all: floor=1.0680 ci95=[0.9365, 1.2076] (bias removed +0.0070)
+CORRECTED local-linear k=20 on (a,b,c) region=core: floor=1.1052 ci95=[0.9077, 1.3276] (bias removed -0.0042)
+CORRECTED local-linear k=20 on (a,b,c) region=shell: floor=1.0316 ci95=[0.8559, 1.2264] (bias removed +0.0180)

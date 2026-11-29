@@ -1,0 +1,46 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000021",
+  "ts": "2026-11-28T16:13:51Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "dead_end",
+  "subtask": "Does adding the trailing 5-day return at equal weight to an f01+f03 rank composite help net of costs?",
+  "result": "No. Equal-weight rank composite of f01, f03 and trailing 5-day mean return: dev net Sharpe 3.192 (SE 0.415) against 3.696 without it; gross 5.256 against 5.542; turnover 0.455 (limit 0.5) against 0.399; break-even cost 25.5 bp; thirds 2.558 / 3.967 / 3.081; net Sharpe at 2x cost 1.128. Paired daily difference against the two-feature composite: -0.965 bp/day, SE 0.549 bp, t -1.76. The scout residual IC of +0.011 for the 5-day return (M000007) does not pay for the extra turnover at one third weight.",
+  "rationale": "E000013 is the composite with the trailing return, E000008 the composite without. M000007 is the scout statistic that motivated the test.",
+  "refs": [
+    "E000013",
+    "E000008",
+    "M000007",
+    "file:groups/A/seat-1/paired.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000013",
+    "split": "train",
+    "cand_id": "f0eadcb7f4db",
+    "valid": true,
+    "score": 3.1921247995393225,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.45544999999999997,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.030937749147141702,
+      "hit_rate": 0.588,
+      "gross_sharpe": 5.255919851575941,
+      "annual_return": 0.17756601536392036,
+      "annual_volatility": 0.055626276074652876,
+      "annual_cost": 0.11477340000000001,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "trailing-return",
+    "turnover"
+  ],
+  "provenance": {
+    "M000007": "read"
+  }
+}

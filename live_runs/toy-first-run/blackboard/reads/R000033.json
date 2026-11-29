@@ -1,0 +1,12 @@
+{
+  "id": "R000033",
+  "ts": "2026-11-28T12:51:24Z",
+  "seat": "skeptic.leakage",
+  "stage": "redteam",
+  "mode": "shown",
+  "ids": [
+    "M000080",
+    "M000081"
+  ],
+  "query": "gate release confirm champion"
+}

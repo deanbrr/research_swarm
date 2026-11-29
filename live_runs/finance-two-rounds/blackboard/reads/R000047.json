@@ -1,0 +1,11 @@
+{
+  "id": "R000047",
+  "ts": "2026-11-29T05:45:16Z",
+  "seat": "skeptic.leakage.M000113",
+  "stage": "r2verify",
+  "round": null,
+  "mode": "read",
+  "ids": [
+    "M000113"
+  ]
+}

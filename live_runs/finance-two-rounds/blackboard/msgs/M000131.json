@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000131",
+  "ts": "2026-11-29T05:44:08Z",
+  "round": 2,
+  "channel": "global",
+  "author": "host.verify",
+  "kind": "verdict",
+  "subtask": "Does the evidence behind M000099 reproduce?",
+  "result": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000135: identical score; placebo 'placebo': no gain (z 0.05).",
+  "rationale": "Host re-execution of M000099.",
+  "refs": [
+    "M000099"
+  ],
+  "target": "M000099",
+  "verdict": "verified",
+  "lens": "mechanical",
+  "provenance": {
+    "M000099": "role"
+  }
+}

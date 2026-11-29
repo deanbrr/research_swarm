@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000061",
+  "ts": "2026-11-29T05:58:20Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "How wide should a no-trade buffer be under proportional costs for a mean-reverting signal, and how does the value lost to costs scale (Martin and Schoeneborn)?",
+  "result": "Martin and Schoeneborn, 'Mean reversion pays, but costs', arXiv:1103.4934, March 2011 (longer version of RISK 24(2), Feb 2011). Theory, one mean-reverting synthetic asset, linear costs, CARA-type utility of incremental P&L. The optimal Markovian policy is of DT-NT-DT type: no trade inside a zone around the cost-free ideal position, and outside it a trade to the nearest edge of the zone (not to the centre). For small costs the zone width is proportional to the cube root of the per-unit cost, with the constant given explicitly (eqs 17-21, Ornstein-Uhlenbeck case), in agreement with Davis-Norman and Shreve-Soner for the Merton problem and Whalley-Wilmott for option hedging. The value lost to costs at the optimum scales as cost^(2/3) (text after eq. 20). No empirical data.",
+  "rationale": "Read: abstract, introduction, small-cost expansion (eqs 17-21), conclusion. Reference: https://arxiv.org/pdf/1103.4934",
+  "refs": [
+    "https://arxiv.org/pdf/1103.4934"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/pdf/1103.4934",
+    "quote": "find that the optimal NT zone width is proportional to the cube root of the"
+  },
+  "tags": [
+    "no-trade-band",
+    "proportional-costs",
+    "cube-root",
+    "mean-reversion"
+  ]
+}

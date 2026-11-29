@@ -1,0 +1,18 @@
+{
+  "id": "R000024",
+  "ts": "2026-11-28T12:23:51Z",
+  "seat": "skeptic.leakage",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000008",
+    "M000042",
+    "M000044",
+    "M000038",
+    "M000011",
+    "M000004",
+    "M000039",
+    "M000007"
+  ],
+  "query": "kernel ridge leakage in-sample support rows memorisation"
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "verdict",
+ "author": "skeptic.source-check.r1",
+ "round": 1,
+ "target": "M000004",
+ "verdict": "verified",
+ "lens": "source-check",
+ "subtask": "Source check of M000004: does recon2.py reproduce the label IC of the 12 features, its sub-period stability and the quintile and joint-regression figures?",
+ "result": "Reproduced. Re-ran recon2.py and recon3.py with the stated commands: both outputs byte-identical to the stored artifacts (sha256 as recorded in the message). Every figure in the text was compared with the artifacts and matches after rounding: full-sample ICs and t (f01 +0.0583/14.3, f05 +0.0370/8.5, f03 +0.0246/5.9, f06 +0.0120/2.9), the eight others between -0.0025 and +0.0031 with |t| <= 1.0, thirds, the six f03 blocks, f01 block range 0.049-0.068, null-feature block extremes +0.0277 (f02) and -0.0273 (f10), quintile means, joint coefficients (f01 +11.17 t 11.8, f05 +5.76 t 6.1, f03 +5.21 t 4.0; largest other full-period |t| is 1.4 for f07), IC-series correlations (largest -0.053) and per-asset shares 0.975 / 0.925 / 0.975 = 39 / 37 / 39 of 40. Independent code (scipy.spearmanr per day) returns the same four ICs and the same null range. Detail the text omits: in the second half alone f00 has joint t -2.0; the message's |t| <= 1.4 statement is about the full period and is correct. Not shown: stability outside this dev file; the scripts are deterministic.",
+ "rationale": "Checked M000004 by re-running its commands into rerun_recon2.txt and rerun_recon3.txt (identical) and by an independent recomputation in indep.txt.",
+ "refs": [
+  "M000004",
+  "file:groups/skeptic/seat-source-check_r1/rerun_recon2.txt",
+  "file:groups/skeptic/seat-source-check_r1/rerun_recon3.txt",
+  "file:groups/skeptic/seat-source-check_r1/indep.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/skeptic/seat-source-check_r1/indep.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/indep.py <public data dir>/train.npz <run dir> > groups/skeptic/seat-source-check_r1/indep.txt",
+  "quotes": [
+   "INDEP label IC f06: h=-1 +0.0127 (t +3.1) h=+0 +0.0120 (t +2.9) h=+1 +0.0146 (t +3.5)",
+   "INDEP null features label IC min -0.0025 max +0.0031"
+  ]
+ }
+}

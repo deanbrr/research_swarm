@@ -1,0 +1,16 @@
+KRR(ab) ls=4.0 lam=0.03 lin=1.0 fitted on 400: effective dof (trace of hat matrix)=9.30
+KRR(ab) in-sample MSE on the 400 fit rows=0.9573
+KRR(ab) HOLDOUT MSE on the 100 untouched rows=1.1199 se=0.1604; var(y) on holdout=5.3348
+KRR(ab) MSE over all 500 rows (400 fit + 100 holdout), offline arithmetic=0.9898; ratio all-500/holdout=0.884; ratio in-sample/holdout=0.855
+holdout rows outside the fit-set (a,b) box: 0
+REF mean fitted on 400: HOLDOUT MSE=5.3504 se=0.8952
+REF linear OLS(a,b) fitted on 400: HOLDOUT MSE=1.9471 se=0.3330
+REF full quadratic OLS(a,b) fitted on 400: HOLDOUT MSE=1.1406 se=0.1624
+PAIRED on holdout KRR(ab) - quadratic OLS: mean diff=-0.0207 se=0.0419
+SHUFFLED-y seed 100: picked ls=6.0 lam=3.0 lin=0.0 cv_mse=8.1197; HOLDOUT MSE=5.5074 (var(y) holdout=5.3348, mean sq dev of holdout y from fit-set mean=5.3504)
+SHUFFLED-y seed 101: picked ls=6.0 lam=3.0 lin=0.0 cv_mse=8.0123; HOLDOUT MSE=5.5040 (var(y) holdout=5.3348, mean sq dev of holdout y from fit-set mean=5.3504)
+SHUFFLED-y seed 102: picked ls=0.5 lam=3.0 lin=0.0 cv_mse=7.8190; HOLDOUT MSE=5.4351 (var(y) holdout=5.3348, mean sq dev of holdout y from fit-set mean=5.3504)
+SHUFFLED-y seed 103: picked ls=2.0 lam=0.1 lin=1.0 cv_mse=7.9459; HOLDOUT MSE=5.5114 (var(y) holdout=5.3348, mean sq dev of holdout y from fit-set mean=5.3504)
+SHUFFLED-y seed 104: picked ls=4.0 lam=3.0 lin=0.0 cv_mse=7.9917; HOLDOUT MSE=4.9140 (var(y) holdout=5.3348, mean sq dev of holdout y from fit-set mean=5.3504)
+emitted candidate reproduces offline holdout predictions: max abs diff=0.00e+00
+candidate at (a,b)=(+-50,+-50): +2.00 -14.63 +5.79 +11.39 ; max |alpha|=101.7

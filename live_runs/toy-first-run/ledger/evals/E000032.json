@@ -1,0 +1,20 @@
+{
+  "id": "E000032",
+  "ts": "2026-11-28T12:22:19Z",
+  "round": 1,
+  "stage": "placebo",
+  "seat": "host",
+  "purpose": "replicate",
+  "split": "placebo",
+  "split_role": "placebo",
+  "cand_id": "9f88318e8af7",
+  "valid": true,
+  "error": null,
+  "n_units": 400,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.438
+}

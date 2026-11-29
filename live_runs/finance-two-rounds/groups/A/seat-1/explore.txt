@@ -1,0 +1,54 @@
+A. single-feature rank books on dev (own simulation): gross bp/day, turnover, net bp/day, net Sharpe
+BOOK f00: gross +0.27 to 0.202 net -1.76 sharpe -0.801 ; net bp by fifth -2.8 +3.0 -3.8 -2.6 -2.6
+BOOK f01: gross +12.33 to 0.302 net +9.31 sharpe +4.293 ; net bp by fifth +11.3 +9.0 +7.4 +10.1 +8.7
+BOOK f02: gross +1.60 to 0.590 net -4.30 sharpe -1.952 ; net bp by fifth -1.0 -4.9 -4.1 -5.0 -6.6
+BOOK f03: gross +4.80 to 0.423 net +0.57 sharpe +0.267 ; net bp by fifth -0.0 +2.5 +1.1 +2.0 -2.7
+BOOK f04: gross +0.30 to 1.324 net -12.94 sharpe -5.874 ; net bp by fifth -13.8 -12.6 -13.0 -13.6 -11.7
+BOOK f05: gross +6.92 to 1.330 net -6.38 sharpe -2.801 ; net bp by fifth -6.0 -6.3 -4.2 -9.1 -6.3
+BOOK f06: gross +2.33 to 0.419 net -1.86 sharpe -0.864 ; net bp by fifth -4.8 +1.9 -0.6 -1.6 -4.1
+BOOK f07: gross -0.99 to 0.245 net -3.44 sharpe -1.586 ; net bp by fifth -2.3 -3.4 -7.2 -3.1 -1.3
+BOOK f08: gross +0.43 to 0.789 net -7.46 sharpe -3.466 ; net bp by fifth -8.8 -6.8 -5.3 -9.6 -6.8
+BOOK f09: gross +0.02 to 1.327 net -13.25 sharpe -6.258 ; net bp by fifth -13.6 -12.0 -14.0 -15.1 -11.5
+BOOK f10: gross +0.17 to 0.240 net -2.23 sharpe -0.990 ; net bp by fifth -2.7 -4.2 -0.7 -2.8 -0.7
+BOOK f11: gross -0.98 to 0.358 net -4.55 sharpe -2.052 ; net bp by fifth -5.2 -1.2 -4.6 -6.9 -4.9
+B. adaptive rules on unmodified dev: net Sharpe, turnover, days led by f01, thirds
+DEV W= 60 mode=leader: sharpe +2.442 turnover 0.381 f01-led 0.75 f07-led 0.02 | sharpe by 150-day block +3.2 +4.2 +1.9 +3.7 +2.3 +0.3 +2.1 +4.7 -1.5 +3.5
+DEV W= 60 mode=t0    : sharpe +2.877 turnover 0.373 f01-led 0.75 f07-led 0.02 | sharpe by 150-day block +2.8 +3.5 +3.9 +3.8 +1.6 +1.4 +1.9 +4.0 +2.9 +3.0
+DEV W= 60 mode=t1    : sharpe +2.812 turnover 0.366 f01-led 0.75 f07-led 0.02 | sharpe by 150-day block +3.0 +4.4 +2.7 +4.3 +2.5 +0.2 +2.1 +4.7 +0.4 +3.9
+DEV W= 60 mode=t2    : sharpe +2.543 turnover 0.379 f01-led 0.75 f07-led 0.02 | sharpe by 150-day block +3.2 +4.3 +2.0 +3.7 +2.3 +0.3 +1.8 +5.1 -0.9 +3.5
+DEV W=120 mode=leader: sharpe +3.796 turnover 0.320 f01-led 0.95 f07-led 0.00 | sharpe by 150-day block +3.6 +4.6 +2.3 +5.6 +3.6 +1.5 +3.8 +5.2 +3.2 +4.5
+DEV W=120 mode=t0    : sharpe +3.451 turnover 0.345 f01-led 0.95 f07-led 0.00 | sharpe by 150-day block +3.5 +4.1 +3.8 +3.6 +3.2 +2.2 +3.2 +4.8 +2.5 +3.4
+DEV W=120 mode=t1    : sharpe +3.621 turnover 0.326 f01-led 0.95 f07-led 0.00 | sharpe by 150-day block +3.5 +4.6 +3.0 +4.2 +3.6 +1.7 +3.5 +5.0 +2.9 +3.9
+DEV W=120 mode=t2    : sharpe +3.794 turnover 0.320 f01-led 0.95 f07-led 0.00 | sharpe by 150-day block +3.6 +4.6 +2.4 +5.4 +3.6 +1.5 +3.8 +5.2 +3.2 +4.5
+DEV W=250 mode=leader: sharpe +4.137 turnover 0.306 f01-led 0.97 f07-led 0.00 | sharpe by 150-day block +3.6 +4.6 +3.2 +5.6 +3.6 +3.5 +3.8 +5.2 +3.6 +4.5
+DEV W=250 mode=t0    : sharpe +4.069 turnover 0.325 f01-led 0.97 f07-led 0.00 | sharpe by 150-day block +3.6 +4.4 +3.7 +4.8 +3.7 +3.6 +3.5 +5.1 +3.6 +4.4
+DEV W=250 mode=t1    : sharpe +4.092 turnover 0.310 f01-led 0.97 f07-led 0.00 | sharpe by 150-day block +3.6 +4.6 +3.3 +5.3 +3.5 +3.4 +3.8 +5.2 +3.6 +4.5
+DEV W=250 mode=t2    : sharpe +4.136 turnover 0.306 f01-led 0.97 f07-led 0.00 | sharpe by 150-day block +3.6 +4.6 +3.2 +5.6 +3.6 +3.5 +3.8 +5.2 +3.6 +4.5
+C. stress test: from day 750 the f01 and f07 columns are swapped (predictive feature moves to another column); scores on days 750-1499
+STRESS static f01 book days 750-1499: sharpe -1.449
+STRESS W= 60 mode=leader: sharpe +1.961 turnover 0.404 f01-led 0.02 f07-led 0.69 | sharpe by 150-day block +1.1 +2.1 +4.7 -1.5 +3.5
+STRESS W= 60 mode=t0    : sharpe +2.454 turnover 0.382 f01-led 0.02 f07-led 0.69 | sharpe by 150-day block +0.5 +1.9 +4.0 +2.9 +3.0
+STRESS W= 60 mode=t1    : sharpe +2.352 turnover 0.386 f01-led 0.02 f07-led 0.69 | sharpe by 150-day block +0.7 +2.1 +4.7 +0.4 +3.9
+STRESS W= 60 mode=t2    : sharpe +2.110 turnover 0.401 f01-led 0.02 f07-led 0.69 | sharpe by 150-day block +1.1 +1.8 +5.1 -0.9 +3.5
+STRESS W=120 mode=leader: sharpe +3.401 turnover 0.332 f01-led 0.03 f07-led 0.84 | sharpe by 150-day block +0.3 +3.8 +5.2 +3.2 +4.5
+STRESS W=120 mode=t0    : sharpe +2.760 turnover 0.355 f01-led 0.03 f07-led 0.84 | sharpe by 150-day block -0.1 +3.2 +4.8 +2.5 +3.4
+STRESS W=120 mode=t1    : sharpe +3.165 turnover 0.334 f01-led 0.03 f07-led 0.84 | sharpe by 150-day block +0.5 +3.5 +5.0 +2.9 +3.9
+STRESS W=120 mode=t2    : sharpe +3.399 turnover 0.332 f01-led 0.03 f07-led 0.84 | sharpe by 150-day block +0.3 +3.8 +5.2 +3.2 +4.5
+STRESS W=250 mode=leader: sharpe +2.933 turnover 0.316 f01-led 0.15 f07-led 0.78 | sharpe by 150-day block -2.2 +3.5 +5.2 +3.6 +4.5
+STRESS W=250 mode=t0    : sharpe +3.013 turnover 0.333 f01-led 0.15 f07-led 0.78 | sharpe by 150-day block -2.1 +3.8 +5.1 +3.6 +4.4
+STRESS W=250 mode=t1    : sharpe +2.902 turnover 0.322 f01-led 0.15 f07-led 0.78 | sharpe by 150-day block -2.2 +3.4 +5.2 +3.6 +4.5
+STRESS W=250 mode=t2    : sharpe +2.930 turnover 0.316 f01-led 0.15 f07-led 0.78 | sharpe by 150-day block -2.2 +3.5 +5.2 +3.6 +4.5
+D. stress test 2: from day 750 the sign of f01 is flipped; scores on days 750-1499
+FLIP static f01 book days 750-1499: sharpe -6.989
+FLIP W= 60 mode=leader: sharpe +1.967 turnover 0.407 f01-led 0.72 f07-led 0.02 | sharpe by 150-day block +1.1 +2.1 +4.7 -1.5 +3.5
+FLIP W= 60 mode=t0    : sharpe +2.590 turnover 0.379 f01-led 0.72 f07-led 0.02 | sharpe by 150-day block +1.1 +1.9 +4.0 +2.9 +3.0
+FLIP W= 60 mode=t1    : sharpe +2.356 turnover 0.387 f01-led 0.72 f07-led 0.02 | sharpe by 150-day block +0.6 +2.1 +4.7 +0.4 +3.9
+FLIP W= 60 mode=t2    : sharpe +2.116 turnover 0.405 f01-led 0.72 f07-led 0.02 | sharpe by 150-day block +1.1 +1.8 +5.1 -0.9 +3.5
+FLIP W=120 mode=leader: sharpe +3.416 turnover 0.330 f01-led 0.88 f07-led 0.00 | sharpe by 150-day block +0.4 +3.8 +5.2 +3.2 +4.5
+FLIP W=120 mode=t0    : sharpe +2.867 turnover 0.354 f01-led 0.88 f07-led 0.00 | sharpe by 150-day block +0.5 +3.2 +4.8 +2.5 +3.4
+FLIP W=120 mode=t1    : sharpe +3.166 turnover 0.335 f01-led 0.88 f07-led 0.00 | sharpe by 150-day block +0.4 +3.5 +5.0 +2.9 +3.9
+FLIP W=120 mode=t2    : sharpe +3.415 turnover 0.330 f01-led 0.88 f07-led 0.00 | sharpe by 150-day block +0.4 +3.8 +5.2 +3.2 +4.5
+FLIP W=250 mode=leader: sharpe +2.778 turnover 0.319 f01-led 0.83 f07-led 0.09 | sharpe by 150-day block -1.8 +2.2 +5.2 +3.6 +4.5
+FLIP W=250 mode=t0    : sharpe +2.876 turnover 0.334 f01-led 0.83 f07-led 0.09 | sharpe by 150-day block -1.5 +2.9 +5.1 +3.6 +4.4
+FLIP W=250 mode=t1    : sharpe +2.868 turnover 0.317 f01-led 0.83 f07-led 0.09 | sharpe by 150-day block -2.2 +3.1 +5.2 +3.6 +4.5
+FLIP W=250 mode=t2    : sharpe +2.777 turnover 0.319 f01-led 0.83 f07-led 0.09 | sharpe by 150-day block -1.8 +2.2 +5.2 +3.6 +4.5

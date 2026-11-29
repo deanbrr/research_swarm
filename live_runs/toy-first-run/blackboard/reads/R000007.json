@@ -1,0 +1,22 @@
+{
+  "id": "R000007",
+  "ts": "2026-11-28T12:01:38Z",
+  "seat": "A.2",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000007",
+    "M000004",
+    "M000005",
+    "M000006",
+    "M000003",
+    "M000023",
+    "M000025",
+    "M000017",
+    "M000026",
+    "M000020",
+    "M000024",
+    "M000019"
+  ],
+  "query": "saturating bounded term softsign arctan tanh interaction residual"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000062",
+  "ts": "2026-11-29T05:58:20Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "Is there a model-based estimate of the discount to apply to an in-sample Sharpe when a strategy was tweaked until it passed a threshold?",
+  "result": "Rej, Seager and Bouchaud (CFM), 'How should you discount your backtest PnL?', arXiv 1902.01802, Feb 2019. A theoretical model, not an empirical study: a strategy with true Sharpe SRt is presented only if its backtest Sharpe exceeds a threshold; otherwise a fraction f of the backtest periods is 'improved' by tweaks that add no true value. For true Sharpes of 0.3-0.5, f about 0.05 and threshold about 0.7, in-sample performance should be divided by about 2, which the authors say matches their experience and industry practice. They also note that at Sharpe 0.5 one needs 43 years of data to be 99.9% confident performance differs from noise. Longer backtests reduce the factor.",
+  "rationale": "The URL is the arXiv v1 preprint; setup and conclusions were read, the derivation skimmed. Same institution as Falck-Rej-Thesmar, so not independent of it.",
+  "refs": [
+    "https://arxiv.org/pdf/1902.01802"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/pdf/1902.01802",
+    "quote": "one needs 43 years of backtest data in order to be 99.9%"
+  },
+  "tags": [
+    "sharpe-haircut",
+    "overfitting",
+    "model"
+  ]
+}

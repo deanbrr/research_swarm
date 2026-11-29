@@ -1,0 +1,1 @@
+pa_F00_a0p25.py first call t=1499 no state: gross=1.000000 mean=6.94e-19 max_abs_diff_vs_full_recursion=3.64e-08 ; t=0 call gross=1.000000

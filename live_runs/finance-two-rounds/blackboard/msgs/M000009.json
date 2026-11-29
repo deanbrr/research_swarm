@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-11-28T15:52:31Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Looked for and not found on the dev split: calendar periodicity, persistent per-asset mean returns, volatility or asset-specific effects in the features, and any relation of the remaining features to the label",
+  "result": "Negative findings, each with its measurement. (1) Periodicity: by t mod 5 the market mean is +4.6, +0.4, +4.3, -6.7, -6.1 bp with standard error about 5.5 bp each, and the cross-sectional dispersion is 0.0181-0.0187 in all five classes: no weekday-like pattern. (2) Asset fixed effects in returns: per-asset mean daily return ranges -12.8..+14.4 bp with t-statistics between -2.07 and +2.44 across 40 assets, and its rank correlation between the two halves is +0.13 (p 0.44): not distinguishable from noise. (3) No feature is a proxy for volatility: the IC of each feature against trailing 21-day asset volatility is at most 0.022 in absolute value (f07 -0.022, f10 +0.020, f11 -0.019), and |feature| against |next-day demeaned return| is at most 0.011. (4) Eight features (f00, f02, f04, f07, f08, f09, f10, f11) show no label relation at any offset from -5 to +10 days beyond isolated |t| values up to 2.3 among 72 cells. (5) f08's tail is cell-level (340 cells beyond 4 robust sd spread over 316 days, at most 2 per day, 45-63 per 250-day block) and carries no label relation: pooled Pearson -0.0009, Spearman +0.0024. (6) Return variance by half: Levene p 0.044 with pooled std 0.0209-0.0212 by block, a difference of about 2%. All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+  "rationale": "recon2.py sections K, G, I, B and F produced the quoted lines of recon2.txt; the per-asset mean-return t range is in recon1.txt section 3 (file ref).",
+  "refs": [
+    "file:groups/scout/seat-1/recon2.txt",
+    "file:groups/scout/seat-1/recon1.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/recon2.txt",
+    "artifact_sha256": "b52610314ddef858005b1b78e2283e1f3b9335e1ffe6f02301812e9af5a71247",
+    "quotes": [
+      "t mod 5 = 0: market mean bp +4.63 (se 5.49); f03 IC +0.0415; xs dispersion 0.01832",
+      "t mod 5 = 3: market mean bp -6.74 (se 5.40); f03 IC +0.0170; xs dispersion 0.01869",
+      "per-asset mean return, Spearman first half vs second half = +0.1263 (p=0.438)",
+      "f07 -0.0087( -2.1) -0.0160( -3.7) -0.0222( -5.0) +0.0017( +0.4)",
+      "f04 +0.0007( +0.2) +0.0075( +1.8) -0.0069( -1.7) -0.0023( -0.5) -0.0007( -0.2) -0.0071( -1.7) -0.0009( -0.2) +0.0003( +0.1) -0.0026( -0.6)",
+      "f08: share beyond 4 robust sd = 0.00567 (count 340); days containing one = 316; assets containing one = 40; max count on one day = 2; max count for one asset = 16",
+      "f08: Pearson pooled corr with demeaned fwd return = -0.00094; Spearman = +0.00241; Pearson on non-outlier cells = +0.00165",
+      "Levene test equal variance, first half vs second half pooled returns: p=0.0439"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon2.py <public data dir>/train.npz > groups/scout/seat-1/recon2.txt"
+  },
+  "tags": [
+    "negative-result",
+    "periodicity",
+    "fixed-effects",
+    "f08",
+    "null-features"
+  ]
+}

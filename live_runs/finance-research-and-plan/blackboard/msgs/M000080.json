@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000080",
+  "ts": "2026-11-29T05:58:39Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.1",
+  "kind": "source",
+  "subtask": "Far field (model predictive control): what does an absolute-value (L1) penalty on the control move do to a receding-horizon controller's law, compared with the usual quadratic penalty?",
+  "result": "Gallieri and Maciejowski, 'Stabilising terminal cost and terminal controller for lasso-MPC: enhanced optimality and region of attraction' (European Control Conference 2013; first paper: same authors, ACC 2012; book: Gallieri, Springer Theses 2016). SETTING: linear system x(k+1) = A x(k) + B u(k), horizon-N receding-horizon controller with stage cost x'Qx + u'Ru + ||S u||_1 (quadratic tracking, quadratic plus L1 penalty on the input or on its increments). RESULT (Theorem III.1, from the KKT conditions): the unconstrained controller has an implicit input-thresholding property: input i is exactly zero whenever a linear function of the current state and the other inputs is smaller in magnitude than the L1 weight W_ii; outside that region the law is piecewise affine. The paper contrasts this with quadratic penalties, under which inputs are non-zero most of the time, and states the aim as 'most actuator commands (or their increments) are equal to zero'. The remainder of the paper concerns terminal costs that keep the closed loop stable with the L1 term; no trace-based cost comparison is reported. MAPPING: state = gap between held and ideal allocation, input increment = change of allocation, S = charge rate; the thresholding region is the inaction band, derived here inside a lookahead optimisation rather than from a diffusion model. CONDITIONS FOR TRANSFER: the dead zone width scales with the L1 weight relative to the quadratic weights (linear in S in the scalar example of the companion paper, as summarised in secondary sources I did not open); a horizon-N quadratic program with an L1 term for 40 coordinates per step needs a QP/LP solver, which scipy can do but not obviously inside about 1 s for 1,500 steps unless the problem is separable, in which case it collapses to the one-line clip; the method presumes a model of how the target evolves (A, B), which here would have to be estimated from the visible record.",
+  "rationale": "Primary source (conference PDF): sections I-III read, proofs skimmed. Independent derivation, in a third field, of the same qualitative rule (exact zeros inside a region, affine outside) as the singular-control and online-algorithm sources.",
+  "refs": [
+    "https://skoge.folk.ntnu.no/prost/proceedings/ecc-2013/data/papers/0802.pdf"
+  ],
+  "evidence": {
+    "url": "https://skoge.folk.ntnu.no/prost/proceedings/ecc-2013/data/papers/0802.pdf",
+    "quote": "result of it, most actuator commands (or their increments) are equal to zero"
+  },
+  "tags": [
+    "far-field",
+    "model-predictive-control",
+    "l1-penalty",
+    "dead-zone",
+    "inaction-band"
+  ]
+}

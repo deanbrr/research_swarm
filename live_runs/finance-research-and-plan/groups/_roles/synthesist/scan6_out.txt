@@ -1,0 +1,29 @@
+A. per feature, against the residual label: AR(1) innovation x_t - rho*x_{t-1} (day-demeaned), |x|, |innovation|, and innovation of the previous day
+  f00 rho +0.979 | innovation IC -0.0027 t -0.65 | |x| IC -0.0039 t -0.95 | |innovation| IC -0.0014 t -0.34 | yesterday's innovation IC -0.0061 t -1.45
+  f01 rho +0.951 | innovation IC -0.0002 t -0.05 | |x| IC -0.0019 t -0.44 | |innovation| IC -0.0009 t -0.21 | yesterday's innovation IC -0.0007 t -0.16
+  f02 rho +0.799 | innovation IC -0.0000 t -0.01 | |x| IC -0.0022 t -0.52 | |innovation| IC +0.0020 t +0.46 | yesterday's innovation IC +0.0067 t +1.63
+  f03 rho +0.899 | innovation IC -0.0061 t -1.48 | |x| IC +0.0049 t +1.18 | |innovation| IC -0.0014 t -0.33 | yesterday's innovation IC -0.0029 t -0.71
+  f04 rho +0.008 | innovation IC +0.0014 t +0.32 | |x| IC +0.0108 t +2.61 | |innovation| IC +0.0108 t +2.60 | yesterday's innovation IC -0.0109 t -2.61
+  f05 rho +0.008 | innovation IC -0.0025 t -0.61 | |x| IC +0.0038 t +0.93 | |innovation| IC +0.0038 t +0.93 | yesterday's innovation IC +0.0046 t +1.10
+  f06 rho +0.901 | innovation IC -0.0087 t -2.08 | |x| IC -0.0031 t -0.72 | |innovation| IC -0.0065 t -1.55 | yesterday's innovation IC +0.0011 t +0.27
+  f07 rho +0.970 | innovation IC -0.0058 t -1.40 | |x| IC -0.0033 t -0.80 | |innovation| IC -0.0078 t -1.90 | yesterday's innovation IC -0.0022 t -0.52
+  f08 rho +0.600 | innovation IC +0.0066 t +1.61 | |x| IC +0.0116 t +2.82 | |innovation| IC +0.0099 t +2.37 | yesterday's innovation IC -0.0085 t -2.08
+  f09 rho +0.009 | innovation IC +0.0008 t +0.20 | |x| IC -0.0018 t -0.42 | |innovation| IC -0.0015 t -0.35 | yesterday's innovation IC -0.0022 t -0.53
+  f10 rho +0.970 | innovation IC +0.0017 t +0.41 | |x| IC -0.0045 t -1.06 | |innovation| IC -0.0030 t -0.75 | yesterday's innovation IC +0.0069 t +1.77
+  f11 rho +0.929 | innovation IC -0.0027 t -0.67 | |x| IC -0.0035 t -0.87 | |innovation| IC +0.0004 t +0.10 | yesterday's innovation IC -0.0042 t -1.04
+  tests 48; by chance about 2.2 with |t|>2 and 0.13 with |t|>3
+B. f08 tail cells: mean day-demeaned label (bp) and residual label (bp) by signed bucket of raw f08
+  f08 in (-99.0, -4.0]: cells     80  label   +1.81 bp (se 21.70)  residual label   +1.94 bp
+  f08 in ( -4.0, -2.5]: cells    502  label  +22.03 bp (se 8.74)  residual label  +21.51 bp
+  f08 in ( -2.5, -1.5]: cells   2595  label   +6.72 bp (se 3.56)  residual label   +6.27 bp
+  f08 in ( -1.5,  1.5]: cells  53502  label   -0.88 bp (se 0.81)  residual label   -0.85 bp
+  f08 in (  1.5,  2.5]: cells   2665  label   +7.69 bp (se 3.61)  residual label   +7.42 bp
+  f08 in (  2.5,  4.0]: cells    563  label   -1.15 bp (se 8.24)  residual label   -0.35 bp
+  f08 in (  4.0, 99.0]: cells     93  label  -17.23 bp (se 22.56)  residual label  -15.95 bp
+C. f08 jumps: cells where |f08_t - f08_{t-1}| > 3; label on the jump day and the following days, signed by the jump direction
+  jump cells 412
+  s=0: signed residual label  +12.73 bp (se 9.19) n 412
+  s=1: signed residual label  -21.59 bp (se 8.80) n 412
+  s=2: signed residual label   -1.14 bp (se 9.00) n 411
+  s=3: signed residual label  -12.84 bp (se 8.83) n 411
+  s=5: signed residual label   +2.13 bp (se 8.33) n 410

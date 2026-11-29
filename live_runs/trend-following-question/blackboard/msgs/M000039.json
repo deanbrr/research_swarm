@@ -1,0 +1,32 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000039",
+  "ts": "2026-11-29T07:05:43Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.challenge.C",
+  "kind": "verdict",
+  "subtask": "Do the live-fund return and the 54-month losing stretch in M000008 carry the weight the message puts on them?",
+  "result": "Transcriptions hold: fund page figures (4.28% and 1.50% since 5 Jan 2010; 5.43% and 2.45% over 10 years), the Cambridge Associates sentences (20.4% from May 2024 through May 2025; 16 drawdowns over 10%), SG Trend +27.35% in 2022 and Hurst Exhibit 8 were all found in the saved pages. Two inferences do not hold as worded. (1) 'Clears the break-evens by 2.36, 1.31 and 0.64 points' depends on the end date. The same page gives 13.30% a year for the fund and 3.77% for T-bills over the last 5 years; backing those out of the since-inception figures leaves about 0.68% a year for the fund against 0.55% for T-bills over the first 11.8 years (Jan 2010 to about Oct 2021): 0.12 points over cash, below the 0.42 break-even at zero correlation. A holder for more than ten years from the fund's start did not clear the lowest threshold. (2) '54 months' is the longest completed stretch among the ten DEEPEST simulated drawdowns, not the longest stretch: Exhibit 8 ranks by depth, and its rank-7 entry (peak Mar 2015) shows recovery N/A at Dec 2016, so it is censored at 21 months. Not checked: the fund's correlation with 60/40, and the length of the index's stretch below its 2015 peak (needs the provider's monthly series).",
+  "rationale": "Checked M000008 against the saved pages in groups/C/seat-1/dl/web and the rendered Exhibit 8; arithmetic in challenge.txt, from challenge.py. M000007 supplies the 0.42 break-even.",
+  "refs": [
+    "M000008",
+    "M000007"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-challenge_C/challenge.txt",
+    "artifact_sha256": "9a3b4f696d3086917364d86791e7b2b0f792626e331f67cdfa8ee972281d3856",
+    "quotes": [
+      "implied first 11.8 years (Jan 2010 to about Oct 2021): fund 0.68% a year, T-bill 0.55% a year, excess 0.12 points a year"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 python -I groups/skeptic/seat-challenge_C/challenge.py > groups/skeptic/seat-challenge_C/challenge.txt"
+  },
+  "target": "M000008",
+  "verdict": "inconclusive",
+  "lens": "challenge",
+  "provenance": {
+    "M000008": "read",
+    "M000007": "read"
+  }
+}

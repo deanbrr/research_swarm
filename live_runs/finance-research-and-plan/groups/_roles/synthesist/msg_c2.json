@@ -1,0 +1,27 @@
+{
+ "kind": "conjecture",
+ "author": "synthesist",
+ "round": 1,
+ "subtask": "Is the common daily level of f09 a regime clock that moves the edge between f01 and f03, and does it explain why f03 (the incumbent's only signal) faded at the end of dev?",
+ "result": "Joined: two items scout.1 left unexplained, f09 being 79% a common daily level with no cross-sectional content (M000003) and f03's relation falling to 0.005 in days 1200-1499 (M000007), with a table I computed on dev (scan11_out.txt; descriptive, not scored). By quintile of the f09 daily mean (state means -1.05, -0.32, +0.13, +0.56, +1.27) the mean daily IC of f01 is 0.049, 0.050, 0.049, 0.065, 0.080; of f03 0.033, 0.024, 0.035, 0.028, 0.004; of f06 0.030, 0.017, 0.022, 0.011, -0.007 (s.e. about 0.009 per cell); the f07 x f10 product does not move (0.042 to 0.038). In the last 150 dev days the f09 level averaged +0.68 and f03's IC was -0.005. Mechanism: a feature that carries nothing across assets can matter only as a clock. If it is the generator's regime variable, the high state switches f03 off and amplifies f01. On dev this is worth little to a four-term book, because f03 is a small part of it; taken alone it is NOT a large gain. It becomes one in a single case: held-out stretches that stay in the high state, where a frozen fit keeps paying turnover for a dead f03, and where the incumbent, which is f03 alone, has no edge at all. It predicts what the current lines do not: the incumbent's score on a slice falls with that slice's mean f09 level; f03's fade is a state, not a decay, and returns when the level falls; a gate of two numbers (coefficients of f01 and f03 linear in a smoothed f09 level) helps in high-level stretches and is neutral elsewhere.",
+ "rationale": "Method: join of a data anomaly (M000003: f09's structure) with a far-field transfer result. M000016 (across-breed prediction: a fit made in one setting scores about zero in another) with setting = f09 state; M000024 (fixed-share mixing of two experts, 'f03 on' and 'f03 off') is the fallback if a switch exists but f09 is not it. Honest weight of the evidence: top-minus-bottom quintile contrasts are f01 +0.031, f03 -0.028, f06 -0.037, each with s.e. about 0.013 (|t| 2.2 to 2.8); f03 and f06 are 0.70 correlated, so they are not two confirmations; and these are the largest f09 cells of scans with hundreds of cells (M000007: 6 of 144 outside the 95% band, 7.2 expected; my 288-cell scan, scan10_out.txt: 14 outside, 14.4 expected; M000083 found no gating of the product). f01 and f06 show the pattern in both halves of dev; f03 only in the second (correlation of its daily IC with the level -0.001, then -0.088). What lifts this above a scan artefact is only that f09 was singled out as different in kind before any scan. First test (dev, one stage): the four-term candidate with coefficients fitted on an expanding window inside positions(), with and without the two-number gate. Killed if the gate does not raise the dev net Sharpe in at least two of the three sub-periods, or if the fitted gate coefficients change sign between the halves of dev. Most likely to break: it is noise, and even if real the gain on a 355-day slice is below what the gate can resolve.",
+ "refs": [
+  "M000003",
+  "M000007",
+  "M000083",
+  "M000016",
+  "M000024",
+  "file:groups/_roles/synthesist/scan11_out.txt",
+  "file:groups/_roles/synthesist/scan10_out.txt"
+ ],
+ "confidence": 0.04,
+ "tags": [
+  "leap",
+  "join",
+  "f09",
+  "regime",
+  "f03",
+  "incumbent",
+  "gating"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000045",
+  "ts": "2026-11-28T12:17:09Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "dead_end",
+  "subtask": "Is the a-b interaction something other than bilinear a*b: does letting the coefficient of b be a free smooth function of a (y = f(a) + b*g(a)) lower out-of-fold error?",
+  "result": "No. Varying-coefficient model with f and g both restricted cubic splines in a (knots 3-6 chosen by inner 5-fold CV) has out-of-fold MSE 1.0292 against 1.0278 for the same spline f(a) with a plain b + a*b part; paired difference +0.0014 (se over rows 0.0064), 20 repeats of 10-fold CV on 500 rows (offline diagnostic). By region: +0.0059 per row for |a|<=2 (472 rows), -0.0760 for |a|>2 (28 rows). The inner CV picked the smallest curved option (4 knots) in 177 of 200 fits.",
+  "rationale": "compare.py output in compare.txt. Form-free counterpart of M000031, where group A found that b*tanh(a) and other seventh terms did not help.",
+  "refs": [
+    "M000031",
+    "file:groups/B/seat-1/compare.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/compare.txt",
+    "artifact_sha256": "6b301113e9b3566e60e6419759ac8c943979ff6f166b66954374e7bbd6dcc0ec",
+    "command": "OMP_NUM_THREADS=1 uv run --with numpy groups/B/seat-1/compare.py > groups/B/seat-1/compare.txt",
+    "quotes": [
+      "REAL OOF [spline f(a)+b*g(a) [K by inner CV]]: mse=1.0292 se_rows=0.0691",
+      "REAL PAIRED [spline f(a)+b*g(a) [K by inner CV]] minus [spline f(a)+b+ab [K by inner CV]]: diff=+0.0014 se_rows=0.0064 | |a|<=2: +0.0059 (n=472) |a|>2: -0.0760 (n=28)",
+      "REAL PICKS [spline f(a)+b*g(a) [K by inner CV]]: K=3:0 K=4:177 K=5:21 K=6:2"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "interaction",
+    "varying-coefficient",
+    "spline"
+  ],
+  "provenance": {
+    "M000031": "shown"
+  }
+}

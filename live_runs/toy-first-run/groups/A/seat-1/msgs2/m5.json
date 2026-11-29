@@ -1,0 +1,32 @@
+{
+ "kind": "fact",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "Red-team: where do the per-row dev errors of the six-term (tanh) candidate improve on the five-term candidate - core rows or the few corner rows?",
+ "result": "Per-row squared errors from the evaluator unit files of E000003 (five-term) and E000010 (six-term); dev rows are the fitting rows, so in-sample. All 500 rows: 1.0332 vs 0.9927, gain 0.0405 with se over rows 0.0182; six-term is better on 265 of 500 rows. Core (|a|<=2 and |b|<=2, 457 rows): 1.0377 vs 1.0051, gain 0.0325 (se 0.0150), 73.5% of the total gain. Tail (43 rows): 0.9857 vs 0.8609, gain 0.1248 (se 0.1402), 26.5%. The 9 corner rows (|a|>2 and |b|>1): 2.3421 vs 1.4185, gain 0.9236 (se 0.4720), 41.1% of the total gain from 1.8% of rows. |a|<=1 (337 rows): gain 0.0369 (se 0.0189), 61.4%. 1<|a|<=2 (135 rows): gain 0.0166 (se 0.0207). The overall gain is about 2.2 row-level standard errors.",
+ "rationale": "redteam2.py output redteam2.txt, using unit scores of E000003 and E000010. Same regions as the five-term versus linear comparison in M000023.",
+ "refs": [
+  "E000003",
+  "E000010",
+  "M000023",
+  "file:groups/A/seat-1/redteam2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/A/seat-1/redteam2.txt",
+  "command": "uv run groups/A/seat-1/redteam2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json ledger/series/E000003.json ledger/series/E000010.json > groups/A/seat-1/redteam2.txt",
+  "quotes": [
+   "n=500 mse_five=1.0332 mse_six=0.9927 gain=+0.0405 se_over_rows=0.0182 rows_six_better=265 share_of_total_gain=1.000",
+   "n=457 mse_five=1.0377 mse_six=1.0051 gain=+0.0325 se_over_rows=0.0150 rows_six_better=244 share_of_total_gain=0.735",
+   "n= 43 mse_five=0.9857 mse_six=0.8609 gain=+0.1248 se_over_rows=0.1402 rows_six_better=21 share_of_total_gain=0.265",
+   "n=  9 mse_five=2.3421 mse_six=1.4185 gain=+0.9236 se_over_rows=0.4720 rows_six_better=7 share_of_total_gain=0.411",
+   "n=337 mse_five=1.0673 mse_six=1.0304 gain=+0.0369 se_over_rows=0.0189 rows_six_better=180 share_of_total_gain=0.614",
+   "n=135 mse_five=0.9382 mse_six=0.9217 gain=+0.0166 se_over_rows=0.0207 rows_six_better=71 share_of_total_gain=0.111"
+  ]
+ },
+ "tags": [
+  "red-team",
+  "corners",
+  "tanh",
+  "per-row"
+ ]
+}

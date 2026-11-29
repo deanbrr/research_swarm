@@ -1,0 +1,31 @@
+{
+ "kind": "fact",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "How biased is a nearest-neighbour difference estimator of noise variance at n=500 on a surface as steep as this one (red-team of the model-free noise floor)?",
+ "result": "Synthetic test: the real 500 input rows, a smooth surface with variance 6.3806 (a quadratic in a,b fitted to y, used only to match slope) plus normal noise of known variance, 200 replications. At true variance 1.00 the nearest-neighbour difference estimator on (a,b) reads 1.0476 on average (bias +0.0476; core -0.0023, shell +0.0964); on (a,b,c) it reads 1.2058 (bias +0.2058; shell +0.3491). The bias is additive, not proportional: at true variance 0.50 it is +0.0524 on (a,b) and +0.2091 on (a,b,c). The leave-one-out local-linear estimator (20 neighbours, leverage-corrected) has bias -0.0034 on (a,b) and +0.0070 on (a,b,c) at true variance 1.00. Spread of one n=500 estimate over replications at true variance 1.00: sd 0.0849 (nearest-neighbour, (a,b)) and 0.0664 (local-linear, (a,b)). Caveat: the synthetic surface is quadratic, so the bias of either estimator under sharper structure than a quadratic is not measured here.",
+ "rationale": "Computed by floor.py (SYNTHETIC BIAS CHECK section of floor.txt). Tests the upward-bias concern in the B.2 brief; M000008 (thin support in the tails) is consistent with the larger shell bias.",
+ "refs": [
+  "M000008",
+  "file:groups/B/seat-2/floor.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/B/seat-2/floor.txt",
+  "command": "uv run groups/B/seat-2/floor.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/B/seat-2/floor.txt",
+  "quotes": [
+   "synthetic surface variance=6.3806 (real var(y)=7.4137)",
+   "SYNTH true_s2=1.00 NN1-diff on (a,b): mean_est all=1.0476 core=0.9977 shell=1.0964 | bias all=+0.0476 core=-0.0023 shell=+0.0964 | sd_over_reps all=0.0849",
+   "SYNTH true_s2=1.00 NN1-diff on (a,b,c): mean_est all=1.2058 core=1.0590 shell=1.3491 | bias all=+0.2058 core=+0.0590 shell=+0.3491",
+   "SYNTH true_s2=1.00 local-linear k=20 on (a,b): mean_est all=0.9966 core=0.9930 shell=1.0002 | bias all=-0.0034",
+   "SYNTH true_s2=0.50 NN1-diff on (a,b): mean_est all=0.5524 core=0.5030 shell=0.6006 | bias all=+0.0524",
+   "SYNTH true_s2=0.50 NN1-diff on (a,b,c): mean_est all=0.7091 core=0.5625 shell=0.8523 | bias all=+0.2091",
+   "SYNTH true_s2=1.00 local-linear k=20 on (a,b,c): mean_est all=1.0070 core=0.9958 shell=1.0180 | bias all=+0.0070"
+  ]
+ },
+ "tags": [
+  "noise-floor",
+  "estimator-bias",
+  "synthetic",
+  "red-team"
+ ]
+}

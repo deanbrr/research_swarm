@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000029",
+  "ts": "2026-11-29T06:55:56Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "Does the effect of a 20% trend-following sleeve on a stock and bond portfolio depend on the benchmark mix, the bond series, or which leg funds it?",
+  "result": "Change in Sharpe / change in max drawdown from a 20% sleeve, monthly rebalanced. Gross backtest (AQR TSMOM, Jan 1985-May 2026, no fees or costs; CRSP stocks, 10y Treasury): 60/40 pro rata +0.268 / +10.1pp; 40/60 pro rata +0.294 / +8.9pp; 60/40 funded from stocks only +0.304 / +15.7pp; 60/40 funded from bonds only +0.201 / +2.1pp. Live net fund basket (17 US managed-futures funds, survivors, net of expenses, Sep 2010-Sep 2026): 60/40 pro rata +0.055 / +8.7pp; 40/60 pro rata +0.071 / +8.4pp; funded from stocks only +0.016 / +9.4pp; funded from bonds only +0.077 / +7.6pp. Same basket against investable index funds (Vanguard 500 and Vanguard Total Bond Market, net of their expenses): 60/40 pro rata +0.054 / +8.5pp; 40/60 +0.072 / +8.2pp; dropping 2022 from all series -0.020 / +2.7pp. The sign of every full-sample cell is the same across two mixes, two bond series and three funding rules; the size is not: in the backtest most of the drawdown reduction comes from cutting stocks (+15.7pp against +2.1pp), while in the 2010-2026 live record funding from bonds gives the larger Sharpe change because bonds had a Sharpe of -0.019 in that period. The live Sharpe gain stays negative without 2022 under both benchmarks.",
+  "rationale": "Red-team item (c) of the brief. Computed by combine.py, sections A1, B1 and B2 of results.txt; data as in M000019.",
+  "refs": [
+    "M000019",
+    "file:groups/A/seat-1/combine.py"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/results.txt",
+    "artifact_sha256": "522f59ba2e6b90d0465b9d790b451c177855c830ecd6ecf15a6270ffada49748",
+    "quotes": [
+      "FULL | base 60/40 | trend weight 20% funded from stocks only | n=497 exret=7.41% vol=7.37% sharpe=1.006 cagr=10.80% maxdd=-13.0% | dSharpe=+0.304 dMaxDD=+15.7pp",
+      "FULL | base 60/40 | trend weight 20% funded from bonds only | n=497 exret=8.71% vol=9.64% sharpe=0.903 cagr=12.02% maxdd=-26.7% | dSharpe=+0.201 dMaxDD=+2.1pp",
+      "FULL | base 40/60 | trend weight 20% pro rata | n=497 exret=6.90% vol=6.75% sharpe=1.022 cagr=10.28% maxdd=-11.0% | dSharpe=+0.294 dMaxDD=+8.9pp",
+      "FULL | base 60/40 | trend weight 20% funded from stocks only | n=193 exret=5.96% vol=6.54% sharpe=0.911 cagr=7.46% maxdd=-12.1% | dSharpe=+0.016 dMaxDD=+9.4pp",
+      "FULL | base 60/40 | trend weight 20% funded from bonds only | n=193 exret=8.73% vol=8.97% sharpe=0.972 cagr=10.26% maxdd=-13.9% | dSharpe=+0.077 dMaxDD=+7.6pp",
+      "FULL | base 60/40 | trend weight 20% pro rata | n=193 exret=7.21% vol=7.44% sharpe=0.970 cagr=8.75% maxdd=-11.7% | dSharpe=+0.054 dMaxDD=+8.5pp",
+      "FULL | base 40/60 | trend weight 20% pro rata | n=193 exret=5.10% vol=5.64% sharpe=0.905 cagr=6.61% maxdd=-10.1% | dSharpe=+0.072 dMaxDD=+8.2pp",
+      "REDTEAM-A drop year 2022 from all series | 60/40 sharpe=1.212 maxdd=-11.6% | with 20% trend sharpe=1.192 maxdd=-8.9% | dSharpe=-0.020 (full sample +0.054) dMaxDD=+2.7pp (full sample +8.5pp)"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/A/seat-1 && uv run --with openpyxl --with numpy python -I combine.py > results.txt (inputs in dl/: AQR TSMOM xlsx, Ken French factors csv, FRED DGS10 csv, Yahoo monthly adjusted prices)"
+  },
+  "tags": [
+    "benchmark",
+    "funding leg",
+    "red-team",
+    "60/40",
+    "40/60"
+  ],
+  "provenance": {
+    "M000019": "own"
+  }
+}

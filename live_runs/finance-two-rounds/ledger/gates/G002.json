@@ -1,0 +1,46 @@
+{
+  "id": "G002",
+  "ts": "2026-11-29T05:53:01Z",
+  "round": 2,
+  "regime": "statistical",
+  "slice": "confirm_2",
+  "consumes_slice": true,
+  "incumbent": "ed42f8a4f1e8",
+  "incumbent_eval": "E000165",
+  "challengers": [
+    {
+      "cand_id": "e52cd0ec8099",
+      "eval_id": "E000166",
+      "valid": true,
+      "health_ok": true,
+      "health_violations": [],
+      "stat": {
+        "statistic": "sharpe_diff",
+        "delta": 1.467676634901457,
+        "se": 0.5006123304649235,
+        "z": 2.931762854379578,
+        "p_one_sided": 0.0041235886770670015,
+        "df": 20.0,
+        "n": 355,
+        "method": "ledoit_wolf_ewc",
+        "challenger": 2.7794491145095135,
+        "incumbent": 1.3117724796080563,
+        "wilcoxon_p": 0.00042851280073150387,
+        "wins": 210,
+        "losses": 145,
+        "n_informative": 355,
+        "critical_value": 1.7248825625150184,
+        "mde80": 1.2848234465066526,
+        "median_unbiased_delta": 1.3689602408638946
+      },
+      "passes": true,
+      "outcome": "released"
+    }
+  ],
+  "dropped": [],
+  "z_threshold": 1.645,
+  "rule": "one-sided z >= 1.645 on a fresh slice",
+  "min_effect": 0.0,
+  "decision": "released",
+  "champion_after": "e52cd0ec8099"
+}

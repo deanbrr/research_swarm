@@ -1,0 +1,58 @@
+{
+  "round": 1,
+  "ts": "2026-11-29T06:24:09Z",
+  "decision": "released",
+  "gate_id": "G001",
+  "champion_after": "f8aa8c6814e4",
+  "slice": "confirm_1",
+  "gate_output": {
+    "gate_id": "G001",
+    "round": 1,
+    "decision": "released",
+    "slice": "confirm_1",
+    "rule": "one-sided z >= 1.645 on a fresh slice",
+    "z_threshold": 1.645,
+    "incumbent_before": "58928fec40af",
+    "champion_after": "f8aa8c6814e4",
+    "challengers": [
+      {
+        "cand_id": "f8aa8c6814e4",
+        "outcome": "released",
+        "valid": true,
+        "health_ok": true,
+        "health_violations": [],
+        "delta": 5.922283515206616,
+        "se": 0.5976299412173881,
+        "z": 9.90961648130073,
+        "p_one_sided": 3.8380708137293785e-21,
+        "p_holm": null,
+        "n": 400,
+        "method": "iid",
+        "score": null,
+        "wilcoxon_p": 4.795681678319115e-36,
+        "wins": 307,
+        "losses": 93,
+        "mde80": 1.4883674747843922,
+        "median_unbiased_delta": 5.922283515206616,
+        "error": null
+      }
+    ],
+    "dropped_challengers": [],
+    "fresh_slices_left": 1,
+    "selection": {
+      "incumbent_selection_public": -6.7182853014,
+      "ranked_by": "exact selection score (held by the host; only the rank is shown)",
+      "qualified": [
+        {
+          "cand_id": "f8aa8c6814e4",
+          "message_id": "M000010",
+          "channel": "A",
+          "selection_public_score": -0.6718285301
+        }
+      ],
+      "passed_over": [],
+      "incumbent_selection_public_after": -0.9513199459
+    },
+    "champion_message": "M000010"
+  }
+}

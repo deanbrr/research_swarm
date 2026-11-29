@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000016",
+  "ts": "2026-11-29T05:57:25Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (animal breeding): what happens to a fitted predictor when it is applied to a population (setting) different from the one it was trained on? (across-breed genomic prediction, Raymond et al. 2018)",
+  "result": "Raymond et al. 2018 (Genet Sel Evol 50:27), REAL data: stature in 595 NZ Jersey, 957 NZ Holstein and 5553 Dutch Holstein bulls, each used as single training and single validation set. Across breeds, accuracies with all-marker panels (50k, high-density, whole-genome sequence) ranged from -0.04 to 0.13, i.e. about zero, although within-breed prediction of the same trait works; the introduction notes that reported across-breed GBLUP accuracies in the literature 'are clustered around 0'. Adding more covariates (up to whole-genome sequence) did not help. Restricting to covariates pre-selected on independent external evidence did: the 133 most significant markers from a large external meta-analysis gave 0.08 to 0.23, and 23,125 pre-selected markers up to 0.35. MAPPING: breed = regime / setting; marker-effect estimates = fitted covariate weights; pre-selection from a meta-analysis = restricting to covariates whose relation is established outside the training sample. TRANSFER CONDITIONS: the failure arises because fitted weights encode setting-specific associations between observed covariates and unobserved causes; it transfers if the covariate-outcome relation differs between sub-periods. The checkable implication is that a fit on one sub-period scored on a distant sub-period measures only the setting-invariant part, and that many weakly relevant covariates dilute that part.",
+  "rationale": "Primary paper read via Springer open access (abstract, background, results). Single study for the numbers; the 'clustered around 0' statement cites four earlier studies I did not read.",
+  "refs": [
+    "https://link.springer.com/article/10.1186/s12711-018-0396-8"
+  ],
+  "evidence": {
+    "url": "https://link.springer.com/article/10.1186/s12711-018-0396-8",
+    "quote": "Across breeds, 50k, HD and WGS markers resulted in very low accuracies of prediction ranging from − 0.04 to 0.13."
+  },
+  "tags": [
+    "far-field",
+    "animal-breeding",
+    "transfer-failure",
+    "regime",
+    "dilution"
+  ]
+}

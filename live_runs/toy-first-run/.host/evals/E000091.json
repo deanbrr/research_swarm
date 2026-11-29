@@ -1,0 +1,36 @@
+{
+  "id": "E000091",
+  "ts": "2026-11-28T13:26:23Z",
+  "round": 0,
+  "stage": "ladder",
+  "seat": "host",
+  "purpose": "ladder",
+  "split": "vault",
+  "split_role": "vault",
+  "cand_id": "58928fec40af",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": "E000079",
+  "runtime_s": 0.0,
+  "score": -6.23955640998395,
+  "reported_score": -6.23955640998395,
+  "score_se": 0.5146905626912314,
+  "metrics": {
+    "mse": 6.23955640998395,
+    "max_abs_prediction": 0.180709
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 0.0
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

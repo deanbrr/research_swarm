@@ -1,0 +1,17 @@
+daily cross-sectional correlation of the RESIDUAL return of day t-k with the residual label of day t (k = lag)
+  lag  1: residual +0.0047 t +1.08 | raw day-demeaned return +0.0098 t +2.25
+  lag  2: residual +0.0072 t +1.71 | raw day-demeaned return +0.0120 t +2.85
+  lag  3: residual +0.0041 t +0.94 | raw day-demeaned return +0.0091 t +2.09
+  lag  4: residual -0.0028 t -0.64 | raw day-demeaned return +0.0014 t +0.32
+  lag  5: residual +0.0004 t +0.09 | raw day-demeaned return +0.0046 t +1.06
+  lag  7: residual +0.0072 t +1.60 | raw day-demeaned return +0.0104 t +2.34
+  lag 10: residual -0.0043 t -1.03 | raw day-demeaned return -0.0018 t -0.43
+  lag 15: residual -0.0078 t -1.81 | raw day-demeaned return -0.0055 t -1.28
+  lag 20: residual -0.0000 t -0.00 | raw day-demeaned return +0.0009 t +0.20
+exponentially weighted sum of past residual returns (weights rho^k, known at the close) against the residual label
+  rho 0.50: IC vs residual label +0.0091 t +2.13 | vs label +0.0090 t +2.11
+  rho 0.70: IC vs residual label +0.0102 t +2.37 | vs label +0.0101 t +2.34
+  rho 0.80: IC vs residual label +0.0097 t +2.23 | vs label +0.0095 t +2.19
+  rho 0.90: IC vs residual label +0.0059 t +1.34 | vs label +0.0054 t +1.24
+  rho 0.95: IC vs residual label +0.0015 t +0.35 | vs label +0.0008 t +0.18
+NOTE: the residual uses coefficients fitted on the whole file; with 4 coefficients on 60,000 cells the induced bias is of order 1e-4.

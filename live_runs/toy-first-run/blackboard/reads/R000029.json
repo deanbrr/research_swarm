@@ -1,0 +1,16 @@
+{
+  "id": "R000029",
+  "ts": "2026-11-28T12:49:18Z",
+  "seat": "skeptic.leakage",
+  "stage": "redteam",
+  "mode": "shown",
+  "ids": [
+    "M000008",
+    "M000003",
+    "M000001",
+    "M000042",
+    "M000048",
+    "M000079"
+  ],
+  "query": "leakage"
+}

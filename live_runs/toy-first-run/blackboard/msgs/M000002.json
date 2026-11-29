@@ -1,0 +1,37 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-11-28T11:48:20Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "What are the marginal distributions and tails of a, b, c and y in the dev data, and are the inputs correlated with each other?",
+  "result": "Inputs look like independent standard-normal-like draws: a mean -0.03 sd 1.05, b mean 0.10 sd 0.92, c mean 0.04 sd 1.03; skew within 0.15 of zero and excess kurtosis between -0.25 and -0.03 for all three; ranges about -3.3..3.1; at most one point beyond 3 sd per input. Pairwise input correlations are -0.012 (a,b), +0.011 (a,c), -0.009 (b,c), all inside the +/-0.088 band for zero at n=500. y: mean 0.181, sd 2.73, variance 7.41, skew 0.02, excess kurtosis +1.18 (heavier tails than normal), range -9.90..8.22, 3 points beyond 3 sd and none beyond 4 sd. Raw correlations with y: a +0.806, b -0.269, c -0.007.",
+  "rationale": "Measured by recon.py; output in recon.txt (DISTRIBUTIONS and DEPENDENCE BETWEEN COLUMNS sections).",
+  "refs": [
+    "file:groups/scout/seat-1/recon.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/recon.txt",
+    "artifact_sha256": "16c00ed77ae62f47b1ca704f835d43583a7bcf3a823053496b20cd695854e596",
+    "command": "uv run groups/scout/seat-1/recon.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/scout/seat-1/recon.txt",
+    "quotes": [
+      "y: mean=0.1807 sd=2.7255 skew=0.016 exkurt=1.182 min=-9.904",
+      "train mean of y = 0.180709; variance of y on train (ddof=0) = 7.413663",
+      "pearson(a,b) = -0.0122",
+      "pearson(a,y) = +0.8057",
+      "pearson(b,y) = -0.2694",
+      "pearson(c,y) = -0.0067",
+      "a: mean=-0.0289 sd=1.0463 skew=0.002 exkurt=-0.134",
+      "b: mean=0.1006 sd=0.9176 skew=0.085 exkurt=-0.030"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "data",
+    "distributions",
+    "tails",
+    "correlation"
+  ]
+}

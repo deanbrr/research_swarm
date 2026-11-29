@@ -1,0 +1,48 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000110",
+  "ts": "2026-11-29T05:35:39Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Lag control: does the burst tilt on the slow f03 base keep its gain when it uses yesterday's f05 row and flag?",
+  "result": "No, it loses, as it should. r2_R1_k050_lag1.py (tilt applied the day after a flagged day, with that day's f05 ranks; sign learning unchanged): dev net Sharpe 1.2792 against 1.5891 for the base (E000108) and 2.1374 for the same-day tilt (E000110); same turnover as the same-day tilt (0.2166). Paired lag-control minus base: -0.678 bp/day, se 0.165, t -4.12, negative in each third (-0.572 / -0.964 / -0.498). The gain of E000110 therefore comes from the same-day f05 row on burst days and lasts one day; the lagged version only pays the round-trip cost.",
+  "rationale": "E000118 is the control; E000110 the candidate; E000108 the base. Replicates on a slow base the round-1 control in M000016 (t -3.07 on the daily f01 book).",
+  "refs": [
+    "E000118",
+    "E000110",
+    "E000108",
+    "M000016"
+  ],
+  "evidence": {
+    "eval_id": "E000118",
+    "split": "train",
+    "cand_id": "f019724327d2",
+    "valid": true,
+    "score": 1.2791779749270122,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.21658184143952267,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.061881876380751655,
+      "hit_rate": 0.522,
+      "gross_sharpe": 2.2795193453548124,
+      "annual_return": 0.07020097265931007,
+      "annual_volatility": 0.05487975405714411,
+      "annual_cost": 0.054578624042759726,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f05",
+    "burst",
+    "lag-control",
+    "red-team"
+  ],
+  "provenance": {
+    "M000016": "own"
+  }
+}

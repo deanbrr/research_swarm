@@ -1,0 +1,5 @@
+{"kind":"dead_end","author":"I.8","round":1,
+"subtask":"Does input c, or a full quadratic in a,b,c, help predict y beyond the terms a, b, a^2, a*b?",
+"result":"No. The full 10-term quadratic (E000005) is in-sample only marginally above the 4-term model a,b,a^2,ab (E000004) on dev, and the fitted coefficients on c, c^2, b^2, a*c, b*c are all below 0.05 in absolute value. Dev is the fitting data, so that gap is in-sample gain from 6 extra parameters.",
+"rationale":"E000005 is the full quadratic, E000004 the 4-term model.",
+"refs":["E000005","E000004"],"evidence":{"eval_id":"E000005"},"tags":["c-irrelevant","quadratic"]}

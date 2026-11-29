@@ -1,0 +1,4 @@
+evals2\s2_band_R1 E000063 net=1.5896 gross=2.2922 turnover=0.15661 gross_exp=1.0000 active=1.000 breakeven_bp=32.61 cost_mult=[2.292, 1.59, 0.886, 0.183] thirds=[1.34, 1.989, 1.448] health_ok=True rt=2s
+evals2\s2_band_R2 E000064 net=4.8692 gross=5.4883 turnover=0.13685 gross_exp=1.0000 active=1.000 breakeven_bp=88.87 cost_mult=[5.488, 4.869, 4.249, 3.629] thirds=[4.98, 5.143, 4.525] health_ok=True rt=3s
+evals2\s2_pa_z2_R1 E000061 net=1.7319 gross=2.4366 turnover=0.16064 gross_exp=1.0000 active=1.000 breakeven_bp=34.55 cost_mult=[2.437, 1.732, 1.027, 0.321] thirds=[1.674, 2.302, 1.214] health_ok=True rt=5s
+evals2\s2_pa_z2_R2 E000062 net=5.0642 gross=5.6690 turnover=0.14047 gross_exp=1.0000 active=1.000 breakeven_bp=93.94 cost_mult=[5.669, 5.064, 4.459, 3.855] thirds=[5.192, 5.335, 4.704] health_ok=True rt=6s

@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-11-28T13:19:27Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.7",
+  "kind": "dead_end",
+  "subtask": "Does input c, or any quadratic term beyond a^2 and a*b, help predict y?",
+  "result": "No. The full 10-term quadratic (with c, c^2, b^2, a*c, b*c, intercept) scores dev mse 1.0294 versus 1.0332 for the 4-term model a, b, a^2, a*b, an in-sample gain of 0.004 for 6 extra parameters; in offline 10-fold CV adding c to the 4-term model moved mse from 1.0593 to 1.0625, sin(c)/cos(c) to 1.0657, |c| to 1.0629, a*b*c to 1.0623.",
+  "rationale": "E000004 is the full quadratic, E000005 the 4-term model; CV numbers are in explore2.txt.",
+  "refs": [
+    "E000004",
+    "E000005"
+  ],
+  "evidence": {
+    "eval_id": "E000004",
+    "split": "train",
+    "cand_id": "4d8cb503121c",
+    "valid": true,
+    "score": -1.0293557115184253,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 1.029355711518425,
+      "max_abs_prediction": 9.525035784230429
+    }
+  },
+  "tags": [
+    "c",
+    "irrelevant-feature"
+  ]
+}

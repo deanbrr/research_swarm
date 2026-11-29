@@ -1,0 +1,23 @@
+INDEP label IC f01: h=-1 +0.0551 (t +13.4) h=+0 +0.0583 (t +14.3) h=+1 +0.0536 (t +13.3)
+INDEP label IC f03: h=-1 +0.0219 (t +5.2) h=+0 +0.0246 (t +5.9) h=+1 +0.0249 (t +6.0)
+INDEP label IC f05: h=-1 +0.0061 (t +1.5) h=+0 +0.0370 (t +8.5) h=+1 +0.0078 (t +1.9)
+INDEP label IC f06: h=-1 +0.0127 (t +3.1) h=+0 +0.0120 (t +2.9) h=+1 +0.0146 (t +3.5)
+INDEP null features label IC min -0.0025 max +0.0031
+INDEP f05 burst days (xs std > 3): 84 ; between 1.5 and 3: 0 ; max non-burst 1.355 ; min burst 7.148 ; flagged at threshold 2.0: 84
+INDEP f05 label IC on burst days +0.2632 (n 84) ; other days +0.0236 (n 1416)
+INDEP f00 mean sum|w[t]-w[t-1]| = 0.2018
+INDEP f01 mean sum|w[t]-w[t-1]| = 0.3012
+INDEP f03 mean sum|w[t]-w[t-1]| = 0.4227
+INDEP f05 mean sum|w[t]-w[t-1]| = 1.3304
+INDEP f06 mean sum|w[t]-w[t-1]| = 0.4191
+INDEP same-day Spearman f03 vs f06 = +0.677
+INDEP burst k0.5 vs f01: E000014 minus E000009 days 0-1499 mean +1.528 bp se 0.254 t +6.01 ; days differing 164
+INDEP lagged burst vs f01: E000023 minus E000009 days 0-1499 mean -0.512 bp se 0.167 t -3.07 ; days differing 164
+INDEP relative vs fixed threshold: E000020 minus E000014 days 0-1499 mean +0.000 bp se 0.000 t +nan ; days differing 0
+INDEP adaptive W120 vs incumbent: E000052 minus E000004 days 750-1499 mean +7.903 bp se 1.715 t +4.61 ; days differing 741
+INDEP adaptive W120 vs incumbent: E000052 minus E000004 days 0-749 mean +7.566 bp se 1.739 t +4.35 ; days differing 699
+INDEP adaptive W120 vs f01 book: E000052 minus E000005 days 0-1499 mean -1.004 bp se 0.319 t -3.15 ; days differing 80
+INDEP sharpe of ledger series E000052 = 3.7962
+INDEP sharpe of ledger series E000053 = 4.1374
+INDEP sharpe of ledger series E000014 = 4.8910
+INDEP sharpe of ledger series E000023 = 4.0112

@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000030",
+  "ts": "2026-11-29T05:58:10Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "What out-of-sample R2 and long/short Sharpe do linear, regularised, tree and neural combinations of many stock predictors reach, and which wins (Gu, Kelly, Xiu)?",
+  "result": "Gu, Kelly and Xiu (NBER w25398, rev. Sep 2019; RFS 2020). MONTHLY horizon, US stocks, about 30,000 stocks (over 6,200 per month), 1957-2016; train 1957-1974, validation 1975-1986, out-of-sample test 1987-2016 (30 years); refit once a year on an expanding window; 900+ predictors (94 characteristics, interactions with 8 macro series, industry dummies). Out-of-sample stock-level monthly R2: unregularised OLS on all predictors -3.46% (worse than forecasting zero); OLS on 3 characteristics 0.16%; elastic net 0.11%; PCR 0.26%; PLS 0.27%; trees and neural nets 0.33% to 0.40%; generalised linear model with splines but no interactions does not robustly beat linear. Networks peak at 3 hidden layers and decline after; trees selected have under six leaves on average; the authors attribute this to small data and a tiny signal-to-noise ratio. Long-short decile spread, annualised out-of-sample Sharpe, GROSS of costs: NN4 1.35 value-weighted and 2.45 equal-weighted (1.69 equal-weighted excluding stocks below the NYSE 20th size percentile); OLS-3 0.61 and 0.83; equal-weight average of the 11 methods' portfolios 2.49 equal-weighted, 1.33 value-weighted. Turnover of the NN portfolios is 110% to 130% per month; no net-of-cost Sharpe is reported. Universe is thousands of stocks and hundreds of months, not a small panel.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.nber.org/papers/w25398.pdf (NBER working paper version, revised September 2019). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.nber.org/papers/w25398.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.nber.org/papers/w25398.pdf",
+    "quote": "we find that neural network performance peaks at three hidden layers then declines as more layers are added"
+  },
+  "tags": [
+    "signal-combination",
+    "machine-learning",
+    "monthly",
+    "gross-sharpe",
+    "regularisation"
+  ]
+}

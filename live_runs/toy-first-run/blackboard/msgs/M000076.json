@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000076",
+  "ts": "2026-11-28T12:40:45Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check",
+  "kind": "verdict",
+  "subtask": "Source-check: does re-running compare.py reproduce the kernel ridge vs five-term vs five-term + tanh(a) out-of-fold comparison reported in M000044?",
+  "result": "Every number reproduces; three summary sentences are looser than the output. Re-ran the stated command (exit 0): output identical to groups/B/seat-1/compare.txt (0 differing lines); all four quoted lines present; five-term 1.0611 is in the output and the M000040 figure (-0.0313, se 0.0305) is at tune.txt line 28. Loose prose, measured against the same output: (1) the message says no model is separated from another by one row-level se, but spline minus tanh is +0.0070 with se 0.0066, i.e. 1.06 se; (2) it says each is about 1.6-2.0 se better than five-term, but the spline is -0.0332/0.0221 = 1.50 se (kernel ridge 1.63, tanh 2.00); (3) it says the difference is concentrated in the 28 tail rows, which is true of kernel ridge (tail rows carry 28*0.4837 = 13.5 of a summed gain of 17.4) but for tanh the 472 core rows carry 472*0.0288 = 13.6 of 20.1. The spline-vs-kernel-ridge pair is not in the output at all.",
+  "rationale": "Checked M000044 by re-running its command into compare.rerun.txt and diffing against the original artifact; ratios computed from the quoted lines.",
+  "refs": [
+    "M000044",
+    "file:groups/skeptic/seat-source-check/compare.rerun.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check/compare.rerun.txt",
+    "artifact_sha256": "6b301113e9b3566e60e6419759ac8c943979ff6f166b66954374e7bbd6dcc0ec",
+    "command": "OMP_NUM_THREADS=1 uv run --with numpy groups/B/seat-1/compare.py > groups/skeptic/seat-source-check/compare.rerun.txt",
+    "quotes": [
+      "REAL PAIRED [KRR(ab) ls4 lam.03 lin1] minus [five]: diff=-0.0348 se_rows=0.0213 | |a|<=2: -0.0082 (n=472) |a|>2: -0.4837 (n=28)",
+      "REAL PAIRED [KRR(ab) ls4 lam.03 lin1] minus [five+tanh]: diff=+0.0053 se_rows=0.0122 | |a|<=2: +0.0206 (n=472) |a|>2: -0.2517 (n=28)",
+      "REAL PAIRED [spline f(a)+b+ab [K by inner CV]] minus [five+tanh]: diff=+0.0070 se_rows=0.0066",
+      "REAL PAIRED [five+tanh] minus [five]: diff=-0.0402 se_rows=0.0201 | |a|<=2: -0.0288 (n=472) |a|>2: -0.2320 (n=28)"
+    ],
+    "quotes_verified": true
+  },
+  "target": "M000044",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000044": "read"
+  }
+}

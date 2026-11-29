@@ -1,0 +1,5 @@
+{"kind":"result","author":"I.6","round":1,
+"subtask":"Finalist: which closed-form predictor of y from a, b, c scores best, and how does it do on the selection split?",
+"result":"Finalist relu2r.py: y_hat = 1.5a - 0.8b + 0.9ab + 0.6*max(a,0)^2, no intercept, c unused. Selection eval E000006 (coarse bucket). Same candidate on dev: E000005, mse 0.9977 (se 0.065). Unrounded OLS version of the same form: E000004, dev mse 0.9944. Constants are OLS coefficients (1.5452, -0.7781, 0.9088, 0.6066) rounded to one decimal.",
+"rationale":"E000006 is the selection look for the finalist; E000005 its dev score; E000004 the unrounded twin on dev.",
+"refs":["E000006","E000005","E000004"],"evidence":{"eval_id":"E000006"},"tags":["finalist","relu2","interaction"]}

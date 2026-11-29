@@ -1,0 +1,39 @@
+{
+  "id": "E000075",
+  "ts": "2026-11-28T12:59:36Z",
+  "round": 0,
+  "stage": "certify",
+  "seat": "host",
+  "purpose": "certify",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "0002b20e656a",
+  "valid": true,
+  "error": null,
+  "n_units": 400,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.047,
+  "public_score": -0.8949068044,
+  "score": -0.9099448674397231,
+  "reported_score": -0.9099448674397231,
+  "score_se": 0.05966045362741597,
+  "metrics": {
+    "mse": 0.9099448674397231,
+    "max_abs_prediction": 10.52068605419058
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 1.047,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

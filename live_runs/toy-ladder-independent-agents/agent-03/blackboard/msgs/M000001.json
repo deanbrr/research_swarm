@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-11-28T13:18:14Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.3",
+  "kind": "result",
+  "subtask": "Finalist: what closed-form predictor of y from a,b,c scores best (sparse quadratic in a,b plus a saturating term in a)?",
+  "result": "Finalist c5_sparse_tanh.py: y = 0.0008 + 2.7401a - 0.7774b + 0.3028a^2 + 0.9046ab - 1.1756 tanh(a); c unused. Coefficients fit by OLS on train.json. Scored on selection as E000008 (health ok, beats incumbent by one paired SE). Dev (in-sample) run of the same file is E000007. Offline 10-fold CV on train (explore3.py, 5 seeds): 1.0177 versus 1.0563 without the tanh term.",
+  "rationale": "E000008 is the selection look of the finalist; E000007 is its dev run.",
+  "refs": [
+    "E000008",
+    "E000007"
+  ],
+  "evidence": {
+    "eval_id": "E000008",
+    "split": "selection",
+    "cand_id": "6d80a46174ce",
+    "valid": true,
+    "score": -0.6718285301,
+    "n_units": 400,
+    "health_ok": true
+  },
+  "tags": [
+    "finalist",
+    "tanh",
+    "quadratic"
+  ]
+}

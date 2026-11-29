@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000033",
+  "ts": "2026-11-29T05:58:11Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "When many characteristic-based long/short factors are combined into one mean-variance portfolio, what regularisation is needed out of sample: sparsity or L2 shrinkage (Kozak, Nagel, Santosh)?",
+  "result": "Kozak, Nagel and Santosh (NBER w24070, Nov 2017; JFE 2020). US stocks; 50 anomaly long/short portfolios, 80 financial-ratio portfolios and their interactions; covariances from DAILY returns; penalty chosen by 3-fold cross-validation. Findings: the unregularised mean-variance combination has out-of-sample R2 'substantially below 0'; the best out-of-sample fit for the 50 anomalies needs substantial L2 shrinkage and essentially no sparsity, and forcing sparsity in characteristics causes a major deterioration ('almost no redundancy among the 50 anomalies'); a sparse model does work in principal-component space (a few high-variance PCs). The L2 penalty corresponds to a prior that shrinks the contributions of low-variance principal components, i.e. caps the believable maximum Sharpe ratio. Fully withheld test 2005-2016: the portfolio built from the 50 anomalies, scaled to market volatility, earns an annualised alpha of 14.34% relative to the CAPM, more than two standard errors from zero, and similar relative to the Fama-French 5-factor model. Gross of trading costs; the paper reports alphas, not a net Sharpe.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.nber.org/papers/w24070.pdf (NBER working paper version, November 2017). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.nber.org/papers/w24070.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.nber.org/papers/w24070.pdf",
+    "quote": "Hence, substantial regularization is needed to get good OOS performance."
+  },
+  "tags": [
+    "shrinkage",
+    "ridge",
+    "mean-variance",
+    "signal-combination",
+    "pca"
+  ]
+}

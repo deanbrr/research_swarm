@@ -1,0 +1,31 @@
+{
+  "id": "E000005",
+  "ts": "2026-11-28T13:13:42Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.2",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "7f1a4c5a9062",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.083,
+  "public_score": -1.0331917451931225,
+  "score_se": 0.06856916179872007,
+  "public_metrics": {
+    "mse": 1.0331917451931227,
+    "max_abs_prediction": 9.638676508585785
+  },
+  "diagnostics": {
+    "rmse": 1.0164604002090405,
+    "mean_prediction": 0.18070919800000154
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/ladder-toy-1/agent-02/ledger/series/E000005.json"
+}

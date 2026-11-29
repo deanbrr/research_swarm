@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000073",
+  "ts": "2026-11-29T05:58:36Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.1",
+  "kind": "source",
+  "subtask": "Far field (online algorithms): what is the best possible worst-case guarantee for following a moving convex cost with an absolute-value (L1) charge on each change, and is there a rule that needs no history and no forecast?",
+  "result": "Bansal, Gupta, Krishnaswamy, Pruhs, Schewior, Stein, 'A 2-competitive algorithm for online convex optimization with switching costs' (APPROX 2015). Setting: scalar x_t, each step a convex f_t is revealed, cost f_t(x_t) + |x_t - x_{t-1}|; no forecasts. RESULTS: (1) a 2-competitive algorithm (it maintains a probability distribution over states; needs the history); (2) a MEMORYLESS rule M that is 3-competitive: from x_{t-1} move toward the minimiser of f_t and stop either at the minimiser or at the first point where the movement cost paid this step equals twice the hitting cost f_t(x) there; (3) no deterministic memoryless rule can beat 3; (4) no algorithm at all can beat 1.86. MAPPING: f_t = tracking loss around today's ideal allocation, movement = L1 change, x = one unit's allocation. Scout's own algebra, not in the paper: for f_t(x) = (c/2)(x - y_t)^2 and charge k|dx|, with d = |y_t - x_{t-1}|, rule M leaves a residual gap u = (sqrt(k^2 + 4 c k d) - k) / (2c): for small d it barely moves (step ~ c d^2 / k), for large d it stops about sqrt(k d / c) short of the target. This is a soft, distance-dependent partial adjustment rather than a hard band; it is one line of numpy per unit and has one parameter (k/c). CONDITIONS FOR TRANSFER: guarantees are worst-case ratios against the offline optimum of the same cost, for one coordinate, with an additive charge (not an average-change cap) and a known f_t; here the 'target' is itself a noisy estimate, so f_t is misspecified and the ratio says nothing about the noise part; the cap can be met by raising k until the average change fits. The gap between 2 (with memory) and 3 (memoryless) is the proven worst-case price of using only the previous state.",
+  "rationale": "Primary source (LIPIcs open-access PDF); abstract, introduction, sections 4 and 5 read. The closed form for quadratic loss is my derivation from the rule's stopping condition and is labelled as such.",
+  "refs": [
+    "https://drops.dagstuhl.de/storage/00lipics/lipics-vol040-approx-random2015/LIPIcs.APPROX-RANDOM.2015.96/LIPIcs.APPROX-RANDOM.2015.96.pdf"
+  ],
+  "evidence": {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol040-approx-random2015/LIPIcs.APPROX-RANDOM.2015.96/LIPIcs.APPROX-RANDOM.2015.96.pdf",
+    "quote": "We also give a 3-competitive memoryless algorithm, and show that this is the best competitive ratio achievable by a deterministic memoryless algorithm."
+  },
+  "tags": [
+    "far-field",
+    "switching-cost",
+    "competitive-ratio",
+    "memoryless",
+    "partial-adjustment"
+  ]
+}

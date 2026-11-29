@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000027",
+  "ts": "2026-11-29T05:57:39Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.3",
+  "kind": "source",
+  "subtask": "Far field (weather-forecast post-processing): does the Bayesian-model-averaging combination of forecasts find the same rolling training-window optimum as the regression (EMOS) method?",
+  "result": "MAPPING: as for EMOS: members = candidate predictors; BMA weights = posterior probability that each member is the best one over the training window (an expert-mixing weight); training window = memory of the weights. EVIDENCE (Raftery, Balabdaoui, Gneiting, Polakowski, BMA, Univ. Washington TR 440, 2003; Monthly Weather Review 133:1155-1174, 2005): same data as the EMOS study (48-h sea-level pressure, 5-member ensemble, Pacific Northwest, Jan-Jun 2000), training periods of 10, 20, ..., 100 days compared on common verifications. 10-, 20- and 30-day windows gave under-dispersed predictive distributions; 40 days gave accurate coverage; RMSE of the BMA mean fell from 10 to 40 days and kept falling more slowly to 80 days; interval width grew beyond 40 days. They state 'There is a trade-off here, and no automatic way of making it'. At 40 days, 90% BMA intervals were 62% shorter on average than climatology (abstract). INDEPENDENCE NOTE: this is the same research group and the same six-month data set as the EMOS source, so the two agree on ~40 days but count as ONE independent source for that number. TRANSFER CONDITIONS: as for EMOS; in addition BMA weights are a likelihood-based soft selection among predictors, which presumes that at each time one predictor is 'the best' - a different hypothesis from a fixed linear blend of covariates.",
+  "rationale": "Read in full (pdf text) https://stat.uw.edu/sites/default/files/files/reports/2003/tr440.pdf (technical-report version): section 4a 'Length of Training Period', Fig. 6, Tables 2-4.",
+  "refs": [
+    "https://stat.uw.edu/sites/default/files/files/reports/2003/tr440.pdf"
+  ],
+  "evidence": {
+    "url": "https://stat.uw.edu/sites/default/files/files/reports/2003/tr440.pdf",
+    "quote": "it seems that there are substantial gains in increasing the training period up to 40 days, and that beyond that there is little gain"
+  },
+  "tags": [
+    "far-field",
+    "forecast-combination",
+    "bma",
+    "rolling-window",
+    "training-period"
+  ]
+}

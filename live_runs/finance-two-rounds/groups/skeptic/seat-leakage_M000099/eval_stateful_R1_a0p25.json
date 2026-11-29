@@ -1,0 +1,83 @@
+{
+  "id": "E000162",
+  "ts": "2026-11-29T05:46:31Z",
+  "round": 2,
+  "stage": "r2verify",
+  "seat": "skeptic.leakage.M000099",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "e1a720e4ca7e",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.714,
+  "public_score": 1.5891438140697258,
+  "score_se": 0.4075534433887311,
+  "public_metrics": {
+    "turnover": 0.15675481317717166,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.060440261117783334,
+    "hit_rate": 0.526,
+    "gross_sharpe": 2.3075234011199286,
+    "annual_return": 0.08728216520855389,
+    "annual_volatility": 0.05492401910751438,
+    "annual_cost": 0.039502212920647255,
+    "n_days": 1500.0
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "ef3fb040fbd1",
+      "eval_id": "E000108",
+      "correlation": 1.0,
+      "seat": "A.2"
+    },
+    {
+      "cand_id": "d922e555e22e",
+      "eval_id": "E000100",
+      "correlation": 1.0,
+      "seat": "B.2"
+    },
+    {
+      "cand_id": "140c8a064be1",
+      "eval_id": "E000057",
+      "correlation": 1.0,
+      "seat": "B.2"
+    }
+  ],
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.86844,
+    "max_abs_unit_difference": 0.007643885951443968
+  },
+  "diagnostics": {
+    "net_sharpe": 1.5891438140697256,
+    "gross_sharpe": 2.3075234011199286,
+    "mean_daily_gross_bp": 5.0311261162381395,
+    "mean_daily_cost_bp": 1.5675481317717164,
+    "mean_daily_net_bp": 3.463577984466424,
+    "breakeven_cost_bp": 32.09551282200008,
+    "net_sharpe_at_cost_multiple": {
+      "0": 2.3075234011199286,
+      "1": 1.5891438140697256,
+      "2": 0.870165571006423,
+      "3": 0.15078131795948058
+    },
+    "net_sharpe_by_third": [
+      1.460420910093987,
+      2.1005851540547162,
+      1.1969831839135856
+    ],
+    "share_of_net_return_from_best_5_days": 0.11389656756146772,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 1.0
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-1/ledger/series/E000162.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

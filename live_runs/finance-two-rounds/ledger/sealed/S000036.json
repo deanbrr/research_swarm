@@ -1,0 +1,12 @@
+{
+  "id": "S000036",
+  "ts": "2026-11-29T07:31:13Z",
+  "event": "eval_request",
+  "split": "vault",
+  "role": "vault",
+  "seat": "host",
+  "purpose": "vault",
+  "round": 0,
+  "granted": true,
+  "candidate": "e52cd0ec8099"
+}

@@ -1,0 +1,29 @@
+n 500 var(y) 7.4137 mean(y) 0.1807
+input mean [-0.029  0.101  0.038] sd [1.045 0.917 1.032]
+corr(y, a/b/c) [0.806, -0.269, -0.007]
+noise floor abc neighbour 1: 1.1720 (se 0.0732) mean dist 0.316
+noise floor abc neighbour 2: 1.1863 (se 0.0872) mean dist 0.413
+noise floor abc neighbour 3: 1.5491 (se 0.1146) mean dist 0.479
+noise floor ab neighbour 1: 1.0285 (se 0.0696) mean dist 0.109
+noise floor ab neighbour 2: 0.9997 (se 0.0592) mean dist 0.161
+noise floor ab neighbour 3: 1.0054 (se 0.0608) mean dist 0.199
+noise floor ac neighbour 1: 2.9067 (se 0.2551) mean dist 0.107
+noise floor ac neighbour 2: 2.2962 (se 0.1690) mean dist 0.158
+noise floor ac neighbour 3: 2.3932 (se 0.1807) mean dist 0.197
+noise floor bc neighbour 1: 7.1660 (se 0.5836) mean dist 0.104
+noise floor bc neighbour 2: 6.5121 (se 0.4884) mean dist 0.157
+noise floor bc neighbour 3: 6.2520 (se 0.4811) mean dist 0.195
+noise floor a neighbour 1: 2.2305 (se 0.1999) mean dist 0.007
+noise floor a neighbour 2: 2.6954 (se 0.2324) mean dist 0.012
+noise floor a neighbour 3: 2.5872 (se 0.2605) mean dist 0.018
+noise floor b neighbour 1: 7.2887 (se 0.6118) mean dist 0.008
+noise floor b neighbour 2: 6.5028 (se 0.4864) mean dist 0.014
+noise floor b neighbour 3: 7.3542 (se 0.5746) mean dist 0.019
+noise floor c neighbour 1: 6.8777 (se 0.4693) mean dist 0.006
+noise floor c neighbour 2: 8.2143 (se 0.6874) mean dist 0.011
+noise floor c neighbour 3: 7.4512 (se 0.4785) mean dist 0.017
+5-fold CV MSE mean: 7.4724 (sd over 5 shuffles 0.0340)
+5-fold CV MSE linear OLS: 2.1490 (sd over 5 shuffles 0.0104)
+5-fold CV MSE quadratic OLS: 1.0813 (sd over 5 shuffles 0.0112)
+quadratic coefs [1,a,b,c,aa,ab,ac,bb,bc,cc]: [ 0.019  2.04  -0.773  0.042  0.297  0.907  0.02   0.01  -0.041 -0.022]
+linear coefs [1,a,b,c]: [ 0.321  2.091 -0.772 -0.048]

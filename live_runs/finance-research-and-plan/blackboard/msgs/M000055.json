@@ -1,0 +1,24 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000055",
+  "ts": "2026-11-29T05:58:18Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "What is the standard error of an estimated Sharpe ratio, and how does autocorrelation change annualisation?",
+  "result": "Lo, 'The statistics of Sharpe ratios', Financial Analysts Journal 58(4), 2002. For IID returns the estimator is asymptotically normal with variance (1 + SR^2/2)/T, i.e. SE = sqrt((1 + SR^2/2)/T) with SR per period (his equation 9; the equation is an image in the copy read, the text example confirms it: T=60, SE 0.188 at SR 1.50 and 0.303 at SR 3.00). For non-IID returns a GMM/HAC standard error is required. Annualising by sqrt(q) is correct only for IID returns: with first-order autocorrelation of -20% the 12-period Sharpe is 4.17 times the one-period Sharpe, against 3.46 for IID and 2.88 for +20%; positive autocorrelation makes sqrt(q) scaling overstate the long-horizon Sharpe (hedge-fund example: overstated by up to 65%). Paper uses monthly data; the scaling result is generic in q.",
+  "rationale": "The URL is a scan of the published FAJ article; abstract, the IID section and the time-aggregation section were read. Formula symbols are lost in text extraction and were reconstructed from the worked numbers.",
+  "refs": [
+    "https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf"
+  ],
+  "evidence": {
+    "url": "https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf",
+    "quote": "in a sample of 60 observations, the standard error of the Sharpe ratio estimator is 0.188 when the true Sharpe ratio is 1.50 but is 0.303 when the true Sharpe ratio is 3.00."
+  },
+  "tags": [
+    "sharpe-standard-error",
+    "autocorrelation",
+    "inference"
+  ]
+}

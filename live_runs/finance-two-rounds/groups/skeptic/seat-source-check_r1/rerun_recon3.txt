@@ -1,0 +1,55 @@
+== A f05 BURST DAYS ==
+per-day cross-sectional std of f05, percentiles: p1=0.724 p25=0.915 p50=0.994 p75=1.079 p90=1.170 p94=1.284 p95=8.427 p97=9.742 p99=10.895 max=13.458
+days with xs std of f05 > 3: 84 of 1500 (0.0560); days with xs std between 1.5 and 3: 0
+xs std of f05 on burst days: mean=9.895 min=7.148 max=13.458; on other days: mean=0.985 max=1.355; ratio of means=10.04
+first burst day=34, last=1469; gaps between burst days: min=1 median=12 max=76; consecutive pairs=4
+burst days per 250-day block: [13, 16, 14, 12, 9, 20]
+burst day indices (first 30): 34 58 65 82 103 105 109 116 120 123 133 173 238 264 271 275 300 312 363 371 380 381 409 414 420 421 443 457 483 508
+label IC of f05 (daily Spearman) on burst days: mean=+0.2632 t=+16.3 n=84; on other days: mean=+0.0236 t=+5.5 n=1416
+pooled Pearson corr of f05 with demeaned fwd return: raw=+0.06446; after per-day z-scoring of f05=+0.03462
+share of the pooled sum of squares of raw f05 that sits on burst days = 0.8561
+burst days vs other days: mean |market fwd return| 0.00876 vs 0.00752; mean xs dispersion of fwd returns 0.01909 vs 0.01834
+xs std of other features on burst days / on other days: f00 0.991 f01 0.991 f02 1.003 f03 0.989 f04 1.015 f06 0.992 f07 1.013 f08 0.994 f09 1.004 f10 1.012 f11 0.981
+label IC of other features on burst days (mean, n=84): f01 +0.0465 f03 -0.0005 f06 -0.0104
+P(burst at t | burst at t-1) = 0.0476 vs unconditional 0.0560
+per-day z-scored f05 on non-burst days: excess kurtosis=-0.140; on burst days: excess kurtosis=-0.243
+
+== B LONG LEAD/LAG PROFILE: mean daily Spearman of feature[t] with fwd_returns[t+h] ==
+f01  h=-126:-0.0002 h=-63:+0.0018 h=-42:+0.0091 h=-21:+0.0234 h=-10:+0.0368 h=-5:+0.0504 h=-1:+0.0551 h=+0:+0.0583 h=+1:+0.0536 h=+5:+0.0460 h=+10:+0.0332 h=+21:+0.0210 h=+42:+0.0036 h=+63:+0.0010 h=+126:+0.0074
+f03  h=-126:-0.0037 h=-63:-0.0029 h=-42:-0.0105 h=-21:-0.0037 h=-10:+0.0021 h=-5:+0.0144 h=-1:+0.0219 h=+0:+0.0246 h=+1:+0.0249 h=+5:+0.0135 h=+10:+0.0102 h=+21:+0.0011 h=+42:-0.0052 h=+63:-0.0101 h=+126:-0.0008
+f05  h=-126:+0.0023 h=-63:-0.0036 h=-42:+0.0024 h=-21:-0.0064 h=-10:-0.0020 h=-5:+0.0027 h=-1:+0.0061 h=+0:+0.0370 h=+1:+0.0078 h=+5:+0.0001 h=+10:+0.0066 h=+21:-0.0050 h=+42:+0.0041 h=+63:+0.0070 h=+126:+0.0013
+f06  h=-126:+0.0017 h=-63:-0.0038 h=-42:-0.0126 h=-21:-0.0006 h=-10:+0.0013 h=-5:+0.0094 h=-1:+0.0127 h=+0:+0.0120 h=+1:+0.0146 h=+5:+0.0076 h=+10:+0.0051 h=+21:+0.0043 h=+42:-0.0009 h=+63:-0.0006 h=+126:-0.0026
+
+== C RETURNS-ONLY PREDICTABILITY: mean daily Spearman of trailing mean return (window W ending with the return realised on day t) with fwd_returns[t] ==
+W=  1: IC=+0.0092 (t=+2.2, n=1499); first half +0.0023, second half +0.0162; after residualising on f01: IC=+0.0064 (t=+1.5); Spearman with f01 (mean daily) = +0.0551; own rank autocorr lag1 = 0.0094
+W=  5: IC=+0.0183 (t=+4.4, n=1495); first half +0.0086, second half +0.0281; after residualising on f01: IC=+0.0114 (t=+2.8); Spearman with f01 (mean daily) = +0.1133; own rank autocorr lag1 = 0.7791
+W= 21: IC=+0.0085 (t=+2.0, n=1479); first half +0.0130, second half +0.0041; after residualising on f01: IC=-0.0001 (t=-0.0); Spearman with f01 (mean daily) = +0.1552; own rank autocorr lag1 = 0.9407
+W= 63: IC=+0.0051 (t=+1.2, n=1437); first half +0.0118, second half -0.0015; after residualising on f01: IC=-0.0015 (t=-0.4); Spearman with f01 (mean daily) = +0.1301; own rank autocorr lag1 = 0.9772
+W=126: IC=+0.0084 (t=+1.9, n=1374); first half +0.0153, second half +0.0014; after residualising on f01: IC=+0.0048 (t=+1.1); Spearman with f01 (mean daily) = +0.0929; own rank autocorr lag1 = 0.9881
+W=252: IC=+0.0074 (t=+1.6, n=1248); first half +0.0125, second half +0.0022; after residualising on f01: IC=+0.0036 (t=+0.8); Spearman with f01 (mean daily) = +0.0727; own rank autocorr lag1 = 0.9930
+
+== D CO-MOVEMENT OF DAILY LABEL ICs (correlation matrix of the daily IC series of f01, f03, f05, f06) ==
+f01  +1.000 +0.003 -0.053 -0.029   daily IC std=0.1583 lag-1 autocorr of daily IC=-0.0203
+f03  +0.003 +1.000 +0.011 +0.683   daily IC std=0.1608 lag-1 autocorr of daily IC=-0.0051
+f05  -0.053 +0.011 +1.000 -0.008   daily IC std=0.1691 lag-1 autocorr of daily IC=-0.0322
+f06  -0.029 +0.683 -0.008 +1.000   daily IC std=0.1594 lag-1 autocorr of daily IC=+0.0082
+expected daily IC std under no cross-sectional structure = 0.1601
+
+== E PER-ASSET HETEROGENEITY OF THE f01 / f03 / f05 RELATION (time-series Spearman corr of feature with demeaned fwd return, per asset) ==
+f01: mean=+0.0579 std across assets=0.0264 (sampling std if homogeneous ~0.0258) min=-0.0065 max=+0.1094 share positive=0.975
+f03: mean=+0.0239 std across assets=0.0243 (sampling std if homogeneous ~0.0258) min=-0.0288 max=+0.0721 share positive=0.925
+f05: mean=+0.0434 std across assets=0.0255 (sampling std if homogeneous ~0.0258) min=-0.0020 max=+0.1104 share positive=0.975
+
+== F MULTIVARIATE: per-day cross-sectional OLS of demeaned fwd return on within-day z-scored features (Fama-MacBeth), coefficient in bp per 1 sd, t-stat, by half ==
+f00: full  -0.68 (t= -0.7); days 0-749  +1.30 (t= +0.9); days 750-1499  -2.65 (t= -2.0)
+f01: full +11.17 (t=+11.8); days 0-749 +11.27 (t= +8.3); days 750-1499 +11.07 (t= +8.3)
+f02: full  +0.22 (t= +0.2); days 0-749  +1.76 (t= +1.4); days 750-1499  -1.32 (t= -1.0)
+f03: full  +5.21 (t= +4.0); days 0-749  +5.38 (t= +2.9); days 750-1499  +5.04 (t= +2.8)
+f04: full  +0.60 (t= +0.6); days 0-749  +0.38 (t= +0.3); days 750-1499  +0.82 (t= +0.6)
+f05: full  +5.76 (t= +6.1); days 0-749  +4.99 (t= +3.7); days 750-1499  +6.54 (t= +5.0)
+f06: full  -1.49 (t= -1.1); days 0-749  -0.40 (t= -0.2); days 750-1499  -2.59 (t= -1.4)
+f07: full  -1.29 (t= -1.4); days 0-749  -1.85 (t= -1.4); days 750-1499  -0.74 (t= -0.6)
+f08: full  +0.07 (t= +0.1); days 0-749  -0.01 (t= -0.0); days 750-1499  +0.15 (t= +0.1)
+f09: full  -0.10 (t= -0.1); days 0-749  -0.04 (t= -0.0); days 750-1499  -0.16 (t= -0.1)
+f10: full  -0.55 (t= -0.6); days 0-749  +0.47 (t= +0.4); days 750-1499  -1.57 (t= -1.2)
+f11: full  +0.10 (t= +0.1); days 0-749  -0.12 (t= -0.1); days 750-1499  +0.32 (t= +0.2)

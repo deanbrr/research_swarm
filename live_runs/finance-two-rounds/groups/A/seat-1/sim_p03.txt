@@ -1,0 +1,13 @@
+DEV ewr080_p03 (simulation): sharpe +3.8576 turnover 0.1667
+F01DEAD seed 0 ewr080: sharpe +0.273 (f03slow +1.525) | minus f03slow -2.670 bp/day se 1.207 t -2.21 | by 150-day block -4.14 -3.34 -6.48 -2.17 +2.79
+F01DEAD seed 0 ewr080_p03: sharpe +1.193 (f03slow +1.525) | minus f03slow -0.711 bp/day se 0.491 t -1.45 | by 150-day block -1.35 -1.43 -1.55 -0.37 +1.15
+F01DEAD seed 1 ewr080: sharpe +0.263 (f03slow +1.525) | minus f03slow -2.688 bp/day se 1.200 t -2.24 | by 150-day block -4.12 -4.11 -6.31 -1.68 +2.78
+F01DEAD seed 1 ewr080_p03: sharpe +1.174 (f03slow +1.525) | minus f03slow -0.749 bp/day se 0.497 t -1.51 | by 150-day block -1.40 -1.70 -1.62 +0.16 +0.81
+F01DEAD seed 2 ewr080: sharpe +0.368 (f03slow +1.525) | minus f03slow -2.456 bp/day se 1.201 t -2.05 | by 150-day block -3.53 -3.54 -6.31 -1.66 +2.76
+F01DEAD seed 2 ewr080_p03: sharpe +1.234 (f03slow +1.525) | minus f03slow -0.629 bp/day se 0.490 t -1.29 | by 150-day block -1.30 -1.45 -1.09 -0.23 +0.93
+NOSIG seed 0 ewr080_p03: sharpe -0.291 | minus incumbent +3.799 bp/day
+NOSIG seed 1 ewr080_p03: sharpe -1.507 | minus incumbent +2.354 bp/day
+NOSIG seed 2 ewr080_p03: sharpe -0.848 | minus incumbent +1.613 bp/day
+NOSIG seed 3 ewr080_p03: sharpe -0.545 | minus incumbent +1.476 bp/day
+NOSIG seed 4 ewr080_p03: sharpe -0.195 | minus incumbent +3.029 bp/day
+NOSIG mean over 5 seeds ewr080_p03: minus incumbent +2.454 bp/day

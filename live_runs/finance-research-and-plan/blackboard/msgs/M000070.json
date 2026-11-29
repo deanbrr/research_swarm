@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000070",
+  "ts": "2026-11-29T05:58:23Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "How does expected turnover depend on signal autocorrelation, and does a cost-adjusted information ratio rise when turnover is limited?",
+  "result": "Zhang, Wang and Cao (Wells Fargo), 'Turnover-adjusted information ratio', arXiv:2105.10306, March 2021. Derivation plus simulation, no market data, not peer reviewed. Building on Qian, Sorensen and Hua (2007) and Ding, Martin and Yang, turnover of a mean-variance long/short portfolio driven by one standard-normal signal is proportional to the expected absolute change of the signal, hence a function of alpha decay = 1 - rho (rho = lag-1 signal autocorrelation), times target tracking error and the cross-sectional mean of inverse specific volatility (their eq. 4; the exact expression was garbled in my extraction and is not reproduced here). The cost-adjusted IR is the cost-free IR minus a cost-times-turnover term; it is always below the cost-free IR, can turn negative at high cost, and in their derivations and simulations can be raised by limiting or optimising turnover, contrary to the fundamental law's implication. The original Qian-Sorensen-Hua paper (J. Portfolio Management 2007) was not accessible and is known here only through this citation.",
+  "rationale": "Read: abstract, Sections 1-2. Reference: https://arxiv.org/pdf/2105.10306",
+  "refs": [
+    "https://arxiv.org/pdf/2105.10306"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/pdf/2105.10306",
+    "quote": "managers may improve their investment performance or IR by limiting/optimizing trade or portfolio"
+  },
+  "tags": [
+    "turnover",
+    "signal-autocorrelation",
+    "information-ratio",
+    "alpha-decay"
+  ]
+}

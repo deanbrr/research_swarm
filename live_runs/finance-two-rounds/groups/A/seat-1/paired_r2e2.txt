@@ -1,0 +1,20 @@
+REPLICATION own f03slow_k050 against A.2 E000110: max abs daily difference 1.029e-07, correlation 1.00000000
+PAIR ewr080_k050 minus ewr080 days 0-1499: sharpe +5.036 vs +4.627, sharpe diff +0.409; mean diff +1.041 bp/day, se 0.207, t +5.03
+PAIR ewr080_k050 minus f03slow_k050_A2 days 0-1499: sharpe +5.036 vs +2.137, sharpe diff +2.899; mean diff +6.449 bp/day, se 1.027, t +6.28
+PAIR ewr080_p03 minus ewr080 days 0-1499: sharpe +3.858 vs +4.627, sharpe diff -0.769; mean diff -1.583 bp/day, se 0.592, t -2.68
+PAIR ewr080_p03 minus f03slow days 0-1499: sharpe +3.858 vs +1.589, sharpe diff +2.268; mean diff +5.098 bp/day, se 0.531, t +9.59
+PAIR ewr080_k050 minus ewr080 days 80-434: sharpe +5.461 vs +5.287, sharpe diff +0.174; mean diff +0.421 bp/day, se 0.307, t +1.37
+PAIR ewr080_k050 minus ewr080 days 435-789: sharpe +5.726 vs +5.133, sharpe diff +0.594; mean diff +1.635 bp/day, se 0.500, t +3.27
+PAIR ewr080_k050 minus ewr080 days 790-1144: sharpe +4.503 vs +4.100, sharpe diff +0.403; mean diff +0.992 bp/day, se 0.442, t +2.25
+PAIR ewr080_k050 minus ewr080 days 1145-1499: sharpe +4.686 vs +4.131, sharpe diff +0.556; mean diff +1.350 bp/day, se 0.473, t +2.86
+SLICEMIN ewr080_k050 minus ewr080: smallest paired sharpe gain in the four windows +0.174, gains +0.174 +0.594 +0.403 +0.556
+PAIR ewr080_k050 minus inc days 80-434: sharpe +5.461 vs +0.743, sharpe diff +4.718; mean diff +10.499 bp/day, se 2.249, t +4.67
+PAIR ewr080_k050 minus inc days 435-789: sharpe +5.726 vs +0.573, sharpe diff +5.153; mean diff +11.519 bp/day, se 2.167, t +5.32
+PAIR ewr080_k050 minus inc days 790-1144: sharpe +4.503 vs +0.921, sharpe diff +3.582; mean diff +8.008 bp/day, se 2.030, t +3.95
+PAIR ewr080_k050 minus inc days 1145-1499: sharpe +4.686 vs -0.975, sharpe diff +5.661; mean diff +12.477 bp/day, se 2.293, t +5.44
+SLICEMIN ewr080_k050 minus inc: smallest paired sharpe gain in the four windows +3.582, gains +4.718 +5.153 +3.582 +5.661
+PAIR ewr080_k050 minus f03slow_k050_A2 days 80-434: sharpe +5.461 vs +2.236, sharpe diff +3.226; mean diff +7.118 bp/day, se 2.189, t +3.25
+PAIR ewr080_k050 minus f03slow_k050_A2 days 435-789: sharpe +5.726 vs +2.574, sharpe diff +3.153; mean diff +6.834 bp/day, se 1.986, t +3.44
+PAIR ewr080_k050 minus f03slow_k050_A2 days 790-1144: sharpe +4.503 vs +2.926, sharpe diff +1.577; mean diff +3.608 bp/day, se 2.028, t +1.78
+PAIR ewr080_k050 minus f03slow_k050_A2 days 1145-1499: sharpe +4.686 vs +1.176, sharpe diff +3.510; mean diff +7.775 bp/day, se 2.151, t +3.61
+SLICEMIN ewr080_k050 minus f03slow_k050_A2: smallest paired sharpe gain in the four windows +1.577, gains +3.226 +3.153 +1.577 +3.510

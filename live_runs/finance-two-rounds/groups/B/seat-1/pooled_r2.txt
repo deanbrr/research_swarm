@@ -1,0 +1,46 @@
+bucket step 0.8417732501 ; bucket index = round(sharpe / step) ; selection buckets from the coarse scores
+== cells ==
+cell f03_daily_incumbent: dev_eval=E000041 dev_sharpe=0.2671 dev_window_buckets=[1, 1, 1, -1] selection_bucket=-1 beats=None selection_eval=incumbent source=brief
+cell f03_a025: dev_eval=E000033 dev_sharpe=1.5891 dev_window_buckets=[2, 2, 3, 1] selection_bucket=1 beats=True selection_eval=E000113 source=M000099
+cell f00_a025_null: dev_eval=E000122 dev_sharpe=-0.1154 dev_window_buckets=[0, 1, -2, 0] selection_bucket=-1 beats=False selection_eval=E000115 source=M000100
+cell f01_daily: dev_eval=E000104 dev_sharpe=4.2932 dev_window_buckets=[5, 5, 5, 5] selection_bucket=-1 beats=False selection_eval=E000045 source=M000025
+cell f01_a025: dev_eval=E000102 dev_sharpe=4.8804 dev_window_buckets=[6, 6, 6, 5] selection_bucket=0 beats=False selection_eval=E000119 source=M000103
+cell R2_daily: dev_eval=E000103 dev_sharpe=3.9195 dev_window_buckets=[5, 5, 5, 3] selection_bucket=0 beats=False selection_eval=E000120 source=M000104
+cell R2_a025: dev_eval=E000035 dev_sharpe=4.9519 dev_window_buckets=[6, 6, 7, 4] selection_bucket=1 beats=True selection_eval=E000047 source=M000039
+== pairwise gaps: selection bucket gap against the four dev-window bucket gaps (x minus y) ==
+pair f03_daily_incumbent minus f03_a025: selection_gap=-2 dev_window_gaps=[-1, -1, -2, -2] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [-3, -1], raw sharpe diff range [-2.446, -0.509], share of windows within 1 bucket of the selection gap=1.000 ; not separated from dev ; one side has f01 and the other not: False
+pair f03_daily_incumbent minus f00_a025_null: selection_gap=+0 dev_window_gaps=[1, 0, 3, -1] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [-2, +3], raw sharpe diff range [-1.349, +2.498], share of windows within 1 bucket of the selection gap=0.691 ; not separated from dev ; one side has f01 and the other not: False
+pair f03_daily_incumbent minus f01_daily: selection_gap=+0 dev_window_gaps=[-4, -4, -4, -6] min_abs_distance=4 ; sliding(230 windows, step 5): dev gap range [-7, -2], raw sharpe diff range [-5.372, -1.955], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_daily_incumbent minus f01_a025: selection_gap=-1 dev_window_gaps=[-5, -5, -5, -6] min_abs_distance=4 ; sliding(230 windows, step 5): dev gap range [-7, -3], raw sharpe diff range [-5.656, -2.635], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_daily_incumbent minus R2_daily: selection_gap=-1 dev_window_gaps=[-4, -4, -4, -4] min_abs_distance=3 ; sliding(230 windows, step 5): dev gap range [-5, -3], raw sharpe diff range [-4.311, -2.611], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_daily_incumbent minus R2_a025: selection_gap=-2 dev_window_gaps=[-5, -5, -6, -5] min_abs_distance=3 ; sliding(230 windows, step 5): dev gap range [-7, -4], raw sharpe diff range [-5.361, -3.322], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_a025 minus f00_a025_null: selection_gap=+2 dev_window_gaps=[2, 1, 5, 1] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [+0, +5], raw sharpe diff range [-0.048, +3.948], share of windows within 1 bucket of the selection gap=0.826 ; not separated from dev ; one side has f01 and the other not: False
+pair f03_a025 minus f01_daily: selection_gap=+2 dev_window_gaps=[-3, -3, -2, -4] min_abs_distance=4 ; sliding(230 windows, step 5): dev gap range [-4, -1], raw sharpe diff range [-3.822, -1.012], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_a025 minus f01_a025: selection_gap=+1 dev_window_gaps=[-4, -4, -3, -4] min_abs_distance=4 ; sliding(230 windows, step 5): dev gap range [-5, -2], raw sharpe diff range [-4.494, -1.709], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_a025 minus R2_daily: selection_gap=+1 dev_window_gaps=[-3, -3, -2, -2] min_abs_distance=3 ; sliding(230 windows, step 5): dev gap range [-4, -1], raw sharpe diff range [-3.173, -1.111], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f03_a025 minus R2_a025: selection_gap=+0 dev_window_gaps=[-4, -4, -4, -3] min_abs_distance=3 ; sliding(230 windows, step 5): dev gap range [-5, -3], raw sharpe diff range [-4.197, -2.233], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f00_a025_null minus f01_daily: selection_gap=+0 dev_window_gaps=[-5, -4, -7, -5] min_abs_distance=4 ; sliding(230 windows, step 5): dev gap range [-7, -2], raw sharpe diff range [-5.879, -2.162], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f00_a025_null minus f01_a025: selection_gap=-1 dev_window_gaps=[-6, -5, -8, -5] min_abs_distance=4 ; sliding(230 windows, step 5): dev gap range [-8, -3], raw sharpe diff range [-6.346, -2.893], share of windows within 1 bucket of the selection gap=0.000 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f00_a025_null minus R2_daily: selection_gap=-1 dev_window_gaps=[-5, -4, -7, -3] min_abs_distance=2 ; sliding(230 windows, step 5): dev gap range [-7, -2], raw sharpe diff range [-6.015, -2.040], share of windows within 1 bucket of the selection gap=0.004 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f00_a025_null minus R2_a025: selection_gap=-2 dev_window_gaps=[-6, -5, -9, -4] min_abs_distance=2 ; sliding(230 windows, step 5): dev gap range [-9, -3], raw sharpe diff range [-7.308, -2.995], share of windows within 1 bucket of the selection gap=0.004 ; OUTSIDE dev range ; one side has f01 and the other not: True
+pair f01_daily minus f01_a025: selection_gap=-1 dev_window_gaps=[-1, -1, -1, 0] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [-1, +0], raw sharpe diff range [-1.000, +0.025], share of windows within 1 bucket of the selection gap=1.000 ; not separated from dev ; one side has f01 and the other not: False
+pair f01_daily minus R2_daily: selection_gap=-1 dev_window_gaps=[0, 0, 0, 2] min_abs_distance=1 ; sliding(230 windows, step 5): dev gap range [-1, +2], raw sharpe diff range [-0.860, +1.371], share of windows within 1 bucket of the selection gap=0.722 ; not separated from dev ; one side has f01 and the other not: False
+pair f01_daily minus R2_a025: selection_gap=-2 dev_window_gaps=[-1, -1, -2, 1] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [-2, +1], raw sharpe diff range [-1.735, +0.273], share of windows within 1 bucket of the selection gap=0.843 ; not separated from dev ; one side has f01 and the other not: False
+pair f01_a025 minus R2_daily: selection_gap=+0 dev_window_gaps=[1, 1, 1, 2] min_abs_distance=1 ; sliding(230 windows, step 5): dev gap range [-1, +3], raw sharpe diff range [-0.180, +1.840], share of windows within 1 bucket of the selection gap=0.896 ; not separated from dev ; one side has f01 and the other not: False
+pair f01_a025 minus R2_a025: selection_gap=-1 dev_window_gaps=[0, 0, -1, 1] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [-2, +1], raw sharpe diff range [-1.002, +0.845], share of windows within 1 bucket of the selection gap=0.970 ; not separated from dev ; one side has f01 and the other not: False
+pair R2_daily minus R2_a025: selection_gap=-1 dev_window_gaps=[-1, -1, -2, -1] min_abs_distance=0 ; sliding(230 windows, step 5): dev gap range [-2, +0], raw sharpe diff range [-1.323, -0.441], share of windows within 1 bucket of the selection gap=1.000 ; not separated from dev ; one side has f01 and the other not: False
+== summary ==
+pairs where exactly one side contains f01 (f01 or R2 against f03/f00 books): 12 ; OUTSIDE dev range: 12
+pairs where both or neither side contains f01 (controls): 9 ; OUTSIDE dev range: 0
+outside: f03_daily_incumbent minus f01_daily selection +0 dev [-4, -4, -4, -6]
+outside: f03_daily_incumbent minus f01_a025 selection -1 dev [-5, -5, -5, -6]
+outside: f03_daily_incumbent minus R2_daily selection -1 dev [-4, -4, -4, -4]
+outside: f03_daily_incumbent minus R2_a025 selection -2 dev [-5, -5, -6, -5]
+outside: f03_a025 minus f01_daily selection +2 dev [-3, -3, -2, -4]
+outside: f03_a025 minus f01_a025 selection +1 dev [-4, -4, -3, -4]
+outside: f03_a025 minus R2_daily selection +1 dev [-3, -3, -2, -2]
+outside: f03_a025 minus R2_a025 selection +0 dev [-4, -4, -4, -3]
+outside: f00_a025_null minus f01_daily selection +0 dev [-5, -4, -7, -5]
+outside: f00_a025_null minus f01_a025 selection -1 dev [-6, -5, -8, -5]
+outside: f00_a025_null minus R2_daily selection -1 dev [-5, -4, -7, -3]
+outside: f00_a025_null minus R2_a025 selection -2 dev [-6, -5, -9, -4]

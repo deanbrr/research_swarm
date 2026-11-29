@@ -1,0 +1,150 @@
+{
+  "schema": "swarm-contract/1",
+  "domain": "finance",
+  "regime": "statistical",
+  "objective": {
+    "metric": "net annualised Sharpe ratio",
+    "aggregate": "sharpe",
+    "periods_per_year": 252,
+    "description": "Sharpe ratio of daily returns after proportional transaction costs, dollar neutral, gross exposure at most 1, computed over every scored day (flat days included)"
+  },
+  "candidate": {
+    "kind": "python_file",
+    "entry": "strategy.py",
+    "interface_doc": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/CANDIDATE.md",
+    "max_bytes": 200000,
+    "policy": {
+      "lint": true,
+      "allowed_imports": [
+        "numpy",
+        "scipy",
+        "math"
+      ],
+      "extra_banned_names": [
+        "__file__"
+      ],
+      "extra_banned_attrs": [
+        "testing",
+        "rundocs",
+        "doctest",
+        "extbuild",
+        "test",
+        "get_type_hints"
+      ]
+    }
+  },
+  "evaluator": {
+    "dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-1/evaluator",
+    "command": [
+      "{python}",
+      "{evaluator_dir}/evaluate.py",
+      "--candidate",
+      "{candidate}",
+      "--split",
+      "{split}",
+      "--out",
+      "{out}",
+      "--public",
+      "{public_dir}",
+      "--sealed",
+      "{sealed_dir}"
+    ],
+    "timeout_s": 300,
+    "deterministic": true,
+    "source_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/evaluator",
+    "sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8"
+  },
+  "data": {
+    "public_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/data/public",
+    "sealed_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/data/sealed",
+    "manifest": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/data/manifest.json",
+    "fingerprint": {
+      "public": {
+        "files": 2,
+        "bytes": 3129451,
+        "sha256": "f1b2f0f8097a10ffc5ea450fc8d70704c9b518280c2ba689dbdacef7ddc32a43"
+      },
+      "sealed": {
+        "files": 6,
+        "bytes": 2440104,
+        "sha256": "598941e786b07f8c6a4e976217b22c4c89c02477eb6937db13f2c8690fafa9a9"
+      }
+    }
+  },
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm": [
+      "confirm_1",
+      "confirm_2",
+      "confirm_3"
+    ],
+    "vault": "vault",
+    "aux": [],
+    "placebo": [
+      "placebo"
+    ]
+  },
+  "placebo": {
+    "reference": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/baseline/flat.py",
+    "z": 2.326
+  },
+  "gate": {
+    "aggregate": "sharpe",
+    "se": "ewc",
+    "z": 1.645,
+    "min_effect": 0.0,
+    "hac_lags": null,
+    "ewc_dof": null,
+    "block": null,
+    "bootstrap_B": 2000,
+    "max_challengers": 1,
+    "reuse": "fresh",
+    "exact_tolerance": 1e-09,
+    "require_wilcoxon": false,
+    "min_shared_units": 1.0,
+    "alpha_schedule": "fixed"
+  },
+  "selection_feedback": {
+    "mechanism": "bucket",
+    "step_se": 1.0,
+    "min_step": 0.0,
+    "budget_per_stage": 2
+  },
+  "health": [
+    {
+      "metric": "turnover",
+      "op": "<=",
+      "value": 0.5,
+      "why": "average daily turnover above 0.5 is outside what the proportional cost model can be trusted for"
+    },
+    {
+      "metric": "active_fraction",
+      "op": ">=",
+      "value": 0.8,
+      "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+    }
+  ],
+  "baseline": {
+    "path": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/baseline/strategy.py",
+    "sha256": "ed42f8a4f1e85b09ed3a4d30df9a82d2ca5af59d16eff83b5634cc518587af66"
+  },
+  "verification": {
+    "profile": "finance",
+    "options": {}
+  },
+  "defaults": {
+    "groups": 3,
+    "seats": 2,
+    "rounds": 3
+  },
+  "blackboard": {
+    "read_budget_per_stage": 12,
+    "decay": 0.9
+  },
+  "name": "finance-signal",
+  "problem_statement": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/PROBLEM.md",
+  "_contract_path": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/contract.json",
+  "_contract_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem",
+  "_sha256": "0d29e15d483c23fad05aa652fb621feaecb4c439d4c5f66e98fdeccf681ff3dd"
+}

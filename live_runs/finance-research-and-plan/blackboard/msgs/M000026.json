@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000026",
+  "ts": "2026-11-29T05:57:39Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.3",
+  "kind": "source",
+  "subtask": "Far field (weather-forecast post-processing): what rolling training-window length do operational ensemble-combination regressions use, and how was it chosen?",
+  "result": "MAPPING: ensemble members = the covariates / candidate predictors; the regression of the observation on member forecasts = the learned covariate-to-outcome link; rolling training period = the estimation window for that link; forecast skill (MAE, RMSE, CRPS) = accuracy of the expected-outcome vector. EVIDENCE (Gneiting, Raftery, Westveld, Goldman, EMOS, Univ. Washington TR 449, 2004; Monthly Weather Review 133, 2005): 48-h forecasts of sea-level pressure, 5-member mesoscale ensemble, Pacific Northwest, Jan-Jun 2000; training periods of 19 to 62 days compared on a common test set. MAE and RMSE 'decrease sharply for training periods less than 30 days, stay about constant for training periods between 30 and 45 days, and increase thereafter'; beyond 45 days skill 'declines slowly but steadily, presumably as a result of seasonally varying model biases'. A 40-day sliding window was chosen and also worked for temperature. Gain at that window: deterministic-style RMSE 9% and 8% below the mean of the raw ensemble and the mean of the bias-corrected ensemble; CRPS 16% below the bias-corrected ensemble. Coefficients are constrained non-negative and members with zero weight drop out (a built-in sparsity step). The authors caution that 'distinct training periods might work best for distinct variables, forecast horizons, time periods, and regions'. TRANSFER CONDITIONS: the 40-period optimum reflects (a) only about 5 predictors and ~3 free parameters per member, pooled over many stations per day (so each 'day' is hundreds of observations), and (b) a predictable part that explains most of the variance (pressure forecasts correlate strongly with outcomes). With 12 covariates, 40 units per period and a link that explains a tiny share of variance, the estimation-noise side of the trade-off is much larger, so the interior optimum should sit at a far longer window; the transferable fact is the SHAPE (sharp loss when too short, slow decay when too long: err long), not the number 40.",
+  "rationale": "Read in full (pdf text) https://stat.uw.edu/sites/default/files/files/reports/2004/tr449.pdf (technical-report version of the journal paper): section 3.1 'Length of training period', Fig. 3, Tables 4-5. Transfer conditions are mine.",
+  "refs": [
+    "https://stat.uw.edu/sites/default/files/files/reports/2004/tr449.pdf"
+  ],
+  "evidence": {
+    "url": "https://stat.uw.edu/sites/default/files/files/reports/2004/tr449.pdf",
+    "quote": "In view of our goal of maximizing sharpness subject to calibration, we chose a 40-day training period."
+  },
+  "tags": [
+    "far-field",
+    "forecast-combination",
+    "emos",
+    "rolling-window",
+    "training-period",
+    "non-stationary"
+  ]
+}

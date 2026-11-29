@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000058",
+  "ts": "2026-11-29T05:58:19Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "How large is data-snooping bias in the p-value of the best of many forecasting rules, and what test corrects it?",
+  "result": "White, 'A reality check for data snooping', Econometrica 68(5), 2000. Bootstrap test of the null that the best of L models has no superiority over a benchmark, using the joint distribution of all L performance series (stationary bootstrap). Application: 3,654 linear models (all triples from 29 technical indicators) forecasting daily S&P 500 excess returns against a constant-only benchmark. For the best model by squared error: naive p-value 0.1068, Reality Check p-value 0.3674. For the best model by directional accuracy: naive p-value 0.0036, Reality Check p-value 0.2040, i.e. not significant. The gap between the two p-values is a direct estimate of the data-mining bias. Requires the full set of models tried.",
+  "rationale": "The URL is a course-page copy of the published Econometrica article; the application section and its two result tables were read, the theory sections skimmed.",
+  "refs": [
+    "https://www.ssc.wisc.edu/~bhansen/718/White2000.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.ssc.wisc.edu/~bhansen/718/White2000.pdf",
+    "quote": "The naive p-value is .0036! Anyone relying on this would be seriously misled."
+  },
+  "tags": [
+    "data-snooping",
+    "reality-check",
+    "bootstrap",
+    "multiple-testing"
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "swarm-contract/1",
+  "domain": "predictive",
+  "regime": "statistical",
+  "objective": {
+    "metric": "negative mean squared error",
+    "aggregate": "mean",
+    "periods_per_year": 1.0,
+    "description": "minus the mean squared prediction error; rows are independent"
+  },
+  "candidate": {
+    "kind": "python_file",
+    "entry": "candidate.py",
+    "interface_doc": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/CANDIDATE.md",
+    "max_bytes": 2000000,
+    "policy": {
+      "lint": true,
+      "allowed_imports": [
+        "math",
+        "cmath",
+        "statistics",
+        "itertools",
+        "functools",
+        "collections",
+        "dataclasses",
+        "typing",
+        "enum",
+        "heapq",
+        "bisect",
+        "operator",
+        "random",
+        "decimal",
+        "fractions",
+        "numbers",
+        "abc",
+        "copy",
+        "datetime",
+        "time",
+        "warnings",
+        "re",
+        "string",
+        "json",
+        "numpy",
+        "pandas",
+        "scipy",
+        "sklearn",
+        "statsmodels",
+        "numba",
+        "lightgbm",
+        "xgboost",
+        "catboost",
+        "cvxpy",
+        "ortools",
+        "highspy",
+        "pyomo",
+        "networkx",
+        "sympy",
+        "arch",
+        "pmdarima",
+        "torch"
+      ],
+      "extra_banned_names": [],
+      "extra_banned_attrs": []
+    }
+  },
+  "evaluator": {
+    "dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/ladder-toy-1/agent-01/evaluator",
+    "command": [
+      "{python}",
+      "{evaluator_dir}/evaluate.py",
+      "--candidate",
+      "{candidate}",
+      "--split",
+      "{split}",
+      "--out",
+      "{out}",
+      "--public",
+      "{public_dir}",
+      "--sealed",
+      "{sealed_dir}"
+    ],
+    "timeout_s": 120,
+    "deterministic": true,
+    "source_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/evaluator",
+    "sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7"
+  },
+  "data": {
+    "public_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public",
+    "sealed_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/sealed",
+    "manifest": null,
+    "fingerprint": {
+      "public": {
+        "files": 1,
+        "bytes": 41771,
+        "sha256": "effdd196d649801c220378e0d06e0df9ea9f5befd8a1e8f6556d131b039a01cb"
+      },
+      "sealed": {
+        "files": 5,
+        "bytes": 180894,
+        "sha256": "8fcf1207eb17720140f554500cbe6ebe89d191f76b26f30531f72bd59b35a91f"
+      }
+    }
+  },
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm": [
+      "confirm_1",
+      "confirm_2"
+    ],
+    "vault": "vault",
+    "aux": [],
+    "placebo": [
+      "placebo"
+    ]
+  },
+  "placebo": {
+    "reference": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/baseline/candidate.py",
+    "z": 2.326
+  },
+  "gate": {
+    "aggregate": "mean",
+    "se": "iid",
+    "z": 1.645,
+    "min_effect": 0.0,
+    "hac_lags": null,
+    "ewc_dof": null,
+    "block": null,
+    "bootstrap_B": 2000,
+    "max_challengers": 1,
+    "reuse": "fresh",
+    "exact_tolerance": 1e-09,
+    "require_wilcoxon": false,
+    "min_shared_units": 0.99,
+    "alpha_schedule": "fixed"
+  },
+  "selection_feedback": {
+    "mechanism": "bucket",
+    "step_se": 1.0,
+    "min_step": 0.0,
+    "budget_per_stage": 2
+  },
+  "health": [
+    {
+      "metric": "max_abs_prediction",
+      "op": "<=",
+      "value": 1000,
+      "why": "a predictor may not win by emitting absurd values"
+    }
+  ],
+  "baseline": {
+    "path": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/baseline/candidate.py",
+    "sha256": "58928fec40af861a57754b26ac7b31becede49d8ce757da6ea275f46bcaa1d44"
+  },
+  "verification": {
+    "profile": null,
+    "options": {}
+  },
+  "defaults": {
+    "groups": 2,
+    "seats": 2,
+    "rounds": 1
+  },
+  "blackboard": {
+    "read_budget_per_stage": 12,
+    "decay": 0.9
+  },
+  "name": "e2e-toy-regression",
+  "problem_statement": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/PROBLEM.md",
+  "_contract_path": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/contract.json",
+  "_contract_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy",
+  "_sha256": "60c6c1f42c370e2587a73a0ed3f3a059d0b6c9d60fc1938ad873d3eb3b621904"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "R000008",
+  "ts": "2026-11-28T16:20:05Z",
+  "seat": "A.2",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000006",
+    "M000007",
+    "M000005",
+    "M000025",
+    "M000004",
+    "M000008",
+    "M000003",
+    "M000009",
+    "M000018",
+    "M000023",
+    "M000002",
+    "M000022",
+    "M000021",
+    "M000017"
+  ],
+  "query": "selection split trailing window adaptive sign regime change"
+}

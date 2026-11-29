@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000018",
+  "ts": "2026-11-28T11:57:44Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Selection-split look for the five-term plus clipped tanh(a) candidate versus the training-mean baseline 58928fec40af",
+  "result": "One selection look on candidate 0002b20e656a (five-term plus tanh of clipped a). Health ok, 400 units; feedback reports beats_incumbent_by_one_paired_se true against run best -6.7182853014. The score is bucketed in steps of 0.6718, so it cannot separate this candidate from the plain five-term model; no five-term selection look was taken by this seat.",
+  "rationale": "E000007 is the selection evaluation of the candidate scored on dev as E000006.",
+  "refs": [
+    "E000007",
+    "E000006"
+  ],
+  "evidence": {
+    "eval_id": "E000007",
+    "split": "selection",
+    "cand_id": "0002b20e656a",
+    "valid": true,
+    "score": -0.6718285301,
+    "n_units": 400,
+    "health_ok": true
+  },
+  "tags": [
+    "selection",
+    "tanh",
+    "finalist"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "S000011",
+  "ts": "2026-11-28T17:01:15Z",
+  "event": "eval_request",
+  "split": "placebo",
+  "role": "placebo",
+  "seat": "host",
+  "purpose": "replicate",
+  "round": 1,
+  "granted": true,
+  "candidate": "1504cd413fee"
+}

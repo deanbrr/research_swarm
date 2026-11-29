@@ -1,0 +1,34 @@
+{
+ "kind": "fact",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "Is there structure in y left over after the five-term model, and after five-term + tanh(a), measured as residual variance minus the model-free noise floor (lack-of-fit test)?",
+ "result": "Statistic T = OLS residual variance RSS/(n-p) minus the leave-one-out local-linear noise floor on (a,b); null distribution from 1000 simulations of 'fitted model + normal noise' on the real 500 inputs. With 20 neighbours (floor 0.9589): linear 1,a,b T=+1.1549 (z +24.97); five-term T=+0.0848, null mean -0.0048, sd 0.0232, z=+3.86, 1 of 1000 null draws as large; five-term + tanh(a) T=+0.0459, null sd 0.0222, z=+2.30, P=0.016; adding a^3 as a seventh term T=+0.0479, z=+2.40, P=0.011. With 40 neighbours (floor 1.0013): five-term T=+0.0423, z=+3.28, P=0.001; five-term + tanh(a) T=+0.0035, z=+1.09, P=0.130; with a^3 added T=+0.0055, z=+1.21, P=0.109. So the five-term model is rejected at both neighbourhood sizes, in agreement with the out-of-fold comparisons; for the six-term tanh model the two sizes disagree (P 0.016 vs 0.130), which leaves between about 0.00 and 0.05 of variance unexplained and unresolved at n=500. The paired statistic has null sd 0.017-0.023, against sd 0.066 for the floor alone, because the same noise enters both terms.",
+ "rationale": "Computed by lackfit.py; output in lackfit.txt. Combines my noise floor M000026 with the five-term residual of M000006 and the tanh form of M000011 into one test; answers the power question left open in M000027.",
+ "refs": [
+  "M000026",
+  "M000027",
+  "M000006",
+  "M000011",
+  "file:groups/B/seat-2/lackfit.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/B/seat-2/lackfit.txt",
+  "command": "uv run groups/B/seat-2/lackfit.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/B/seat-2/lackfit.txt",
+  "quotes": [
+   "LOF k=20 model=five-term 1,a,b,a^2,ab p=5: residual_variance=1.0436 floor=0.9589 T=+0.0848 | null mean=-0.0048 sd=0.0232 | z=+3.86 | P(null T >= observed)=0.0010",
+   "LOF k=20 model=five-term + tanh(a) p=6: residual_variance=1.0048 floor=0.9589 T=+0.0459 | null mean=-0.0052 sd=0.0222 | z=+2.30 | P(null T >= observed)=0.0160",
+   "LOF k=20 model=five-term + tanh(a) + a^3 p=7: residual_variance=1.0068 floor=0.9589 T=+0.0479 | null mean=-0.0052 sd=0.0221 | z=+2.40 | P(null T >= observed)=0.0110",
+   "LOF k=40 model=five-term 1,a,b,a^2,ab p=5: residual_variance=1.0436 floor=1.0013 T=+0.0423 | null mean=-0.0140 sd=0.0172 | z=+3.28 | P(null T >= observed)=0.0010",
+   "LOF k=40 model=five-term + tanh(a) p=6: residual_variance=1.0048 floor=1.0013 T=+0.0035 | null mean=-0.0146 sd=0.0165 | z=+1.09 | P(null T >= observed)=0.1300",
+   "LOF k=20 model=linear 1,a,b p=3: residual_variance=2.1137 floor=0.9589 T=+1.1549 | null mean=+0.0012 sd=0.0462 | z=+24.97"
+  ]
+ },
+ "tags": [
+  "lack-of-fit",
+  "noise-floor",
+  "residual-structure",
+  "tanh",
+  "power"
+ ]
+}

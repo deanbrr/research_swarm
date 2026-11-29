@@ -1,0 +1,21 @@
+{
+  "id": "E000075",
+  "ts": "2026-11-28T12:59:36Z",
+  "round": 0,
+  "stage": "certify",
+  "seat": "host",
+  "purpose": "certify",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "0002b20e656a",
+  "valid": true,
+  "error": null,
+  "n_units": 400,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.047,
+  "public_score": -0.8949068044
+}

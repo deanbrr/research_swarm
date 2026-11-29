@@ -1,0 +1,24 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000063",
+  "ts": "2026-11-29T05:58:21Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "Which smoothing rule is optimal for which cost type: exponential smoothing of the signal versus a no-trade band?",
+  "result": "Rej, Benichou, de Lataillade, Zerah and Bouchaud (CFM), arXiv:1511.07359v3, Nov 2016. Theory. States the dichotomy: with purely quadratic (impact) costs the optimal policy rebalances at finite speed toward the target, so the position is an exponential moving average of the signal; with purely linear costs the optimal policy is an instantaneous rebalance to the edge of a finite band around the ideal position and no action inside it. With linear costs plus a small quadratic cost the band remains but narrows by an amount proportional to the cube root of the impact parameter, and trading outside the band happens at finite speed (three regimes). Typical linear cost quoted for liquid markets: about 1e-4 of the amount traded. No empirical Sharpe numbers.",
+  "rationale": "Read: abstract, introduction and problem set-up. Reference: https://arxiv.org/pdf/1511.07359",
+  "refs": [
+    "https://arxiv.org/pdf/1511.07359"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/pdf/1511.07359",
+    "quote": "This results in a position that is an exponential moving average of the trading signal."
+  },
+  "tags": [
+    "no-trade-band",
+    "ema",
+    "linear-vs-quadratic-costs"
+  ]
+}

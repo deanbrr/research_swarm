@@ -1,0 +1,51 @@
+{
+  "ts": "2026-11-28T12:59:43Z",
+  "regime": "statistical",
+  "champion": "0002b20e656a",
+  "baseline": "58928fec40af",
+  "champion_is_baseline": false,
+  "split": "vault",
+  "vault_opens": 1,
+  "stained": false,
+  "champion_eval": "E000078",
+  "baseline_eval": "E000079",
+  "champion_valid": true,
+  "champion_health": {
+    "ok": true,
+    "violations": []
+  },
+  "champion_score": -0.8610542169428242,
+  "champion_score_se": 0.051763255925476995,
+  "baseline_score": -6.23955640998395,
+  "baseline_score_se": 0.5146905626912314,
+  "champion_metrics": {
+    "mse": 0.8610542169428242,
+    "max_abs_prediction": 11.249495947250086
+  },
+  "baseline_metrics": {
+    "mse": 6.23955640998395,
+    "max_abs_prediction": 0.180709
+  },
+  "n_units": 500,
+  "champion_ci95": [
+    -0.9625083342792887,
+    -0.7596000996063598
+  ],
+  "vs_baseline": {
+    "statistic": "paired_mean",
+    "delta": 5.378502193041125,
+    "se": 0.5097725054644257,
+    "z": 10.550789097856638,
+    "p_one_sided": 6.265391354832954e-24,
+    "df": 499.0,
+    "n": 500,
+    "method": "iid",
+    "challenger": -0.8610542169428242,
+    "incumbent": -6.23955640998395,
+    "wilcoxon_p": 0.0,
+    "wins": 380,
+    "losses": 120,
+    "n_informative": 500
+  },
+  "beats_baseline": true
+}

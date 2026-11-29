@@ -1,0 +1,61 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000071",
+  "ts": "2026-11-28T12:27:40Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.leakage",
+  "kind": "verdict",
+  "subtask": "Does candidate 0002b20e656a behind the selection look M000018 use information it would not have at prediction time (other rows, y, id, selection rows, or constants not derived from train.json)?",
+  "result": "No leakage route found; attacks run and outcomes. (1) Code: imports math only, reads row keys a and b only, 8 numeric literals (6 coefficients, 2 clip bounds), no state. (2) Perturbation invariance: batch vs single-row outputs differ by 0.0 over 500 rows; row shuffle 0.0; replacing all rows >= 50, 250, 450 with noise changes earlier outputs by 0.0; replacing c with noise 0.0; adding true y and id to every row 0.0. (3) Constants: OLS of y on 1,a,b,a^2,a*b,tanh(a) on train.json alone reproduces all six hard-coded coefficients to 4.3e-07, and the clip bounds equal the train range of a [-3.2591, 2.7343], so nothing in the file comes from outside the public rows. (4) Order of looks: seat A.2's ledger shows the same cand_id scored on dev (E000006) and then once on selection (E000007); no later variant, so no selection feedback entered the snapshot. (5) Target shuffle: the same pipeline refit on permuted y scores -8.2406 on dev (E000048, se 0.72) against train variance of y 7.4137, i.e. it does not predict a shuffled target. (6) In-sample optimism: the pipeline fitted on half the rows scores on dev -1.0037 (E000044, rows 0-249), -1.0152 (E000045, rows 250-499), -1.0058 (E000046, even), -1.0019 (E000047, odd) against -0.9927 for the full fit (E000006); evaluator per-unit scores averaged over the 250 rows not fitted give -1.0229, -1.0596, -1.0947, -0.9569 (mean -1.0335; this average is derived from the series files, not a headline score), 0.03 to 0.06 below the full fit on the same rows. That optimism is about 0.04 against a gap to the mean baseline of about 6.4. (7) Public file: 0 duplicate (a,b,c) or (a,b) rows, ids in file order, corr(row index, residual) -0.022 and lag-1 residual autocorrelation -0.058 (band 0.089). Not checked, because it needs sealed data: duplicates between train and selection rows.",
+  "rationale": "Checked M000018 by reading snapshot 0002b20e656a and the A.2 ledger (E000006 dev, E000007 selection). leak_checks.txt holds the code, invariance, constant-refit, duplicate and order checks; heldout.txt the held-out-half averages. E000044 (fit on rows 0-249), E000045 (fit on rows 250-499), E000046 (fit on even rows) and E000047 (fit on odd rows) are the half-fit variants; E000048 is the target-shuffle variant. M000008 (scout leakage surface) already reported id and c as uninformative; this extends it to the candidate's code and constants.",
+  "refs": [
+    "M000018",
+    "M000008",
+    "E000006",
+    "E000007",
+    "E000044",
+    "E000045",
+    "E000046",
+    "E000047",
+    "E000048",
+    "file:groups/skeptic/seat-leakage/leak_checks.txt",
+    "file:groups/skeptic/seat-leakage/heldout.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-leakage/leak_checks.txt",
+    "artifact_sha256": "01f92690c6b558dfbb1e800e65400e173b9021b1dd90c7d1063829299dfb6817",
+    "command": "uv run --with numpy python groups/skeptic/seat-leakage/leak_checks.py",
+    "quotes": [
+      "[constants] max|refit - hard-coded| = 4.31e-07",
+      "[invariance] rows >= 250 replaced by noise: max change in outputs of rows < 250 = 0.000e+00",
+      "[inputs] true y and id added to every row: max change = 0.000e+00",
+      "[duplicates] exact duplicate (a,b,c) rows = 0; duplicate (a,b) = 0; duplicate y values = 0"
+    ],
+    "quotes_verified": true,
+    "eval_id": "E000048",
+    "split": "train",
+    "cand_id": "e478b29b3143",
+    "valid": true,
+    "score": -8.240593569479762,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 8.240593569479762,
+      "max_abs_prediction": 2.017455380905407
+    }
+  },
+  "target": "M000018",
+  "verdict": "verified",
+  "lens": "leakage",
+  "tags": [
+    "leakage",
+    "tanh",
+    "target-shuffle",
+    "invariance"
+  ],
+  "provenance": {
+    "M000018": "read",
+    "M000008": "shown"
+  }
+}

@@ -1,0 +1,8 @@
+pa_R1_a0p1.py turnover 0.0833 gross_exp 1.0000 0x 1.468 1x 1.088 2x 0.708 3x 0.328
+pa_R1_a0p25.py turnover 0.1568 gross_exp 1.0000 0x 2.308 1x 1.590 2x 0.870 3x 0.151
+pa_R1_a0p5.py turnover 0.2485 gross_exp 1.0000 0x 2.438 1x 1.293 2x 0.147 3x -1.000
+pa_R1_a1p0.py turnover 0.4231 gross_exp 1.0000 0x 2.242 1x 0.267 2x -1.708 3x -3.681
+pa_R2_a0p1.py turnover 0.0752 gross_exp 1.0000 0x 4.705 1x 4.362 2x 4.020 3x 3.677
+pa_R2_a0p25.py turnover 0.1370 gross_exp 1.0000 0x 5.577 1x 4.954 2x 4.330 3x 3.706
+pa_R2_a0p5.py turnover 0.2165 gross_exp 1.0000 0x 5.770 1x 4.779 2x 3.788 3x 2.799
+pa_R2_a1p0.py turnover 0.3729 gross_exp 1.0000 0x 5.631 1x 3.921 2x 2.212 3x 0.506

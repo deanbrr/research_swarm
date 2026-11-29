@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000033",
+  "ts": "2026-11-28T12:03:49Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "dead_end",
+  "subtask": "Does a seventh term (c, b^2, a^3, sin(a), b*tanh(a), c*tanh(a)) or a tuned tanh scale lower out-of-fold error below five-term + tanh(a)?",
+  "result": "No seventh term is defended. Repeated 10-fold CV, 20 repeats, out-of-fold MSE relative to six-term 1.0194 (offline diagnostic): + c +0.0023, + b^2 +0.0039, + a^3 +0.0111, + sin(a) +0.0072, + c*tanh(a) +0.0033, each worse in 20 of 20 repeats. + b*tanh(a) -0.0019, better in 15 of 20 repeats with range -0.0071 to +0.0063, i.e. the sign is not stable across partitions; not built. Shape of the saturating term is not identifiable from 500 rows: replacing tanh(a) by a/(1+|a|) changes out-of-fold MSE by +0.0001 (range -0.0011 to +0.0011), tanh(1.5a) by +0.0002, tanh(0.75a) +0.0010, tanh(2a) +0.0014, tanh(0.5a) +0.0029, tanh(3a) +0.0036. Scale 1 was kept; no scale was tuned into a candidate.",
+  "rationale": "cv2.py output cv2.txt. Once tanh(a) is in, the a^3 and sin(a) terms of M000011 add nothing, consistent with their held-out-tail failure in M000013; c stays null as in M000019.",
+  "refs": [
+    "M000011",
+    "M000013",
+    "M000019",
+    "file:groups/A/seat-1/cv2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/cv2.txt",
+    "artifact_sha256": "b393ce82a1add8ec286a5f25ad1ce13c0d379fd861ae6e6d3b0c44fce9472ada",
+    "command": "uv run groups/A/seat-1/cv2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/A/seat-1/cv2.txt",
+    "quotes": [
+      "form=six + c k=7 oof_mse=1.0217 diff_vs_five=-0.0380 diff_vs_six=+0.0023 (min +0.0007 max +0.0054) repeats_better_than_six=0/20",
+      "form=six + b^2 k=7 oof_mse=1.0232 diff_vs_five=-0.0364 diff_vs_six=+0.0039 (min +0.0003 max +0.0096) repeats_better_than_six=0/20",
+      "form=six + a^3 k=7 oof_mse=1.0305 diff_vs_five=-0.0292 diff_vs_six=+0.0111 (min +0.0067 max +0.0203) repeats_better_than_six=0/20",
+      "form=six + sin(a) k=7 oof_mse=1.0266 diff_vs_five=-0.0331 diff_vs_six=+0.0072 (min +0.0038 max +0.0138) repeats_better_than_six=0/20",
+      "form=six + b*tanh(a) k=7 oof_mse=1.0175 diff_vs_five=-0.0422 diff_vs_six=-0.0019 (min -0.0071 max +0.0063) repeats_better_than_six=15/20",
+      "form=five + a/(1+|a|) k=6 oof_mse=1.0194 diff_vs_five=-0.0402 diff_vs_six=+0.0001 (min -0.0011 max +0.0011) repeats_better_than_six=8/20",
+      "form=five + tanh(1.5a) k=6 oof_mse=1.0195 diff_vs_five=-0.0401 diff_vs_six=+0.0002 (min -0.0009 max +0.0011) repeats_better_than_six=8/20",
+      "form=five + tanh(3a) k=6 oof_mse=1.0230 diff_vs_five=-0.0367 diff_vs_six=+0.0036 (min +0.0013 max +0.0057) repeats_better_than_six=0/20"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "seventh-term",
+    "overfit",
+    "tanh-scale",
+    "identifiability"
+  ],
+  "provenance": {
+    "M000011": "shown",
+    "M000013": "shown",
+    "M000019": "own"
+  }
+}

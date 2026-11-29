@@ -1,0 +1,15 @@
+series keys E000003.json: [('unit_ids', 'list'), ('unit_scores', 'list')]
+series keys E000004.json: [('unit_ids', 'list'), ('unit_scores', 'list')]
+unit field used: unit_scores / unit_scores ; mean five=-1.0332 mean linear=-2.1010
+
+== REFIT WITHOUT ROWS |a|>2 OR |b|>2 ==
+fit=all rows                       n=500 const=+0.0058(se 0.0569) a=+2.0443(se 0.0438) b=-0.7797(se 0.0499) a^2=+0.2978(se 0.0306) a*b=+0.8999(se 0.0437)
+fit=core only (|a|<=2 and |b|<=2)  n=457 const=-0.0132(se 0.0628) a=+1.9532(se 0.0529) b=-0.7403(se 0.0575) a^2=+0.3205(se 0.0500) a*b=+0.9855(se 0.0594)
+tail rows (n=43) predicted by core-only fits, never fitted to them: five-term mse=1.3408 linear mse=5.6566 ; same rows under all-row five-term fit mse=0.9857
+
+== PER-ROW DEV SQUARED ERROR FROM EVALUATOR UNIT FILES (five-term eval vs linear eval) ==
+region=all                        n=500 mse_linear=2.1010 mse_five=1.0332 gain=1.0678 share_of_total_gain=1.000
+region=core |a|<=2 and |b|<=2     n=457 mse_linear=1.8039 mse_five=1.0377 gain=0.7663 share_of_total_gain=0.656
+region=tail |a|>2 or |b|>2        n= 43 mse_linear=5.2585 mse_five=0.9857 gain=4.2728 share_of_total_gain=0.344
+region=corner |a|>2 and |b|>1     n=  9 mse_linear=9.1354 mse_five=2.3421 gain=6.7932 share_of_total_gain=0.115
+region=inner |a|<=1 and |b|<=1    n=247 mse_linear=1.1811 mse_five=1.0469 gain=0.1342 share_of_total_gain=0.062

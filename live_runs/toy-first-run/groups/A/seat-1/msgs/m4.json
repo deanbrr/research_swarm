@@ -1,0 +1,19 @@
+{
+ "kind": "result",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "What does the five-term surface 1,a,b,a^2,a*b with OLS constants score on the dev split (train.json, in-sample)?",
+ "result": "Candidate groups/A/seat-1/candidate.py: y = 0.005765 + 2.044261 a - 0.779693 b + 0.297825 a^2 + 0.899875 a*b, c unused. Lint clean, valid, health ok. Dev is the fitting data, so this evaluation is in-sample; the out-of-fold diagnostic for the same form is in cv.txt.",
+ "rationale": "Scored as E000003. Constants are the fit that reproduces M000004.",
+ "refs": [
+  "E000003",
+  "M000004"
+ ],
+ "evidence": {
+  "eval_id": "E000003"
+ },
+ "tags": [
+  "five-term",
+  "dev"
+ ]
+}

@@ -1,0 +1,27 @@
+### scan3.py
+A. TIME ALLOCATION. Gross-1 book proportional to a linear forecast (fit days 0-749), same-row gross return on days 750-1499
+  coefficients bp/unit slow (f01,f03,f07*f10): [11.52  5.36  5.53] | all (+ raw f05): [11.33  5.34  5.51  5.14]
+  slow book, ordinary days           days  709  mean gross  16.60 bp  std  38.55 bp  mean/std^2  1.117 (x1e-2 per bp)
+  slow book, burst days              days   41  mean gross   6.13 bp  std  36.49 bp  mean/std^2  0.460 (x1e-2 per bp)
+  all-signal book, ordinary days     days  709  mean gross  17.21 bp  std  38.52 bp  mean/std^2  1.160 (x1e-2 per bp)
+  all-signal book, burst days        days   41  mean gross  53.83 bp  std  36.48 bp  mean/std^2  4.045 (x1e-2 per bp)
+  burst days in 750-1499: 41 of 750
+  turnover sum|w_t - w_t-1|: slow book 0.337; all-signal book 0.654
+  ordinary gross 1.0: mean L1 distance into the burst book 1.220, back out 1.220; overlay (g*slow + (1-g)*f05 book) entry distance nan
+  ordinary gross 0.5: mean L1 distance into the burst book 0.994, back out 0.991; overlay (g*slow + (1-g)*f05 book) entry distance 0.525
+B. f05 AS A TRADE TIMER on ordinary days (days 750-1499, burst days excluded from the statistics)
+  slow target s_t = gross-1 book on the slow forecast. Rule FULL: hold s_t. Rule LAZY(q): trade asset i toward s_t only if its gap exceeds q.
+  Rule TIMED(q): as LAZY(q), but a trade against today's sign of day-demeaned f05 is deferred unless the gap exceeds 3q.
+  FULL            mean gross  16.60 bp  std  38.55  turnover 0.337
+  q=0.002 LAZY  mean gross  16.49 bp  std  38.34  turnover 0.268  gross-minus-10bp*turnover  13.81 | TIMED mean gross  16.50 bp  std  38.36  turnover 0.260  gross-minus-10bp*turnover  13.90
+  q=0.004 LAZY  mean gross  16.39 bp  std  38.07  turnover 0.217  gross-minus-10bp*turnover  14.22 | TIMED mean gross  16.48 bp  std  38.16  turnover 0.199  gross-minus-10bp*turnover  14.49
+  q=0.006 LAZY  mean gross  16.30 bp  std  37.80  turnover 0.180  gross-minus-10bp*turnover  14.50 | TIMED mean gross  16.27 bp  std  37.67  turnover 0.157  gross-minus-10bp*turnover  14.70
+  q=0.008 LAZY  mean gross  16.19 bp  std  37.40  turnover 0.152  gross-minus-10bp*turnover  14.67 | TIMED mean gross  15.80 bp  std  37.02  turnover 0.130  gross-minus-10bp*turnover  14.50
+  control for TIMED: same rule with f05 of a random other day (seed 0) in place of today's f05, q=0.004
+  q=0.004 TIMED-PLACEBO mean gross  16.23 bp  std  38.08  turnover 0.199  gross-minus-10bp*turnover  14.24
+
+### scan9.py
+slow book only, gross 1 every day: daily net mean 12.65 bp, std 38.51 bp; ordinary days mean 13.22 std 38.58; burst days mean 2.78 std 36.28; mean turnover 0.338; share of days with gross >= 0.5: 1.000
+gross 1 every day, all-signal book on burst days: daily net mean 14.30 bp, std 39.10 bp; ordinary days mean 12.73 std 38.71; burst days mean 41.56 std 36.05; mean turnover 0.433; share of days with gross >= 0.5: 1.000
+gross 0.51 on ordinary days, all-signal book at gross 1 on burst days: daily net mean 8.33 bp, std 22.69 bp; ordinary days mean 6.29 std 19.85; burst days mean 43.74 std 36.24; mean turnover 0.261; share of days with gross >= 0.5: 1.000
+standard error of a mean over 750 days at std 38 bp: about 1.39 bp; over 41 burst days at std 36 bp: about 5.6 bp

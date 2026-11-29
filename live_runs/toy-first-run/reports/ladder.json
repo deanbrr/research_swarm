@@ -1,0 +1,159 @@
+{
+  "ts": "2026-11-28T13:26:35Z",
+  "problem": "e2e-toy-regression",
+  "regime": "statistical",
+  "comparison_split": "vault",
+  "swarm_run": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1",
+  "independent_root": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/ladder-toy-1",
+  "swarm_champion": "0002b20e656a",
+  "swarm_champion_is_baseline": false,
+  "budget": {
+    "n_budget": 22.10381751796583,
+    "basis": "measured cost (swarm cost / mean cost of one independent agent)",
+    "swarm_cost": 1642869.0,
+    "independent_cost": 594601.0,
+    "cost_of_one_independent_agent": 74325.125
+  },
+  "independent_agents": 8,
+  "independent_agents_without_a_finalist": 0,
+  "independent_blackboard_reads": 0,
+  "isolation": "each independent agent worked in its own run directory; no blackboard reads were logged. Reads of other agents' files outside the kit's commands cannot be detected.",
+  "pool": [
+    {
+      "seat": "I.1",
+      "run": "agent-01",
+      "cand_id": "ee24f78af2f8",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.2",
+      "run": "agent-02",
+      "cand_id": "0fcfccbab03b",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.3",
+      "run": "agent-03",
+      "cand_id": "6d80a46174ce",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.4",
+      "run": "agent-04",
+      "cand_id": "6a89fdcb0e66",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.5",
+      "run": "agent-05",
+      "cand_id": "69c6c010a971",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.6",
+      "run": "agent-06",
+      "cand_id": "fdcdafe556ad",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.7",
+      "run": "agent-07",
+      "cand_id": "b76cfd2f07fb",
+      "fell_back_to_baseline": false
+    },
+    {
+      "seat": "I.8",
+      "run": "agent-08",
+      "cand_id": "be2eadf67ada",
+      "fell_back_to_baseline": false
+    }
+  ],
+  "champion_score": -0.8610542169428242,
+  "n_budget": 22.10381751796583,
+  "pool_size": 8,
+  "graded_at_n": 8.0,
+  "capped_at_pool_size": true,
+  "level": 0,
+  "rungs": [
+    {
+      "level": 1,
+      "reference": "single",
+      "reference_value": -0.8560917661678136,
+      "margin": -0.004962450775010674,
+      "se": 0.0028914263212468055,
+      "z": -1.7162639554553223,
+      "p_one_sided": 0.9569431288609556,
+      "confirmed": false
+    },
+    {
+      "level": 2,
+      "reference": "selected",
+      "reference_value": -0.8526789676756007,
+      "margin": -0.00837524926722355,
+      "se": 0.006528261265933181,
+      "z": -1.2829218877817616,
+      "p_one_sided": 0.9002402781489813,
+      "confirmed": false
+    },
+    {
+      "level": 3,
+      "reference": "oracle",
+      "reference_value": -0.8482743154835171,
+      "margin": -0.012779901459307186,
+      "se": 0.005106468891082161,
+      "z": -2.5026885959543903,
+      "p_one_sided": 0.9938373031095762,
+      "confirmed": false
+    }
+  ],
+  "curves": {
+    "single": [
+      -0.8560917661678136,
+      -0.8560917661678136,
+      -0.8560917661678136,
+      -0.8560917661678136,
+      -0.8560917661678136,
+      -0.8560917661678136,
+      -0.8560917661678136,
+      -0.8560917661678136
+    ],
+    "selected": [
+      -0.8560917661678136,
+      -0.8541255087660097,
+      -0.8534629930677505,
+      -0.8531931762816185,
+      -0.8529655771273924,
+      -0.8527639721848437,
+      -0.8526789676756007,
+      -0.8526789676756007
+    ],
+    "oracle": [
+      -0.8560917661678136,
+      -0.8532600015909833,
+      -0.8516541066667639,
+      -0.8506719273372951,
+      -0.8499685623101698,
+      -0.849375478531538,
+      -0.8488248970075276,
+      -0.8482743154835171
+    ]
+  },
+  "pool_scores": [
+    -0.8526789676756007,
+    -0.8526789676756009,
+    -0.861055195642695,
+    -0.8568284656819292,
+    -0.8610590276625185,
+    -0.8482743154835171,
+    -0.8550590939344024,
+    -0.861100095586245
+  ],
+  "independent_agents_needed_to_match_with_hindsight": 1,
+  "bootstrap": {
+    "B": 2000,
+    "block": 8,
+    "seed": 20261128
+  },
+  "test": "one-sided paired block bootstrap at 0.025, rungs tested in order",
+  "reading": "Level 0: at a budget of about 8.0 independent agents the swarm did not confirm a gain over a single independent agent. On this problem the same compute spent on one agent, or on independent attempts, did as well. The swarm's budget exceeds the independent pool, so it was graded at the pool size; a larger pool is needed for a strict reading. This is one swarm run against one pool: it grades this result, not swarms in general."
+}

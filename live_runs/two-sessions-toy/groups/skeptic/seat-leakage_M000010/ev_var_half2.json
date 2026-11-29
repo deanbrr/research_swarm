@@ -1,0 +1,36 @@
+{
+  "id": "E000015",
+  "ts": "2026-11-29T06:21:59Z",
+  "round": 1,
+  "stage": "r1verify",
+  "seat": "skeptic.leakage.M000010",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "0d094d104b2c",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.166,
+  "public_score": -1.0558378506219532,
+  "score_se": 0.06890279844507663,
+  "public_metrics": {
+    "mse": 1.055837850621953,
+    "max_abs_prediction": 10.139579432017294
+  },
+  "champion_correlation": {
+    "champion": "58928fec40af",
+    "correlation": 0.11577,
+    "max_abs_unit_difference": 96.72295899759682
+  },
+  "diagnostics": {
+    "rmse": 1.0275397075646044,
+    "mean_prediction": 0.13968912378911844
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-wing-test/ledger/series/E000015.json"
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000041",
+  "ts": "2026-11-29T07:06:50Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.challenge.A",
+  "kind": "verdict",
+  "subtask": "Does the 0.100 Sharpe gap between the gross backtest and the live fund basket in M000028 measure fees and costs?",
+  "result": "The numbers in M000028 reproduce, but the reading of the gap as 'a lower bound on fees and costs' does not follow from them. Backtest Sharpe 0.393 times the 0.732 correlation is 0.288, the Sharpe a zero-fee, zero-alpha fund with that correlation would show; the live basket has 0.292. Correlation below 1 therefore accounts for the whole gap (0.105 of 0.100, remainder -0.005), consistent with M000028's own regression alpha of 0.04%/yr. Over 2010-2026 the net funds kept pace with the gross backtest per unit of exposure, so the gap carries no information on fees; what settles it is a comparison of each fund's stated expense ratio and a gross series from the same managers. The 1985-2009 against 2010-2026 backtest split (1.411 against 0.402) is unaffected.",
+  "rationale": "Checked M000028 against section C of my challenge.txt, computed from the same series.",
+  "refs": [
+    "M000028"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-challenge_A/challenge.txt",
+    "artifact_sha256": "5d37361ec89ecfdac423bbd6680ec701fc2ee62d72b80d1e9df17ba1f238aa22",
+    "quotes": [
+      "GAP-DECOMP backtest Sharpe 0.393 x correlation 0.732 = 0.288 = Sharpe of a zero-fee, zero-alpha fund with that correlation; live Sharpe 0.292; so correlation below 1 accounts for 0.105 of the 0.100 gap and the remainder is -0.005"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/skeptic/seat-challenge_A && uv run --with openpyxl --with numpy python -I challenge.py ../../A/seat-1/dl > challenge.txt"
+  },
+  "target": "M000028",
+  "verdict": "inconclusive",
+  "lens": "challenge",
+  "provenance": {
+    "M000028": "read"
+  }
+}

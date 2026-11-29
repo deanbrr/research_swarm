@@ -1,0 +1,55 @@
+A. burst days (candidate's detector): 84 of 1500; first 34, last 1469
+A. gaps between bursts: min 1 median 12 max 76 ; lag-1 autocorr of flag -0.009 ; bursts in thirds 29/26/29
+B. cross-sectional IC of f05[t] with fwd_returns[t+h]  (h=0 is the label; h=-1 is the return realised on day t, known at the close)
+B. h=-3: burst days spearman -0.0045 (se 0.0172, t -0.26, max abs 0.386, n 84) pearson -0.0064 (max abs 0.417) ; other days spearman +0.0019 (se 0.0042, t +0.44, n 1413)
+B. h=-2: burst days spearman +0.0340 (se 0.0186, t +1.83, max abs 0.370, n 84) pearson +0.0249 (max abs 0.471) ; other days spearman +0.0003 (se 0.0042, t +0.08, n 1414)
+B. h=-1: burst days spearman -0.0210 (se 0.0160, t -1.31, max abs 0.326, n 84) pearson -0.0194 (max abs 0.418) ; other days spearman +0.0077 (se 0.0042, t +1.83, n 1415)
+B. h=+0: burst days spearman +0.2632 (se 0.0161, t +16.33, max abs 0.575, n 84) pearson +0.2520 (max abs 0.517) ; other days spearman +0.0236 (se 0.0043, t +5.53, n 1416)
+B. h=+1: burst days spearman +0.0164 (se 0.0171, t +0.96, max abs 0.460, n 84) pearson +0.0192 (max abs 0.439) ; other days spearman +0.0072 (se 0.0042, t +1.71, n 1415)
+B. h=+2: burst days spearman +0.0006 (se 0.0162, t +0.04, max abs 0.384, n 84) pearson +0.0061 (max abs 0.366) ; other days spearman -0.0073 (se 0.0043, t -1.68, n 1414)
+B. h=+3: burst days spearman +0.0346 (se 0.0186, t +1.86, max abs 0.495, n 84) pearson +0.0338 (max abs 0.429) ; other days spearman +0.0075 (se 0.0042, t +1.80, n 1413)
+C. burst days: R^2 of fwd_returns[t] on f05[t]: mean 0.0827 median 0.0702 max 0.2668 ; days with |corr| > 0.5: 1 ; null expectation of R^2 for 40 independent points 1/39 = 0.0256
+C. burst days: share with positive pearson corr(f05[t], label[t]) = 0.940 (79 of 84)
+D. cross-sectional std of return realised on day t: burst 177.17 bp, other 184.18 bp, ratio 0.962, welch t -2.31
+D. cross-sectional std of label of day t: burst 190.87 bp, other 183.37 bp, ratio 1.041, welch t +2.33
+D. cross-sectional std of label of day t+1: burst 183.14 bp, other 183.83 bp, ratio 0.996, welch t -0.20
+D. mean abs label: burst 171.46 bp, other 157.93 bp
+E. f05 rank book on burst days, held against fwd_returns[t-1]: mean -5.92 bp (se 3.39), hit 0.357, n 84
+E. f05 rank book on burst days, held against fwd_returns[t+0]: mean +54.20 bp (se 3.57), hit 0.952, n 84
+E. f05 rank book on burst days, held against fwd_returns[t+1]: mean +4.61 bp (se 3.94), hit 0.536, n 84
+E. f05 rank book on other days, label: mean +4.113 bp (se 0.912), n 1416
+E. ceiling: rank book of the label itself on burst days: mean +209.02 bp ; f05 book captures 25.9% of it
+F. mean spearman of burst-day f05[t] with feature k on day t / day t+1 / day t-1 (features that carry returns would reveal a label-built f05):
+F. f00: same day -0.002  next day -0.004  previous day +0.004
+F. f01: same day +0.031  next day +0.022  previous day +0.030
+F. f02: same day +0.008  next day +0.022  previous day +0.010
+F. f03: same day -0.002  next day -0.014  previous day +0.018
+F. f04: same day +0.007  next day +0.014  previous day -0.006
+F. f05: same day +1.000  next day -0.016  previous day +0.034
+F. f06: same day -0.017  next day -0.021  previous day -0.009
+F. f07: same day -0.008  next day -0.006  previous day -0.005
+F. f08: same day +0.001  next day +0.012  previous day -0.009
+F. f09: same day -0.024  next day -0.017  previous day +0.009
+F. f10: same day +0.042  next day +0.042  previous day +0.041
+F. f11: same day +0.028  next day +0.036  previous day +0.029
+G. all days: mean spearman of fwd_returns[t] with feature k at t+1 (a feature that records the last return) and at t:
+G. f00: with features[t+1] -0.0007 ; with features[t] -0.0003
+G. f01: with features[t+1] +0.0677 ; with features[t] +0.0678
+G. f02: with features[t+1] -0.0073 ; with features[t] +0.0015
+G. f03: with features[t+1] +0.0201 ; with features[t] +0.0292
+G. f04: with features[t+1] -0.0130 ; with features[t] +0.0044
+G. f05: with features[t+1] +0.0055 ; with features[t] +0.0537
+G. f06: with features[t+1] +0.0039 ; with features[t] +0.0080
+G. f07: with features[t+1] -0.0057 ; with features[t] -0.0049
+G. f08: with features[t+1] +0.0071 ; with features[t] +0.0050
+G. f09: with features[t+1] -0.0006 ; with features[t] -0.0005
+G. f10: with features[t+1] +0.0011 ; with features[t] +0.0006
+G. f11: with features[t+1] -0.0111 ; with features[t] -0.0136
+H. burst days n 84: label std 190.87 bp (se 3.11) ; std of the part explained by f05 49.42 bp ; residual std 182.66 bp (se 3.05)
+H. non-burst days: label std 183.37 bp (se 0.81) ; neighbouring non-burst days of each burst: 180.62 bp
+H. paired with neighbours: burst label std minus neighbour std +10.25 bp (se 3.61, t +2.84) ; burst residual std minus neighbour std +2.05 bp (se 3.55, t +0.58)
+H. reading: a noisy copy of an ordinary label predicts label std = neighbour std and residual std BELOW it; an extra next-day return component shown by f05 predicts label std ABOVE neighbour std and residual std = neighbour std
+H. variance ratio burst label / neighbours - 1 = +0.1346 ; implied corr if f05 showed that extra component exactly = 0.344 ; observed mean pearson 0.2520
+I. control, burst-day f05 against the label with assets permuted: mean pearson +0.0078 (se 0.0159)
+J. burst days, mean demeaned label by f05 quintile (bp): -63.3 -25.1 -7.2 +24.4 +71.1 ; mean f05 by quintile: -13.61 -5.27 +0.20 +5.55 +13.97
+J. mean excess kurtosis of a cross-section: f05 on burst days -0.243 ; label on burst days +0.761 ; f05 on other days -0.177

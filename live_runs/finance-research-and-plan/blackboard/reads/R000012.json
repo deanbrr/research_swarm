@@ -1,0 +1,18 @@
+{
+  "id": "R000012",
+  "ts": "2026-11-29T06:05:43Z",
+  "seat": "synthesist",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000006",
+    "M000035",
+    "M000029",
+    "M000037",
+    "M000061",
+    "M000065",
+    "M000059",
+    "M000066"
+  ],
+  "query": "gross exposure scale burst overlay"
+}

@@ -1,0 +1,37 @@
+# Python and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Runs the solve skill creates when it is used from this folder
+swarm_runs/
+
+# Machine-local settings and leftovers
+.claude/settings.local.json
+~$*
+.DS_Store
+Thumbs.db
+
+# Kept on the machine, not published: working notes, the source paper, and a diagram that is
+# someone else's image
+/swarm build.docx
+/swarm.webp
+/*.pdf
+
+# live_runs: each run's two key files stay on the machine that made the run
+live_runs/**/.host/token
+live_runs/**/.host/seat_secret
+live_runs/**/tmp/
+
+# live_runs: the papers, pages and data sets the research agents downloaded are other people's
+# work. From the agents' working folders in the two runs that did web research, only their own
+# notebooks and scripts are published.
+live_runs/finance-research-and-plan/groups/scout/**
+!live_runs/finance-research-and-plan/groups/scout/**/
+!live_runs/finance-research-and-plan/groups/scout/**/*.md
+!live_runs/finance-research-and-plan/groups/scout/**/*.py
+live_runs/trend-following-question/groups/*/seat-*/**
+!live_runs/trend-following-question/groups/*/seat-*/**/
+!live_runs/trend-following-question/groups/*/seat-*/**/*.md
+!live_runs/trend-following-question/groups/*/seat-*/**/*.py

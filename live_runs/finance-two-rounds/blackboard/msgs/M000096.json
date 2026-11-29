@@ -1,0 +1,44 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000096",
+  "ts": "2026-11-29T05:32:40Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "How does an online EW-ridge 12-feature rule with partial adjustment behave when no feature predicts (returns permuted across assets from day 750)? Is it worse than the f03 incumbent there?",
+  "result": "Own simulation on modified dev data, NOT evaluator scores (sim.py runs the candidate files; on unmodified dev it reproduces the evaluator scores 4.3251 / 4.6270 / 4.8293 and the incumbent 0.2671). From day 750 each day's returns are permuted across assets (numpy default_rng, seeds 0-4); figures are for days 750-1499. Every rule loses money net; the question is against the incumbent on the same data. Seed 0: incumbent Sharpe -2.020 (-4.424 bp/day, turnover 0.418); H=80 -0.369 (-0.840 bp/day, turnover 0.200), minus incumbent +3.584 bp/day (se 1.839, t +1.95); H=40 +2.436 bp/day (t +1.30); H=160 +4.508 bp/day (t +2.61); a_w250.py +4.344 bp/day (turnover 0.126). Mean over the 5 seeds of (rule minus incumbent): H=40 +2.231, H=80 +2.278, H=160 +2.300, a_w250 +2.398 bp/day; the difference is positive in each of the 5 seeds for each rule (smallest: H=40 seed 3, +0.694 bp/day, t +0.42). The margin matches the cost saving: about 0.42 - 0.20 turnover x 10 bp = 2.2 bp/day. H=80 net Sharpe over the five seeds: -0.369, -1.566, -0.777, -0.717, -0.342. So with no signal the rule is a slow random book that pays about 2 bp/day in costs: not worse than the incumbent (pre-declared pass criterion met), and with no edge of its own. Turnover rises from 0.172 on unmodified dev to about 0.20.",
+  "rationale": "sim.py output sim.txt, section 2. Answers the item M000045 left untested (a period in which no feature predicts). E000105, E000106 and E000107 are the evaluator runs that the simulation reproduces on unmodified data.",
+  "refs": [
+    "M000045",
+    "E000105",
+    "E000106",
+    "E000107",
+    "file:groups/A/seat-1/sim.txt",
+    "file:groups/A/seat-1/sim.py"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/sim.txt",
+    "artifact_sha256": "c2ec13c3a5f00295d4ee6d960985b57556d980fa91cf342d416157e1393b0891",
+    "quotes": [
+      "NOSIG seed 0 inc: sharpe -2.020 net -4.424 bp/day turnover 0.418",
+      "NOSIG seed 0 H080: sharpe -0.369 net -0.840 bp/day turnover 0.200 | minus incumbent +3.584 bp/day se 1.839 t +1.95",
+      "NOSIG mean over 5 seeds H040: minus incumbent +2.231 bp/day",
+      "NOSIG mean over 5 seeds H080: minus incumbent +2.278 bp/day",
+      "NOSIG mean over 5 seeds H160: minus incumbent +2.300 bp/day",
+      "NOSIG mean over 5 seeds w250: minus incumbent +2.398 bp/day",
+      "NOSIG seed 3 H040: sharpe -0.906 net -1.974 bp/day turnover 0.205 | minus incumbent +0.694 bp/day se 1.655 t +0.42"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy python -I groups/A/seat-1/sim.py <public data dir>/train.npz groups/A/seat-1 groups/A/seat-2/a_w250.py > groups/A/seat-1/sim.txt"
+  },
+  "tags": [
+    "red-team",
+    "no-signal",
+    "simulation",
+    "online"
+  ],
+  "provenance": {
+    "M000045": "own"
+  }
+}

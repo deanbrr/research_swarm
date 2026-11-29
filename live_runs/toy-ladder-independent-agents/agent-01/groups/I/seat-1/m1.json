@@ -1,0 +1,5 @@
+{"kind":"result","author":"I.1","round":1,
+"subtask":"Finalist: which functional form predicts y from a, b, c best (sparse polynomial in a and b, c dropped)?",
+"result":"Finalist cand_sparse3.py: y = -0.0061 + 1.8032a - 0.7793b + 0.3089a^2 + 0.9121ab + 0.0768a^3, OLS on the 500 train rows, c unused. Dev (train, in-sample) E000006: mse 0.9995, se 0.066. Selection look E000008 (1 of 2 used): valid, health ok, beats incumbent by one paired se. Repeated 5-fold CV mse offline (scan_out.txt): 1.0271 with a^3 vs 1.0573 without.",
+"rationale":"E000008 is the selection eval of the finalist; E000006 is the same candidate on dev. E000005 is the same form without a^3, E000003 linear, E000004 full quadratic, E000007 tanh variant.",
+"refs":["E000008","E000006","E000005","E000003","E000004","E000007"],"evidence":{"eval_id":"E000008"},"tags":["finalist","polynomial"]}

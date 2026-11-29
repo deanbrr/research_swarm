@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000007",
+  "ts": "2026-11-29T06:52:59Z",
+  "round": 1,
+  "channel": "C",
+  "author": "C.1",
+  "kind": "fact",
+  "subtask": "What net return does a trend-following allocation need, given its correlation with a 60/40 portfolio, to raise the portfolio's Sharpe ratio, and at what all-in cost does a stated gross return fall below that?",
+  "result": "Arithmetic on published summary statistics (Hurst, Ooi, Pedersen 2017, Exhibits 1 and 7; simulation Jan 1880 - Dec 2016; returns in excess of cash; 60/40 gross of fees: 4.1% a year, volatility 10.7%; trend volatility 9.7%). The script reproduces the paper's 80/20 mix (computed Sharpe 0.54 against the published 0.55). Break-even net excess return of the trend allocation for the mix to beat the 60/40 Sharpe, at a 20% weight: 0.42% a year at correlation 0.0, 1.47% at 0.3, 2.14% at 0.5, -0.71% at -0.3 (marginal rule: correlation x 60/40 Sharpe x trend volatility). The published net-of-2/20 figures, 7.3% (1880-2016) and 3.3% (2010-2016), are above each of these. All-in annual cost that brings a gross-of-fee, net-of-simulated-trading-cost return down to break-even at a 20% weight: from 6.2% (2010-2016) the room is 5.78 points at correlation 0.0, 4.73 at 0.3, 4.06 at 0.5; from a hypothetical 3.0% it is 2.58, 1.53 and 0.86 points. The 2/20 fee in the simulation took 3.7 points a year over 1880-2016 and 2.9 points over 2010-2016. Volatility of the mix at a 20% weight is 8.78 at correlation 0.0 and 9.68 at 0.5 against 10.7 for 60/40 alone, whatever the trend return. Not derivable from summary statistics: the worst-loss condition (the paper reports max drawdown -62.3% for 60/40 and -50.2% for the mix). Limits: one simulated history, 60/40 statistics gross of fees, constant correlation assumed, no taxes; a mean-variance condition says nothing about the correlation that applies inside drawdowns.",
+  "rationale": "Inputs are the figures quoted in M000005. Computed by src/thresholds.py; output in thresholds.txt.",
+  "refs": [
+    "M000005",
+    "https://fairmodel.econ.yale.edu/ec439/hurst.pdf"
+  ],
+  "evidence": {
+    "artifact": "groups/C/seat-1/thresholds.txt",
+    "artifact_sha256": "0f79a16ad84088c322c9a58c9f563d07ccc3dcbc2b614a7ea743df93230894a6",
+    "quotes": [
+      "computed: excess return 4.74, volatility 8.74, Sharpe 0.54 (paper Exhibit 7: 4.8, 8.7, 0.55)",
+      "rho = 0.00 0.00 0.19 0.42 0.70",
+      "rho = 0.30 1.12 1.28 1.47 1.69",
+      "rho = 0.50 1.86 1.99 2.14 2.30",
+      "6.2 (2010-2016) 5.78 4.73 4.06",
+      "3.0 (hypothetical) 2.58 1.53 0.86",
+      "5. What the published simulation took out as fees: 2/20 fee cost 11.0 - 7.3 = 3.7 points a year (1880-2016)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 python -I groups/C/seat-1/src/thresholds.py > groups/C/seat-1/thresholds.txt"
+  },
+  "tags": [
+    "trend-following",
+    "break-even",
+    "fees",
+    "correlation",
+    "sharpe"
+  ],
+  "provenance": {
+    "M000005": "own"
+  }
+}

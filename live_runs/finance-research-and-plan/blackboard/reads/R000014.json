@@ -1,0 +1,18 @@
+{
+  "id": "R000014",
+  "ts": "2026-11-29T06:24:04Z",
+  "seat": "synthesist",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000044",
+    "M000004",
+    "M000059",
+    "M000017",
+    "M000001",
+    "M000008",
+    "M000061",
+    "M000022"
+  ],
+  "query": "effect scales with asset volatility inverse-vol weighting"
+}

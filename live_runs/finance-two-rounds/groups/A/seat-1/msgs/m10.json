@@ -1,0 +1,6 @@
+{"kind":"result","author":"A.1","round":1,
+"subtask":"How much dev net Sharpe does the adaptive leader rule lose against static f01 with a 250-day window instead of 120 days?",
+"result":"Same rule as E000052 with W=250: dev net Sharpe 4.1374 (se 0.4192), turnover 0.30588, thirds 4.040/3.742/4.611. Paired vs static f01 (E000005): -0.393 bp/day, t -1.68, and identical to the f01 book on every day from 750 on (1459 of 1500 days in all); vs incumbent +8.346 bp/day, t +6.79. With W=120 the loss against f01 is -1.004 bp/day, t -3.15. So on dev the longer window costs less; dev cannot say which window is better if the predictive feature changes, because on dev it never does.",
+"rationale":"E000053 is the W=250 run, E000052 the W=120 run (M-pending result of this seat), E000005 the static f01 reference. Paired numbers in paired2.txt.",
+"refs":["E000053","E000052","E000005","file:groups/A/seat-1/paired2.txt"],
+"evidence":{"eval_id":"E000053"},"tags":["adaptive","window","sensitivity"]}

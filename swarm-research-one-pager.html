@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Research One-Pager</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one sheet. A short statement, then the mechanism as a wide two-row figure (the steps
+   above, the data each step may touch below), a three-column band (agents / host / verdicts),
+   the live results drawn to scale, and a closing row for use and limits. Blue marks what only
+   the host can run; amber marks data that is held out. */
+:root {
+  --paper: #f4f5f8;
+  --sheet: #ffffff;
+  --ink: #141b2b;
+  --soft: #566076;
+  --rule: #d7dbe4;
+  --host: #2447c8;
+  --host-wash: #e8edfc;
+  --sealed: #9a5a08;
+  --sealed-wash: #fbf0dc;
+  --good: #1a7548;
+  --bad: #b3261e;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e131e; --sheet: #161c2a; --ink: #e8ebf3; --soft: #a0a9bd; --rule: #2c3449;
+    --host: #8aa9ff; --host-wash: #1b2648; --sealed: #e3ad55; --sealed-wash: #33270f;
+    --good: #62d098; --bad: #ff9186; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e131e; --sheet: #161c2a; --ink: #e8ebf3; --soft: #a0a9bd; --rule: #2c3449;
+  --host: #8aa9ff; --host-wash: #1b2648; --sealed: #e3ad55; --sealed-wash: #33270f;
+  --good: #62d098; --bad: #ff9186; color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  padding-block: 28px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sheet { max-width: 1080px; margin-inline: auto; display: grid; gap: 30px; }
+.sheet > * { min-width: 0; }
+
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.75rem, 3.6vw, 2.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; max-width: 20ch; }
+h2 { font-size: 1.08rem; font-weight: 600; line-height: 1.25; }
+p { margin: 0; }
+code, pre, .mono { font-family: var(--font-mono); }
+
+.top { display: grid; gap: 12px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.lede { max-width: 68ch; font-size: 1.02rem; }
+
+/* the mechanism: the one framed object on the page */
+.mechanism { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 18px 16px; display: grid; gap: 12px; }
+.mechanism h2 { font-size: 0.95rem; }
+.scroll { overflow-x: auto; }
+.scroll:focus-visible { outline: 2px solid var(--host); outline-offset: 3px; }
+.mechanism svg { display: block; width: 100%; min-width: 900px; height: auto; color: var(--ink); }
+figcaption { color: var(--soft); font-size: 13.5px; max-width: 86ch; }
+figcaption b { color: var(--host); font-weight: 600; }
+figcaption i { color: var(--sealed); font-style: normal; font-weight: 600; }
+
+/* drawing classes, shared by both figures; every color comes from the tokens */
+.bx { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.25; }
+.bx-host { fill: var(--host-wash); stroke: var(--host); stroke-width: 1.5; }
+.sg-open { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.25; }
+.sg-part { fill: var(--sheet); stroke: var(--sealed); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sg-sealed { fill: var(--sealed-wash); stroke: var(--sealed); stroke-width: 1.5; }
+.ln { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.ln-host { fill: none; stroke: var(--host); stroke-width: 1.5; }
+.ln-sealed { fill: none; stroke: var(--sealed); stroke-width: 1.25; }
+.ln-soft { fill: none; stroke: var(--soft); stroke-width: 1; }
+.ln-dash { stroke-dasharray: 5 4; }
+.m-ink { fill: var(--ink); }
+.m-host { fill: var(--host); }
+.ey { font: 600 9.5px var(--font-mono); letter-spacing: 0.09em; fill: var(--soft); }
+.ey-host { fill: var(--host); }
+.ti { font: 600 14px var(--font-display); fill: var(--ink); }
+.su { font: 400 11px var(--font-body); fill: var(--soft); }
+.su-sealed { font: 500 11px var(--font-body); fill: var(--sealed); }
+.al { font: 500 11.5px var(--font-body); fill: var(--ink); }
+.al-host { font: 600 11.5px var(--font-body); fill: var(--host); }
+.sgt { font: 500 13px var(--font-mono); fill: var(--ink); }
+
+/* agents / host / verdicts */
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.trio article { display: grid; gap: 10px; align-content: start; border-top: 2px solid var(--ink); padding-top: 12px; min-width: 0; }
+.trio article.host { border-top-color: var(--host); }
+.trio article.host h2 { color: var(--host); }
+.trio p, .limits li, .proof p { font-size: 14.5px; }
+.tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.tiers li { display: grid; grid-template-columns: 8.6rem 1fr; gap: 10px; align-items: baseline; font-size: 13.5px; }
+.tier { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--soft); }
+.tier::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: currentColor; }
+.tier.good { color: var(--good); }
+.tier.mid { color: var(--sealed); }
+.tier.bad { color: var(--bad); }
+
+/* the live results */
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start; border-top: 1px solid var(--rule); padding-top: 24px; }
+.proof .words { display: grid; gap: 10px; min-width: 0; }
+.proof .words b { font-weight: 600; }
+.proof figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.proof svg { display: block; width: 100%; height: auto; max-width: 600px; color: var(--ink); }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis { stroke: var(--ink); stroke-width: 1.25; fill: none; }
+.bar-dev { fill: var(--soft); }
+.on-bar { font: 600 12.5px var(--font-mono); fill: var(--sheet); }
+.dot-host { fill: var(--host); }
+.row-l { font: 600 12px var(--font-body); fill: var(--ink); }
+.tick { font: 400 11px var(--font-mono); fill: var(--soft); }
+.val-host { font: 600 12.5px var(--font-mono); fill: var(--host); }
+.val-good { font: 600 11px var(--font-body); fill: var(--good); }
+
+/* use and limits */
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; border-top: 1px solid var(--rule); padding-top: 24px; }
+.duo article { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.step { font-size: 13px; color: var(--soft); }
+pre { margin: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
+.tablewrap { overflow-x: auto; }
+.tablewrap:focus-visible { outline: 2px solid var(--host); outline-offset: 3px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--soft); font-size: 12px; }
+th, td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td:first-child { font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 13px; }
+.opts code { font-size: 12.5px; color: var(--host); }
+.limits ul { margin: 0; padding-left: 1.1em; display: grid; gap: 9px; }
+
+footer { border-top: 1px solid var(--rule); padding-top: 14px; color: var(--soft); font-size: 12.5px; max-width: 92ch; }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="top">
+    <p class="eyebrow">swarm-research · Claude Code plugin</p>
+    <h1>How a swarm run earns its certificate</h1>
+    <p class="lede">The agent swarms that cracked hard maths problems could search noisily because a proof checker rejected every wrong answer. Trading signals, forecasts and optimisation have no proof checker. This kit builds the nearest substitute first, then lets agents search against it, with research and long-shot ideas feeding the search.</p>
+  </header>
+
+  <figure class="mechanism">
+    <h2>The run, and the data each step may touch</h2>
+    <div class="scroll" tabindex="0" role="group" aria-label="Run diagram, scrolls sideways on small screens">
+      <svg viewBox="0 0 1040 356" role="img" aria-label="Six steps run left to right: frame, scout and direct, explore, attack, gate, certify. Agents read and score only the dev data and get coarse scores on the selection data. The host re-runs results on the selection data, tests each candidate once on a fresh confirmation slice, and opens the vault once.">
+        <defs>
+          <marker id="mech-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="m-ink"/></marker>
+          <marker id="mech-arrow-host" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="m-host"/></marker>
+        </defs>
+
+        <!-- the loop back for a further round -->
+        <path d="M778 50 V24 H262 V47" class="ln ln-dash" marker-end="url(#mech-arrow)"/>
+        <text x="520" y="15" text-anchor="middle" class="al">next round: redirected by what survived review</text>
+
+        <!-- the six steps -->
+        <rect x="15" y="50" width="150" height="78" rx="6" class="bx"/>
+        <text x="29" y="68" class="ey">YOU</text>
+        <text x="29" y="88" class="ti">Frame</text>
+        <text x="29" y="106" class="su">contract and scorer</text>
+        <text x="29" y="120" class="su">frozen, data split</text>
+
+        <rect x="187" y="50" width="150" height="78" rx="6" class="bx"/>
+        <text x="201" y="68" class="ey">AGENTS</text>
+        <text x="201" y="88" class="ti">Scout &amp; direct</text>
+        <text x="201" y="106" class="su">data, deep research,</text>
+        <text x="201" y="120" class="su">long shots, the plan</text>
+
+        <rect x="359" y="50" width="150" height="78" rx="6" class="bx"/>
+        <text x="373" y="68" class="ey">AGENTS</text>
+        <text x="373" y="88" class="ti">Explore</text>
+        <text x="373" y="106" class="su">groups work blind,</text>
+        <text x="373" y="120" class="su">then exchange</text>
+
+        <rect x="531" y="50" width="150" height="78" rx="6" class="bx"/>
+        <text x="545" y="68" class="ey">AGENTS + HOST</text>
+        <text x="545" y="88" class="ti">Attack</text>
+        <text x="545" y="106" class="su">re-runs, skeptics,</text>
+        <text x="545" y="120" class="su">a clean rebuild</text>
+
+        <rect x="703" y="50" width="150" height="78" rx="6" class="bx-host"/>
+        <text x="717" y="68" class="ey ey-host">HOST</text>
+        <text x="717" y="88" class="ti">Gate</text>
+        <text x="717" y="106" class="su">one try each,</text>
+        <text x="717" y="120" class="su">on fresh data</text>
+
+        <rect x="875" y="50" width="150" height="78" rx="6" class="bx-host"/>
+        <text x="889" y="68" class="ey ey-host">HOST</text>
+        <text x="889" y="88" class="ti">Certify</text>
+        <text x="889" y="106" class="su">vault opened once,</text>
+        <text x="889" y="120" class="su">tier assigned</text>
+
+        <!-- order of the steps -->
+        <line x1="167" y1="89" x2="184" y2="89" class="ln" marker-end="url(#mech-arrow)"/>
+        <line x1="339" y1="89" x2="356" y2="89" class="ln" marker-end="url(#mech-arrow)"/>
+        <line x1="511" y1="89" x2="528" y2="89" class="ln" marker-end="url(#mech-arrow)"/>
+        <line x1="683" y1="89" x2="700" y2="89" class="ln" marker-end="url(#mech-arrow)"/>
+        <line x1="855" y1="89" x2="872" y2="89" class="ln" marker-end="url(#mech-arrow)"/>
+
+        <!-- what each step may touch -->
+        <polyline points="90,128 90,283 184,283" class="ln" marker-end="url(#mech-arrow)"/>
+        <text x="15" y="303" class="al">splits the data once</text>
+
+        <line x1="262" y1="128" x2="262" y2="247" class="ln" marker-end="url(#mech-arrow)"/>
+        <text x="270" y="192" class="al">reads</text>
+
+        <line x1="420" y1="128" x2="420" y2="247" class="ln" marker-end="url(#mech-arrow)"/>
+        <text x="412" y="192" text-anchor="end" class="al">scores</text>
+
+        <line x1="486" y1="128" x2="548" y2="247" class="ln" marker-end="url(#mech-arrow)"/>
+        <text x="527" y="180" class="al">looks</text>
+
+        <line x1="630" y1="128" x2="630" y2="247" class="ln-host" marker-end="url(#mech-arrow-host)"/>
+        <text x="638" y="192" class="al-host">host re-runs</text>
+
+        <line x1="778" y1="128" x2="778" y2="247" class="ln-host" marker-end="url(#mech-arrow-host)"/>
+        <text x="786" y="192" class="al-host">tests once</text>
+
+        <line x1="950" y1="128" x2="950" y2="247" class="ln-host" marker-end="url(#mech-arrow-host)"/>
+        <text x="958" y="192" class="al-host">opens once</text>
+
+        <!-- the data, split once -->
+        <rect x="187" y="250" width="312" height="66" rx="4" class="sg-open"/>
+        <text x="201" y="273" class="sgt">dev</text>
+        <text x="201" y="291" class="su">open: exact scores,</text>
+        <text x="201" y="305" class="su">as many runs as needed</text>
+
+        <rect x="511" y="250" width="170" height="66" rx="4" class="sg-part"/>
+        <text x="525" y="273" class="sgt">selection</text>
+        <text x="525" y="291" class="su">coarse score only,</text>
+        <text x="525" y="305" class="su">limited looks</text>
+
+        <rect x="703" y="250" width="150" height="66" rx="4" class="sg-sealed"/>
+        <text x="717" y="273" class="sgt">confirm 1…n</text>
+        <text x="717" y="291" class="su">one fresh slice</text>
+        <text x="717" y="305" class="su">per gate</text>
+
+        <rect x="875" y="250" width="150" height="66" rx="4" class="sg-sealed"/>
+        <text x="889" y="273" class="sgt">vault</text>
+        <text x="889" y="291" class="su">sealed until</text>
+        <text x="889" y="305" class="su">the last step</text>
+
+        <path d="M187 322 V328 H499 V322" class="ln-soft"/>
+        <text x="343" y="345" text-anchor="middle" class="su">the only rows agents read</text>
+        <path d="M511 322 V328 H1025 V322" class="ln-sealed"/>
+        <text x="768" y="345" text-anchor="middle" class="su-sealed">held out: agents never see these rows</text>
+      </svg>
+    </div>
+    <figcaption>Each step may touch only the data under its arrow. <b>Blue</b> steps and arrows are run by the host, which is ordinary code; agents hold keys that do not open them. <i>Amber</i> data is held out. A candidate gets one attempt at the gate and the vault is opened once, so a lucky result cannot be retried until it passes.</figcaption>
+  </figure>
+
+  <section class="trio">
+    <article>
+      <h2>Agents search</h2>
+      <p>Scouts measure the data and research the literature in depth, including distant fields that solve a problem of the same shape. A synthesist joins unlike fragments into long-shot hypotheses, and the director gives one of them a line of work every round.</p>
+      <p>Explorers work in groups, blind to each other at first, then trade evidence. Skeptics try to break the best results, and a replicator rebuilds the winner from its written description alone. Every claim must point at a score the host computed or a quoted source.</p>
+    </article>
+    <article class="host">
+      <h2>The host decides</h2>
+      <p>The host is ordinary Python, not a model. It runs the frozen scorer, logs every trial, re-runs results before the gate, tests each finalist once on fresh data and opens the vault once.</p>
+      <p>Each agent holds a key for its own seat. Only the host key runs the gate and the vault, and every attempt is written to an audit log.</p>
+    </article>
+    <article>
+      <h2>What comes out</h2>
+      <p>A certificate with one of five tiers, and a report that lists what was checked and what was not.</p>
+      <ul class="tiers">
+        <li><span class="tier good">certified</span><span>beats the baseline on untouched data, reproduces, survived every check</span></li>
+        <li><span class="tier good">supported</span><span>beats the baseline, but a secondary check is missing or went against it</span></li>
+        <li><span class="tier mid">unconfirmed</span><span>the gain did not hold on untouched data</span></li>
+        <li><span class="tier bad">refuted</span><span>a decisive check failed; do not use the result</span></li>
+        <li><span class="tier">no_improvement</span><span>nothing passed the gate; the vault stays sealed</span></li>
+      </ul>
+      <p>A question no program can score ends differently: findings go on a ballot without their authors, fresh judges rank them, and the result says it is a ranking to verify, not proof.</p>
+    </article>
+  </section>
+
+  <section class="proof">
+    <div class="words">
+      <h2>What the live runs showed</h2>
+      <p><b>Round 1 was stopped.</b> The bundled trading example plants a feature that predicts returns in the development period and nothing afterwards. The swarm's best strategy leaned on it, and the single test on fresh data refused it.</p>
+      <p><b>Round 2 was released.</b> The director redirected both groups from what round 1 had established. One explorer built on the other group's trading rule, dropped the trap, and passed the gate. A rebuild from its written description reproduced it exactly, and the vault, opened once, confirmed it: Sharpe 2.01 against the baseline's 0.94. Tier: certified.</p>
+      <p><b>Research changed the plan.</b> On a fresh run, the distant-fields research surfaced a trading rule the example's answer key lists as unexplored, and the synthesis step found the third planted effect before any explorer ran.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 560 226" role="img" aria-label="Gain in Sharpe ratio over the baseline. Round 1 on development data: plus 4.68. Round 1 on fresh data: plus 0.095 with a standard error of 0.86, not released. Round 2 on fresh data: plus 1.47 with a standard error of 0.50, released.">
+        <line x1="160" y1="22" x2="160" y2="184" class="grid"/>
+        <line x1="280" y1="22" x2="280" y2="184" class="grid"/>
+        <line x1="340" y1="22" x2="340" y2="184" class="grid"/>
+        <line x1="400" y1="22" x2="400" y2="184" class="grid"/>
+        <line x1="460" y1="22" x2="460" y2="184" class="grid"/>
+        <line x1="520" y1="22" x2="520" y2="184" class="grid"/>
+
+        <rect x="220" y="34" width="281.1" height="24" class="bar-dev"/>
+        <text x="150" y="44" text-anchor="end" class="row-l">Round 1</text>
+        <text x="150" y="58" text-anchor="end" class="su">development data</text>
+        <text x="493" y="51" text-anchor="end" class="on-bar">+4.68</text>
+
+        <line x1="174.2" y1="100" x2="277.2" y2="100" class="ln-host"/>
+        <line x1="174.2" y1="94" x2="174.2" y2="106" class="ln-host"/>
+        <line x1="277.2" y1="94" x2="277.2" y2="106" class="ln-host"/>
+        <circle cx="225.7" cy="100" r="5" class="dot-host"/>
+        <text x="150" y="98" text-anchor="end" class="row-l">Round 1</text>
+        <text x="150" y="112" text-anchor="end" class="su">fresh data</text>
+        <text x="290" y="98" class="val-host">+0.095 ± 0.86</text>
+        <text x="290" y="113" class="su">z 0.11: not released</text>
+
+        <line x1="278" y1="154" x2="338.1" y2="154" class="ln-host"/>
+        <line x1="278" y1="148" x2="278" y2="160" class="ln-host"/>
+        <line x1="338.1" y1="148" x2="338.1" y2="160" class="ln-host"/>
+        <circle cx="308.1" cy="154" r="5" class="dot-host"/>
+        <text x="150" y="152" text-anchor="end" class="row-l">Round 2</text>
+        <text x="150" y="166" text-anchor="end" class="su">fresh data</text>
+        <text x="351" y="152" class="val-host">+1.47 ± 0.50</text>
+        <text x="351" y="167" class="val-good">z 2.93: released</text>
+
+        <line x1="220" y1="22" x2="220" y2="184" class="axis"/>
+        <line x1="160" y1="184" x2="520" y2="184" class="axis"/>
+        <text x="160" y="200" text-anchor="middle" class="tick">−1</text>
+        <text x="220" y="200" text-anchor="middle" class="tick">0</text>
+        <text x="280" y="200" text-anchor="middle" class="tick">1</text>
+        <text x="340" y="200" text-anchor="middle" class="tick">2</text>
+        <text x="400" y="200" text-anchor="middle" class="tick">3</text>
+        <text x="460" y="200" text-anchor="middle" class="tick">4</text>
+        <text x="520" y="200" text-anchor="middle" class="tick">5</text>
+        <text x="340" y="219" text-anchor="middle" class="su">gain in Sharpe ratio over the baseline, with one standard error</text>
+      </svg>
+      <figcaption>Round 1's strategy beat the baseline by 4.68 on the 1,500 days agents could study and by 0.095 on 355 fresh days. Round 2's gained 1.47 on a second fresh slice, a z of 2.93 against the 1.645 the contract asks for, and then 1.08 on the vault (standard error 0.43, z 2.48).</figcaption>
+    </figure>
+  </section>
+
+  <section class="duo">
+    <article class="use">
+      <h2>Use it</h2>
+      <p class="step">Install once per machine. Needs Claude Code with workflows, and uv.</p>
+      <pre>claude plugin marketplace add &lt;folder that contains swarm-research&gt;
+claude plugin install swarm-research@swarm-research-local</pre>
+      <p class="step">Then, in any project. Start every new problem with <span class="mono">smoke</span>. A second window can join a run as a wing; one window is the default.</p>
+      <pre>/swarm-research:frame &lt;your problem, data folder or repository&gt;
+/swarm-research:solve &lt;problem folder&gt; smoke
+/swarm-research:solve &lt;run folder&gt; wing 2
+/swarm-research:audit &lt;a result you want checked&gt;</pre>
+      <div class="tablewrap" tabindex="0" role="group" aria-label="Run sizes">
+        <table>
+          <thead><tr><th>size</th><th>shape</th><th>rounds</th><th>agent sessions</th><th>use for</th></tr></thead>
+          <tbody>
+            <tr><td>smoke</td><td>2 groups of 2</td><td>1</td><td>about 20</td><td>checking a new problem end to end; no web research</td></tr>
+            <tr><td>wide</td><td>6 independent lines</td><td>1</td><td>about 30</td><td>the first real run, with deep research</td></tr>
+            <tr><td>standard</td><td>3 groups of 2</td><td>3</td><td>up to about 105</td><td>several rounds with exchange</td></tr>
+            <tr><td>deep</td><td>4 groups of 3</td><td>5</td><td>up to about 390</td><td>a problem that has earned it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="opts">
+        <li><code>scope</code> constraints that every agent must respect</li>
+        <li><code>focus</code> a hypothesis of yours, given to one group only so it does not anchor the rest</li>
+        <li><code>codebase</code> an existing repository for a scout to map first; the swarm never writes to it</li>
+        <li><code>stop_after: "direct"</code> research, long shots and the plan, to read before paying for exploration</li>
+      </ul>
+    </article>
+    <article class="limits">
+      <h2>What it does not do</h2>
+      <ul>
+        <li>It has not been shown to beat independent agents. The one equal-budget comparison so far, on a toy problem, came out level. The ladder workflow ships with the kit so you can measure this on your own problem.</li>
+        <li>It does not promise breakthroughs. It puts unlike knowledge on the board on purpose and forces a long shot every round; the long shots are judged like everything else.</li>
+        <li>Where nothing can be scored, the panel's ranking is not proof. Every team and judge is the same model and shares its blind spots.</li>
+        <li>It cannot clean a backtest on market history the model has read about. Use a test period after the model's training cut-off, or anonymised data.</li>
+        <li>It is not a sandbox. Held-out data is protected by keys, procedure and an audit log; a process that reads the files directly is not stopped.</li>
+        <li>It is not cheap. One smoke round costs roughly 1.6 to 1.9 million tokens. Deep research and the plan for a wide run cost about 2 million before any exploration.</li>
+      </ul>
+    </article>
+  </section>
+
+  <footer>Built around three sources: the agent-swarm mathematics results, where the search ended in a proof checker; He et al., <i>Recursive Collective Intelligence</i> (arXiv:2611.32606), a controlled study which found that most multi-agent methods do not beat the same compute spent on independent agents; and the Research Room protocol for questions without a scorer. Figures on this page are from the kit's own ledgers and gate records as of 29 November 2026.</footer>
+
+</main>
+</body>
+</html>

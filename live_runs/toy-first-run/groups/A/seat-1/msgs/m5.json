@@ -1,0 +1,20 @@
+{
+ "kind": "result",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "What does a plain linear model in a and b score on the dev split (reference for the gain from a^2 and a*b)?",
+ "result": "Reference candidate groups/A/seat-1/cand_linear.py: y = 0.318753 + 2.090563 a - 0.771193 b. Valid, health ok, in-sample on dev. Evaluated only to obtain per-row errors for the red-team comparison with the five-term candidate (E000003); not a finalist.",
+ "rationale": "Scored as E000004. Compared row by row against E000003.",
+ "refs": [
+  "E000004",
+  "E000003"
+ ],
+ "evidence": {
+  "eval_id": "E000004"
+ },
+ "tags": [
+  "linear",
+  "reference",
+  "dev"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000015",
+  "ts": "2026-11-29T05:57:25Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (animal breeding): how fast does the accuracy of a fitted predictor decay over successive periods when it is not re-estimated, and what does re-estimation buy? (Wolc et al. 2011, real data; Habier et al. 2007, simulation)",
+  "result": "Wolc et al. 2011 (Genet Sel Evol 43:23), REAL data: layer chickens, 16 traits, 777 genotyped training animals from two generations, 23,356 markers, validation on five subsequent generations (about 306 birds each). Trained on generation 0 only, accuracy was 0.43 in generation 1 and 0.33 in generation 2 (a 23% relative drop in one step); re-estimating with generations 0+1 raised generation-2 accuracy to 0.49. The drop was greatest in the first generation after estimation stopped; some accuracy survived five generations; pedigree-only predictions decayed by about sqrt(0.5) per generation and were practically zero for some traits beyond three generations. No large difference in persistence between ridge-type GBLUP and Bayesian variable-selection methods. Authors recommend re-estimating every generation. Habier, Fernando, Dekkers 2007 (Genetics 177:2389, simulation) explains the two-component decay: part of a fitted predictor's accuracy comes from transient similarity between training and target (decays fast) and part from persistent structure (decays slowly); the transient part was largest for ridge (RR-BLUP), and several periods ahead must be examined to measure the persistent part. MAPPING: generation = block of periods between re-fits; relationship-derived accuracy = fit to transient, regime-specific structure; LD-derived accuracy = stable covariate-outcome relation. TRANSFER CONDITIONS: a generation is a discrete structural turnover with no direct analogue in a daily series; what transfers is the measurement design (score a frozen fit at increasing lags to separate transient from persistent accuracy) and the observation that expanding-window re-estimation recovered more than the decay cost in this data set.",
+  "rationale": "Wolc 2011 read in full via PMC (PMC3144444); Habier 2007 abstract and discussion via PMC (PMC2219482). Different groups' data (one real, one simulated) but overlapping authors (Habier, Dekkers, Fernando appear on both).",
+  "refs": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3144444/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2219482/"
+  ],
+  "evidence": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3144444/",
+    "quote": "When training was on data from generation 0, accuracy in generation 1 was 0.43 and dropped to 0.33 in generation 2. However, when data from generations 0 and 1 were used for retraining, accuracy in generation 2 increased to 0.49."
+  },
+  "tags": [
+    "far-field",
+    "animal-breeding",
+    "decay",
+    "retraining",
+    "persistence"
+  ]
+}

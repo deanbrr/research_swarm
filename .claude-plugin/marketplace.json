@@ -1,0 +1,15 @@
+{
+  "name": "swarm-research-local",
+  "description": "Local marketplace for the swarm-research plugin: research swarms with independently checkable verification for quantitative problems.",
+  "owner": {
+    "name": "swarm-research"
+  },
+  "plugins": [
+    {
+      "name": "swarm-research",
+      "source": "./swarm-research",
+      "description": "Research swarms for financial modelling, optimization and predictive analytics, with a frozen evaluator, fresh-data release gate, single-use vault and equal-budget ladder.",
+      "category": "research"
+    }
+  ]
+}

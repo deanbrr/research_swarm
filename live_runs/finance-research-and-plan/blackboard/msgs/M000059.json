@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000059",
+  "ts": "2026-11-29T05:58:20Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "With linear (proportional) costs and a cap on position size, what is the optimal trading rule for an autocorrelated predictor and how does the threshold scale with cost and signal volatility?",
+  "result": "de Lataillade, Deremble, Potters and Bouchaud (CFM), arXiv:1203.5957, March 2012; theory plus simulation, single asset. Setting: linear cost Gamma per unit traded, hard cap |position| <= M, no other risk term, predictor p normalised so E[next return | p] = p, AR(1) with mean-reversion epsilon = 1 - rho and innovation std beta. Result: the optimum is bang-bang with hysteresis: hold +M or -M and flip only when p crosses +q or -q; no trade in between. Threshold regimes (Sec. 4.5; Greek symbols restored by me from a text extraction that dropped them): q = Gamma*epsilon when beta << Gamma*epsilon^1.5 (this equals the naive rule: trade when the integrated predictability p/epsilon exceeds the cost); q = (1.5 * Gamma * beta^2)^(1/3) in the intermediate regime, i.e. threshold proportional to cost^(1/3) * signal-innovation-vol^(2/3); q = Gamma when beta >> Gamma, and also for a white-noise predictor (trade only when the one-step expected return exceeds the cost). Outside the first regime the naive rule is suboptimal for an autocorrelated predictor because its measure of future gain ignores future trading decisions. Section 6: the same equation gives the half-width of the optimal no-trade band under a quadratic risk penalty with small costs. No empirical Sharpe numbers are reported.",
+  "rationale": "Read in full: abstract, Sections 2-4.6, Section 6. Reference: https://arxiv.org/pdf/1203.5957",
+  "refs": [
+    "https://arxiv.org/pdf/1203.5957"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/pdf/1203.5957",
+    "quote": "the optimal strategy is to switch between the maximum allowed long position and the maximum allowed short position, whenever the predictor exceeds a threshold value, for which we establish an exact equation"
+  },
+  "tags": [
+    "no-trade-band",
+    "proportional-costs",
+    "threshold",
+    "cube-root",
+    "position-cap"
+  ]
+}

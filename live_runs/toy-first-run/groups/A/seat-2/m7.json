@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.2","round":1,
+"subtask":"Selection-split look for the five-term plus clipped tanh(a) candidate versus the training-mean baseline 58928fec40af",
+"result":"One selection look on candidate 0002b20e656a (five-term plus tanh of clipped a). Health ok, 400 units; feedback reports beats_incumbent_by_one_paired_se true against run best -6.7182853014. The score is bucketed in steps of 0.6718, so it cannot separate this candidate from the plain five-term model; no five-term selection look was taken by this seat.",
+"rationale":"E000007 is the selection evaluation of the candidate scored on dev as E000006.",
+"refs":["E000007","E000006"],"evidence":{"eval_id":"E000007"},"tags":["selection","tanh","finalist"]}

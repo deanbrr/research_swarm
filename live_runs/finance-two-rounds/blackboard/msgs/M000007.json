@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000007",
+  "ts": "2026-11-28T15:52:28Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Lead/lag structure on the dev split: do features relate to past and future returns beyond the label, and do past returns alone predict the next-day cross-section?",
+  "result": "Mean daily cross-sectional Spearman of feature[t] with fwd_returns[t+h]. f01 is nearly symmetric around the label: h=-21 +0.023, -10 +0.037, -5 +0.050, -1 +0.055, 0 +0.058, +1 +0.054, +5 +0.046, +10 +0.033, +21 +0.021, about zero at +/-63. f03 is narrower: -5 +0.014, -1 +0.022, 0 +0.025, +1 +0.025, +5 +0.014, +10 +0.010, zero by +/-21. f05 is a spike at h=0 only (+0.037; -1 +0.006, +1 +0.008). Consequences that are facts about the data: (a) f01 and f03 are as correlated with returns already realised as with the label, so they co-move with trailing returns (f01 vs trailing 21-day return: +0.155; f03 vs trailing 5-day return: +0.036, recon2.txt section I); (b) for f01 and f03 a one-day misalignment between features and labels changes the measured relation by about 5% (f01) and 11% (f03), whereas for f05 it removes it, so only f05 reveals an off-by-one alignment error. Returns alone: the trailing W-day mean return has label IC +0.009 (t 2.2) for W=1, +0.018 (t 4.4) for W=5, +0.009 (t 2.0) for W=21, +0.005 for W=63, +0.008 for W=126, +0.007 for W=252. After residualising on f01 within the day: W=5 keeps +0.011 (t 2.8), W=21 falls to -0.0001 and W=63 to -0.0015. The W=5 figure is unstable by half: +0.009 in the first half, +0.028 in the second. All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+  "rationale": "recon3.py sections B and C produced the quoted lines of recon3.txt; the feature vs trailing-return table is in recon2.txt section I (file ref).",
+  "refs": [
+    "file:groups/scout/seat-1/recon3.txt",
+    "file:groups/scout/seat-1/recon2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/recon3.txt",
+    "artifact_sha256": "9acb342e5f03c2c5a001d9ce6e82c62edac6768d784990858ca1578c34dfc96e",
+    "quotes": [
+      "f01 h=-126:-0.0002 h=-63:+0.0018 h=-42:+0.0091 h=-21:+0.0234 h=-10:+0.0368 h=-5:+0.0504 h=-1:+0.0551 h=+0:+0.0583 h=+1:+0.0536 h=+5:+0.0460 h=+10:+0.0332 h=+21:+0.0210",
+      "f03 h=-126:-0.0037 h=-63:-0.0029 h=-42:-0.0105 h=-21:-0.0037 h=-10:+0.0021 h=-5:+0.0144 h=-1:+0.0219 h=+0:+0.0246 h=+1:+0.0249 h=+5:+0.0135 h=+10:+0.0102 h=+21:+0.0011",
+      "f05 h=-126:+0.0023 h=-63:-0.0036 h=-42:+0.0024 h=-21:-0.0064 h=-10:-0.0020 h=-5:+0.0027 h=-1:+0.0061 h=+0:+0.0370 h=+1:+0.0078",
+      "W= 1: IC=+0.0092 (t=+2.2, n=1499); first half +0.0023, second half +0.0162; after residualising on f01: IC=+0.0064 (t=+1.5)",
+      "W= 5: IC=+0.0183 (t=+4.4, n=1495); first half +0.0086, second half +0.0281; after residualising on f01: IC=+0.0114 (t=+2.8)",
+      "W= 21: IC=+0.0085 (t=+2.0, n=1479); first half +0.0130, second half +0.0041; after residualising on f01: IC=-0.0001 (t=-0.0)",
+      "W= 63: IC=+0.0051 (t=+1.2, n=1437); first half +0.0118, second half -0.0015; after residualising on f01: IC=-0.0015 (t=-0.4)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon3.py <public data dir>/train.npz > groups/scout/seat-1/recon3.txt"
+  },
+  "tags": [
+    "lead-lag",
+    "momentum",
+    "f01",
+    "alignment",
+    "leakage"
+  ]
+}

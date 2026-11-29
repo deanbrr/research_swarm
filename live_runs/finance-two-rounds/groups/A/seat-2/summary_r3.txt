@@ -1,0 +1,28 @@
+== Y1 EVALUATOR METRICS (dev). Incumbent (M000017): net 0.2671, turnover 0.423, thirds 0.240/1.129/-0.561
+r3_ewr_base E000126 cand e32c08f8c5cb valid True health_ok True cached_from E000106: net_sharpe 4.6270 se 0.4174 gross_sharpe 5.4149 turnover 0.17230 active_fraction 1.000 gross_exposure 1.000 gross_bp 11.8679 cost_bp 1.7230 net_bp 10.1449 sharpe_2x 3.8393 thirds 5.030/3.997/4.834 best5_share 0.0363
+r3_ewr_k050 E000127 cand 736177afea7b valid True health_ok True cached_from None: net_sharpe 5.0359 se 0.4187 gross_sharpe 6.0376 turnover 0.23000 active_fraction 1.000 gross_exposure 1.000 gross_bp 13.4858 cost_bp 2.3000 net_bp 11.1858 sharpe_2x 4.0121 thirds 5.187/4.598/5.311 best5_share 0.0338
+r3_R1_k050_m20 E000128 cand 62b852a1c0bc valid True health_ok True cached_from None: net_sharpe 2.1374 se 0.4065 gross_sharpe 3.0944 turnover 0.21653 active_fraction 1.000 gross_exposure 1.000 gross_bp 6.9024 cost_bp 2.1653 net_bp 4.7371 sharpe_2x 1.1646 thirds 1.713/2.861/1.837 best5_share 0.0830
+r2_R1_k050 E000110 cand e52cd0ec8099 valid True health_ok True cached_from None: net_sharpe 2.1374 se 0.4065 gross_sharpe 3.0944 turnover 0.21653 active_fraction 1.000 gross_exposure 1.000 gross_bp 6.9024 cost_bp 2.1653 net_bp 4.7371 sharpe_2x 1.1646 thirds 1.713/2.861/1.837 best5_share 0.0830
+check: sh() of series r2_R1_k050 = 2.137351 against evaluator 2.137351
+PAIRED r3_ewr_k050 minus r3_ewr_base: mean 1.0409 bp se 0.2068 t 5.03 ; thirds (bp mean +- se) 0.459 +- 0.247 | 1.463 +- 0.422 | 1.200 +- 0.381 ; days differing 144 ; Sharpe added 0.4089 (block-bootstrap se 0.0862)
+WINDOWS r3_ewr_k050 minus r3_ewr_base: windows with gain above one SE 4 of 4
+   start 80: gain 0.421 +- 0.307 bp/day (t 1.37), Sharpe base 5.287 tilt 5.461 added 0.174 (se 0.128)
+   start 435: gain 1.635 +- 0.500 bp/day (t 3.27), Sharpe base 5.133 tilt 5.726 added 0.594 (se 0.173)
+   start 790: gain 0.992 +- 0.442 bp/day (t 2.25), Sharpe base 4.100 tilt 4.503 added 0.403 (se 0.155)
+   start 1145: gain 1.350 +- 0.473 bp/day (t 2.86), Sharpe base 4.131 tilt 4.686 added 0.556 (se 0.241)
+DROP5 r3_ewr_k050 minus r3_ewr_base: best five days [531, 608, 919, 973, 1353] supply 0.228 of the total gain ; with those days set to the base return: gain 0.8035 bp/day, se 0.1782, t 4.51 ; Sharpe added 0.3038
+TURNOVER r3_ewr_base: replica whole 0.17230 (evaluator 0.17230) ; thirds 0.1701/0.1850/0.1618 ; max abs difference of replica daily net from evaluator series 5.20e-18
+TURNOVER r3_ewr_k050: replica whole 0.23000 (evaluator 0.23000) ; thirds 0.2134/0.2460/0.2306 ; max abs difference of replica daily net from evaluator series 5.20e-18
+== Y2 bounded sign memory (last 20 bursts)
+M20 on unmodified dev: r3_R1_k050_m20 E000128 net_sharpe 2.1374 ; r2_R1_k050 E000110 net_sharpe 2.1374 ; max abs difference of the two evaluator daily series 0.00e+00 ; days differing 0
+SIM f05 sign flipped from day 750 [r2_R1_k050.py]: bursts from day 750: 41 ; bursts traded with the pre-flip sign 41 ; first burst day traded with the new sign: None ; tilt minus base days 750-1499 -2.4373 bp/day (se 0.3900) ; by 150-day block (bp/day) -1.791 -2.561 -1.224 -3.483 -3.127 ; Sharpe 750-1499 base 1.5262 tilt 0.3769
+SIM f05 sign flipped from day 750 [r3_R1_k050_m20.py]: bursts from day 750: 41 ; bursts traded with the pre-flip sign 12 ; first burst day traded with the new sign: 1015 ; tilt minus base days 750-1499 0.2285 bp/day (se 0.3472) ; by 150-day block (bp/day) -1.791 -1.193 +0.575 +1.606 +1.946 ; Sharpe 750-1499 base 1.5262 tilt 1.5929
+== Y3 integrity (replica): cold call against incremental run, and invariance to later data
+INTEGRITY r2_R1_k050.py: cold call (fresh module, one call) against incremental run at 40 days (19 of them burst days): max abs weight difference 0.00e+00 ; days 0-1000 after replacing every feature row after day 1000 and every return from day 1000 with noise: max abs weight difference 0.00e+00
+INTEGRITY r3_R1_k050_m20.py: cold call (fresh module, one call) against incremental run at 40 days (19 of them burst days): max abs weight difference 0.00e+00 ; days 0-1000 after replacing every feature row after day 1000 and every return from day 1000 with noise: max abs weight difference 0.00e+00
+INTEGRITY r3_ewr_k050.py: cold call (fresh module, one call) against incremental run at 40 days (19 of them burst days): max abs weight difference 0.00e+00 ; days 0-1000 after replacing every feature row after day 1000 and every return from day 1000 with noise: max abs weight difference 0.00e+00
+== Y4 calibration of the one-bucket pattern: rolling 355-day dev windows (starts 80, 85, ..., 1145), bucket = round(Sharpe / 0.8417732501), evaluator daily series
+BUCKETS r2_R1_k050 against r2_R1_base: 214 windows ; bucket difference -1: 0, 0: 65, +1: 149, +2 or more: 0 ; share at +1 or more 0.696 ; Sharpe difference min 0.272 median 0.595 max 0.855
+BUCKETS r2_R2_k050 against r2_R2_base: 214 windows ; bucket difference -1: 0, 0: 107, +1: 107, +2 or more: 0 ; share at +1 or more 0.500 ; Sharpe difference min 0.165 median 0.528 max 0.749
+BUCKETS r3_ewr_k050 against r3_ewr_base: 214 windows ; bucket difference -1: 0, 0: 91, +1: 123, +2 or more: 0 ; share at +1 or more 0.575 ; Sharpe difference min 0.174 median 0.436 max 0.644
+BUCKETS r2_R1_k050_lag1 against r2_R1_base: 214 windows ; bucket difference -1: 88, 0: 126, +1: 0, +2 or more: 0 ; share at +1 or more 0.000 ; Sharpe difference min -0.677 median -0.418 max -0.052

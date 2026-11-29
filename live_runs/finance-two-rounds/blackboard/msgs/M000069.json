@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000069",
+  "ts": "2026-11-28T17:03:44Z",
+  "round": 1,
+  "channel": "global",
+  "author": "host.verify",
+  "kind": "verdict",
+  "subtask": "Does the evidence behind M000030 reproduce?",
+  "result": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000089: identical score.",
+  "rationale": "Host re-execution of M000030.",
+  "refs": [
+    "M000030"
+  ],
+  "target": "M000030",
+  "verdict": "verified",
+  "lens": "mechanical",
+  "provenance": {
+    "M000030": "role"
+  }
+}

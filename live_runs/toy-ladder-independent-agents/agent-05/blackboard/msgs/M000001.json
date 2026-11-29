@@ -1,0 +1,31 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-11-28T13:19:01Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "result",
+  "subtask": "Finalist: what functional form predicts y from a, b, c with the lowest squared error?",
+  "result": "OLS on features [1, a, b, a*b, a^2, tanh(a)] fitted on train.json (c unused; a,b clipped to +-6). Fitted weights approx 0.001, 2.740, -0.777, 0.905, 0.303, -1.176. Selection split scored as E000008; same candidate on dev (in-sample, dev = training rows) is E000005. Without the tanh term the dev eval is E000004; my offline 5x10-fold CV MSE was 1.059 without and 1.019 with tanh(a); tanh, sin(a) and a^3 are not separable on 500 rows (each t about 4).",
+  "rationale": "E000008 is the selection look of the finalist; E000005 its dev eval; E000004 the 5-term quadratic it extends.",
+  "refs": [
+    "E000008",
+    "E000005",
+    "E000004"
+  ],
+  "evidence": {
+    "eval_id": "E000008",
+    "split": "selection",
+    "cand_id": "69c6c010a971",
+    "valid": true,
+    "score": -0.6718285301,
+    "n_units": 400,
+    "health_ok": true
+  },
+  "tags": [
+    "finalist",
+    "ols",
+    "interaction"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000067",
+  "ts": "2026-11-29T05:58:22Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "How much net Sharpe do cost-aware ML portfolios keep versus cost-agnostic ones, at what turnover, and is the net Sharpe ratio itself a sound target under costs (Jensen, Kelly, Malamud, Pedersen)?",
+  "result": "Jensen, Kelly, Malamud and Pedersen, SFI Research Paper 22-63, version of 12 Aug 2022 (later RFS). US stocks, monthly, out of sample 1981-2020 (hyper-parameters chosen on data from 1971), impact-type (quadratic) costs for a $10bn investor. Table 2 (annualised; turnover = monthly sum of absolute weight changes; leverage = sum of absolute weights): cost-agnostic Markowitz-ML gross SR 2.00, turnover 56.33 at leverage 53.15, net extremely negative; decile portfolio sort on 1-month expected return gross SR 1.10, net SR -11.87, turnover 2.60 at leverage 2.00; Static-ML (cost-agnostic forecast, then one-period cost-aware optimisation) gross 1.06, net 0.94, turnover 0.76 at leverage 11.21; with a second tuning layer (rows re-aligned from a garbled extraction): Static-ML 1.36 / 1.11 (turnover 0.61), Multiperiod-ML 1.33 / 1.16 (turnover 0.40); Portfolio-ML (learns weights directly under a net-of-cost utility, extending Garleanu-Pedersen) gross 1.43, net 1.38, turnover 0.32 at leverage 3.60. Paper's text: Portfolio-ML beats the sophisticated two-stage alternative by roughly 20% in net Sharpe. Cost-agnostic forecasts are dominated by fleeting signals (1-month reversal in small stocks); once costs enter the objective, persistent signals (value, quality) carry the feature importance. Evaluation point: with these costs the net Sharpe ratio declines along the frontier as the position is scaled up (Prop. 1), so net Sharpe can be raised by scaling the book down; the authors therefore maximise net return minus a risk penalty, not net Sharpe. Their costs grow with trade size; with a purely proportional cost both mean and cost scale linearly with size.",
+  "rationale": "Read: abstract, introduction, Proposition 1, Section 5.1 and Table 2 (Aug 2022 working-paper version). Reference: https://www.aeaweb.org/conference/2024/program/paper/SYTF3aaz",
+  "refs": [
+    "https://www.aeaweb.org/conference/2024/program/paper/SYTF3aaz"
+  ],
+  "evidence": {
+    "url": "https://www.aeaweb.org/conference/2024/program/paper/SYTF3aaz",
+    "quote": "This lower trading cost is achieved via a lower monthly turnover of 32%"
+  },
+  "tags": [
+    "net-of-costs",
+    "machine-learning",
+    "alpha-decay",
+    "turnover",
+    "evaluation-pitfall"
+  ]
+}

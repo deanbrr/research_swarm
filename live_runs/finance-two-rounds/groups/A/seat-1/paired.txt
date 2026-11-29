@@ -1,0 +1,20 @@
+A. full dev, paired daily net-return differences (evaluator series)
+PAIR f01 minus inc_f03 days 0-1499 [f01 vs incumbent]: sharpe +4.293 vs +0.267; mean diff +8.739 bp/day, se 1.249 bp, t +7.00
+PAIR f01+f03 minus inc_f03 days 0-1499 [composite vs incumbent]: sharpe +3.696 vs +0.267; mean diff +7.439 bp/day, se 0.698 bp, t +10.66
+PAIR f01+f03 minus f01 days 0-1499 [does f03 earn its place]: sharpe +3.696 vs +4.293; mean diff -1.300 bp/day, se 0.690 bp, t -1.88
+PAIR f01+f03+f06 minus f01+f03 days 0-1499 [add f06]: sharpe +2.080 vs +3.696; mean diff -3.492 bp/day, se 0.444 bp, t -7.86
+PAIR f01+f03+tr5 minus f01+f03 days 0-1499 [add tr5]: sharpe +3.192 vs +3.696; mean diff -0.965 bp/day, se 0.549 bp, t -1.76
+PAIR tr21 minus f01 days 0-1499 [momentum restatement]: sharpe -0.329 vs +4.293; mean diff -10.032 bp/day, se 1.204 bp, t -8.33
+B. red team: second half only (days 750-1499), choices fixed on first half
+PAIR f01 minus inc_f03 days 750-1499 [f01 vs incumbent]: sharpe +4.157 vs +0.045; mean diff +8.777 bp/day, se 1.720 bp, t +5.10
+PAIR f01+f03 minus inc_f03 days 750-1499 [composite vs incumbent]: sharpe +3.375 vs +0.045; mean diff +7.202 bp/day, se 0.962 bp, t +7.48
+PAIR f01+f03 minus f01 days 750-1499 [does f03 earn its place]: sharpe +3.375 vs +4.157; mean diff -1.575 bp/day, se 0.958 bp, t -1.64
+PAIR f01 minus inc_f03 days 0-749 [first half, for reference]: sharpe +4.424 vs +0.484; mean diff +8.701 bp/day, se 1.813 bp, t +4.80
+PAIR f01+f03 minus f01 days 0-749 [first half, for reference]: sharpe +4.015 vs +4.424; mean diff -1.024 bp/day, se 0.994 bp, t -1.03
+npz keys ['features', 'fwd_returns', 'day_index', 'scored_from', 'feature_names', 'asset_ids']
+C. first-half-only (days 0-749) mean daily rank IC with the label, used to fix signs
+SIGN f01 days 0-749: mean IC +0.0589, t +10.10
+SIGN f03 days 0-749: mean IC +0.0291, t +4.84
+SIGN f06 days 0-749: mean IC +0.0152, t +2.60
+SIGN tr5 days 5-749: mean IC +0.0083, t +1.42
+D. mean daily cross-sectional Spearman of f01 with trailing 21-day return, days 21-1499: +0.1552

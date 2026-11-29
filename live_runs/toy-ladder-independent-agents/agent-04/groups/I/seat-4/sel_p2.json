@@ -1,0 +1,33 @@
+{
+  "id": "E000009",
+  "ts": "2026-11-28T13:19:53Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.4",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "6a89fdcb0e66",
+  "valid": true,
+  "error": null,
+  "n_units": 400,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 4.017,
+  "public_score": -0.6718285301,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.671828530136866,
+    "run_best_before": -6.7182853014,
+    "beats_incumbent_by_one_paired_se": true,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  },
+  "selection_budget": {
+    "per_stage": 2,
+    "used": 1,
+    "remaining": 1
+  }
+}

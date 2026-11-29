@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000060",
+  "ts": "2026-11-29T05:58:20Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "What protocol do practitioners recommend to keep machine-learning backtests from producing false positives?",
+  "result": "Arnott, Harvey and Markowitz, 'A backtesting protocol in the era of machine learning' (SSRN 3275654, Oct 2018 version; published J. Financial Data Science 2019). Qualitative protocol in seven categories. Points with content for evaluation design: keep track of every model and variable combination tried and of their correlations; a hold-out the researcher has lived through is not truly out of sample, only live trading is; modifying a model after it fails out of sample so that it then passes is 'iterated out of sample' and is overfitting; include trading costs, since with even modest costs the significance of many published anomalies essentially vanishes; prefer simple, economically motivated structures because roughly 55 years (<700 months) of equity data are too few for most ML. Illustration: a brute-force-mined nonsense long-short strategy fitted on NYSE stocks 1963-1988 'validated' with stronger results in 1989-2015, showing that a single non-randomised train/validate split can pass a false strategy. No quantitative haircut is given.",
+  "rationale": "The URL is a mirror of the SSRN working paper dated 29 Oct 2018, not the journal version; the introduction, the example and the cross-validation category were read.",
+  "refs": [
+    "https://www.smallake.kr/wp-content/uploads/2023/04/SSRN-id3275654.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.smallake.kr/wp-content/uploads/2023/04/SSRN-id3275654.pdf",
+    "quote": "This is no longer an out-of-sample test. It is overfitting."
+  },
+  "tags": [
+    "protocol",
+    "cross-validation",
+    "iterated-out-of-sample",
+    "costs"
+  ]
+}

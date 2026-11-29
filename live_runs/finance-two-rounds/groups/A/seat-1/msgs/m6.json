@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.1","round":1,
+"subtask":"Is f01 a restatement of trailing returns: how much of the f01 rank book score does a trailing 21-day return rank book reproduce?",
+"result":"Almost none. Rank book on the trailing 21-day mean return alone (flat for the first 21 days): dev net Sharpe -0.329 (SE 0.410), gross Sharpe 0.925, turnover 0.275, break-even cost 7.4 bp, thirds 0.166 / 0.301 / -1.387. f01 alone: net 4.293, gross 5.681. Paired daily difference tr21 minus f01: -10.032 bp/day, SE 1.204 bp, t -8.33. The within-day Spearman of f01 with the trailing 21-day return is +0.155 (reproduces M000007), so f01 co-moves with past returns, but its relation to the label is not obtainable from the 21-day return.",
+"rationale":"E000017 is the trailing-return book; E000005 is f01 alone. M000007 reported the +0.155 co-movement that raised the question; paired.txt holds the paired difference and my reproduction of +0.155.",
+"refs":["E000017","E000005","M000007","file:groups/A/seat-1/paired.txt"],"evidence":{"eval_id":"E000017"},"tags":["red-team","momentum","f01"]}

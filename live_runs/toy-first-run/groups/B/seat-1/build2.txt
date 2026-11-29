@@ -1,0 +1,10 @@
+n=500 var(y)=7.4137; fresh fold seeds (5000+), 20 repeats of 10-fold; configurations fixed, nothing tuned here
+KRR500 ls=4.0 lam=0.03 lin=1.0: eff_dof=9.50 insample_mse=0.9885 oof_mse=1.0236 se_rows=0.0681 ratio_insample_over_oof=0.966
+SPLINE4 f(a)+b+a*b K=4 params=6: insample_mse=0.9959 oof_mse=1.0201 se_rows=0.0679 ratio_insample_over_oof=0.976
+PAIRED oof SPLINE4 minus KRR500: diff=-0.0034 se_rows=0.0118
+SPLINE4 knots: -1.6910 -0.4178 0.3882 1.7294 | coef [1, a, s1, s2, b, a*b]: +0.1410 +1.6260 -0.5766 +6.5092 -0.7777 +0.9052
+SHUFFLED-y seed 300: oof_mse KRR500=7.5490 SPLINE4=7.5417 (var(y)=7.4137)
+SHUFFLED-y seed 301: oof_mse KRR500=7.6054 SPLINE4=7.5764 (var(y)=7.4137)
+SHUFFLED-y seed 302: oof_mse KRR500=7.7115 SPLINE4=7.6194 (var(y)=7.4137)
+cand_krr500: emitted file vs offline fit max abs diff=0.00e+00; at (a,b)=(+-50,+-50): +1.93 -14.59 +5.92 +11.04
+cand_spline4: emitted file vs offline fit max abs diff=1.78e-15; at (a,b)=(+-50,+-50): +4.24 -16.63 +3.84 +13.35

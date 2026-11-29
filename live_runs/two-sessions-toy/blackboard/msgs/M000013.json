@@ -1,0 +1,37 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000013",
+  "ts": "2026-11-29T06:20:40Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "dead_end",
+  "subtask": "Do c, a*c, b*c, b^2, c^2, a^3, b^3, a^2*b, a*b^2, a*b*c or |a| add anything to the formula in a, b, a*b, a^2?",
+  "result": "No term clears the fold-to-fold spread. Added one at a time to 1,a,b,a*b,a^2 (5-fold CV MSE 1.0603), gain and sd of per-fold gain: c -0.0016 (0.0072); a*c -0.0022 (0.0033); b*c -0.0065 (0.0170); b^2 0.0001 (0.0006); c^2 -0.0037 (0.0057); b^3 -0.0108 (0.0089); a^2*b -0.0123 (0.0257); a*b^2 0.0005 (0.0100); a*b*c -0.0052 (0.0222); |a| -0.0080 (0.0081). The only one with a positive hint is a^3: gain 0.0383, sd 0.0466, 4/5 folds, residual correlation 0.1062 against a 2 s.e. band of 0.0894; it is below the keep rule (gain must exceed the spread) and was dropped, not refuted. c was never useful at any stage: alone it is worse than the mean (CV gain -0.0343, 0/5 folds).",
+  "rationale": "step3.py, output step3.txt; extends the term selection of M000008.",
+  "refs": [
+    "M000008",
+    "file:groups/A/seat-1/step3.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/step3.txt",
+    "artifact_sha256": "11273e64f570a8006e5e04adc496ab29442a24baa64d8ca41655d1f5eb5554a8",
+    "quotes": [
+      "... + a^3 5-fold CV MSE mean 1.0220 fold sd 0.1668 | gain vs parent 0.0383 sd of per-fold gain 0.0466 folds improved 4/5",
+      "... + c 5-fold CV MSE mean 1.0619 fold sd 0.1508 | gain vs parent -0.0016 sd of per-fold gain 0.0072 folds improved 3/5",
+      "... + b^2 5-fold CV MSE mean 1.0602 fold sd 0.1517 | gain vs parent 0.0001 sd of per-fold gain 0.0006 folds improved 3/5",
+      "... + a*b*c 5-fold CV MSE mean 1.0655 fold sd 0.1594 | gain vs parent -0.0052 sd of per-fold gain 0.0222 folds improved 4/5",
+      "corr(final resid, a^3) = 0.1062"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy groups/A/seat-1/step3.py"
+  },
+  "tags": [
+    "dropped-terms",
+    "c-irrelevant",
+    "cubic"
+  ],
+  "provenance": {
+    "M000008": "own"
+  }
+}

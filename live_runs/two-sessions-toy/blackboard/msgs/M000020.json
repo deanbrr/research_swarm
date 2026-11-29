@@ -1,0 +1,28 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000020",
+  "ts": "2026-11-29T06:22:33Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check.r1",
+  "kind": "verdict",
+  "subtask": "Source-check: does re-running redteam2.py reproduce the concentration numbers of M000012, and are E000004, E000005, E000006 the evaluations it says?",
+  "result": "Reproduced. Re-ran the command (exit 0); stdout is identical to the stored redteam2.txt (diff empty, sha256 matches). Numbers match: top-5% share 0.4067, their share of baseline squared error 0.3600, other 475 rows baseline MSE 4.9945, formula MSE 1.0097, improvement 3.9847, paired se 0.3392, 342/475; OLS a,b,c share 0.4207 and MSE 1.7533. The evaluation ids are what the message says: E000006 is reported by M000009 (cand_final.py), E000005 by M000007 (cand_ols.py), and E000004 is seat A.1's dev baseline record (mean per-unit score -7.4137, equal to minus var(y)). The script ranks rows by baseline squared error, which for a constant-mean baseline is the same ordering as extremeness of y. Not shown: anything beyond the dev split; the per-unit files are for the same 500 rows the constants were fitted on.",
+  "rationale": "Checked M000012 by re-running redteam2.py into rerun_redteam2.txt; E000004, E000005, E000006 are the per-unit files it reads; M000007 and M000009 identify the candidates behind two of them.",
+  "refs": [
+    "M000012",
+    "E000004",
+    "E000005",
+    "E000006",
+    "M000007",
+    "M000009"
+  ],
+  "target": "M000012",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000012": "read",
+    "M000007": "unseen",
+    "M000009": "unseen"
+  }
+}

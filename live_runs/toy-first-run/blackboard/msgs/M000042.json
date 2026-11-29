@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000042",
+  "ts": "2026-11-28T12:11:21Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "fact",
+  "subtask": "Is the dev score of the kernel ridge smoother memorisation, and does the tuning pipeline leak (red-team: dev/holdout gap and shuffled-y refit)?",
+  "result": "Both tests pass. (1) Gap: dev MSE over all 500 rows is 0.9898 (E000012; 400 of these rows are fitting rows), MSE on the 100 rows never used is 1.1199 (se 0.1604); ratio 0.884, above the 0.80 threshold set in the brief. In-sample MSE on the 400 alone is 0.9573, ratio to holdout 0.855. The holdout se is large (0.1604 on 1.1199), so the ratio is not tightly determined. (2) Shuffled y: permuting y within the 400 and rerunning the whole procedure (grid CV, refit) five times gives holdout MSE 5.5074, 5.5040, 5.4351, 5.5114, 4.9140 against 5.3504 for predicting the fit-set mean; CV MSE under shuffling 7.82-8.12 against var(y) 7.9303 in the 400. No holdout row lies outside the fit-set (a,b) box, so the clipping fallback was not exercised on real rows; at (a,b) = (+-50,+-50) the candidate returns values between -14.63 and +11.39.",
+  "rationale": "build.py output in build.txt; dev score from E000012. M000008 gave the health-gate limit and thin-tail support that the clipping is checked against.",
+  "refs": [
+    "E000012",
+    "M000008",
+    "file:groups/B/seat-1/build.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/build.txt",
+    "artifact_sha256": "b5f7afe55fc6af2097f064f3ebe2122e9758d114afd96f2bfe79b34bbac391a2",
+    "command": "OMP_NUM_THREADS=1 uv run --with numpy python groups/B/seat-1/build.py > groups/B/seat-1/build.txt",
+    "quotes": [
+      "KRR(ab) HOLDOUT MSE on the 100 untouched rows=1.1199 se=0.1604; var(y) on holdout=5.3348",
+      "ratio all-500/holdout=0.884; ratio in-sample/holdout=0.855",
+      "SHUFFLED-y seed 100: picked ls=6.0 lam=3.0 lin=0.0 cv_mse=8.1197; HOLDOUT MSE=5.5074",
+      "SHUFFLED-y seed 104: picked ls=4.0 lam=3.0 lin=0.0 cv_mse=7.9917; HOLDOUT MSE=4.9140",
+      "candidate at (a,b)=(+-50,+-50): +2.00 -14.63 +5.79 +11.39"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "red-team",
+    "overfitting",
+    "leakage-check",
+    "holdout"
+  ],
+  "provenance": {
+    "M000008": "read"
+  }
+}

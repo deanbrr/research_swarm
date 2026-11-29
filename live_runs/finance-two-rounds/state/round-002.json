@@ -1,0 +1,127 @@
+{
+  "round": 2,
+  "ts": "2026-11-29T05:53:01Z",
+  "decision": "released",
+  "gate_id": "G002",
+  "champion_after": "e52cd0ec8099",
+  "slice": "confirm_2",
+  "gate_output": {
+    "gate_id": "G002",
+    "round": 2,
+    "decision": "released",
+    "slice": "confirm_2",
+    "rule": "one-sided z >= 1.645 on a fresh slice",
+    "z_threshold": 1.645,
+    "incumbent_before": "ed42f8a4f1e8",
+    "champion_after": "e52cd0ec8099",
+    "challengers": [
+      {
+        "cand_id": "e52cd0ec8099",
+        "outcome": "released",
+        "valid": true,
+        "health_ok": true,
+        "health_violations": [],
+        "delta": 1.467676634901457,
+        "se": 0.5006123304649235,
+        "z": 2.931762854379578,
+        "p_one_sided": 0.0041235886770670015,
+        "p_holm": null,
+        "n": 355,
+        "method": "ledoit_wolf_ewc",
+        "score": null,
+        "wilcoxon_p": 0.00042851280073150387,
+        "wins": 210,
+        "losses": 145,
+        "mde80": 1.2848234465066526,
+        "median_unbiased_delta": 1.3689602408638946,
+        "error": null
+      }
+    ],
+    "dropped_challengers": [],
+    "fresh_slices_left": 1,
+    "selection": {
+      "incumbent_selection_public": -0.8417732501,
+      "ranked_by": "exact selection score (held by the host; only the rank is shown)",
+      "qualified": [
+        {
+          "cand_id": "e52cd0ec8099",
+          "message_id": "M000113",
+          "channel": "A",
+          "selection_public_score": 1.6835465002
+        },
+        {
+          "cand_id": "d922e555e22e",
+          "message_id": "M000099",
+          "channel": "B",
+          "selection_public_score": 0.8417732501
+        },
+        {
+          "cand_id": "6ce9ffb93e42",
+          "message_id": "M000047",
+          "channel": "A",
+          "selection_public_score": 0.0
+        }
+      ],
+      "passed_over": [
+        {
+          "cand_id": "0d09b3933d43",
+          "message_id": "M000039",
+          "channel": "B",
+          "selection_public_score": 0.8417732501,
+          "why": "already had its confirmation attempt at G001 and was not released; a candidate gets one attempt"
+        },
+        {
+          "cand_id": "e32c08f8c5cb",
+          "message_id": "M000102",
+          "channel": "A",
+          "selection_public_score": 0.8417732501,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "4846eaa7f970",
+          "message_id": "M000103",
+          "channel": "B",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "a394f675976f",
+          "message_id": "M000024",
+          "channel": "A",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "6ab324c232ac",
+          "message_id": "M000035",
+          "channel": "B",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "74673be95b84",
+          "message_id": "M000104",
+          "channel": "B",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "0d3808b923ec",
+          "message_id": "M000100",
+          "channel": "B",
+          "selection_public_score": -0.8417732501,
+          "why": "its selection score does not beat the incumbent's"
+        },
+        {
+          "cand_id": "1504cd413fee",
+          "message_id": "M000025",
+          "channel": "A",
+          "selection_public_score": -0.8417732501,
+          "why": "its selection score does not beat the incumbent's"
+        }
+      ],
+      "incumbent_selection_public_after": 0.8503932535
+    },
+    "champion_message": "M000113"
+  }
+}

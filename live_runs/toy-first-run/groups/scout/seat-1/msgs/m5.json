@@ -1,0 +1,26 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "Does input c carry any signal about y in the dev data, linearly, nonlinearly or through interactions?",
+ "result": "No signal from c was detected in 500 rows. Pearson(c,y) = -0.007, Spearman +0.004. In the linear fit c has coefficient -0.048 (t -0.8); removing c changes residual sd from 1.4545 to 1.4539. Adding c, c^2, a*c, b*c and a*b*c to the model 1,a,b,a^2,a*b leaves residual sd at 1.024 (vs 1.022 without them) and every c term has |coef| < 0.045 with se 0.03..0.05. The residual of the a,b model has correlation +0.031 with c, -0.022 with c^2, -0.006 with c^3, +0.016 with a*c, -0.031 with b*c, +0.044 with a*b*c (band +/-0.088), and its mean by quintile of c stays within +/-0.05. Residual spread does not depend on |c| (corr -0.055). A leave-one-out 15-nearest-neighbour smoother of that residual on c alone has R2 -0.086, i.e. worse than a constant.",
+ "rationale": "Raw correlations and linear fits from recon.py (recon.txt); c-term augmentation, residual correlations and kNN check from recon2.py (recon2.txt).",
+ "refs": [
+  "file:groups/scout/seat-1/recon.txt",
+  "file:groups/scout/seat-1/recon2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon2.txt",
+  "command": "uv run groups/scout/seat-1/recon2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/scout/seat-1/recon2.txt",
+  "quotes": [
+   "c=+0.0395(se 0.0461)  c^2=-0.0170(se 0.0337)  a*c=+0.0138(se 0.0425)  b*c=-0.0415(se 0.0478)  a*b*c=+0.0335(se 0.0403)",
+   "reduced resid by quintile of c: means=-0.043,+0.003,-0.000,+0.048,-0.007  sds=1.103,1.021,1.015,1.065,0.888",
+   "leave-one-out 15-NN R2 of reduced resid on (c): -0.0864"
+  ]
+ },
+ "tags": [
+  "signal",
+  "noise-feature",
+  "c"
+ ]
+}

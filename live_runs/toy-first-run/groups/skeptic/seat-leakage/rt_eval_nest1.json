@@ -1,0 +1,52 @@
+{
+  "id": "E000061",
+  "ts": "2026-11-28T12:53:11Z",
+  "round": 1,
+  "stage": "redteam",
+  "seat": "skeptic.leakage",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "c999e225fe65",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.334,
+  "public_score": -0.9972597915135889,
+  "score_se": 0.06552315934282754,
+  "public_metrics": {
+    "mse": 0.997259791513589,
+    "max_abs_prediction": 10.44514551117586
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "01d15d50a7f1",
+      "eval_id": "E000059",
+      "correlation": 0.99534,
+      "seat": "replicator"
+    },
+    {
+      "cand_id": "0002b20e656a",
+      "eval_id": "E000058",
+      "correlation": 0.99534,
+      "seat": "scribe"
+    },
+    {
+      "cand_id": "9f88318e8af7",
+      "eval_id": "E000029",
+      "correlation": 0.99534,
+      "seat": "host"
+    }
+  ],
+  "diagnostics": {
+    "rmse": 0.9986289558757993,
+    "mean_prediction": 0.18662209916406666
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/ledger/series/E000061.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

@@ -1,0 +1,7 @@
+cell f03_daily_incumbent (E000041): sharpe by 250-day block=[-0.089, 0.538, 0.972, 1.290, 0.030, -1.107] ; last 120 days=-1.282 ; last 60 days=0.167 ; min over all 230 sliding 355-day windows=-0.975
+cell f03_a025 (E000033): sharpe by 250-day block=[1.068, 1.815, 2.015, 2.189, 2.301, 0.121] ; last 120 days=-0.456 ; last 60 days=0.119 ; min over all 230 sliding 355-day windows=0.469
+cell f00_a025_null (E000122): sharpe by 250-day block=[-0.658, 2.160, -0.091, -1.194, 0.721, -1.624] ; last 120 days=0.340 ; last 60 days=0.427 ; min over all 230 sliding 355-day windows=-1.413
+cell f01_daily (E000104): sharpe by 250-day block=[5.083, 3.854, 4.264, 3.187, 4.844, 4.368] ; last 120 days=4.604 ; last 60 days=1.988 ; min over all 230 sliding 355-day windows=3.052
+cell f01_a025 (E000102): sharpe by 250-day block=[5.504, 4.660, 4.753, 3.817, 5.117, 5.286] ; last 120 days=6.344 ; last 60 days=3.869 ; min over all 230 sliding 355-day windows=3.641
+cell R2_daily (E000103): sharpe by 250-day block=[4.520, 3.648, 4.407, 4.154, 3.671, 3.133] ; last 120 days=3.149 ; last 60 days=2.010 ; min over all 230 sliding 355-day windows=2.685
+cell R2_a025 (E000035): sharpe by 250-day block=[5.672, 4.513, 5.236, 5.070, 5.001, 4.287] ; last 120 days=4.752 ; last 60 days=2.922 ; min over all 230 sliding 355-day windows=3.661

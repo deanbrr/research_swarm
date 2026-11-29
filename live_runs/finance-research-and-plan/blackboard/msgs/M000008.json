@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-11-29T05:55:33Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Which ways of using the dev file would look predictive in-sample without being so (leakage and snooping traps specific to this dataset)?",
+  "result": "1. Per-asset mean returns learned from the whole dev file are circular. The full-file per-asset mean return, used as a constant signal, shows a daily rank IC of 0.029 (t 7.1) against the same file's returns, as large as f03's real relation. Estimated on days 0-749 and applied to days 750-1499 it gives 0.0026 (t 0.4). The asset means are only weakly persistent (Spearman between halves 0.13; between thirds 0.19-0.24). Any candidate whose fit() stores per-asset intercepts, per-asset biases or asset-specific models will show this in-sample gain on the dev score, since fit() receives all 1500 dev days before dev scoring. 2. The persistent part of asset mean returns is already in f01: across the 40 assets, the full-file mean return correlates 0.63 with the asset's mean f01 (0.008 with mean f03). 3. Per-asset feature-return relations do not differ beyond noise: the per-asset time-series Spearman of f01 with the label has std across assets 0.0277 against 0.0258 expected from noise alone (39 of 40 positive); f03 0.0286 (28 of 40 positive); f05 0.0282 (37 of 40). Asset-specific coefficients would be fitted to noise. 4. Fixed asset attributes are not rewarded: across assets, vol vs mean return -0.07, beta vs mean return 0.14 (95% band about 0.31). Asset vol is highly predictable (per-asset vol from days 0-749 against |next return| on days 750-1499: rank IC 0.149, t 26), so vol-based sizing is estimable out of sample, but no feature predicts the size of the next move (24 tests, all |IC| <= 0.012, largest |t| 2.7). 5. Nothing else in the timing structure: cross-asset lead-lag correlations (1600 ordered pairs) have std 0.0247 against 0.0258 for pure noise, 7 cells beyond 3 noise std where 4.3 are expected; no periodicity modulo 5 or 21 in market return, dispersion, or the f01/f05 IC (ANOVA p from 0.10 to 0.80); the daily mean of f01, f03, f05 or f09 does not predict the market return (|t| <= 1.8), which a dollar-neutral book could not earn anyway.",
+  "rationale": "Computed by recon2.py on the public file only; output in 07_assets_and_traps.txt. Item 1 is a measured example of the in-sample trap described in CANDIDATE.md (fit sees all dev days). Descriptive dev statistics, not evaluator scores. No references.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/07_assets_and_traps.txt",
+    "artifact_sha256": "dd15f802726bbbe563faf9369592bf9bfb6e7317ece4c91696f89a9ce4d6d4e9",
+    "quotes": [
+      "daily rank IC of the FULL-FILE per-asset mean return against the same file's returns (in-sample, circular): 0.0292 t 7.12",
+      "daily rank IC of the per-asset mean return of days 0-749 against returns of days 750-1499 (out of sample): 0.0026 t 0.43",
+      "correlation across the 40 assets of mean return in days 0-749 with mean return in days 750-1499: pearson 0.1843 spearman 0.1263",
+      "correlation across assets of full-file mean return with full-file mean of f01: 0.6304; with mean of f03: 0.0077",
+      "f01: per-asset time-series spearman with label: mean 0.0498 std across assets 0.0277 (noise std 0.0258) min -0.0090 max 0.1093; assets with positive sign 39 of 40",
+      "for scale: per-asset vol of days 0-749 vs |label| on days 750-1499: rank IC 0.1485 t 26.10",
+      "lead-lag correlations: mean -0.0022 std 0.0247 (pure noise std 0.0258) max 0.0888 min -0.1121; cells beyond 3 noise std: 7 of 1600 (about 4.3 expected)",
+      "modulo 5, f01 rank IC: one-way ANOVA p-value 0.3432"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/scout/seat-1/recon2.py <public data dir>/train.npz groups/scout/seat-1"
+  },
+  "tags": [
+    "leakage",
+    "data-snooping",
+    "in-sample",
+    "asset-fixed-effects",
+    "lead-lag",
+    "seasonality",
+    "negative-result"
+  ]
+}

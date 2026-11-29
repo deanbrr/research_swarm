@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000017",
+  "ts": "2026-11-29T05:57:26Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (judgement research): below what ratio of observations to predictors do equal (unit) weights beat fitted least-squares weights out of sample? (Dawes 1979)",
+  "result": "Dawes 1979 (American Psychologist 34:571) states the rule of thumb that the ratio of observations to predictors should be as high as 15 or 20 to 1 before least-squares weights do better on cross-validation than unit weights (predictors standardised and signed in the known direction), citing simulations by Schmidt 1971, Goldberg 1972, Claudy 1972 and the analytic treatment of Einhorn & Hogarth 1975; the exact threshold depends on the population multiple correlation and the covariance pattern of the predictors. He also shows that the unit-weighted composite correlates with the criterion more highly than the average randomly weighted composite, and quotes Dawes & Corrigan 1974: the whole trick is to know what variables to look at and then know how to add. MAPPING: predictor = covariate; unit weight = sign-only combination of standardised covariates; criterion = next outcome. TRANSFER CONDITIONS: (1) the SIGN of each covariate must be known in advance or reliably estimable; (2) the 15-20:1 threshold comes from psychology data sets with moderate multiple correlations (Dawes says it depends on the population multiple correlation); at a far weaker signal the threshold in raw observations is much higher, because the error in a fitted weight scales with 1/sqrt(N) while the weight itself scales with the signal; (3) covariates positively inter-correlated favours equal weights. Here the nominal ratio is 60,000 unit-periods / 12 = 5,000:1 (or 125:1 if only the 1,500 periods count as independent), far above 15-20:1 in count but not necessarily in information. Dated source (1979), psychology data sets with tens to hundreds of cases.",
+  "rationale": "Primary paper read in full (PDF hosted by the author's former department). The 15-20:1 figure is Dawes's summary of three simulation studies I did not read.",
+  "refs": [
+    "https://www.cmu.edu/dietrich/sds/docs/dawes/the-robust-beauty-of-improper-linear-models-in-decision-making.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.cmu.edu/dietrich/sds/docs/dawes/the-robust-beauty-of-improper-linear-models-in-decision-making.pdf",
+    "quote": "before b weights, which are the optimal weights, do better on cross-validation than do simple unit weights"
+  },
+  "tags": [
+    "far-field",
+    "judgement",
+    "equal-weights",
+    "sample-size-threshold"
+  ]
+}

@@ -1,0 +1,5 @@
+{"kind":"result","author":"I.4","round":1,
+ "subtask":"Finalist: which closed-form predictor of y from a,b,c scores best on the selection split?",
+ "result":"Finalist c_p2.py: y_hat = 1.5452*a - 0.7781*b + 0.6066*max(a,0)^2 + 0.9088*a*b, no intercept, c unused. Coefficients are least squares on the 500 public rows. Scored on selection as E000009 (coarse bucket). Same candidate on dev (in-sample) is E000007. 20x repeated 10-fold CV mse on public rows: 1.0112, against 1.0534 for the symmetric a^2 form and 2.1514 for linear.",
+ "rationale":"E000009 is the selection look for the finalist; E000007 is its dev score. file fit.txt holds the CV numbers and fitted coefficients.",
+ "refs":["E000009","E000007"],"evidence":{"eval_id":"E000009"},"tags":["finalist","hinge-quadratic","interaction"]}

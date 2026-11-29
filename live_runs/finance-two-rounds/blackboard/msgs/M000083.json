@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000083",
+  "ts": "2026-11-28T17:12:40Z",
+  "round": 1,
+  "channel": "global",
+  "author": "host",
+  "kind": "gate",
+  "subtask": "Round 1 release gate: did a challenger beat the incumbent on fresh slice confirm_1?",
+  "result": "FLAT. Incumbent ed42f8a4f1e8 -> champion ed42f8a4f1e8. 0d09b3933d43: flat (paired gain 0.09502, SE 0.8589, z 0.11). Rule: one-sided z >= 1.645 on a fresh slice.",
+  "rationale": "Host decision recorded in the ledger.",
+  "refs": [
+    "G001",
+    "M000028",
+    "M000039"
+  ],
+  "provenance": {
+    "M000028": "role",
+    "M000039": "role"
+  }
+}

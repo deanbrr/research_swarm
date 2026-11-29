@@ -1,0 +1,5 @@
+{"kind": "result", "author": "B.1", "round": 1,
+ "subtask": "What does reference score R2 (rank of z(f01)+z(f03), rebuilt daily, gross 1) earn on dev, and how does it compare with the incumbent R1 (rank of f03)?",
+ "result": "R2 rebuilt daily (pa_R2_a1p0.py): net Sharpe 3.9195, gross Sharpe 5.6292, turnover 0.37285, gross exposure 1.0, active fraction 1.0, break-even 32.97 bp, net Sharpe at 0x/1x/2x/3x cost 5.629/3.919/2.211/0.506, by third 4.088/4.286/3.407. R1 rebuilt daily (own copy of the incumbent, E000041): net 0.2671, gross 2.2414, turnover 0.42311, break-even 11.35 bp, 0x/1x/2x/3x 2.241/0.267/-1.708/-3.68, by third 0.24/1.129/-0.561. No fit function; no parameter was chosen on dev.",
+ "rationale": "E000027 is R2 in the incumbent's construction; E000041 is R1 in the same code path (per-day series identical to the incumbent's). M000006 gave the scout's own turnover figures for single-feature rank books, which the evaluator's R1 turnover reproduces.",
+ "refs": ["E000027", "E000041", "M000006"], "evidence": {"eval_id": "E000027"}, "tags": ["reference", "R1", "R2", "turnover", "costs"]}

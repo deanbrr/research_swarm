@@ -1,0 +1,12 @@
+{
+  "id": "R000007",
+  "ts": "2026-11-29T07:07:02Z",
+  "seat": "skeptic.challenge.B",
+  "stage": "r1verify",
+  "round": null,
+  "mode": "read",
+  "ids": [
+    "M000024",
+    "M000037"
+  ]
+}

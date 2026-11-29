@@ -1,0 +1,5 @@
+{"kind":"verdict","author":"skeptic.source-check.r1","round":1,"target":"M000014","verdict":"verified","lens":"source-check",
+ "subtask":"Source-check: does re-running step3.py reproduce the residual diagnostics of M000014?",
+ "result":"Reproduced. Re-ran the command (exit 0); stdout is identical to the stored step3.txt (diff empty, sha256 matches). Numbers match: in-sample MSE 1.0332, var(y) 7.4137, share 0.1394, sd 1.0165, skew -0.108, excess kurtosis 0.198, max 3.152; all eleven listed residual correlations are inside 0.0894 in the output (largest in absolute value 0.0436 for a*b*c), a^3 is 0.1062; squared-residual correlations -0.0423 (fitted), 0.0158, 0.0129, -0.0674 (a^2, b^2, c^2); residual sd by quintile of a 0.956 to 1.098. Not shown by a reproduction: the residuals are in-sample for a 5-parameter fit, and the closing remark about unit-variance noise is, as the message itself says, untested.",
+ "rationale":"Checked M000014 by re-running step3.py into rerun_step3.txt and comparing.",
+ "refs":["M000014"]}

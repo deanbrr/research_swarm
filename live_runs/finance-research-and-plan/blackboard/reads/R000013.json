@@ -1,0 +1,18 @@
+{
+  "id": "R000013",
+  "ts": "2026-11-29T06:24:03Z",
+  "seat": "synthesist",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000003",
+    "M000001",
+    "M000013",
+    "M000005",
+    "M000009",
+    "M000007",
+    "M000012",
+    "M000036"
+  ],
+  "query": "interaction product of two features f07 f10"
+}

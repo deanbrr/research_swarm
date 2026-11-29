@@ -1,0 +1,18 @@
+{
+  "id": "R000020",
+  "ts": "2026-11-29T06:28:58Z",
+  "seat": "director",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000003",
+    "M000083",
+    "M000005",
+    "M000008",
+    "M000007",
+    "M000087",
+    "M000006",
+    "M000001"
+  ],
+  "query": "baseline incumbent f03 rank book dev score"
+}

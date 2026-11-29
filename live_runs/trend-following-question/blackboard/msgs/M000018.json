@@ -1,0 +1,36 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000018",
+  "ts": "2026-11-29T06:54:42Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "dead_end",
+  "subtask": "Can crowding in trend following be tested with public data: year-by-year strategy assets against returns, or regulator/central-bank data on trend-follower positioning?",
+  "result": "Not with what is publicly reachable. (1) The two public asset series disagree on direction after 2008: BarclayHedge managed futures rises about 10x from 2000 to 2013 and peaks at $365 billion in 2022 (M000012); eVestment peaks at about $211 billion in mid-2008 and falls to about $124 billion by June 2018 (M000011). Neither is published as a table, so no year-by-year assets-versus-return test was run. (2) No BIS, ECB, Federal Reserve or CFTC publication on trend-follower positioning was found in one targeted search; CFTC Commitments of Traders classify by trader type, not by strategy, and were not downloaded. (3) The only position-share estimates found come from trend managers (interested parties). (4) SG Trend calendar-year returns for 2000-2021 and the BarclayHedge CTA Index table are not on a public page (licensed, or redirected). (5) Baltas and Kosowski was not read (link returned a stub). (6) In-portfolio statistics before and after 2010 were not computed for lack of a public monthly series. Data that would decide claim 2: strategy-level positions by market and year, or a consistent annual assets series, set against per-market trend returns.",
+  "rationale": "M000011 and M000012 are the two conflicting asset series. The attempts and what each returned are listed in deadends.txt.",
+  "refs": [
+    "M000011",
+    "M000012"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/deadends.txt",
+    "artifact_sha256": "96fb27e8d147b5756bd494817793c89f39347669f7e070c5b4b937a9cf94146e",
+    "quotes": [
+      "result: the two public AUM series disagree on direction after 2008, so a year-by-year AUM-versus-return test could not be run.",
+      "result: no regulator or central-bank evidence either way on crowding; data that would decide it = strategy-level positions by market and year.",
+      "result: only period figures and four calendar years (2022-2025) are public; years 2000-2021 by calendar year were not found."
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "trend-following",
+    "crowding",
+    "data-gap",
+    "positioning"
+  ],
+  "provenance": {
+    "M000011": "own",
+    "M000012": "own"
+  }
+}

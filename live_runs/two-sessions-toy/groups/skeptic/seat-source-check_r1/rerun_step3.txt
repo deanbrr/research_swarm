@@ -1,0 +1,44 @@
+== parent: 1, a, b, a*b, a^2 (same seed-0 folds as terms.txt) ==
+parent a,b,a*b,a^2           5-fold CV MSE mean 1.0603 fold sd 0.1515
+== third step: add one term ==
+... + c                      5-fold CV MSE mean 1.0619 fold sd 0.1508 | gain vs parent -0.0016 sd of per-fold gain 0.0072 folds improved 3/5
+... + a*c                    5-fold CV MSE mean 1.0625 fold sd 0.1504 | gain vs parent -0.0022 sd of per-fold gain 0.0033 folds improved 2/5
+... + b*c                    5-fold CV MSE mean 1.0669 fold sd 0.1568 | gain vs parent -0.0065 sd of per-fold gain 0.0170 folds improved 3/5
+... + b^2                    5-fold CV MSE mean 1.0602 fold sd 0.1517 | gain vs parent 0.0001 sd of per-fold gain 0.0006 folds improved 3/5
+... + c^2                    5-fold CV MSE mean 1.0640 fold sd 0.1561 | gain vs parent -0.0037 sd of per-fold gain 0.0057 folds improved 2/5
+... + a^3                    5-fold CV MSE mean 1.0220 fold sd 0.1668 | gain vs parent 0.0383 sd of per-fold gain 0.0466 folds improved 4/5
+... + b^3                    5-fold CV MSE mean 1.0712 fold sd 0.1540 | gain vs parent -0.0108 sd of per-fold gain 0.0089 folds improved 0/5
+... + a^2*b                  5-fold CV MSE mean 1.0726 fold sd 0.1377 | gain vs parent -0.0123 sd of per-fold gain 0.0257 folds improved 2/5
+... + a*b^2                  5-fold CV MSE mean 1.0599 fold sd 0.1527 | gain vs parent 0.0005 sd of per-fold gain 0.0100 folds improved 3/5
+... + a*b*c                  5-fold CV MSE mean 1.0655 fold sd 0.1594 | gain vs parent -0.0052 sd of per-fold gain 0.0222 folds improved 4/5
+... + |a|                    5-fold CV MSE mean 1.0684 fold sd 0.1505 | gain vs parent -0.0080 sd of per-fold gain 0.0081 folds improved 2/5
+== pruning: drop one term ==
+without a                    5-fold CV MSE mean 5.7604 fold sd 0.5526 | gain vs parent -4.7001 sd of per-fold gain 0.6700 folds improved 0/5
+without b                    5-fold CV MSE mean 1.6022 fold sd 0.2065 | gain vs parent -0.5419 sd of per-fold gain 0.0818 folds improved 0/5
+without a*b                  5-fold CV MSE mean 2.0092 fold sd 0.3004 | gain vs parent -0.9489 sd of per-fold gain 0.1859 folds improved 0/5
+without a^2                  5-fold CV MSE mean 1.2517 fold sd 0.1646 | gain vs parent -0.1914 sd of per-fold gain 0.0816 folds improved 0/5
+FINAL terms 1,a,b,a*b,a^2 coefs 0.005765 2.044261 -0.779693 0.899875 0.297825
+t-stats 0.10 46.62 -15.63 20.59 9.72
+in-sample MSE 1.0332  var(y) 7.4137  residual share of var(y) 0.1394
+== residuals of FINAL: correlations (2 s.e. band +-0.0894) ==
+corr(final resid, c) = 0.0308
+corr(final resid, a*c) = 0.0160
+corr(final resid, b*c) = -0.0310
+corr(final resid, b^2) = 0.0112
+corr(final resid, c^2) = -0.0221
+corr(final resid, a^3) = 0.1062
+corr(final resid, b^3) = 0.0011
+corr(final resid, a^2*b) = -0.0219
+corr(final resid, a*b^2) = 0.0433
+corr(final resid, a*b*c) = 0.0436
+corr(final resid, |a|) = 0.0073
+corr(final resid, fitted^2) = 0.0163
+corr(final resid^2, fitted) = -0.0423
+corr(final resid^2, a^2) = 0.0158
+corr(final resid^2, b^2) = 0.0129
+corr(final resid^2, c^2) = -0.0674
+corr(final resid, row index) = -0.0246
+final resid skew -0.108 excess kurtosis 0.198 max |resid| 3.152 sd 1.0165
+mean final resid by quintile of a: -0.037 +0.229 -0.001 -0.216 +0.025 | resid sd by quintile: 1.025 0.956 1.098 0.984 0.962
+mean final resid by quintile of b: +0.049 +0.005 -0.059 -0.022 +0.027 | resid sd by quintile: 1.144 0.953 1.022 0.954 0.994
+mean final resid by quintile of c: -0.043 +0.003 -0.000 +0.048 -0.007 | resid sd by quintile: 1.098 1.016 1.010 1.059 0.884

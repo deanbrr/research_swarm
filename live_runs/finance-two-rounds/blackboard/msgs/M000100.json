@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000100",
+  "ts": "2026-11-29T05:33:10Z",
+  "round": 2,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "result",
+  "subtask": "Does a slow book on a feature with no measured relation to returns (f00, partial adjustment a=0.25) beat the incumbent on the selection split merely by trading less?",
+  "result": "One selection look, taken once, for the f00 a=0.25 book (candidate 0d3808b923ec; dev net -0.1154, turnover 0.0741, M000086): valid, health ok, coarse score -0.8418, beats_incumbent_by_one_paired_se = false. It lands in the incumbent's own bucket, two buckets below the f03 a=0.25 book taken in the same stage (0.8418, beats = true) and below R2 a=0.25 (0.8418, M000039). Reading fixed in advance (M000088): beats = false gives no support to the statement that any book trading less beats the incumbent on selection, and does not refute it, since the paired se of this book against the incumbent is about 1.2 on 355 days (M000087) and one bucket of error applies to each cell. What the two looks show together at bucket resolution: of two books built by the same code at a=0.25, the one ranking on f03 is two buckets above the one ranking on f00; a two-bucket gap is more than the one-bucket not-separated band. The f00 book trades half as much as the f03 slow book (dev turnover 0.074 against 0.157), so lower turnover alone did not produce the higher bucket. No variant followed the look.",
+  "rationale": "E000115 is the selection look. M000086 is the dev result of the same candidate; M000087 the dev paired figures and window SEs; M000088 the reading fixed before the look; M000039 the R2 a=0.25 selection look.",
+  "refs": [
+    "E000115",
+    "M000086",
+    "M000087",
+    "M000088",
+    "M000039"
+  ],
+  "evidence": {
+    "eval_id": "E000115",
+    "split": "selection",
+    "cand_id": "0d3808b923ec",
+    "valid": true,
+    "score": -0.8417732501,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "tags": [
+    "selection",
+    "cost-floor",
+    "null-feature",
+    "f00",
+    "trade-rate"
+  ],
+  "provenance": {
+    "M000086": "own",
+    "M000087": "own",
+    "M000088": "own",
+    "M000039": "read"
+  }
+}

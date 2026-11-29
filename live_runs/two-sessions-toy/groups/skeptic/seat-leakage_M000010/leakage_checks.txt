@@ -1,0 +1,13 @@
+Installed 1 package in 838ms
+rows 500 unique ids 500 unique (a,b,c) 500
+keys ['a', 'b', 'c', 'id', 'y']
+full-train OLS coefs    0.005765 2.044261 -0.779693 0.899875 0.297825
+candidate constants     0.005765 2.044261 -0.779693 0.899875 0.297825
+max abs coef difference 3.55e-07
+first-half OLS coefs    -0.025157 2.064054 -0.832328 0.882474 0.356194
+second-half OLS coefs   0.038218 2.006746 -0.717309 0.961170 0.224719
+batch vs one-row-at-a-time max abs diff 0.0
+shuffled-order max abs diff 0.0
+perturb rows 250-499, outputs 0-249 max abs diff 0.0
+repeat-call max abs diff 0.0
+inject y=1e6, id, c=-1e6: max abs diff 0.0

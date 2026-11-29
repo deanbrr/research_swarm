@@ -1,0 +1,43 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000111",
+  "ts": "2026-11-29T05:35:39Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "fact",
+  "subtask": "Slice power of the f05 burst tilt: how much Sharpe does it add over its base in 355-day dev windows, and what remains without its five best days?",
+  "result": "From the evaluator's daily series (E000110 minus E000108, f03 base, k=0.5). Windows of 355 days starting at 80 / 435 / 790 / 1145: paired gain 0.723 +- 0.339, 1.913 +- 0.567, 1.166 +- 0.477, 1.579 +- 0.511 bp/day, all four above one SE; Sharpe added 0.273 / 0.790 / 0.547 / 0.707 (block-bootstrap se 0.108 / 0.178 / 0.168 / 0.275). Days on which the book differs from the base per window: 30 / 38 / 32 / 44 (burst day plus exit day). On the R2 base (E000116 minus E000112): Sharpe added 0.165 / 0.661 / 0.489 / 0.640. For k=1.0 on f03 only 3 of 4 windows exceed one SE (first window 0.236 +- 0.544). Dropping the five best paired days (608, 671, 859, 919, 1353; 20.0% of the total gain) leaves +1.019 bp/day, t 5.14, Sharpe added 0.435 (was 0.548). The tilt adds under 1.0 Sharpe in every window on both bases, so the tilt alone cannot pass a gate that needs about 1.4 paired Sharpe (M000083); any pass would have to come from the base.",
+  "rationale": "Computed by summ_r2.py from the series files of E000110, E000108, E000116, E000112, E000111; output summary_r2.txt. M000083 supplies the gate arithmetic (paired SE 0.859 on a 355-day slice).",
+  "refs": [
+    "E000110",
+    "E000108",
+    "E000116",
+    "E000112",
+    "E000111",
+    "M000083"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/summary_r2.txt",
+    "artifact_sha256": "cb6436f6090744f2ca62b4b97ff1358230c34297521fe9b2aa2e8c31771ee5a7",
+    "quotes": [
+      "WINDOWS r2_R1_k050 minus r2_R1_base: windows with gain above one SE 4 of 4",
+      "start 80: days differing 30, gain 0.723 +- 0.339 bp/day (t 2.13), Sharpe base 1.963 tilt 2.236 added 0.273 (se 0.108)",
+      "start 435: days differing 38, gain 1.913 +- 0.567 bp/day (t 3.38), Sharpe base 1.784 tilt 2.574 added 0.790 (se 0.178)",
+      "start 790: days differing 32, gain 1.166 +- 0.477 bp/day (t 2.44), Sharpe base 2.379 tilt 2.926 added 0.547 (se 0.168)",
+      "start 1145: days differing 44, gain 1.579 +- 0.511 bp/day (t 3.09), Sharpe base 0.469 tilt 1.176 added 0.707 (se 0.275)",
+      "with those five days set to the base return: gain 1.0194 bp/day (was 1.2735), se 0.1983, t 5.14 ; Sharpe added 0.4347 (was 0.5482)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy python summ_r2.py (run inside groups/A/seat-2)"
+  },
+  "tags": [
+    "f05",
+    "burst",
+    "red-team",
+    "slice-power"
+  ],
+  "provenance": {
+    "M000083": "broadcast"
+  }
+}

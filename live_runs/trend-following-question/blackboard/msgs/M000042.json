@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000042",
+  "ts": "2026-11-29T07:06:51Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.challenge.A",
+  "kind": "verdict",
+  "subtask": "Is the funding-leg difference in M000029 (stocks +15.7pp against bonds +2.1pp of drawdown reduction) an effect of trend following?",
+  "result": "The cells of M000029 reproduce, but most of the funding-leg difference is the effect of selling stocks, not of what is bought. In the gross backtest a 20% T-bill sleeve funded from stocks changes max drawdown by +10.9pp (trend sleeve +15.7pp) and one funded from bonds by -2.1pp (trend +2.1pp); the trend-specific part is +4.8pp and +4.2pp, nearly the same for both legs and for pro rata (+4.5pp). Live basket: trend-specific part +4.6pp, +4.5pp, +4.5pp. So the sign is robust and the trend-specific size does not depend on the funding leg; the apparent dependence is de-risking. Also 'two bond series' holds only for the 2010-2026 live record; the backtest rows use one bond series. Not settled: whether the +4.5pp survives outside the two episodes it comes from (Oct 2007-Feb 2009 and 2022).",
+  "rationale": "Checked M000029 against the CASH-CONTROL lines of my challenge.txt, computed with the same code and data.",
+  "refs": [
+    "M000029"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-challenge_A/challenge.txt",
+    "artifact_sha256": "5d37361ec89ecfdac423bbd6680ec701fc2ee62d72b80d1e9df17ba1f238aa22",
+    "quotes": [
+      "CASH-CONTROL A1 | sleeve 20% funded stocks | trend sleeve: dSharpe=+0.304 dMaxDD=+15.7pp | T-bill sleeve: dSharpe=+0.020 dMaxDD=+10.9pp | drawdown reduction beyond T-bills=+4.8pp",
+      "CASH-CONTROL A1 | sleeve 20% funded bonds | trend sleeve: dSharpe=+0.201 dMaxDD=+2.1pp | T-bill sleeve: dSharpe=-0.038 dMaxDD=-2.1pp | drawdown reduction beyond T-bills=+4.2pp",
+      "CASH-CONTROL B1 | sleeve 20% funded stocks | trend sleeve: dSharpe=+0.016 dMaxDD=+9.4pp | T-bill sleeve: dSharpe=-0.047 dMaxDD=+4.8pp | drawdown reduction beyond T-bills=+4.6pp",
+      "CASH-CONTROL B1 | sleeve 20% funded bonds | trend sleeve: dSharpe=+0.077 dMaxDD=+7.6pp | T-bill sleeve: dSharpe=+0.031 dMaxDD=+3.1pp | drawdown reduction beyond T-bills=+4.5pp"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/skeptic/seat-challenge_A && uv run --with openpyxl --with numpy python -I challenge.py ../../A/seat-1/dl > challenge.txt"
+  },
+  "target": "M000029",
+  "verdict": "inconclusive",
+  "lens": "challenge",
+  "provenance": {
+    "M000029": "read"
+  }
+}

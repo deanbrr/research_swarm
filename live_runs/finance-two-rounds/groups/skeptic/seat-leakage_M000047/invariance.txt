@@ -1,0 +1,12 @@
+Installed 1 package in 3.29s
+keys {'features': (1500, 40, 12), 'fwd_returns': (1500, 40), 'day_index': (1500,), 'scored_from': (), 'feature_names': (12,), 'asset_ids': (40,)}
+baseline run: 1500 days, 1440 with non-zero book
+test1 cut=300: max|dw| days<=cut = 0.000e+00 ; max|dw| days>cut = 1.403e-01
+test1 cut=700: max|dw| days<=cut = 0.000e+00 ; max|dw| days>cut = 1.330e-01
+test1 cut=1100: max|dw| days<=cut = 0.000e+00 ; max|dw| days>cut = 1.264e-01
+test1 cut=1400: max|dw| days<=cut = 0.000e+00 ; max|dw| days>cut = 1.244e-01
+test2 determinism rerun: max|dw| = 0.000e+00
+test3 cold start at t=800: max|dw| vs incremental over days 800..1499 = 0.000e+00
+test3 cold start at t=1200: max|dw| vs incremental over days 1200..1499 = 0.000e+00
+test3 cold start at t=1450: max|dw| vs incremental over days 1450..1499 = 0.000e+00
+test4 control, past returns rows 600..649 scrambled: max|dw| days<=600 = 0.000e+00 ; days>600 = 1.109e-01

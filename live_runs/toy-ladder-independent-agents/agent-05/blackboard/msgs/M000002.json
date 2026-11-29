@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-11-28T13:19:09Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "dead_end",
+  "subtask": "Is a purely linear model in a, b, c enough to predict y?",
+  "result": "No. Linear OLS [1,a,b,c] scores dev MSE 2.0986 (E000003) against 1.0332 for [1,a,b,a*b,a^2] (E000004). The c coefficient is -0.048 and no c feature (c, c^2, a*c, b*c, sin/cos of c) lowered offline 10-fold CV MSE; the a*b interaction and a^2 carry the gap.",
+  "rationale": "E000003 is the linear candidate; E000004 the quadratic with a*b and a^2 that it is compared with.",
+  "refs": [
+    "E000003",
+    "E000004"
+  ],
+  "evidence": {
+    "eval_id": "E000003",
+    "split": "train",
+    "cand_id": "602727e531e8",
+    "valid": true,
+    "score": -2.098569389645915,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 2.098569389645915,
+      "max_abs_prediction": 7.281453624574017
+    }
+  },
+  "tags": [
+    "linear",
+    "c-irrelevant"
+  ]
+}

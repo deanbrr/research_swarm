@@ -1,0 +1,18 @@
+{
+  "id": "R000023",
+  "ts": "2026-11-28T12:23:30Z",
+  "seat": "skeptic.leakage",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000008",
+    "M000011",
+    "M000044",
+    "M000016",
+    "M000043",
+    "M000014",
+    "M000007",
+    "M000023"
+  ],
+  "query": "leakage tanh five-term"
+}

@@ -1,0 +1,20 @@
+[code] imports=['math'] row_keys_read=['a', 'b'] calls=['float', 'math.tanh', 'max', 'min', 'out.append']
+[invariance] max|batch - single-row| over 500 rows = 0.000e+00
+[invariance] max|pred - pred under row shuffle| = 0.000e+00
+[invariance] rows >= 50 replaced by noise: max change in outputs of rows < 50 = 0.000e+00
+[invariance] rows >= 250 replaced by noise: max change in outputs of rows < 250 = 0.000e+00
+[invariance] rows >= 450 replaced by noise: max change in outputs of rows < 450 = 0.000e+00
+[inputs] c replaced by noise: max change = 0.000e+00
+[inputs] true y and id added to every row: max change = 0.000e+00
+[constants] train range of a = [-3.2591, 2.7343]  candidate clip = [-3.2591, 2.7343]
+[constants] OLS refit on train.json: +0.000795 +2.740128 -0.777365 +0.302787 +0.904555 -1.175607
+[constants] hard-coded in candidate:  +0.000795 +2.740128 -0.777365 +0.302787 +0.904555 -1.175607
+[constants] max|refit - hard-coded| = 4.31e-07
+[constants] number of numeric literals in predict body besides these 6 and the 2 clip bounds: 0
+[duplicates] exact duplicate (a,b,c) rows = 0; duplicate (a,b) = 0; duplicate y values = 0
+[duplicates] (a,b) pairs equal after rounding to 2 dp = 0
+[order] corr(row index, residual) = -0.0221; lag-1 autocorr of residual in file order = -0.0580; corr(row index, y) = +0.0117  (2/sqrt(n) = 0.0894)
+[order] ids are train-0000..train-0499 in file order: True
+[unused input] corr(c, residual) = +0.0236; corr(c, y) = -0.0067
+[shuffle] coefficients of the pipeline refit on permuted y: +0.3685 -0.7801 -0.1555 -0.1619 -0.0197 +1.0861
+[reference] train mean of y = +0.180709; train variance of y (population) = 7.413663

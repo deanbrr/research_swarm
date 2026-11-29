@@ -1,0 +1,54 @@
+{
+  "id": "E000028",
+  "ts": "2026-11-28T12:22:14Z",
+  "round": 1,
+  "stage": "verify",
+  "seat": "host",
+  "purpose": "replicate",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "ce4abb5d162b",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.945,
+  "public_score": -2.101034549151335,
+  "score_se": 0.15373827023971134,
+  "public_metrics": {
+    "mse": 2.101034549151335,
+    "max_abs_prediction": 7.30621670459
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "b98765a83775",
+      "eval_id": "E000024",
+      "correlation": 1.0,
+      "seat": "host"
+    }
+  ],
+  "score": -2.101034549151335,
+  "reported_score": -2.101034549151335,
+  "metrics": {
+    "mse": 2.101034549151335,
+    "max_abs_prediction": 7.30621670459
+  },
+  "diagnostics": {
+    "rmse": 1.4494945840365652,
+    "mean_prediction": 0.18070947375053203
+  },
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 1.945,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

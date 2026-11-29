@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000005",
+  "ts": "2026-11-29T05:55:31Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Which features are related to the next-day return on the dev split, how strongly, how stably, and how fast does the relation decay with the age of the feature?",
+  "result": "Mean daily cross-sectional rank IC of features[t] against fwd_returns[t] over 1500 days (standard error under no relation 0.0041): f01 +0.0583 (t 14.3); f05 +0.0370 (t 8.5); f03 +0.0246 (t 5.9); f06 +0.0120 (t 2.9); the other eight are inside +/-0.0032 (|t| < 0.8): f00, f02, f04, f07, f08, f09, f10, f11. All four signs are positive. By 300-day block: f01 0.065/0.056/0.052/0.062/0.057 (stable); f05 0.042/0.037/0.045/0.026/0.036 (stable); f03 0.024/0.033/0.029/0.033/0.005 (the last block is low); f06 -0.002/0.028/0.019/0.013/0.002. Decay with age (IC of features[t] against the return s rows after its label): f01 0.054 at s=1, 0.046 at s=5, 0.033 at s=10, 0.023 at s=20 (t 5.6): slow. f03 0.025 at s=1, 0.021 at s=3, 0.0135 at s=5, 0.010 at s=10, 0.001 at s=20. f05: 0.037 at s=0 and 0.008 (t 1.9) at s=1: it is a one-day relation; an f05 value one day old carries almost nothing. The same map at negative shifts (returns already realised) is nearly symmetric for f01 (0.055 at s=-1, 0.026 at s=-20) and f03: these features co-move with a slowly varying expected-return component, they are not echoes of the last return. Size of the whole effect: pooled OLS of the day-demeaned label on all 12 day-demeaned features has in-sample R^2 0.0083; fitted on days 0-749 it gives R^2 0.0066 on days 750-1499, and the two half-sample coefficient vectors correlate 0.94. Standardised coefficients (bp of next-day return per cross-sectional std, full sample): f05 12.1, f01 10.8, f03 5.0; every other feature below 1.2 in absolute value, f06 -0.6 (its IC comes through f03).",
+  "rationale": "Computed by recon.py on the public file only; output in 04_timing_and_leakage.txt. Rank ICs and R^2 are descriptive statistics of dev data that every seat can see; they are not evaluator scores and say nothing about net-of-cost performance. No references.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/04_timing_and_leakage.txt",
+    "artifact_sha256": "26f921111bfc0e581c81cb6b215c4bdb500465cbe4d2d1bd26aa4c1399d69450",
+    "quotes": [
+      "f01: rank IC mean 0.05831 std 0.1583 t 14.26",
+      "f05: rank IC mean 0.03703 std 0.1692 t 8.48",
+      "f03: rank IC mean 0.02461 std 0.1608 t 5.93 | pearson IC mean 0.02481 t 6.07 | block means 0.0239 0.0329 0.0287 0.0325 0.0050",
+      "f06: rank IC mean 0.01201 std 0.1595 t 2.92",
+      "under no relation the daily rank IC has std about 0.1601, so its mean over 1500 days has standard error about 0.00413",
+      "pooled in-sample R^2 of label on all 12 features (day-demeaned): 0.008287",
+      "fit on days 0-749, R^2 on days 750-1499: 0.006555",
+      "correlation between the 12 coefficients fitted on the first and on the second half: 0.9357"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/scout/seat-1/recon.py <public data dir>/train.npz groups/scout/seat-1"
+  },
+  "tags": [
+    "information-coefficient",
+    "f01",
+    "f03",
+    "f05",
+    "f06",
+    "signal-decay",
+    "stability"
+  ]
+}

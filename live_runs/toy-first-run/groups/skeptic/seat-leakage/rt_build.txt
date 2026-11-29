@@ -1,0 +1,12 @@
+[snapshot] candidate.py bytes=613 sha256[:12]=0002b20e656a non-ascii bytes=0
+[snapshot] pyc numeric constants (9) equal those compiled from candidate.py (9): True; pyc names = ['A_HI', 'A_LO', '__doc__', 'append', 'float', 'math', 'max', 'min', 'predict', 'tanh']
+[nested] fold 0: inner 10-fold CV MSE on the 400 fitting rows: none=1.1016 a^3=1.0613 sin(a)=1.0559 tanh(a)=1.0482 tanh(a/2)=1.0513 tanh(2a)=1.0498 b^2=1.1141 c=1.1066 |a|=1.1166 -> chosen tanh(a)
+[clip] fold 0: clip bounds from fitting rows [-3.2591, 2.7343]; held-out rows outside them = 0 of 100
+[nested] fold 1: inner 10-fold CV MSE on the 400 fitting rows: none=1.1129 a^3=1.0670 sin(a)=1.0599 tanh(a)=1.0533 tanh(a/2)=1.0573 tanh(2a)=1.0573 b^2=1.1203 c=1.1179 |a|=1.1116 -> chosen tanh(a)
+[clip] fold 1: clip bounds from fitting rows [-3.2591, 2.7263]; held-out rows outside them = 1 of 100
+[nested] fold 2: inner 10-fold CV MSE on the 400 fitting rows: none=1.0712 a^3=1.0306 sin(a)=1.0264 tanh(a)=1.0203 tanh(a/2)=1.0226 tanh(2a)=1.0230 b^2=1.0777 c=1.0716 |a|=1.0771 -> chosen tanh(a)
+[clip] fold 2: clip bounds from fitting rows [-3.2591, 2.7343]; held-out rows outside them = 0 of 100
+[nested] fold 3: inner 10-fold CV MSE on the 400 fitting rows: none=1.0231 a^3=1.0057 sin(a)=1.0028 tanh(a)=0.9997 tanh(a/2)=1.0004 tanh(2a)=1.0006 b^2=1.0278 c=1.0235 |a|=1.0371 -> chosen tanh(a)
+[clip] fold 3: clip bounds from fitting rows [-3.2591, 2.7343]; held-out rows outside them = 0 of 100
+[nested] fold 4: inner 10-fold CV MSE on the 400 fitting rows: none=1.0185 a^3=1.0051 sin(a)=1.0017 tanh(a)=0.9952 tanh(a/2)=1.0019 tanh(2a)=0.9929 b^2=1.0218 c=1.0261 |a|=1.0223 -> chosen tanh(2a)
+[clip] fold 4: clip bounds from fitting rows [-2.9165, 2.7343]; held-out rows outside them = 1 of 100

@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000016",
+  "ts": "2026-11-29T06:54:41Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "fact",
+  "subtask": "SG Trend Index (live, net of manager fees): what did it return before 2010, in 2010-2019 and in 2020-2025, and is the post-2020 recovery carried by 2022 alone?",
+  "result": "SG Trend Index = ten largest trend-following CTAs, equal weight, net of managers' fees, total return including collateral interest. Published figures: +9.2% a year Jan 2000-Mar 2009 and +1.0% a year Apr 2009-Jun 2018 (M000011); Sharpe 0.05 for 2010-2018 against 0.28 for 2000-2018 (M000010); +1.8% a year in the 2010s against a 5.7% full-record average (Welton, 2 Jun 2023); 4.9% a year, volatility 13.4%, Jan 2000-May 2025 (M000012); calendar years 2022 +27.35%, 2023 -4.17%, 2024 +2.66%, 2025 +2.39%; ten years to Dec 2025 3.67% a year against 2.18% for 3-month T-bills; +49.0% cumulative Jan 2020-Dec 2025, i.e. 6.9% a year. Derived by my arithmetic from those figures (rounded inputs from different publishers, about +/- 0.3 pts): 2010-2025 3.67% a year; 2010-2025 excluding 2022 2.26% a year; 2020-2025 excluding 2022 3.19% a year; 2010-2015 3.68% a year; 2016-2019 -0.95% a year; excess over T-bills for the ten years to Dec 2025 1.49 pts a year. Reading the numbers: the 2020-2025 rate (6.9%) is below the Jan 2000-Mar 2009 rate (9.2%), and more than half of the 2020-2025 gain comes from 2022; the index still gained 27.35% in 2022, a year in which the same source reports a 60/40 US stock/bond mix lost 15.79%. Not available: a public calendar-year table for 2000-2021, so volatility and Sharpe by sub-period and in-portfolio statistics could not be computed.",
+  "rationale": "M000010 supplies the 2010-2018 and 2000-2018 Sharpe ratios; M000011 the 9.2% and 1.0% period returns; M000012 the 4.9% and 13.4% figures. The 2022-2025 calendar years and the T-bill comparison are from the MoneyScience page (citing SEC fund filings), the 1.8% decade figure from Welton, the +49.0% figure from Aussie Turtles (URLs in refs). Derived lines are computed by splits.py and saved in splits.txt.",
+  "refs": [
+    "M000010",
+    "M000011",
+    "M000012",
+    "https://moneyscience.org/articles/managed-futures.php",
+    "https://www.welton.com/performance-drivers-return-for-quant-macro-and-trend-following/",
+    "https://www.aussieturtles.com/battle-of-the-trend-following-indexes-december-2025/"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/splits.txt",
+    "artifact_sha256": "c48455b2b73f7f047e8901640fb61b48f1460d3b364ab8417d250196602f6b62",
+    "quotes": [
+      "SG Trend derived 2010-2025 (16 years) annualized = 3.67%",
+      "SG Trend derived 2020-2025 excluding 2022 (5 years) annualized = 3.19%",
+      "SG Trend derived 2010-2025 excluding 2022 (15 years) annualized = 2.26%",
+      "SG Trend derived 2016-2019 (4 years) cumulative = -3.76%, annualized -0.95%",
+      "SG Trend derived excess over 3-month T-bills, 10 years to Dec 2025 = 1.49 pts a year",
+      "source figure: 10 years to Dec 2025: 3.67% a year vs 2.18% for 3-month T-bills; 5 years: 6.98% vs 3.17% (MoneyScience)"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/B/seat-1 && uv run --no-project --python 3.12 python splits.py > splits.txt"
+  },
+  "tags": [
+    "trend-following",
+    "sg-trend",
+    "post-2010",
+    "single-year-recovery"
+  ],
+  "provenance": {
+    "M000010": "own",
+    "M000011": "own",
+    "M000012": "own"
+  }
+}

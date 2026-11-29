@@ -1,0 +1,13 @@
+{
+  "id": "R000018",
+  "ts": "2026-11-29T06:24:28Z",
+  "seat": "synthesist",
+  "stage": "r1leap",
+  "round": null,
+  "mode": "read",
+  "ids": [
+    "M000016",
+    "M000007",
+    "M000003"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000014",
+  "ts": "2026-11-29T05:57:24Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (animal breeding): how much extra gain does a mean-versus-quadratic-penalty allocation (optimum contribution selection) give over rank truncation at the same dispersion constraint? (Meuwissen 1997, 1998)",
+  "result": "Meuwissen 1997 (J Anim Sci 75:934): choose contributions c to maximise c'EBV subject to a cap on c'Ac/2 (average coancestry; A = relationship matrix). In simulated schemes, at EQUAL rates of inbreeding, genetic gain was 21 to 60% greater than truncation selection on BLUP estimated breeding values, 'because of increased selection differentials'; the advantage was largest when the allowed inbreeding rate was smallest (tightest constraint), and gain rates stayed stable over generations. Overlapping-generations follow-up (Meuwissen & Sonesson 1998, J Anim Sci 76:2575): up to 44% more gain, advantage shrinking with larger populations and looser constraints, with long-term response not compromised over 20 years. The abstract adds that the same method can cap the variance of response by restricting average prediction error variance. MAPPING: candidate = unit; EBV = predicted next outcome; contribution c = weight; A = covariance/similarity matrix between units; inbreeding cap = cap on the quadratic dispersion term; truncation = top-k / rank cut-off allocation. TRANSFER CONDITIONS: gain comes from units being unequally related (a non-trivial A) and a binding constraint; contributions in breeding are non-negative and sum to one, whereas a signed zero-sum allocation with an absolute-sum cap is a different feasible set; the constraint there is on long-run loss of diversity, not on per-period variability or on the cost of changing c between periods, which the method does not model. Both papers read as abstracts only (full text paywalled); the 60% figure is repeated in Dagnachew & Meuwissen 2016 (PMC5030763, read in full): 'up to 60 % more genetic gain compared with truncation selection at the same rate of inbreeding'. All evidence is simulation.",
+  "rationale": "Abstracts via PubMed 9110204 and 9814896; later open-access paper PMC5030763 by an overlapping author group repeats the figure (not independent).",
+  "refs": [
+    "https://pubmed.ncbi.nlm.nih.gov/9110204/",
+    "https://pubmed.ncbi.nlm.nih.gov/9814896/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5030763/"
+  ],
+  "evidence": {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9110204/",
+    "quote": "At equal rates of inbreeding, genetic gains were 21 to 60% greater than that with selection for BLUP-EBV, because of increased selection differentials."
+  },
+  "tags": [
+    "far-field",
+    "animal-breeding",
+    "optimum-contribution",
+    "allocation",
+    "quadratic-constraint"
+  ]
+}

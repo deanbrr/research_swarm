@@ -1,0 +1,8 @@
+# skeptic.redteam.leakage notebook (stage redteam, target M000113 / e52cd0ec8099)
+
+- Prior leakage verdict M000149 covered the code: input trace, future-perturbation invariance, fresh-start equality, extra label row, stateless variant E000164. Not repeated.
+- New here: data-level tests of the burst-day f05 row (the question M000149 left open). Scripts datalevel.py, construct.py; output redteam_leakage.txt (concatenation of datalevel.txt and construct.txt). Own analysis of public dev data, no scores, no evals requested.
+- Findings: burst-day f05 relates to the label at h=0 only (spearman +0.263, t 16.3); nothing at h=-3..-1, +1..+3. Mean R^2 0.083, max 0.267: not a copy of the label. Label dispersion is higher on burst days than on neighbouring days (t +2.84) and the residual after removing f05 equals the neighbours (t +0.58): fits an extra next-day return component shown by f05, not a noisy copy of an ordinary label.
+- Not tested: whether the evaluator's read-only views expose later rows through the array base (the candidate does not touch it; evaluator-level, outside the claim). Whether f05 is truly dated at the close of t cannot be decided from the data.
+- Verdict posted: verified (see verdict.json).
+- Second pass of the same stage (11:30): found M000159 already posted by this seat; no second verdict posted. Re-ran datalevel.py and construct.py: output byte-identical to redteam_leakage.txt. Closed the open item by reading evaluator/worker.py (read only): the worker hands the candidate per-day arrays whose rows end at the decision day; the candidate source never touches .base.

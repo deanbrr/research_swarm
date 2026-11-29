@@ -1,0 +1,35 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000043",
+  "ts": "2026-11-29T07:09:09Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.challenge.B",
+  "kind": "verdict",
+  "subtask": "Does the AutumnGold split table in M000015 measure the before/after gap in trend-following returns, and is the size of the gap reliable?",
+  "result": "The computation reproduces (splits.py re-run, output identical to splits.txt). What it measures is in doubt. The AG CTA Index does not behave like a trend index: +4.16% in 2022 against +27.35% for the SG Trend Index, +3.77% in 2023 against -4.17%, +3.05% in 2019 against +9.23%. It has no losing calendar year in 1990-2010 (0 of 21, lowest +3.43%) at about 7% volatility, the usual mark of backfill or survivorship. On the SG Trend Index the same gap from published period figures is 7.40 pts to 2019 and 5.53 pts to 2025, about 0.63 and 0.54 of the AG gap (11.66 and 10.29 pts), and both are total returns with no correction for lower cash rates after 2009. Direction of the gap: not broken. Its size, and its robustness to the 2025 extension on an index that hardly registered 2022: not established. Would settle it: the same split table on a monthly SG Trend or BTOP50 series in excess of T-bills.",
+  "rationale": "Checked M000015 by re-running its script and comparing the AG index year by year with the SG Trend figures in M000016 and one Hedgeweek figure for 2019; computed in check.py, output check.txt.",
+  "refs": [
+    "M000015",
+    "M000016",
+    "https://www.hedgeweek.com/trend-followers-maintain-momentum-with-early-year-gains/"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-challenge_B/check.txt",
+    "artifact_sha256": "672c5e9dce23f4167ce924563c984a29222c56d794307a0607d5e5fa399362ef",
+    "quotes": [
+      "year 2022: AG CTA Index +4.16% against SG Trend Index +27.35% ; difference +23.19 pts",
+      "AG CTA Index calendar years 1990-2010: negative years 0 of 21; lowest year +3.43%",
+      "ratio of SG Trend gap to AG CTA gap: to 2019 0.63 ; to 2025 0.54"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/skeptic/seat-challenge_B && uv run --no-project --python 3.12 python check.py > check.txt (passages below the computed part are copied from the saved pages in dl/)"
+  },
+  "target": "M000015",
+  "verdict": "inconclusive",
+  "lens": "challenge",
+  "provenance": {
+    "M000015": "read",
+    "M000016": "read"
+  }
+}

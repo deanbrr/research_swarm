@@ -1,0 +1,29 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "Is there curvature in a beyond a^2 in the dev data (a cubic or saturating term), and can 500 rows identify its form?",
+ "result": "There is a small, statistically visible extra term in a whose form is not identified. Adding a^3 to 1,a,b,a^2,a*b gives a^3 = +0.077 (t +4.1), moves the a coefficient from 2.04 to 1.80, and lowers residual sd only from 1.0216 to 1.0058. The sign and size repeat on disjoint halves: even rows a^3 +0.078 (t +2.4), odd rows +0.081 (t +3.4). Restricted to |a| <= 2 (472 rows) the a^3 coefficient doubles to +0.157 (t +3.3) with a at 1.66, i.e. the cubic coefficient is not stable across the range of a. Replacing a^3 by sin(a) or tanh(a) fits equally well or marginally better: sin(a) -0.73 (t -4.2, residual sd 1.0045), tanh(a) -1.18 (t -4.5, residual sd 1.0024). These three alternatives are indistinguishable inside the data (residual sd within 0.004 of each other) but extrapolate differently for |a| > 3, where train.json has only one row. Other cubic terms are null: b^3 +0.009 (se 0.026), a^2*b -0.020 (se 0.030), a*b^2 +0.023 (se 0.035). |a| in place of a^2 fits slightly worse (residual sd 1.029 vs 1.022).",
+ "rationale": "Split-half and alternative-form fits from recon3.py (recon3.txt); cubic-term block and |a| alternative in recon2.txt.",
+ "refs": [
+  "file:groups/scout/seat-1/recon3.txt",
+  "file:groups/scout/seat-1/recon2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon3.txt",
+  "command": "uv run groups/scout/seat-1/recon3.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/scout/seat-1/recon3.txt",
+  "quotes": [
+   "[reduced + a^3] n=500 resid_sd=1.0058  const=-0.0061(t=-0.1)  a=+1.8032(t=+24.7)  b=-0.7793(t=-15.9)  a^2=+0.3089(t=+10.2)  a*b=+0.9121(t=+21.1)  a^3=+0.0768(t=+4.1)",
+   "[reduced + a^3, even rows] n=250 resid_sd=0.9770",
+   "[reduced + a^3, |a|<=2 only] n=472 resid_sd=1.0053",
+   "sin(a)=-0.7320(t=-4.2)",
+   "tanh(a)=-1.1756(t=-4.5)"
+  ]
+ },
+ "tags": [
+  "signal",
+  "cubic",
+  "functional-form",
+  "identifiability"
+ ]
+}

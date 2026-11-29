@@ -1,0 +1,51 @@
+{
+  "id": "E000012",
+  "ts": "2026-11-29T06:21:13Z",
+  "round": 1,
+  "stage": "verify",
+  "seat": "host",
+  "purpose": "replicate",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "b14cac6c9022",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.146,
+  "public_score": -2.0985693896463045,
+  "score_se": 0.15421530311913223,
+  "public_metrics": {
+    "mse": 2.0985693896463045,
+    "max_abs_prediction": 7.28145331545
+  },
+  "champion_correlation": {
+    "champion": "58928fec40af",
+    "correlation": 0.4348,
+    "max_abs_unit_difference": 81.76317673499815
+  },
+  "score": -2.0985693896463045,
+  "reported_score": -2.0985693896463045,
+  "metrics": {
+    "mse": 2.0985693896463045,
+    "max_abs_prediction": 7.28145331545
+  },
+  "diagnostics": {
+    "rmse": 1.4486439830566737,
+    "mean_prediction": 0.18070915415862795
+  },
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 0.146,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

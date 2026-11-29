@@ -1,0 +1,415 @@
+{
+  "schema": "finance-signal-data/1",
+  "generated_by": "prepare.py",
+  "n_days": 3300,
+  "n_assets": 40,
+  "n_features": 12,
+  "periods_per_year": 252,
+  "cost_per_unit_turnover": 0.001,
+  "gap_days_between_slices": 5,
+  "time_convention": "features[t] is known at the close of day t; fwd_returns[t] is the return from the close of day t to the close of day t+1",
+  "placebo": "the selection days with the realised returns of the scored rows permuted across days and, within each day, randomly reassigned to assets",
+  "splits": {
+    "train": {
+      "role": "dev",
+      "file": "public/train.npz",
+      "first_day_in_file": 0,
+      "first_scored_day": 0,
+      "last_scored_day": 1499,
+      "n_scored_days": 1500
+    },
+    "selection": {
+      "role": "selection",
+      "file": "sealed/selection.npz",
+      "first_day_in_file": 1500,
+      "first_scored_day": 1505,
+      "last_scored_day": 1859,
+      "n_scored_days": 355
+    },
+    "confirm_1": {
+      "role": "confirm",
+      "file": "sealed/confirm_1.npz",
+      "first_day_in_file": 1860,
+      "first_scored_day": 1865,
+      "last_scored_day": 2219,
+      "n_scored_days": 355
+    },
+    "confirm_2": {
+      "role": "confirm",
+      "file": "sealed/confirm_2.npz",
+      "first_day_in_file": 2220,
+      "first_scored_day": 2225,
+      "last_scored_day": 2579,
+      "n_scored_days": 355
+    },
+    "confirm_3": {
+      "role": "confirm",
+      "file": "sealed/confirm_3.npz",
+      "first_day_in_file": 2580,
+      "first_scored_day": 2585,
+      "last_scored_day": 2939,
+      "n_scored_days": 355
+    },
+    "vault": {
+      "role": "vault",
+      "file": "sealed/vault.npz",
+      "first_day_in_file": 2940,
+      "first_scored_day": 2945,
+      "last_scored_day": 3299,
+      "n_scored_days": 355
+    },
+    "placebo": {
+      "role": "placebo",
+      "file": "sealed/placebo.npz",
+      "first_day_in_file": 1500,
+      "first_scored_day": 1505,
+      "last_scored_day": 1859,
+      "n_scored_days": 355
+    }
+  },
+  "files": {
+    "public/train.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            1500,
+            40,
+            12
+          ],
+          "dtype": "<f4",
+          "sha256": "595296006c297f5ee02f33ca4e296d793e58f97280b4c0c7ff08dd16794b6698"
+        },
+        "fwd_returns": {
+          "shape": [
+            1500,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "66c29c0f4d3c24d0f9985914ed277cc0ec20cf2b12b4ed625b34bbe9f157598f"
+        },
+        "day_index": {
+          "shape": [
+            1500
+          ],
+          "dtype": "<i4",
+          "sha256": "8f57ae6280ff1d026a9aeac9d5683ac93c382df0a027e4d80458e1f9734ff4ee"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "a457978fe2290f33314d84d2f5f43edcf1826668e96b6d553ea4f5549642642f"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 3128044,
+      "sha256": "c462a16b90e14f9cbcfe77d48fce631d58cdf1f628d59b42b9846a0759a1f3df"
+    },
+    "sealed/selection.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            360,
+            40,
+            12
+          ],
+          "dtype": "<f2",
+          "sha256": "a332e70dd0cc671d794d3c73abb9653f2e61ba1e035bcde878f19e23e3530c42"
+        },
+        "fwd_returns": {
+          "shape": [
+            360,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "258e9fb30531b66bf64453b827022fd685e4900c85dd23f372b97d004bd203e4"
+        },
+        "day_index": {
+          "shape": [
+            360
+          ],
+          "dtype": "<i4",
+          "sha256": "5d5ca9e2d81376459e578c6eed209f09eb93f1f3ebba4c513df5117c914438a1"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "2b4e5d2625cc9e883f291d3131300eb83d3636d1b1ac1654bccac954f2f47f09"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 406684,
+      "sha256": "3a9dfc3140cb76b991d50917c19dafe94c160988173587a047ab59bb5a81762e"
+    },
+    "sealed/confirm_1.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            360,
+            40,
+            12
+          ],
+          "dtype": "<f2",
+          "sha256": "cde37cd0264682c06a74c9740d40f1da7282e1765f674b1cc87a201c9b2a5bb5"
+        },
+        "fwd_returns": {
+          "shape": [
+            360,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "f5f29fcf5b56a57c69d9e1f8d0c0a596516b067091603967fc54efb4a17becfa"
+        },
+        "day_index": {
+          "shape": [
+            360
+          ],
+          "dtype": "<i4",
+          "sha256": "4d5c3a5ae4ce8cd94328a8dfb8037f8f4ec6b2168c40e0523b3e1e448e0be944"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "0b560c5fb8fc94ca3eaea815cf7f1b2dc572097a8e25467b20aa11339a00eecb"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 406684,
+      "sha256": "feb0778d6ecc9b94c921c3cc55a7883d69b62fb4bab00c0a7b323059f24b1851"
+    },
+    "sealed/confirm_2.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            360,
+            40,
+            12
+          ],
+          "dtype": "<f2",
+          "sha256": "38f0025bb06f8209d2b9bfc4d576bd5e7edfb162624416f1e862f65daccec5a2"
+        },
+        "fwd_returns": {
+          "shape": [
+            360,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "00eec3cef7ef8109e1fbe037ac83a2fcc43ad6438431c0fccf1ee731897b980c"
+        },
+        "day_index": {
+          "shape": [
+            360
+          ],
+          "dtype": "<i4",
+          "sha256": "5ec30275aaae8845594ab0c88e0baad3391bb2f92861e048e81e76fd1983ef0f"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "2aaa3f239570be7d169190d6fcc57bf69df8f8f6d2df7727b8ceffcc75d65467"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 406684,
+      "sha256": "38d6f52fe8726a66e69ecbd434025c1c26b8a4742ab3ad7056a207bd6a201aa5"
+    },
+    "sealed/confirm_3.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            360,
+            40,
+            12
+          ],
+          "dtype": "<f2",
+          "sha256": "8514d732b61de40472a69610803ed736d1fb43d8551ae3a1d726543a0fc671cf"
+        },
+        "fwd_returns": {
+          "shape": [
+            360,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "d60231ffa26b8116aecad1b39f703df0ccca598a965712360ba14240364e2076"
+        },
+        "day_index": {
+          "shape": [
+            360
+          ],
+          "dtype": "<i4",
+          "sha256": "326b679626f692cb0ccf82341b7d1ca7bf87fe8e6183f5a6c4564d77461bcd7a"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "6f9829a5a7a83142c3d85753c40a51fa1dfb27b9b61c06e664227d34b70541b7"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 406684,
+      "sha256": "91c7b75ca46c521bd7f6f2bd8927b795c6181181ca335b5314aaa82558b8ca7d"
+    },
+    "sealed/vault.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            360,
+            40,
+            12
+          ],
+          "dtype": "<f2",
+          "sha256": "d4dee3e96a7c0131d7936afb4f7bba1d981f70ce8ab8f9455378bc9781904ffc"
+        },
+        "fwd_returns": {
+          "shape": [
+            360,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "2751bafe16801f9847122c4f073bcc2b6e7cc87f7600054de7eefb75f4e060c7"
+        },
+        "day_index": {
+          "shape": [
+            360
+          ],
+          "dtype": "<i4",
+          "sha256": "07ba2e136d10efaf92a9a88e7c46d4c65c4f13c4cec900bf70bb6c4b30863760"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "ecf5aa7daefd4565baa516ab777869c8b85cbe4338a8cbaaf57b23c30b376e8d"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 406684,
+      "sha256": "7bd6a3f5b69a3c986e162f86574d03a3b75ef51fbceafdfc114df01d44479d77"
+    },
+    "sealed/placebo.npz": {
+      "arrays": {
+        "features": {
+          "shape": [
+            360,
+            40,
+            12
+          ],
+          "dtype": "<f2",
+          "sha256": "a332e70dd0cc671d794d3c73abb9653f2e61ba1e035bcde878f19e23e3530c42"
+        },
+        "fwd_returns": {
+          "shape": [
+            360,
+            40
+          ],
+          "dtype": "<f4",
+          "sha256": "d1288784f3aac169ad1ffd5e4cedf1857ecec51c848a3ed1cbd72e5f8533881b"
+        },
+        "day_index": {
+          "shape": [
+            360
+          ],
+          "dtype": "<i4",
+          "sha256": "5d5ca9e2d81376459e578c6eed209f09eb93f1f3ebba4c513df5117c914438a1"
+        },
+        "scored_from": {
+          "shape": [],
+          "dtype": "<i4",
+          "sha256": "2b4e5d2625cc9e883f291d3131300eb83d3636d1b1ac1654bccac954f2f47f09"
+        },
+        "feature_names": {
+          "shape": [
+            12
+          ],
+          "dtype": "<U3",
+          "sha256": "4e73a8df78f4ea2fc1c86ae6f158c15e299f45f4bb08b716853a82beda680ad1"
+        },
+        "asset_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "<U3",
+          "sha256": "1b66331c544e2d0c64bb8f8fe6a4fa7bab94311900b5777e28e212d47a1c9683"
+        }
+      },
+      "bytes": 406684,
+      "sha256": "478804968d3bb836d889eda7ac8241d27721d29e8364a0822b2914baf9b815e3"
+    }
+  }
+}

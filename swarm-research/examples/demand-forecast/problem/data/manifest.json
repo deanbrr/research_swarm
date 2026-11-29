@@ -1,0 +1,179 @@
+{
+  "schema": "demand-forecast-data/1",
+  "n_series": 50,
+  "n_days_public": 728,
+  "horizon": 7,
+  "season": 7,
+  "splits": {
+    "train": {
+      "role": "dev",
+      "n_origins": 358
+    },
+    "selection": {
+      "role": "selection",
+      "n_origins": 78
+    },
+    "confirm_1": {
+      "role": "confirm",
+      "n_origins": 71
+    },
+    "confirm_2": {
+      "role": "confirm",
+      "n_origins": 71
+    },
+    "confirm_3": {
+      "role": "confirm",
+      "n_origins": 71
+    },
+    "vault": {
+      "role": "vault",
+      "n_origins": 78
+    },
+    "placebo": {
+      "role": "placebo",
+      "n_origins": 78
+    }
+  },
+  "files": {
+    "public/train.npz": {
+      "bytes": 625024,
+      "sha256": "cca45ece72e3037f61e1e476b99e6be6ac293b8c62d070bb196dbf199781b5a3",
+      "arrays": {
+        "category": {
+          "dtype": "int8",
+          "shape": [
+            50
+          ]
+        },
+        "day": {
+          "dtype": "int32",
+          "shape": [
+            728
+          ]
+        },
+        "demand": {
+          "dtype": "int32",
+          "shape": [
+            50,
+            728
+          ]
+        },
+        "dow": {
+          "dtype": "int8",
+          "shape": [
+            728
+          ]
+        },
+        "holiday": {
+          "dtype": "int8",
+          "shape": [
+            728
+          ]
+        },
+        "price": {
+          "dtype": "float64",
+          "shape": [
+            50,
+            728
+          ]
+        },
+        "promo": {
+          "dtype": "int8",
+          "shape": [
+            50,
+            728
+          ]
+        },
+        "shipped": {
+          "dtype": "int32",
+          "shape": [
+            50,
+            728
+          ]
+        }
+      }
+    },
+    "sealed/future.npz": {
+      "bytes": 373360,
+      "sha256": "eef9b38f2290f53bfe692241880056e0e5795207c3d6989c462a38daa38fa658",
+      "arrays": {
+        "category": {
+          "dtype": "int8",
+          "shape": [
+            50
+          ]
+        },
+        "day": {
+          "dtype": "int32",
+          "shape": [
+            434
+          ]
+        },
+        "demand": {
+          "dtype": "int32",
+          "shape": [
+            50,
+            434
+          ]
+        },
+        "dow": {
+          "dtype": "int8",
+          "shape": [
+            434
+          ]
+        },
+        "holiday": {
+          "dtype": "int8",
+          "shape": [
+            434
+          ]
+        },
+        "price": {
+          "dtype": "float64",
+          "shape": [
+            50,
+            434
+          ]
+        },
+        "promo": {
+          "dtype": "int8",
+          "shape": [
+            50,
+            434
+          ]
+        },
+        "shipped": {
+          "dtype": "int32",
+          "shape": [
+            50,
+            434
+          ]
+        }
+      }
+    },
+    "sealed/placebo.npz": {
+      "bytes": 465272,
+      "sha256": "8a20d6926150038833a1f9a1986cc646a14fc70393af91ce08c6274847d046d1",
+      "arrays": {
+        "demand": {
+          "dtype": "int32",
+          "shape": [
+            50,
+            1162
+          ]
+        },
+        "shipped": {
+          "dtype": "int32",
+          "shape": [
+            50,
+            1162
+          ]
+        }
+      }
+    },
+    "sealed/splits.json": {
+      "bytes": 570,
+      "sha256": "870cc6ac613c7f307f38c70dd7559650feab59853e88134e9538cdfab481d5fb"
+    }
+  }
+}

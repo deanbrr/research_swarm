@@ -1,0 +1,23 @@
+{
+  "id": "R000059",
+  "ts": "2026-11-29T05:55:15Z",
+  "seat": "skeptic.redteam.leakage",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000007",
+    "M000039",
+    "M000113",
+    "M000089",
+    "M000093",
+    "M000123",
+    "M000156",
+    "M000054",
+    "M000082",
+    "M000042",
+    "M000038",
+    "M000114",
+    "M000050"
+  ],
+  "query": "redteam e52cd0ec8099 leakage future perturbation state"
+}

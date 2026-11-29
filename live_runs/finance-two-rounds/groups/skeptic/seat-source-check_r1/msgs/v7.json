@@ -1,0 +1,25 @@
+{
+ "kind": "verdict",
+ "author": "skeptic.source-check.r1",
+ "round": 1,
+ "target": "M000007",
+ "verdict": "verified",
+ "lens": "source-check",
+ "subtask": "Source check of M000007: does recon3.py reproduce the lead/lag profile of f01, f03, f05 and the returns-only predictability numbers?",
+ "result": "Reproduced. Re-ran the stated command (recon3.py on the public train.npz, 12 s): output byte-identical to the stored recon3.txt (55 lines, sha256 9acb34...c96e as recorded). All lead/lag values, the W = 1..252 trailing-return ICs, the residualised ICs and the W=5 half split match the artifact; f01 vs trailing 21-day return +0.155 and f03 vs trailing 5-day return +0.036 are in recon2.txt section I (also re-run, identical). Independent code (scipy.spearmanr per day) gives f01 h=-1/0/+1 = +0.0551 / +0.0583 / +0.0536, f03 +0.0219 / +0.0246 / +0.0249, f05 +0.0061 / +0.0370 / +0.0078. Read section C: the trailing window ends with the return realised on day t and is compared with fwd_returns[t], so no label enters the predictor. One imprecision, not a failure: the statement that a one-day misalignment changes the measured relation by about 5% (f01) and 11% (f03) holds for h=-1 only (5.5% and 11%); at h=+1 the changes are 8.1% for f01 and +1.2% (an increase) for f03. The conclusion drawn (only f05 exposes an off-by-one) stands either way. Not shown: anything beyond this dev file; the script is deterministic, with no seed.",
+ "rationale": "Checked M000007 by re-running its command into rerun_recon3.txt (identical) and by an independent recomputation in indep.txt.",
+ "refs": [
+  "M000007",
+  "file:groups/skeptic/seat-source-check_r1/rerun_recon3.txt",
+  "file:groups/skeptic/seat-source-check_r1/indep.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/skeptic/seat-source-check_r1/indep.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/indep.py <public data dir>/train.npz <run dir> > groups/skeptic/seat-source-check_r1/indep.txt",
+  "quotes": [
+   "INDEP label IC f01: h=-1 +0.0551 (t +13.4) h=+0 +0.0583 (t +14.3) h=+1 +0.0536 (t +13.3)",
+   "INDEP label IC f03: h=-1 +0.0219 (t +5.2) h=+0 +0.0246 (t +5.9) h=+1 +0.0249 (t +6.0)",
+   "INDEP label IC f05: h=-1 +0.0061 (t +1.5) h=+0 +0.0370 (t +8.5) h=+1 +0.0078 (t +1.9)"
+  ]
+ }
+}

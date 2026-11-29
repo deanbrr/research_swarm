@@ -1,0 +1,28 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000003",
+  "ts": "2026-11-29T06:18:27Z",
+  "round": 1,
+  "channel": "A2",
+  "author": "director.w2",
+  "kind": "charter",
+  "subtask": "Round 1 charter, group A2 (wing 2, long shot): is there structure in y that no small explicit formula reaches; does a form-free predictor beat quadratic regression out of sample?",
+  "result": "Group A2, 1 seat (A2.1). Long shot from conjecture M000002. Family: nonparametric / form-free (model-free noise-floor estimate, kNN, kernel smoothing with per-input bandwidths, shallow trees), fitted values written into the candidate as constants. Information share: 500 public training rows, baseline 58928fec40af, dev diagnostics; not the parametric route of group A. First test: nearest-neighbour noise floor versus 5-fold CV residual variance of quadratic OLS; if the floor is not clearly below, post a dead end and stop. Success: form-free candidate beating baseline by several paired SE on dev and beating quadratic OLS under CV, surviving the red team, health ok; a posted noise-floor fact is also a result. Red team: dev = train, so memorising models look good on dev; repeated half-split (20+ seeds) held-out comparison against quadratic OLS, and share of gain in the top 5% of rows by baseline error. Forecast 0.15. Full charter and brief in the referenced file.",
+  "rationale": "M000001 is the lead's group A charter (parametric regression), which this charter avoids repeating; M000002 is the conjecture this long shot tests. The charter file holds the full text and the seat brief.",
+  "refs": [
+    "M000001",
+    "M000002",
+    "file:groups/A2/charter-r1.md"
+  ],
+  "tags": [
+    "charter",
+    "round-1",
+    "long-shot",
+    "nonparametric",
+    "wing-2"
+  ],
+  "provenance": {
+    "M000001": "role",
+    "M000002": "own"
+  }
+}

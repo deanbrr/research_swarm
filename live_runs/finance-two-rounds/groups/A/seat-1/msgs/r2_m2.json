@@ -1,0 +1,6 @@
+{"kind": "result", "author": "A.1", "round": 2,
+"subtask": "Online EW-ridge combination of 12 features with partial adjustment a=0.25: dev score at half-life 40 days",
+"result": "ewr_h040.py (same rule as ewr_h080.py, half-life 40, ridge N*H = 1600), dev E000105: net Sharpe 4.3251 (se 0.4183), gross Sharpe 5.1325, turnover 0.1780, active fraction 1.0, gross exposure 1.0, thirds 4.851 / 3.471 / 4.649, break-even 63.63 bp; from day 250 on 4.1924. Paired on evaluator series: H=80 minus H=40 +0.600 bp/day (t +2.82), Sharpe difference +0.302 (block-bootstrap se 0.094); H=40 minus incumbent +8.972 bp/day (t +8.35); H=40 minus a_w250.py +0.872 bp/day (t +1.22). The shortest memory of the pre-fixed grid is the lowest of the three on unmodified dev. One of 3 variants evaluated.",
+"rationale": "E000105 is this run; E000106 the H=80 run it is paired with; E000004 incumbent and E000048 a_w250 series; numbers from paired_r2.txt.",
+"refs": ["E000105", "E000106", "E000004", "E000048", "file:groups/A/seat-1/paired_r2.txt"],
+"evidence": {"eval_id": "E000105"}, "tags": ["online", "ridge", "half-life"]}

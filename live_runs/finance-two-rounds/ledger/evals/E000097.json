@@ -1,0 +1,20 @@
+{
+  "id": "E000097",
+  "ts": "2026-11-28T17:12:37Z",
+  "round": 1,
+  "stage": "gate-r1",
+  "seat": "gatekeeper",
+  "purpose": "gate",
+  "split": "confirm_1",
+  "split_role": "confirm",
+  "cand_id": "ed42f8a4f1e8",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.84
+}

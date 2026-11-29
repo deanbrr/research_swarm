@@ -1,0 +1,13 @@
+burst days flagged by relative detector (spread > 4 x trailing-250 median of past days): 84 of 1500 ; per third [29, 26, 29] ; first flagged day 34 ; day of 10th burst 123 ; day of 11th burst 133
+spread of f05: median over non-burst days 0.984, max over non-burst days 1.355, min over burst days 7.148
+pure f05 rank book GROSS return on burst days: mean 54.20 bp per burst day, se 3.57, t 15.18, n 84, share of burst days positive 0.952
+  third days 0-499: mean 54.49 bp per burst day, se 6.36, t 8.57, n 29
+  third days 500-999: mean 59.99 bp per burst day, se 6.26, t 9.58, n 26
+  third days 1000-1499: mean 48.70 bp per burst day, se 5.96, t 8.17, n 29
+pure f05 rank book GROSS return on non-burst days: mean 4.113 bp per day, se 0.912, t 4.51, n 1416
+round-trip cost of a stand-alone gross-1 f05 book held one day (flat -> book -> flat): turnover 2.000, cost 20.00 bp per burst
+pairs of consecutive burst days: 4
+tilt k=0.25 over the f03 slow base path, isolated burst days n=76 (f05 sign +1, no warm-up): extra turnover in 0.188 out 0.197, extra round-trip cost 3.85 bp, extra gross 16.99 bp, extra net 13.13 bp per burst (se 1.12, t 11.77)
+tilt k=0.50 over the f03 slow base path, isolated burst days n=76 (f05 sign +1, no warm-up): extra turnover in 0.619 out 0.626, extra round-trip cost 12.45 bp, extra gross 41.10 bp, extra net 28.65 bp per burst (se 2.78, t 10.30)
+tilt k=1.00 over the f03 slow base path, isolated burst days n=76 (f05 sign +1, no warm-up): extra turnover in 1.184 out 1.188, extra round-trip cost 23.72 bp, extra gross 58.23 bp, extra net 34.51 bp per burst (se 5.09, t 6.78)
+sign learned from trailing mean of past bursts: bursts with at least 10 past bursts 74 ; of these learned sign positive 74 ; smallest trailing mean 50.17 bp

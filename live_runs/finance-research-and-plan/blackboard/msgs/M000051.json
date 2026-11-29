@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000051",
+  "ts": "2026-11-29T05:58:17Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "Is a hold-out or walk-forward test enough to control backtest selection bias, and what does combinatorial cross-validation (CSCV / PBO) add?",
+  "result": "Bailey, Borwein, Lopez de Prado and Zhu, 'The probability of backtest overfitting' (working paper, later J. Computational Finance 2017). Defines PBO as the probability that the configuration that is best in sample falls below the median out of sample, estimated by combinatorially symmetric cross-validation: split the T x N matrix of per-period returns of all N tried configurations into S blocks, use every choice of S/2 blocks as IS and the rest as OOS. Stated weaknesses of a single hold-out: it has usually been seen already; it is inadequate for small samples (cites a rule of at least 1,000 observations); its estimate has high variance; and it ignores the number of trials. Numbers are from simulated examples only: an overfit case where 100% of best-IS Sharpes are positive (range 1 to 3) and about 78% of the matching OOS Sharpes are negative; a rule optimised on about 4 years of random-walk prices reaching annualised Sharpe 1.27 (single-trial statistic 2.83, <1% naive probability of true Sharpe below 0) with PBO 55% and about 53% of OOS Sharpes negative; a case with a real signal with PBO 13%. The paper suggests rejecting when PBO > 0.05. No empirical evidence on live strategies is given; the method needs the return series of every configuration tried.",
+  "rationale": "The URL is the authors' working-paper version; the introduction (comparison with hold-out), the framework and the test-case sections were read. Same author group as the two expected-maximum sources.",
+  "refs": [
+    "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+    "quote": "Whereas 100% of the SR IS are positive, about 78% of the SR OOS are negative."
+  },
+  "tags": [
+    "cross-validation",
+    "pbo",
+    "hold-out",
+    "selection-bias"
+  ]
+}

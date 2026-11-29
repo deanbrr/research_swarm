@@ -1,0 +1,11 @@
+series keys: ['unit_ids', 'unit_scores']
+per-unit field 'unit_scores': mean baseline -7.4137 final -1.0332 ols -2.0986 (scores = minus squared error)
+== red-team (ii): final E000006 vs baseline E000004 ==
+mean per-unit improvement 6.3805 paired se 0.5909 ratio 10.8 units improved 367/500
+top 5% of rows by baseline error (25 rows): share of total improvement 0.4067; their share of baseline squared error 0.3600
+other 95% (475 rows): baseline MSE 4.9945 candidate MSE 1.0097 mean improvement 3.9847 paired se 0.3392 rows improved 342/475
+== red-team (ii): OLS a,b,c E000005 vs baseline E000004 ==
+mean per-unit improvement 5.3151 paired se 0.5430 ratio 9.8 units improved 339/500
+top 5% of rows by baseline error (25 rows): share of total improvement 0.4207; their share of baseline squared error 0.3600
+other 95% (475 rows): baseline MSE 4.9945 candidate MSE 1.7533 mean improvement 3.2411 paired se 0.3434 rows improved 314/475
+final vs OLS a,b,c: mean per-unit improvement 1.0654 paired se 0.1357

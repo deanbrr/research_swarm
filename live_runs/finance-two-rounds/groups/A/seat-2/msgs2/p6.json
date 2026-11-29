@@ -1,0 +1,31 @@
+{
+ "kind": "fact",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Does the trailing-median f05 burst detector trade on false bursts when f05 is rescaled, and does the tilt reduce to the base when bursts disappear, lose their information or change sign?",
+ "result": "Own simulation on modified dev data from day 750 (replica of the evaluator bookkeeping; NOT evaluator scores), candidate r2_R1_k050.py against r2_R1_base.py, days 750-1499. (1) f05 multiplied by 3 from day 750: 41 days flagged, the same 41 as on the original data, 0 false flags, daily series identical to the unmodified run (+1.369 bp/day over base). (2) Bursts removed (burst rows rescaled to the median spread): 0 flagged, book equals the base on every day, difference exactly 0. (3) Bursts kept but their f05 rows permuted across assets (no information): the tilt keeps trading them with the learned positive sign and loses 0.517 bp/day to the base (se 0.249, t -2.07), Sharpe 1.283 against 1.526: the cost of 41 uninformative round trips. (4) f05 sign flipped from day 750: the learned sign never turns in 750 days (41 wrong-side bursts against 43 earlier right-side ones in an all-history mean): -2.437 bp/day against the base (t -6.25), Sharpe 0.377 against 1.526. So the detector is scale-robust and silent without bursts, but the sign rule as built (mean over ALL past bursts) does not adapt within a 355-day slice; on a held-out split it starts with 84 or more dev bursts in memory and is in effect a fixed positive sign.",
+ "rationale": "Computed by sim_r2.py with r2lib.py; output sim_r2.txt. M000045 is the round-1 stress test of adaptive rules that this repeats for the burst component; M000013 the detector.",
+ "refs": [
+  "M000045",
+  "M000013"
+ ],
+ "evidence": {
+  "artifact": "groups/A/seat-2/sim_r2.txt",
+  "command": "uv run --with numpy python sim_r2.py (run inside groups/A/seat-2)",
+  "quotes": [
+   "SIM f05 x3 from day 750 [r2_R1_k050.py]: days 750-1499: flagged 41 (original data 41), false flags 0",
+   "SIM bursts removed from day 750 (burst rows rescaled to the median spread) [r2_R1_k050.py]: days 750-1499: flagged 0 (original data 41), false flags 0",
+   "days where tilt book differs from base 0 ; tilt minus base 0.0000 bp/day",
+   "tilt minus base -0.5167 bp/day se 0.2491 t -2.07 ; Sharpe base 1.5262 tilt 1.2827",
+   "tilt minus base -2.4373 bp/day se 0.3900 t -6.25 ; Sharpe base 1.5262 tilt 0.3769",
+   "first burst day traded with the learned negative sign: None ; bursts traded on the wrong side before that: 41"
+  ]
+ },
+ "tags": [
+  "f05",
+  "burst",
+  "detector",
+  "simulation",
+  "red-team"
+ ]
+}

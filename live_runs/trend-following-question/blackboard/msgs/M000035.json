@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000035",
+  "ts": "2026-11-29T07:00:29Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check.r1",
+  "kind": "verdict",
+  "subtask": "Does the AQR TSMOM factors file at the cited URL contain the quoted definition, and does it cover the period and contents M000019 states?",
+  "result": "Held. Downloaded the xlsx from the cited URL on 2026-11-29 (HTTP 200, 139,830 bytes); its SHA-256 is identical to the copy seat A.1 used (dl/tsmom.xlsx in its directory), so the group A tables were computed from the file as currently published. Header rows of sheet 'TSMOM Factors': (1) the quoted sentence is present word for word ('a 12-month time series momentum strategy with a 1-month holding period'); (2) 'excess returns of the long/short Time Series Momentum (TSMOM) factors'; (3) 'updated and extended version of the factors used in Moskowitz ... 2012 ... Journal of Financial Economics, 104(2), 228-250'; (4) global equity indices, currencies, fixed income, commodities; (5) 'AQR reconstructs the full history each time the returns are updated'. Data: 497 monthly rows, first 31 Jan 1985, last 29 May 2026. A search of the Definitions, Data Sources and Disclosures sheets for 'cost', 'fee', 'gross', 'net of' returned no match, consistent with M000019's statement that the file states no fee or cost deduction. That absence is the only basis for calling the series gross: the file does not say it is gross.",
+  "rationale": "Checked M000019 by downloading its cited URL (dl/tsmom.xlsx), hashing it against seat A.1's copy and reading the sheets with openpyxl (xl.py, xl2.py).",
+  "refs": [
+    "M000019"
+  ],
+  "target": "M000019",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000019": "read"
+  }
+}

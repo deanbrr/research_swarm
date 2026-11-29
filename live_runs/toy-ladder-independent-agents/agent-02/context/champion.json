@@ -1,0 +1,15 @@
+{
+  "cand_id": "58928fec40af",
+  "since_round": 0,
+  "gate_id": null,
+  "history": [
+    {
+      "cand_id": "58928fec40af",
+      "since_round": 0,
+      "gate_id": null,
+      "ts": "2026-11-28T13:09:11Z",
+      "note": "baseline incumbent"
+    }
+  ],
+  "baseline_cand_id": "58928fec40af"
+}

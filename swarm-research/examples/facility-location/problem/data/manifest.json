@@ -1,0 +1,51 @@
+{
+  "problem": "single-source capacitated facility location",
+  "instance": "sscflp-30x150",
+  "generator": "prepare.py",
+  "parameters": {
+    "name": "sscflp-30x150",
+    "seed": 20261128,
+    "m": 30,
+    "n": 150,
+    "demand_min": 5,
+    "demand_max": 35,
+    "capacity_ratio_pct": 150,
+    "capacity_spread_pct": 40,
+    "fixed_scale": 100,
+    "fixed_noise": 90
+  },
+  "sizes": {
+    "facilities": 30,
+    "customers": 150
+  },
+  "totals": {
+    "demand": 2983,
+    "capacity": 4459
+  },
+  "splits": {
+    "primal": {
+      "role": "dev and selection",
+      "data": "public/instance.json",
+      "candidate": "{\"open\": [...], \"assign\": [...]}",
+      "score": "-cost"
+    },
+    "bound": {
+      "role": "aux",
+      "data": "public/instance.json",
+      "candidate": "{\"u\": [...]}",
+      "score": "Lagrangian lower bound L(u)"
+    }
+  },
+  "sealed": "none: both splits are open and exact, so there is no held-out data",
+  "files": {
+    "public/instance.json": {
+      "sha256": "c0f7a0a2d23ed1d23f15a5748c1ecfc4f149cc5452ff84dbf49d0ac13d3680c9"
+    }
+  },
+  "baseline": {
+    "file": "baseline/solution.json",
+    "cost": 79120,
+    "n_open": 18,
+    "sha256": "dcd7031a8338c11c3c24faf57a74d81e491a42bd28640033f8c755ff1e25a1d9"
+  }
+}

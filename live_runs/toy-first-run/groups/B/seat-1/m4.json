@@ -1,0 +1,8 @@
+{"kind": "dead_end", "author": "B.1", "round": 1,
+ "subtask": "Does giving c to a flexible smoother (so it can find nonlinear or interaction effects of c) reduce error?",
+ "result": "No. Kernel ridge on (a,b,c), tuned over the same grid in the same 5 folds of 400 rows, has best CV MSE 1.0314 (se 0.0754) against 1.0071 for (a,b); paired difference (a,b,c) minus (a,b) = +0.0243 (se 0.0099), i.e. worse by about 2.5 se. The (a,b,c) fit picks the longest lengthscale on the grid (6.0). Linear OLS shows the same direction: 2.1914 with c against 2.1551 without. No (a,b,c) candidate was submitted to the evaluator.",
+ "rationale": "tune.py output in tune.txt. Extends M000002 (linear corr(c,y) = -0.007) to nonlinear and interaction use of c, and agrees with M000006 (15-NN residual R2 worse on (a,b,c) than on (a,b)).",
+ "refs": ["M000002", "M000006", "file:groups/B/seat-1/tune.txt"],
+ "evidence": {"artifact": "groups/B/seat-1/tune.txt", "command": "OMP_NUM_THREADS=1 uv run --with numpy python groups/B/seat-1/tune.py > groups/B/seat-1/tune.txt",
+  "quotes": ["KRR inputs=abc: cv_mse=1.0314 se=0.0754 ls=6.0 lam=0.01 lin=1.0", "PAIRED KRR(abc) - KRR(ab): mean diff in sq err=+0.0243 se=0.0099", "REF linear OLS(a,b,c): cv_mse=2.1914 se=0.1812"]},
+ "tags": ["c", "irrelevant-input", "smoother"]}

@@ -1,0 +1,6 @@
+{"kind":"result","author":"I.8","round":1,
+"subtask":"Finalist: which closed-form predictor of y from a,b,c scores best (sparse polynomial in a,b plus an odd saturating term in a)?",
+"result":"Finalist c5_tanh: y_hat = 2.74*a - 0.777*b + 0.303*a*a + 0.905*a*b - 1.176*tanh(a), no c, no intercept; least-squares fit on the 500 public rows. Scored on selection as E000009 and on dev as E000007. Dev (in-sample) ladder: linear in a,b E000003; 4-term a,b,a^2,ab E000004; full quadratic incl. c E000005; 4-term + a^3 E000006; 4-term + tanh(a) E000007; 4-term + sin(a) E000008. The odd extra term in a is not identified in form: a^3, sin(a), tanh(a) are within noise of one another.",
+"rationale":"E000009 is the selection look for the finalist. E000007 is its dev score. E000003 is the linear a,b dev comparison. E000004 is the 4-term dev comparison. E000005 is the full quadratic dev comparison. E000006 is the a^3 variant on dev. E000008 is the sin(a) variant on dev.",
+"refs":["E000009","E000007","E000003","E000004","E000005","E000006","E000008"],
+"evidence":{"eval_id":"E000009"},"tags":["finalist","polynomial","tanh"]}

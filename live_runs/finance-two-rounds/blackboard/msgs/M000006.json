@@ -1,0 +1,37 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-11-28T15:52:22Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "How fast would a book built on each single feature change from day to day (feature persistence against the turnover limit of 0.5), and do f03 and f06 carry separate information?",
+  "result": "Own computation of sum|w[t]-w[t-1]| for rank-minus-mean-rank weights scaled to gross 1 (the incumbent's construction applied to each feature; a property of the feature's persistence, not the evaluator's turnover metric): f00 0.20, f10 0.24, f07 0.24, f01 0.30, f11 0.36, f06 0.42, f03 0.42 (median 0.415, 95th percentile 0.56), f02 0.59, f08 0.79, f04 1.32, f05 1.33, f09 1.33. So the three label-related features differ by a factor of four in day-to-day change: f01 0.30, f03 0.42, f05 1.33 (f05 is serially independent). f03 vs f06: cross-sectional Spearman +0.677 on the same day, +0.61 at one day's lead or lag, +0.39 at five days, symmetric in both directions; their daily label-IC series correlate +0.68. f06 residualised on f03 within the day has label IC -0.0066 (t -1.6); f03 residualised on f06 keeps +0.0190 (t 4.5). On the dev split f06 therefore shows no relation to the label beyond what it shares with f03. All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+  "rationale": "recon2.py sections J and I produced the quoted lines of recon2.txt.",
+  "refs": [
+    "file:groups/scout/seat-1/recon2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/recon2.txt",
+    "artifact_sha256": "b52610314ddef858005b1b78e2283e1f3b9335e1ffe6f02301812e9af5a71247",
+    "quotes": [
+      "f01: mean sum|w[t]-w[t-1]| = 0.3012 (median 0.2950, p95 0.4050)",
+      "f03: mean sum|w[t]-w[t-1]| = 0.4227 (median 0.4150, p95 0.5600)",
+      "f05: mean sum|w[t]-w[t-1]| = 1.3304 (median 1.3350, p95 1.5400)",
+      "f00: mean sum|w[t]-w[t-1]| = 0.2018 (median 0.1975, p95 0.2700)",
+      "f03 vs f06 lead/lag (mean daily Spearman): f03[t]~f06[t-5]=+0.391 f03[t]~f06[t-1]=+0.607 f03[t]~f06[t+0]=+0.677 f03[t]~f06[t+1]=+0.608 f03[t]~f06[t+5]=+0.395",
+      "daily IC series of f03 and f06: correlation = +0.6827",
+      "IC of f06 residualised on f03 = -0.0066 (t=-1.6); IC of f03 residualised on f06 = +0.0190 (t=+4.5)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon2.py <public data dir>/train.npz > groups/scout/seat-1/recon2.txt"
+  },
+  "tags": [
+    "turnover",
+    "persistence",
+    "f03",
+    "f06",
+    "redundancy"
+  ]
+}

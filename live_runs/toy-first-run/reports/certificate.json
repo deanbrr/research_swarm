@@ -1,0 +1,378 @@
+{
+  "schema": "swarm-certificate/1",
+  "ts": "2026-11-28T12:59:28Z",
+  "run": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1",
+  "problem": "e2e-toy-regression",
+  "domain": "predictive",
+  "regime": "statistical",
+  "objective": {
+    "metric": "negative mean squared error",
+    "aggregate": "mean",
+    "periods_per_year": 1.0,
+    "description": "minus the mean squared prediction error; rows are independent"
+  },
+  "champion": "0002b20e656a",
+  "baseline": "58928fec40af",
+  "contract_sha256": "101a610e7a68acf54a4ff31148b7700ee98da640c449d31e342c3c643de57ad8",
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "lineage": {
+    "gates_attempted": 1,
+    "releases": 1,
+    "per_gate_alpha": 0.04998490553912133,
+    "chance_of_at_least_one_false_release_if_all_challengers_were_null": 0.04998490553912127,
+    "history": [
+      {
+        "gate": "G001",
+        "round": 1,
+        "decision": "released",
+        "slice": "confirm_1",
+        "challengers": [
+          {
+            "cand_id": "0002b20e656a",
+            "outcome": "released",
+            "delta": 5.938131754458125,
+            "se": 0.5990948668005692,
+            "z": 9.911838814727902,
+            "median_unbiased_delta": 5.938131754458124,
+            "mde80": 1.492015798672826
+          }
+        ]
+      }
+    ]
+  },
+  "search": {
+    "selection_trials": 6,
+    "evaluations": 74,
+    "by_split": {
+      "train": {
+        "calls": 51,
+        "valid": 51,
+        "distinct_candidates": 35
+      },
+      "selection": {
+        "calls": 11,
+        "valid": 11,
+        "distinct_candidates": 6
+      },
+      "placebo": {
+        "calls": 10,
+        "valid": 10,
+        "distinct_candidates": 6
+      },
+      "confirm_1": {
+        "calls": 2,
+        "valid": 2,
+        "distinct_candidates": 2
+      }
+    },
+    "selection_optimism_in_standard_errors": 1.267,
+    "selection_t_hurdle_for_this_many_trials": 2.638,
+    "note": "the best of N noisy selection scores is inflated by about this many standard errors even with no real effect; this is why selection scores are never reported as results"
+  },
+  "champion_record": {
+    "result_messages": [
+      "M000016",
+      "M000018"
+    ],
+    "status": {
+      "M000016": "verified",
+      "M000018": "verified"
+    },
+    "verdicts": [
+      {
+        "id": "M000057",
+        "by": "host.verify",
+        "lens": "mechanical",
+        "verdict": "verified",
+        "why": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000019: identical score."
+      },
+      {
+        "id": "M000058",
+        "by": "host.verify",
+        "lens": "mechanical",
+        "verdict": "verified",
+        "why": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000020: identical score; placebo 'placebo': no gain (z -8.10)."
+      },
+      {
+        "id": "M000071",
+        "by": "skeptic.leakage",
+        "lens": "leakage",
+        "verdict": "verified",
+        "why": "No leakage route found; attacks run and outcomes. (1) Code: imports math only, reads row keys a and b only, 8 numeric literals (6 coefficients, 2 clip bounds), no state. (2) Perturbation invariance: batch vs single-row outputs differ by 0.0 over 500 rows; row shuffle 0.0; replacing all rows >= 50, 250, 450 with noise changes earlier outputs by 0.0; replacing c with noise 0.0; adding true y and id "
+      },
+      {
+        "id": "M000081",
+        "by": "replicator",
+        "lens": "replication",
+        "verdict": "verified",
+        "why": "Rebuilt from reports/method_card.md alone (candidate 01d15d50a7f1): six-term closed form k0 + k1*a + k2*b + k3*a*a + k4*a*b + k5*tanh(clip(a, A_LO, A_HI)) with the eight literals of card section (d). Lint clean. Dev split train, E000059: public_score -0.9927113299048823, score_se 0.0655234830320528, n_units 500, health ok, max_abs_prediction 10.175933742010914. Stated dev score -0.9927113299048823"
+      },
+      {
+        "id": "M000082",
+        "by": "skeptic.leakage",
+        "lens": "redteam-leakage",
+        "verdict": "verified",
+        "why": "No leak demonstrated; three attacks not run in M000071, with outcomes. (1) Nested form selection. The extra term was chosen on all 500 dev rows, so earlier out-of-fold numbers are post-selection. Here, in each of 5 folds the term is chosen by inner 10-fold CV on the 400 fitting rows only, from 9 options (none, a^3, sin(a), tanh(a), tanh(a/2), tanh(2a), b^2, c, |a|), then fitted on those rows with "
+      }
+    ],
+    "reported_by": [
+      "A.2"
+    ],
+    "groups": [
+      "A"
+    ]
+  },
+  "tier": "certified",
+  "headline": "Certified: the champion beats the baseline on untouched data, reproduces, and survived every check that was run.",
+  "reasons": [],
+  "checks": [
+    {
+      "check": "evaluator unchanged",
+      "result": "pass",
+      "scope": "the evaluator directory hashes to the value frozen when the run started",
+      "detail": ""
+    },
+    {
+      "check": "data unchanged",
+      "result": "pass",
+      "scope": "public and held-out data directories match their fingerprints from the start of the run",
+      "detail": ""
+    },
+    {
+      "check": "held-out data access",
+      "result": "pass",
+      "scope": "every request to evaluate on a held-out split, granted or denied, is in the audit log; this does not detect a process that read the files directly",
+      "detail": "16 events, 0 denied attempts, 0 granted to non-host seats",
+      "denied_by": [],
+      "granted_to_non_host": []
+    },
+    {
+      "check": "champion snapshot intact",
+      "result": "pass",
+      "scope": "the scored code is byte-identical to its snapshot",
+      "detail": ""
+    },
+    {
+      "check": "sandbox policy",
+      "result": "pass",
+      "scope": "static check that the candidate touches no file, network or interpreter facility; not a security sandbox",
+      "detail": ""
+    },
+    {
+      "check": "reproducible",
+      "result": "pass",
+      "scope": "re-running the frozen evaluator on the selection split returns the recorded score",
+      "detail": ""
+    },
+    {
+      "check": "mechanical verification",
+      "result": "pass",
+      "scope": "host re-execution during the round: snapshot, policy, identical score, placebo control where the contract defines one",
+      "detail": "2 host verdict(s)"
+    },
+    {
+      "check": "placebo control (placebo)",
+      "result": "pass",
+      "scope": "on data built so that no real effect can exist, the champion shows no significant gain over the placebo reference",
+      "detail": "gain -6.404, SE 0.7907, z -8.10"
+    },
+    {
+      "check": "adversarial review",
+      "result": "pass",
+      "scope": "skeptic agents, each with one lens, tried to refute the champion with experiments on the dev split. All referees are instances of the same model family, so their errors are correlated: treat this as weaker than it looks",
+      "detail": "2 could not break it, 0 refuted it, 0 inconclusive; of these 1 were the final red team"
+    },
+    {
+      "check": "clean-room replication",
+      "result": "pass",
+      "scope": "an agent that never saw the code rebuilt the method from its written description and compared dev-split scores",
+      "detail": "Rebuilt from reports/method_card.md alone (candidate 01d15d50a7f1): six-term closed form k0 + k1*a + k2*b + k3*a*a + k4*a*b + k5*tanh(clip(a, A_LO, A_HI)) with the eight literals of card section (d). Lint clean. Dev split train, E000059: public_score -0.9927113299048823, score_se 0.0655234830320528,"
+    },
+    {
+      "check": "vault: champion vs baseline",
+      "result": "pass",
+      "scope": "one paired test on data no decision of this run depended on; this is the only unbiased estimate in the run",
+      "detail": "paired gain 5.3785, SE 0.50977, z 10.55 (needs 1.645); champion -0.8610542169428242, baseline -6.23955640998395, 500 units"
+    }
+  ],
+  "vault": {
+    "ts": "2026-11-28T12:59:43Z",
+    "regime": "statistical",
+    "champion": "0002b20e656a",
+    "baseline": "58928fec40af",
+    "champion_is_baseline": false,
+    "split": "vault",
+    "vault_opens": 1,
+    "stained": false,
+    "champion_eval": "E000078",
+    "baseline_eval": "E000079",
+    "champion_valid": true,
+    "champion_health": {
+      "ok": true,
+      "violations": []
+    },
+    "champion_score": -0.8610542169428242,
+    "champion_score_se": 0.051763255925476995,
+    "baseline_score": -6.23955640998395,
+    "baseline_score_se": 0.5146905626912314,
+    "champion_metrics": {
+      "mse": 0.8610542169428242,
+      "max_abs_prediction": 11.249495947250086
+    },
+    "baseline_metrics": {
+      "mse": 6.23955640998395,
+      "max_abs_prediction": 0.180709
+    },
+    "n_units": 500,
+    "champion_ci95": [
+      -0.9625083342792887,
+      -0.7596000996063598
+    ],
+    "vs_baseline": {
+      "statistic": "paired_mean",
+      "delta": 5.378502193041125,
+      "se": 0.5097725054644257,
+      "z": 10.550789097856638,
+      "p_one_sided": 6.265391354832954e-24,
+      "df": 499.0,
+      "n": 500,
+      "method": "iid",
+      "challenger": -0.8610542169428242,
+      "incumbent": -6.23955640998395,
+      "wilcoxon_p": 0.0,
+      "wins": 380,
+      "losses": 120,
+      "n_informative": 500
+    },
+    "beats_baseline": true
+  },
+  "domain_statistics": {
+    "profile": "predictive",
+    "ok": true,
+    "n_units": 500,
+    "h": 1,
+    "champion_mean": -0.8610542169428242,
+    "baseline_mean": -6.23955640998395,
+    "mean_gain": 5.378502193041125,
+    "median_gain": 1.4235736949880609,
+    "gain_se": 0.5097725054644257,
+    "gain_t": 10.550789097856638,
+    "gain_df": 499,
+    "gain_p_one_sided": 6.265391354832954e-24,
+    "gain_ci95": [
+      4.3769371688377365,
+      6.380067217244514
+    ],
+    "dm": {
+      "test": "diebold_mariano",
+      "statistic": -10.550789097856638,
+      "p_value": 6.265391354832954e-24,
+      "dm": -10.561355739561357,
+      "hln": true,
+      "hln_factor": 0.9989994994993742,
+      "reference": "t(n-1)",
+      "df": 499,
+      "alternative": "less",
+      "mean_diff": -5.378502193041125,
+      "se": 0.5097725054644257,
+      "lrv": 129.6741356564115,
+      "gamma0": 129.6741356564115,
+      "lrv_ratio": 1.0,
+      "n": 500,
+      "h": 1,
+      "valid": true,
+      "lrv_nonpositive": false,
+      "lrv_fragile": false,
+      "warnings": [],
+      "ewc": {
+        "test": "ewc_t",
+        "statistic": -10.07658792334979,
+        "p_value": 1.3740995488898019e-10,
+        "df": 25,
+        "mean": -5.378502193041125,
+        "mu0": 0.0,
+        "se": 0.5337622451125434,
+        "lrv": 142.45106715379143,
+        "n": 500,
+        "alternative": "less",
+        "valid": true
+      }
+    },
+    "relative_skill": 0.8620007320448219,
+    "relative_skill_note": null,
+    "wins": 380,
+    "losses": 120,
+    "ties": 0,
+    "win_rate": 0.76,
+    "sign_test_p": 8.597557526305258e-33,
+    "trimmed_gain": {
+      "dropped_units": 25,
+      "mean_gain": 3.3498831949899475
+    },
+    "lag1_autocorrelation": -0.04687988934593931,
+    "halves": {
+      "first": {
+        "n": 250,
+        "mean_gain": 5.074980117927854,
+        "se": 0.6573551770636058,
+        "t": 7.72030143673273,
+        "p_one_sided": 1.4092221540274404e-13,
+        "valid": true
+      },
+      "second": {
+        "n": 250,
+        "mean_gain": 5.6820242681543975,
+        "se": 0.7801945453976471,
+        "t": 7.282830034729866,
+        "p_one_sided": 2.143836495944044e-12,
+        "valid": true
+      },
+      "difference": 0.6070441502265433,
+      "same_sign": true,
+      "both_positive": true,
+      "difference_z": 0.5950214172044731
+    },
+    "clusters": null,
+    "mcs": {
+      "n_units": 400,
+      "n_trials": 6,
+      "n_examined": 6,
+      "alpha": 0.1,
+      "confidence": 0.9,
+      "statistic": "Tmax",
+      "B": 1000,
+      "block": 20,
+      "included": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "n_included": 5,
+      "included_names": null,
+      "pvalues": {
+        "0": 0.0,
+        "1": 1.0,
+        "2": 0.555,
+        "3": 0.672,
+        "4": 0.672,
+        "5": 0.555
+      },
+      "best_trial": 1,
+      "champion_column": null,
+      "champion_in_set": null,
+      "dropped_units": 0
+    },
+    "summary": "Champion minus baseline: mean gain 5.3785 per unit over 500 units (95% CI 4.37694 to 6.38007; one-sided p = 6.27e-24, Diebold-Mariano with the HLN correction, h=1); wins/losses/ties 380/120/0.",
+    "warnings": [
+      "The 90% model confidence set holds 5 of the 6 trials examined: on the units of the trial matrix the best trial cannot be told apart from the others in the set."
+    ]
+  },
+  "unchecked": [
+    "whether the frozen evaluator measures what you actually care about (its cost model, its data, its metric)",
+    "performance after the last date or instance in the data, and under conditions absent from it",
+    "processes that read held-out files directly instead of going through the evaluator (the audit log cannot see them)",
+    "errors shared by every agent: explorers, skeptics and the replicator are instances of one model family"
+  ]
+}

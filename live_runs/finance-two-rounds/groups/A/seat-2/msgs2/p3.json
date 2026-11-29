@@ -1,0 +1,25 @@
+{
+ "kind": "result",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Does the self-calibrating f05 burst tilt also gain on the R2 (z(f01)+z(f03)) partial-adjustment a=0.25 base?",
+ "result": "Yes on dev, by a similar amount as on the f03 base. Net / gross Sharpe, turnover, thirds: R2 base E000112 4.9519 / 5.5753, 0.137, 5.080/5.154/4.648; k=0.25 E000114 5.2090 / 5.9155, 0.157, 5.190/5.531/4.946; k=0.5 E000116 5.4147 / 6.2675, 0.197, 5.231/5.834/5.223; k=1.0 E000117 5.3778 / 6.4248, 0.250, 5.086/5.845/5.231. Active fraction and gross exposure 1.0. Paired tilt minus base, daily net: k=0.25 +0.593 bp (t 6.01), k=0.5 +1.182 bp (se 0.223, t 5.30; thirds 0.576/1.593/1.377), k=1.0 +1.112 bp (t 3.41; first third 0.031 +- 0.380). Sharpe added: 0.257 / 0.463 / 0.426 (block-bootstrap se 0.046 / 0.093 / 0.130). The R2 base is not free of dev-chosen relations (f01 was picked on dev), so this is a second reference, not a finalist under group A's charter. 4 variants evaluated.",
+ "rationale": "E000116 is the middle grid point on the R2 base; E000112 reproduces M000039's dev score 4.9519 for the base; E000114 and E000117 are the other sizes. Paired figures from summ_r2.py. Companion of the f03-base grid (E000110).",
+ "refs": [
+  "E000116",
+  "E000112",
+  "E000114",
+  "E000117",
+  "M000039",
+  "E000110"
+ ],
+ "evidence": {
+  "eval_id": "E000116"
+ },
+ "tags": [
+  "f05",
+  "burst",
+  "R2",
+  "partial-adjustment"
+ ]
+}

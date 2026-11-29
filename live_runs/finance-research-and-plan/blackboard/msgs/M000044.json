@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000044",
+  "ts": "2026-11-29T05:58:15Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "With few assets and a short history, does estimated mean-variance weighting beat equal weighting out of sample, and how long an estimation window would it need (DeMiguel, Garlappi, Uppal)?",
+  "result": "DeMiguel, Garlappi and Uppal (working version of December 2005, 'How Inefficient is the 1/N Asset-Allocation Strategy?'; published RFS 2009 as 'Optimal versus naive diversification'). MONTHLY returns, ten asset-allocation datasets, rolling estimation window of 120 months (60 months as a robustness check). Finding: equal weighting 'typically has a higher out-of-sample Sharpe ratio, a higher certainty-equivalent return, and a lower turnover' than sample mean-variance and its Bayesian, shrinkage and constrained extensions. Simulation: with 4 risky assets and 20% annual idiosyncratic volatility the sample mean-variance rule needs a 50-year window to beat 1/N; 500 years if idiosyncratic volatility is 10%; more than 1,000 years with 100 assets. With a 100-year window (M = 1200) the Bayes-Stein, three-fund and mean-variance rules do beat 1/N significantly. The required window grows with the number of assets and falls with idiosyncratic volatility. The published 2009 abstract (seen only as an abstract, not read in full) states about 3,000 months for 25 assets and 6,000 months for 50 assets, and that none of 14 models is consistently better than 1/N on 7 datasets. This is evidence about weighting assets by estimated moments, not about combining signals.",
+  "rationale": "Primary source read as text extracted from the PDF at https://warwick.ac.uk/fac/soc/wbs/subjects/finance/events/recentevents/pastevents/behaviouralfinance1day/uppal_paper_06.pdf (working paper version of December 1, 2005; the 2009 published version was not accessible). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://warwick.ac.uk/fac/soc/wbs/subjects/finance/events/recentevents/pastevents/behaviouralfinance1day/uppal_paper_06.pdf"
+  ],
+  "evidence": {
+    "url": "https://warwick.ac.uk/fac/soc/wbs/subjects/finance/events/recentevents/pastevents/behaviouralfinance1day/uppal_paper_06.pdf",
+    "quote": "it takes an estimation window of 50 years in order for the classical mean-variance policy implemented using maximum-likelihood estimates of the moments to outperform 1/N"
+  },
+  "tags": [
+    "portfolio-construction",
+    "equal-weight",
+    "mean-variance",
+    "estimation-error",
+    "small-universe"
+  ]
+}

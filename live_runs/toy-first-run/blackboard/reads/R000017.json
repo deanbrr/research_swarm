@@ -1,0 +1,18 @@
+{
+  "id": "R000017",
+  "ts": "2026-11-28T12:19:27Z",
+  "seat": "B.2",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000011",
+    "M000040",
+    "M000007",
+    "M000016",
+    "M000044",
+    "M000004",
+    "M000038",
+    "M000031"
+  ],
+  "query": "kernel ridge versus tanh six-term out-of-fold paired lack of fit optimism effective dof"
+}

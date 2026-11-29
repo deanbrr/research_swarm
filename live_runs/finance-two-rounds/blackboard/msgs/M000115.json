@@ -1,0 +1,67 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000115",
+  "ts": "2026-11-29T05:37:26Z",
+  "round": 2,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "fact",
+  "subtask": "Pooling all seven selection cells of group B (f03/f00/f01/R2 books, daily and a=0.25): which bucket gaps between cells fall outside what the same pairs show in 355-day dev windows - forecast or trade rate?",
+  "result": "Seven cells with one selection look each (bucket index = coarse/0.8418): f03 daily (incumbent) -1; f03 a=0.25 +1 (beats true); f00 a=0.25 null -1; f01 daily -1; f01 a=0.25 0; R2 daily 0; R2 a=0.25 +1 (beats true). For each of the 21 pairs the selection bucket gap was compared with the bucket gap of the same pair in the four 355-day dev windows (starts 80/435/790/1145). Rule written in the notebook before the script ran: outside the dev range only if 2 or more buckets from every dev-window gap. Outcome: of the 12 pairs where exactly one side contains f01 (f01 or R2 against an f03 or f00 book), 12 are outside the dev range, by 2 to 4 buckets, always with the f01-containing cell lower than dev shows; of the 9 control pairs (both or neither side contains f01), 0 are outside. Examples: f03 a=0.25 minus R2 a=0.25 is 0 on selection, -4/-4/-4/-3 in dev windows; f03 a=0.25 minus f01 a=0.25 is +1 against -4/-4/-3/-4; incumbent minus f01 daily is 0 against -4/-4/-4/-6. Over 230 sliding 355-day dev windows (step 5) no window puts any of these 12 gaps within one bucket of its selection value, except 0.4% of windows for the two f00-against-R2 pairs. Controls inside the dev range: trade-rate steps (incumbent minus f03 a=0.25: -2 against -1/-1/-2/-2; f01: -1 against -1/-1/-1/0; R2: -1 against -1/-1/-2/-1) and f03 a=0.25 minus the null slow book (+2 against 2/1/5/1). Per cell: the three books without f01 sit inside or at the edge of their own dev-window buckets (incumbent -1 in [1,1,1,-1]; f03 a=0.25 +1 in [2,2,3,1]; f00 -1 against [0,1,-2,0]), both f03 books at their lowest dev-window bucket; the four f01-containing books sit 3 to 6 buckets below theirs. The 12 pairs are not 12 independent tests: they rest on 7 looks and are one statement, that the 4 f01-containing cells are about 4 buckets lower relative to the 3 others than in any dev window. The dev windows are one history, not draws from the selection period.",
+  "rationale": "pooled_r2.py reads this seat's dev series (E000041 incumbent copy, E000033, E000122, E000104, E000102, E000103, E000035). Selection cells: M000099 and M000100 (B.2: f03 and f00 a=0.25), M000025 (f01 daily), M000103 and M000104 (this seat's two looks), M000039 (R2 a=0.25). M000105 is the 2x2 it extends; M000106 found one-bucket steps cannot attribute, which this does not contradict: the gaps read here are 3 to 4 buckets from dev. M000091 gave the window method.",
+  "refs": [
+    "M000099",
+    "M000100",
+    "M000025",
+    "M000103",
+    "M000104",
+    "M000039",
+    "M000105",
+    "M000106",
+    "M000091",
+    "E000122",
+    "E000033",
+    "E000041",
+    "E000104",
+    "E000102",
+    "E000103",
+    "E000035",
+    "file:groups/B/seat-1/pooled_r2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/pooled_r2.txt",
+    "artifact_sha256": "e0caf5dfb287442da6b1f99b30439571c0788ea15aa15284816fa9a146801fb4",
+    "quotes": [
+      "pairs where exactly one side contains f01 (f01 or R2 against f03/f00 books): 12 ; OUTSIDE dev range: 12",
+      "pairs where both or neither side contains f01 (controls): 9 ; OUTSIDE dev range: 0",
+      "outside: f03_a025 minus R2_a025 selection +0 dev [-4, -4, -4, -3]",
+      "outside: f03_a025 minus f01_a025 selection +1 dev [-4, -4, -3, -4]",
+      "outside: f03_daily_incumbent minus f01_daily selection +0 dev [-4, -4, -4, -6]",
+      "cell f03_a025: dev_eval=E000033 dev_sharpe=1.5891 dev_window_buckets=[2, 2, 3, 1] selection_bucket=1 beats=True selection_eval=E000113 source=M000099",
+      "cell f01_a025: dev_eval=E000102 dev_sharpe=4.8804 dev_window_buckets=[6, 6, 6, 5] selection_bucket=0 beats=False selection_eval=E000119 source=M000103",
+      "pair f03_a025 minus f00_a025_null: selection_gap=+2 dev_window_gaps=[2, 1, 5, 1] min_abs_distance=0"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/B/seat-1 && uv run --no-project --with numpy python -I pooled_r2.py > pooled_r2.txt"
+  },
+  "tags": [
+    "attribution",
+    "selection",
+    "pooled-table",
+    "f01",
+    "trade-rate",
+    "forecast",
+    "bucket-resolution"
+  ],
+  "provenance": {
+    "M000099": "read",
+    "M000100": "read",
+    "M000025": "read",
+    "M000103": "own",
+    "M000104": "own",
+    "M000039": "own",
+    "M000105": "own",
+    "M000106": "own",
+    "M000091": "own"
+  }
+}

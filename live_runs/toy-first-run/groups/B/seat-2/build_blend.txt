@@ -1,0 +1,2 @@
+emitted candidate vs offline blend on the 500 fit rows: max abs diff=1.52e-12; max |alpha|=102.3
+candidate at (a,b)=(+-50,+-50): +3.39 -15.30 +5.12 +12.43

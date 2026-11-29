@@ -1,0 +1,9 @@
+{"kind": "fact", "author": "B.1", "round": 1,
+ "subtask": "Does the stateless partial-adjustment candidate build a full book on its first call of a held-out split (long history, empty book, no module state)?",
+ "result": "The candidate keeps no module state: each call replays the recursion over the last K days of features (K = 49 for a = 0.25, the smallest K with 0.75^K below 1e-6), starting from that day's target. A fresh import called once with 1,500 days of dev history returns gross exposure 1.000000 and mean weight 0 for both references, and differs from the recursion run from day 0 by at most 2.33e-07 (R1) and 2.09e-07 (R2) per weight. A call at t=0 (one row of features) also returns gross 1.000000. So the first call on a held-out split returns a full book; no active days are lost to warm-up. On dev every variant had gross exposure 1.0 and active fraction 1.0 (M000027, M000028).",
+ "rationale": "firstcall.py produced firstcall.txt from the two a=0.25 candidates scored as E000033 and E000035. M000027 and M000028 report the gross exposure and active fraction of the scored runs.",
+ "refs": ["E000033", "E000035", "M000027", "M000028", "file:groups/B/seat-1/firstcall.txt"],
+ "evidence": {"artifact": "groups/B/seat-1/firstcall.txt", "command": "cd groups/B/seat-1 && uv run --no-project --with numpy python -I firstcall.py <public data dir>/train.npz pa_R1_a0p25.py pa_R2_a0p25.py > firstcall.txt",
+  "quotes": ["first call t=1499 no state: gross=1.000000 mean=1.73e-19 max_abs_diff_vs_full_recursion=2.33e-07 ; t=0 call gross=1.000000",
+             "first call t=1499 no state: gross=1.000000 mean=0.00e+00 max_abs_diff_vs_full_recursion=2.09e-07 ; t=0 call gross=1.000000"]},
+ "tags": ["red-team", "stateless", "first-call", "active-fraction", "partial-adjustment"]}

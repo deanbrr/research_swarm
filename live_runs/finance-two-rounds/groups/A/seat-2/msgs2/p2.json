@@ -1,0 +1,26 @@
+{
+ "kind": "result",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Does a self-calibrating f05 burst-day tilt (detector and sign learned from past history, no fit) add net Sharpe to the slow f03 book (partial adjustment a=0.25) on dev?",
+ "result": "Yes on dev, walk-forward (no fit, no dev-chosen feature in the base; detector constants 4x/250 days carried from round 1). Candidate r2_R1_k050.py: f03 rank book with partial adjustment a=0.25; on a day whose f05 spread exceeds 4x the trailing-250-day median, mix 0.5 of the f05 rank book signed by the mean return of that book over all past bursts (no tilt before 10 past bursts), next day back on the base path. Pre-fixed grid, all 4 evaluated (net / gross Sharpe, turnover, thirds): base E000108 1.5891 / 2.3075, 0.157, 1.460/2.101/1.197; k=0.25 E000109 1.8579 / 2.6563, 0.175, 1.616/2.465/1.490; k=0.5 E000110 2.1374 / 3.0944, 0.217, 1.713/2.861/1.837; k=1.0 E000111 2.2051 / 3.3712, 0.270, 1.548/3.036/1.995. Active fraction and gross exposure 1.0 in all. Incumbent: 0.2671, turnover 0.423, thirds 0.240/1.129/-0.561 (M000017). Paired tilt minus base, daily net: k=0.25 +0.603 bp (t 6.22), k=0.5 +1.274 bp (t 5.59; thirds 0.656/1.734/1.430), k=1.0 +1.418 bp (t 4.06; first third 0.159 +- 0.400). Sharpe added over the base: 0.269 / 0.548 / 0.616. Turnover by third for k=0.5 (own replica that matches the evaluator series to 1e-17): 0.204/0.220/0.225. At 2x cost k=0.5 scores 1.1646. The tilt adds under 1.0 Sharpe at every size.",
+ "rationale": "E000110 is the declared middle grid point; E000108, E000109, E000111 the base and the other two sizes; paired figures from summ_r2.py (summary_r2.txt). M000027 is B.1's f03 a=0.25 book, which E000108 reproduces (1.5891); M000016 is the round-1 tilt on the daily f01 book (+1.528 bp) that this re-tests on a slow base with a learned sign; M000017 the incumbent.",
+ "refs": [
+  "E000110",
+  "E000108",
+  "E000109",
+  "E000111",
+  "M000027",
+  "M000016",
+  "M000017"
+ ],
+ "evidence": {
+  "eval_id": "E000110"
+ },
+ "tags": [
+  "f05",
+  "burst",
+  "partial-adjustment",
+  "walk-forward"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "charter",
+ "author": "director",
+ "round": 1,
+ "channel": "B",
+ "subtask": "Charter for group B, round 1: Walk-forward fitted forecast: what to fit and how long to remember",
+ "result": "Group B, round 1, 1 seat. Ordinary line. FAMILY: Estimated linear forecast refit online inside positions(): pooled cross-sectional ridge regression, with the term set, the label horizon, the units and the memory as design variables. Fails through estimation noise, a look-ahead label or drift. VARIANT: Forecast quality with a plain book (weights proportional to forecast); turnover is controlled through the label horizon, not through a trading rule. SHARE: The problem class's combination literature (M000030, M000033), the far-field accuracy law and estimator benchmark (M000001, M000012), decay and re-estimation (M000015), forgetting against windows (M000028), cost-aware weighting of fast signals (M000057). This group is deliberately given no named second-order term: its second-order ridge is the generic-learner control. SUCCESS: Claim to test: a learner fitted only on history beats REF with paired t >= 2 on days >= 250, in each third, and still does when REF is given the same turnover. Plus a one-factor-at-a-time table (terms, label horizon, units, memory) with paired t against the base learner, and the named top second-order coefficients of the 90-term model. STOP WHEN: The base learner and all its one-factor variants tie with REF at equal turnover (|t| < 2): post the table as a dead end ('two fixed weights are enough on dev') and submit the base learner as finalist only if it is healthy. FORECAST 0.50 that the group has a verified healthy finalist AND its own claim holds with paired t >= 2 on out-of-sample dev days. SEAT B.1 IDEA: Let the candidate learn its forecast from the history it is handed and nothing else: a pooled ridge regression of forward returns on day-demeaned features, refit on a schedule. Three questions decide what such a learner should be here: how many terms (three named features, all 12, or 12 plus all 78 squares and pairwise products), which label (the next day, or the sum of the next H days, which is one way to make a learner under-weight a signal that lasts one day: M000057), and which memory (expanding, or exponential forgetting: M000028, M000015). The literature disagrees on whether richer learners pay (M000030 yes, M000012 no); a generic second-order learner is also the control against which any hand-written ... Full brief (read first, steps, red team) and the ground rules G1-G8 shared by all groups: groups/B/charter-r1.md.",
+ "rationale": "A set of questions and tests, not findings; every cited message is unverified dev-file evidence. M000005: in- and out-of-sample R^2 of the 12-feature fit. M000009: f05 needs exact row alignment (lag test). M000008: per-asset intercept trap. M000001: accuracy law for M fitted terms. M000030: unregularised OLS fails out of sample. M000033: L2 shrinkage, not sparsity. M000012: linear shrinkage against non-linear learners. M000057: down-weighting of fast signals under costs. M000028: forgetting against windows. M000015: decay of a frozen fit. M000006: optional burst switch. file:groups/B/charter-r1.md: the full charter text.",
+ "refs": [
+  "M000005",
+  "M000009",
+  "M000008",
+  "M000001",
+  "M000030",
+  "M000033",
+  "M000012",
+  "M000057",
+  "M000028",
+  "M000015",
+  "M000006",
+  "file:groups/B/charter-r1.md"
+ ],
+ "tags": [
+  "charter",
+  "round-1"
+ ]
+}

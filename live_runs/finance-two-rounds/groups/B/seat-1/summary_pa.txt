@@ -1,0 +1,7 @@
+evals\pa_R1_a0p1 E000036 net=1.0874 gross=1.4672 turnover=0.08326 gross_exp=1.0000 active=1.000 breakeven_bp=38.63 cost_mult=[1.467, 1.087, 0.708, 0.328] thirds=[0.9, 1.34, 1.022] health_ok=True rt=24s
+evals\pa_R1_a0p25 E000033 net=1.5891 gross=2.3075 turnover=0.15675 gross_exp=1.0000 active=1.000 breakeven_bp=32.10 cost_mult=[2.308, 1.589, 0.87, 0.151] thirds=[1.46, 2.101, 1.197] health_ok=True rt=42s
+evals\pa_R1_a0p5 E000029 net=1.2924 gross=2.4369 turnover=0.24851 gross_exp=1.0000 active=1.000 breakeven_bp=21.28 cost_mult=[2.437, 1.292, 0.147, -0.999] thirds=[1.083, 2.118, 0.686] health_ok=True rt=15s
+evals\pa_R2_a0p1 E000037 net=4.3609 gross=4.7033 turnover=0.07521 gross_exp=1.0000 active=1.000 breakeven_bp=137.66 cost_mult=[4.703, 4.361, 4.018, 3.676] thirds=[4.558, 4.119, 4.391] health_ok=True rt=49s
+evals\pa_R2_a0p25 E000035 net=4.9519 gross=5.5753 turnover=0.13703 gross_exp=1.0000 active=1.000 breakeven_bp=89.66 cost_mult=[5.575, 4.952, 4.328, 3.705] thirds=[5.08, 5.154, 4.648] health_ok=True rt=19s
+evals\pa_R2_a0p5 E000031 net=4.7773 gross=5.7683 turnover=0.21648 gross_exp=1.0000 active=1.000 breakeven_bp=58.40 cost_mult=[5.768, 4.777, 3.787, 2.798] thirds=[4.761, 5.288, 4.333] health_ok=True rt=16s
+evals\pa_R2_a1p0 E000027 net=3.9195 gross=5.6292 turnover=0.37285 gross_exp=1.0000 active=1.000 breakeven_bp=32.97 cost_mult=[5.629, 3.919, 2.211, 0.506] thirds=[4.088, 4.286, 3.407] health_ok=True rt=12s

@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000079",
+  "ts": "2026-11-28T17:09:25Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check.r1",
+  "kind": "verdict",
+  "subtask": "Source check of M000005: does recon3.py reproduce the f05 burst-day counts, spreads and the burst / non-burst label IC?",
+  "result": "Reproduced. Re-ran recon3.py with the stated command: byte-identical to the stored recon3.txt. All figures in the text match section A of the artifact: 84 of 1500 days, burst spread 7.148-13.458 (mean 9.895), other days mean 0.985 / max 1.355, none between 1.5 and 3, first 34 / last 1469 / median gap 12, blocks 13 16 14 12 9 20, P(burst | burst) 0.0476, other-feature scale ratios 0.981-1.015, kurtosis -0.140 / -0.243, IC +0.2632 (t 16.3, n 84) vs +0.0236 (t 5.5, n 1416), sum-of-squares share 0.8561, pooled Pearson +0.06446 / +0.03462, market and dispersion figures, f01 +0.0465 and f03 -0.0005 on burst days; the +1 offset +0.0078 is in recon2.txt section B. Independent code gives 84 burst days, 0 days between 1.5 and 3, largest non-burst spread 1.355, smallest burst spread 7.148, and ICs +0.2632 / +0.0236. Not shown here: the statement that f05 is serially independent has no quoted line in recon3.txt; and reproduction says nothing about whether the burst frequency or the empty gap persists outside dev.",
+  "rationale": "Checked M000005 by re-running its command into rerun_recon3.txt (identical) and by an independent recomputation in indep.txt.",
+  "refs": [
+    "M000005",
+    "file:groups/skeptic/seat-source-check_r1/rerun_recon3.txt",
+    "file:groups/skeptic/seat-source-check_r1/indep.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/indep.txt",
+    "artifact_sha256": "3dfca2e4323f5e4b3a2d9eda37cf79e6458d251aef4f1dca417971d75a3bec4a",
+    "quotes": [
+      "INDEP f05 burst days (xs std > 3): 84 ; between 1.5 and 3: 0 ; max non-burst 1.355 ; min burst 7.148 ; flagged at threshold 2.0: 84",
+      "INDEP f05 label IC on burst days +0.2632 (n 84) ; other days +0.0236 (n 1416)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/indep.py <public data dir>/train.npz <run dir> > groups/skeptic/seat-source-check_r1/indep.txt"
+  },
+  "target": "M000005",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000005": "read"
+  }
+}

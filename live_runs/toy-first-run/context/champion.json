@@ -1,0 +1,22 @@
+{
+  "cand_id": "0002b20e656a",
+  "since_round": 1,
+  "gate_id": "G001",
+  "history": [
+    {
+      "cand_id": "58928fec40af",
+      "since_round": 0,
+      "gate_id": null,
+      "ts": "2026-11-28T11:44:02Z",
+      "note": "baseline incumbent"
+    },
+    {
+      "cand_id": "0002b20e656a",
+      "since_round": 1,
+      "gate_id": "G001",
+      "ts": "2026-11-28T12:46:27Z",
+      "note": "released on confirm_1"
+    }
+  ],
+  "baseline_cand_id": "58928fec40af"
+}

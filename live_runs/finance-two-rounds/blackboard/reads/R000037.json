@@ -1,0 +1,19 @@
+{
+  "id": "R000037",
+  "ts": "2026-11-29T05:35:46Z",
+  "seat": "B.1",
+  "stage": "r2e2",
+  "mode": "shown",
+  "ids": [
+    "M000025",
+    "M000024",
+    "M000005",
+    "M000006",
+    "M000004",
+    "M000016",
+    "M000013",
+    "M000047",
+    "M000035"
+  ],
+  "query": "f01 relation after day 1500 selection gap dev windows attribution forecast did not carry"
+}

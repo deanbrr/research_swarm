@@ -1,0 +1,24 @@
+{
+ "kind": "charter",
+ "author": "director",
+ "round": 1,
+ "channel": "F",
+ "subtask": "Charter for group F, round 1: The thing itself: a factorial of the components on the board",
+ "result": "Group F, round 1, 1 seat. Ordinary line. FAMILY: Integration by designed experiment: one walk-forward candidate with four switches, a full 2^4 factorial on dev, main effects and interactions read from paired daily series. Fails if the components' gains do not add, or if the all-in book is the best of 16 by luck. VARIANT: The full problem: every component the scouts and the synthesist sized, together, with levels fixed in advance and no tuning. SHARE: All component facts at header depth (M000005, M000006, M000083, M000084, M000085), the band form (M000074) and the backtest-selection sources (M000049, M000036). No component is studied in depth here; the other groups do that. SUCCESS: An effects table for the four components (bp per day, t, per third) with the six two-way interactions and each cell's turnover. Claim to test: the candidate produced by the inclusion rule written down in advance beats the all-off base with paired t >= 2 on days >= 250, in each third, and at 2x cost; it is healthy in every rolling 355-day window. STOP WHEN: No component passes the inclusion rule: post the table as a dead end and submit the base. If the 16 cells cannot be run inside the time budget, run the half fraction (8 cells) and say so. FORECAST 0.60 that the group has a verified healthy finalist AND its own claim holds with paired t >= 2 on out-of-sample dev days. SEAT F.1 IDEA: Five components are on the board, each sized alone, offline and never scored: the slow pair f01 + f03, the product f07 x f10, volatility units, the burst-day switch to f05, and a no-trade band. Nobody knows whether their gains add: a band may block the burst switch, the product may push turnover into the limit, volatility units may change which names trade. Run the designed experiment that answers it, the 2^4 cells of one candidate with four switches and coefficients learned walk-forward, and deliver the all-in candidate that the effects table supports, not the best cell. Full brief (read first, steps, red team) and the ground rules G1-G8 shared by all groups: groups/F/charter-r1.md.",
+ "rationale": "A set of questions and tests, not findings; every cited message is unverified dev-file evidence. M000005: the slow pair. M000083: the product term. M000084: vol units. M000006: burst days. M000085: offline levels and sizes. M000074: band form and the renormalisation caveat. M000049: best-of-N hurdle. M000036: backtest against live Sharpe. file:groups/F/charter-r1.md: the full charter text.",
+ "refs": [
+  "M000005",
+  "M000083",
+  "M000084",
+  "M000006",
+  "M000085",
+  "M000074",
+  "M000049",
+  "M000036",
+  "file:groups/F/charter-r1.md"
+ ],
+ "tags": [
+  "charter",
+  "round-1"
+ ]
+}

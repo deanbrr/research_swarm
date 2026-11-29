@@ -1,0 +1,44 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000026",
+  "ts": "2026-11-28T12:00:53Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "fact",
+  "subtask": "What is the irreducible noise variance (smallest achievable MSE) of y given the inputs, estimated without assuming a model form, and does it differ between the core and the tails of (a,b)?",
+  "result": "Model-free estimates of var(y | inputs) on the 500 dev rows, in variance (MSE) units, with bootstrap 95% intervals (2000 resamples of per-row terms; dependence between neighbour pairs is ignored, so the intervals are somewhat narrow). (1) Half the mean squared y-difference to the nearest neighbour in standardized (a,b): 1.0285 [0.8966, 1.1676]. (2) Leave-one-out local-linear fit on the 20 nearest neighbours in (a,b), leverage-corrected: 0.9589 [0.8311, 1.0874]. With c added as a third coordinate: nearest-neighbour 1.1720 [1.0364, 1.3129], local-linear 1.0750 [0.9435, 1.2146]; adding c lowers neither estimate. By region, local-linear on (a,b): core (|a|<=1 and |b|<=1, 247 rows) 0.9718 [0.8077, 1.1529]; shell (253 rows) 0.9462 [0.7728, 1.1469]; the intervals overlap. After subtracting the estimator bias measured on synthetic data (companion fact on estimator bias), the nearest-neighbour (a,b) estimate is 0.9809 [0.8490, 1.1200]. For comparison var(y) = 7.4137, and M000006 reports a residual sd of 1.022 (variance 1.044) for the 5-term polynomial, which lies inside each all-rows (a,b) interval above.",
+  "rationale": "Computed by floor.py; output in floor.txt. M000001 (no replicate inputs) is why a neighbour estimator was needed; M000006 supplies the polynomial residual sd compared against; M000003 (no order dependence) supports treating rows as exchangeable in the bootstrap.",
+  "refs": [
+    "M000001",
+    "M000006",
+    "M000003",
+    "file:groups/B/seat-2/floor.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-2/floor.txt",
+    "artifact_sha256": "50cae31f72856f15bb55414d6106b28a966af4e4a69d7f52fda4d8135f918f51",
+    "command": "uv run groups/B/seat-2/floor.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/B/seat-2/floor.txt",
+    "quotes": [
+      "REAL NN1-diff on (a,b) region=all: floor=1.0285 ci95=[0.8966, 1.1676] n=500",
+      "REAL local-linear k=20 on (a,b) region=all: floor=0.9589 ci95=[0.8311, 1.0874] n=500",
+      "REAL NN1-diff on (a,b,c) region=all: floor=1.1720 ci95=[1.0364, 1.3129] n=500",
+      "REAL local-linear k=20 on (a,b,c) region=all: floor=1.0750 ci95=[0.9435, 1.2146] n=500",
+      "REAL local-linear k=20 on (a,b) region=core: floor=0.9718 ci95=[0.8077, 1.1529] n=247",
+      "REAL local-linear k=20 on (a,b) region=shell: floor=0.9462 ci95=[0.7728, 1.1469] n=253",
+      "CORRECTED NN1-diff on (a,b) region=all: floor=0.9809 ci95=[0.8490, 1.1200] (bias removed +0.0476)"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "noise-floor",
+    "nearest-neighbour",
+    "model-free",
+    "core-shell"
+  ],
+  "provenance": {
+    "M000001": "read",
+    "M000006": "read",
+    "M000003": "read"
+  }
+}

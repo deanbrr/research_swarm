@@ -1,0 +1,86 @@
+{
+  "round": 1,
+  "ts": "2026-11-28T17:12:40Z",
+  "decision": "flat",
+  "gate_id": "G001",
+  "champion_after": "ed42f8a4f1e8",
+  "slice": "confirm_1",
+  "gate_output": {
+    "gate_id": "G001",
+    "round": 1,
+    "decision": "flat",
+    "slice": "confirm_1",
+    "rule": "one-sided z >= 1.645 on a fresh slice",
+    "z_threshold": 1.645,
+    "incumbent_before": "ed42f8a4f1e8",
+    "champion_after": "ed42f8a4f1e8",
+    "challengers": [
+      {
+        "cand_id": "0d09b3933d43",
+        "outcome": "flat",
+        "valid": true,
+        "health_ok": true,
+        "health_violations": [],
+        "delta": 0.0950189705768677,
+        "se": 0.8588582786817455,
+        "z": 0.1106340509667224,
+        "p_one_sided": 0.45650461582229646,
+        "p_holm": null,
+        "n": 355,
+        "method": "ledoit_wolf_ewc",
+        "score": null,
+        "wilcoxon_p": 0.536339963945007,
+        "wins": 176,
+        "losses": 179,
+        "mde80": 2.2042630325382473,
+        "median_unbiased_delta": null,
+        "error": null
+      }
+    ],
+    "dropped_challengers": [],
+    "fresh_slices_left": 2,
+    "selection": {
+      "incumbent_selection_public": -0.8417732501,
+      "ranked_by": "exact selection score (held by the host; only the rank is shown)",
+      "qualified": [
+        {
+          "cand_id": "0d09b3933d43",
+          "message_id": "M000039",
+          "channel": "B",
+          "selection_public_score": 0.8417732501
+        },
+        {
+          "cand_id": "6ce9ffb93e42",
+          "message_id": "M000047",
+          "channel": "A",
+          "selection_public_score": 0.0
+        }
+      ],
+      "passed_over": [
+        {
+          "cand_id": "a394f675976f",
+          "message_id": "M000024",
+          "channel": "A",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "6ab324c232ac",
+          "message_id": "M000035",
+          "channel": "B",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "1504cd413fee",
+          "message_id": "M000025",
+          "channel": "A",
+          "selection_public_score": -0.8417732501,
+          "why": "its selection score does not beat the incumbent's"
+        }
+      ],
+      "incumbent_selection_public_after": -0.8417732501
+    },
+    "champion_message": null
+  }
+}

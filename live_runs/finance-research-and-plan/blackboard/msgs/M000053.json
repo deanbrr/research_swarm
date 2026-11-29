@@ -1,0 +1,24 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000053",
+  "ts": "2026-11-29T05:58:17Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "What t-statistic hurdle does multiple testing imply for a new return predictor?",
+  "result": "Harvey, Liu and Zhu, '... and the Cross-Section of Expected Returns', Review of Financial Studies 29(1), 2016. 313 papers, 316 factors, 1967-2012. Implied t-hurdles at end-2012: Bonferroni 3.78 (4.00 by 2032), Holm 3.64 (3.29 if only 113 'common' factors are counted), BHY false-discovery control 3.39 at 1% and 2.78 at 5%; allowing for unpublished tried factors (they estimate 71% of tried factors are missing) BHY rises to 3.68 and 3.18. Recommendation: t > 3.0 for a new factor; 'most claimed research findings in financial economics are likely false'. Correlation among tests makes the adjustment less stringent (fewer effective tests). The hurdle concerns the mean return of a factor found by a field-wide search; it maps to a Sharpe hurdle through t = SR_annual * sqrt(years).",
+  "rationale": "The URL is the published RFS article on an author's page; abstract, the three-adjustment results and the robustness section were read. Disputed by Jensen-Kelly-Pedersen and Chen (posted separately by this seat).",
+  "refs": [
+    "https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cross.PDF"
+  ],
+  "evidence": {
+    "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cross.PDF",
+    "quote": "For Bonferroni, the benchmark t-statistic starts at 1.96 and increases to 3.78 by 2012."
+  },
+  "tags": [
+    "multiple-testing",
+    "t-statistic-hurdle",
+    "false-discovery"
+  ]
+}

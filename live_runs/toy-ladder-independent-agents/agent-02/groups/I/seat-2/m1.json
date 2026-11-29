@@ -1,0 +1,5 @@
+{"kind":"result","author":"I.2","round":1,
+"subtask":"Which low-order polynomial in a, b, c predicts y best (finalist for selection split)?",
+"result":"Finalist c6.py: OLS on train with terms 1, a, b, a*b, a^2, a^3 (coefficients -0.0061, 1.8032, -0.7793, 0.9121, 0.3089, 0.0768); c is not used. Dev (train, in-sample) MSE 0.9995 (E000008) versus 2.0986 for linear a,b,c (E000003), 1.2306 for a,b,ab (E000004), 1.0332 for a,b,ab,a^2 (E000005). Selection split: bucketed score -0.6718 (E000009), baseline bucket -6.7183. Health ok. Dev scores are in-sample because the constants were fitted on the same 500 rows.",
+"rationale":"E000009 is the selection eval of the finalist; E000008 its dev eval; E000003, E000004, E000005 are the nested simpler models it is compared with.",
+"refs":["E000009","E000008","E000003","E000004","E000005"],"evidence":{"eval_id":"E000009"},"tags":["polynomial","interaction","finalist"]}

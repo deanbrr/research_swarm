@@ -1,0 +1,16 @@
+{
+  "schema": "swarm-run/1",
+  "run_id": "finance-signal-20261129T054819Z",
+  "created": "2026-11-29T05:48:19Z",
+  "label": null,
+  "kit_root": "C:/Users/dean/ai_envs/swarm_research/swarm-research",
+  "contract_name": "finance-signal",
+  "contract_sha256": "383b8de184256bc95b9aec1364eec8504a9ff0c33e232e0952e0cf503d1b9f37",
+  "domain": "finance",
+  "regime": "statistical",
+  "host_token_sha256": "f8dbfc2c1513335c4143a37eff73927dce726b20fdd24d204d1acd00011841aa",
+  "seat_keys": true,
+  "selection_step": 0.8417732500909205,
+  "baseline_selection_public": -0.8417732501,
+  "seat_key_fingerprint": "f78fce09"
+}

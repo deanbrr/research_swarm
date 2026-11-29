@@ -1,0 +1,79 @@
+== STRUCTURE ==
+rows: 500  keysets: {('a', 'b', 'c', 'id', 'y'): 500}
+unique ids: 500  ids in file order equal train-0000..: True
+value types: {'a': ['float'], 'b': ['float'], 'c': ['float'], 'y': ['float']}
+non-finite or null cells: a=0 b=0 c=0 y=0
+duplicate input triples: 0  duplicate full rows: 0
+distinct values a: 500  max decimals: 6
+distinct values b: 500  max decimals: 6
+distinct values c: 500  max decimals: 6
+distinct values y: 500
+
+== DISTRIBUTIONS ==
+a: mean=-0.0289 sd=1.0463 skew=0.002 exkurt=-0.134 min=-3.259 p1=-2.394 p5=-1.691 p25=-0.754 p50=-0.004 p75=0.663 p95=1.729 p99=2.393 max=2.734 n|z|>3=1 n|z|>4=0
+b: mean=0.1006 sd=0.9176 skew=0.085 exkurt=-0.030 min=-2.522 p1=-1.892 p5=-1.454 p25=-0.478 p50=0.039 p75=0.699 p95=1.673 p99=2.227 max=3.078 n|z|>3=1 n|z|>4=0
+c: mean=0.0375 sd=1.0328 skew=0.142 exkurt=-0.245 min=-2.566 p1=-2.161 p5=-1.618 p25=-0.722 p50=0.020 p75=0.736 p95=1.755 p99=2.463 max=2.965 n|z|>3=0 n|z|>4=0
+y: mean=0.1807 sd=2.7255 skew=0.016 exkurt=1.182 min=-9.904 p1=-7.012 p5=-4.293 p25=-1.302 p50=0.128 p75=1.588 p95=5.158 p99=7.521 max=8.224 n|z|>3=3 n|z|>4=0
+train mean of y = 0.180709; variance of y on train (ddof=0) = 7.413663
+
+== DEPENDENCE BETWEEN COLUMNS ==
+pearson(a,b) = -0.0122
+pearson(a,c) = +0.0114
+pearson(a,y) = +0.8057
+pearson(b,c) = -0.0092
+pearson(b,y) = -0.2694
+pearson(c,y) = -0.0067
+spearman(a,y) = +0.7835
+spearman(b,y) = -0.2958
+spearman(c,y) = +0.0036
+approx 95% band for a zero correlation at n=500: +/-0.0877
+
+== ORDER / TIME DEPENDENCE (file order) ==
+a: corr with row index=+0.0172  acf lags1,2,3,5,10=-0.0083,+0.1013,+0.0094,+0.0159,+0.0184
+b: corr with row index=+0.0282  acf lags1,2,3,5,10=+0.0565,+0.0337,+0.0198,+0.0509,+0.0682
+c: corr with row index=-0.0412  acf lags1,2,3,5,10=-0.0573,-0.1043,-0.0347,-0.0086,-0.0584
+y: corr with row index=+0.0117  acf lags1,2,3,5,10=-0.0196,+0.0304,+0.0794,+0.0365,+0.0041
+a fifths by file order: means=-0.094,-0.037,+0.083,-0.037,-0.059  sds=0.888,1.126,1.114,1.059,1.040
+b fifths by file order: means=+0.100,+0.146,-0.078,+0.253,+0.083  sds=0.936,0.875,0.947,0.955,0.857
+c fifths by file order: means=+0.116,-0.019,+0.196,-0.048,-0.057  sds=0.960,1.035,1.036,1.085,1.040
+y fifths by file order: means=-0.032,+0.127,+0.634,+0.087,+0.086  sds=2.608,2.781,2.799,2.789,2.650
+
+== WHAT DRIVES y: OLS fits on all 500 rows (in-sample diagnostics, not scores) ==
+[linear] resid_sd=1.4545 R2=0.7169 n_params=4
+    linear coef const: +0.3206 (se 0.0655, t=+4.9)
+    linear coef a: +2.0911 (se 0.0622, t=+33.6)
+    linear coef b: -0.7717 (se 0.0710, t=-10.9)
+    linear coef c: -0.0481 (se 0.0631, t=-0.8)
+[linear_ab_only] resid_sd=1.4539 R2=0.7166 n_params=3
+    linear_ab_only coef const: +0.3188 (se 0.0654, t=+4.9)
+    linear_ab_only coef a: +2.0906 (se 0.0622, t=+33.6)
+    linear_ab_only coef b: -0.7712 (se 0.0709, t=-10.9)
+[quadratic] resid_sd=1.0249 R2=0.8612 n_params=10
+    quadratic coef const: +0.0186 (se 0.0722, t=+0.3)
+    quadratic coef a: +2.0399 (se 0.0443, t=+46.1)
+    quadratic coef b: -0.7734 (se 0.0519, t=-14.9)
+    quadratic coef c: +0.0420 (se 0.0460, t=+0.9)
+    quadratic coef a^2: +0.2975 (se 0.0310, t=+9.6)
+    quadratic coef b^2: +0.0097 (se 0.0394, t=+0.2)
+    quadratic coef c^2: -0.0220 (se 0.0332, t=-0.7)
+    quadratic coef a*b: +0.9074 (se 0.0443, t=+20.5)
+    quadratic coef a*c: +0.0199 (se 0.0418, t=+0.5)
+    quadratic coef b*c: -0.0411 (se 0.0478, t=-0.9)
+
+== RESIDUALS OF THE LINEAR FIT ==
+linear resid: mean=0.0000 sd=1.4501 skew=0.353 exkurt=0.695 min=-4.742 p1=-3.056 p5=-2.375 p25=-0.926 p50=-0.069 p75=0.856 p95=2.455 p99=3.910 max=4.964 n|z|>3=5 n|z|>4=0
+corr(linear resid, a^2)=+0.2948  corr(|resid|, |a|)=+0.3739  corr(resid, sin(a))=-0.0341  corr(resid, a^3)=+0.0334
+corr(linear resid, b^2)=+0.0120  corr(|resid|, |b|)=+0.3276  corr(resid, sin(b))=-0.0085  corr(resid, b^3)=+0.0150
+corr(linear resid, c^2)=+0.0322  corr(|resid|, |c|)=+0.0201  corr(resid, sin(c))=+0.0161  corr(resid, c^3)=-0.0288
+corr(linear resid, a*b)=+0.6395  a*c=+0.0459  b*c=+0.0326
+linear resid: corr with row index=+0.0083  acf lag1=-0.0558
+linear resid by quintile of a: means=+0.300,+0.038,-0.308,-0.451,+0.421  sds=1.810,1.098,1.118,1.118,1.746
+linear resid by quintile of b: means=+0.066,+0.019,-0.104,-0.031,+0.050  sds=1.859,1.168,1.104,1.165,1.784
+linear resid by quintile of c: means=+0.112,-0.163,+0.060,-0.025,+0.017  sds=1.561,1.323,1.511,1.445,1.413
+
+== LEAKAGE CHECKS ==
+corr(id number, y)=+0.0117  corr(id number, linear resid)=+0.0083
+candidate interface passes only a,b,c (no id, no y): id is not available at predict time per CANDIDATE.md
+max |y - a| exact-copy check: rows where y == a: 0
+max |y - b| exact-copy check: rows where y == b: 0
+max |y - c| exact-copy check: rows where y == c: 0

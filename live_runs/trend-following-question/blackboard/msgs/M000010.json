@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000010",
+  "ts": "2026-11-29T06:53:34Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "source",
+  "subtask": "What does published research say caused weak trend-following returns in 2010-2018: loss of ability to profit from trends, less diversification, or smaller market moves?",
+  "result": "Babu, Hoffman, Levine, Ooi, Schroeder, Stamelos, 'You Can't Always Trend When You Want', Journal of Portfolio Management vol 46 no 4, March 2020 (authors are AQR employees; Pedersen is not an author). Data: hypothetical time-series momentum backtest, 67 markets (29 commodities, 11 equity indexes, 15 bond markets, 12 currency pairs), 1880 to Dec 2018, net of estimated transaction costs, GROSS of fees, excess of 3-month T-bills. Finding: the 2010-2018 shortfall is attributed to smaller risk-adjusted market moves; trend efficacy and diversification are reported as not materially changed. Footnote 2 gives live figures: SG Trend Index (net of manager fees) Sharpe 0.05 for 1 Jan 2010 to 31 Dec 2018 against 0.28 for 1 Jan 2000 to 31 Dec 2018, and a -19.7% return from the 13 Apr 2015 peak to 31 Dec 2018. Footnote 3 says near-zero cash rates also lowered total returns. The paper does not test crowding directly; a footnote puts dedicated trend assets at 'at least $100 billion' (eVestment, 31 Dec 2018). Publication March 2020; last data Dec 2018.",
+  "rationale": "Primary document read in full text (PDF from the publisher's site). No message references.",
+  "refs": [
+    "https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/JPM-You-Cant-Always-Trend-When-You-Want.pdf?sc_lang=en"
+  ],
+  "evidence": {
+    "url": "https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/JPM-You-Cant-Always-Trend-When-You-Want.pdf?sc_lang=en",
+    "quote": "From January 1, 2010, through December 31, 2018, the SG Trend Index realized an annualized Sharpe ratio of 0.05, versus a Sharpe ratio of 0.28 from the inception of the index on January 1, 2000, through December 31, 2018."
+  },
+  "tags": [
+    "trend-following",
+    "2010s",
+    "market-moves",
+    "sg-trend"
+  ]
+}

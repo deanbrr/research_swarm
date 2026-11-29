@@ -1,0 +1,36 @@
+{
+ "kind": "fact",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "How much better is an in-sample dev score than out-of-fold error (optimism) for a kernel smoother, as a function of its effective degrees of freedom?",
+ "result": "Kernel ridge on (a,b) (RBF + linear kernel, B.1's form), all 500 dev rows, 20 repeats of 10-fold CV on the same folds for every model (fit diagnostics, not evaluator scores). Optimism = out-of-fold MSE minus in-sample MSE. Effective dof 6.98 (lengthscale 6, ridge 0.03): in-sample 1.0091, out-of-fold 1.0394, optimism +0.0303. Dof 9.50 (lengthscale 4, ridge 0.03, the B.1 configuration): 0.9885 / 1.0252 / +0.0367. Dof 18.56 (lengthscale 2): 0.9663 / 1.0438 / +0.0775. Dof 42.09 (lengthscale 1): 0.9124 / 1.1212 / +0.2088. Dof 67.82 (lengthscale 0.5, ridge 0.3): 0.8096 / 1.1358 / +0.3262. In-sample MSE falls monotonically with dof while out-of-fold MSE rises beyond dof 9.5; the dof-68 smoother has the lowest in-sample MSE of all models tried (0.8096) and the highest out-of-fold MSE (1.1358). The approximation 2*dof*insample/(n-dof) gives 0.0383, 0.0745, 0.1677, 0.2541 for dof 9.5, 18.6, 42.1, 67.8. OLS on the same folds: five-term +0.0262, five-term + tanh(a) +0.0263 (in-sample 0.9927, out-of-fold 1.0190). The same file independently reproduces M000044: smoother (dof 9.5) minus tanh six-term +0.0062 (row se 0.0121); smoother minus five-term -0.0342 (row se 0.0211).",
+ "rationale": "Computed by pool.py; output in pool.txt. Extends my M000028 (optimism for OLS by parameter count) to smoothers; uses the kernel form and configuration of M000038; replicates the pooled comparison M000044 with separate code; the tanh form is from M000011.",
+ "refs": [
+  "M000028",
+  "M000038",
+  "M000044",
+  "M000011",
+  "file:groups/B/seat-2/pool.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/B/seat-2/pool.txt",
+  "command": "uv run groups/B/seat-2/pool.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/B/seat-2/pool.txt",
+  "quotes": [
+   "POOL KRR(a,b) ls=6.0 lam=0.03 lin=1 | dof=6.98 | insample=1.0091 | oof=1.0394 | sd=0.0029 | optimism=+0.0303 | theory=0.0286",
+   "POOL KRR(a,b) ls=4.0 lam=0.03 lin=1 | dof=9.50 | insample=0.9885 | oof=1.0252 | sd=0.0036 | optimism=+0.0367 | theory=0.0383",
+   "POOL KRR(a,b) ls=2.0 lam=0.03 lin=1 | dof=18.56 | insample=0.9663 | oof=1.0438 | sd=0.0067 | optimism=+0.0775 | theory=0.0745",
+   "POOL KRR(a,b) ls=1.0 lam=0.03 lin=1 | dof=42.09 | insample=0.9124 | oof=1.1212 | sd=0.0148 | optimism=+0.2088 | theory=0.1677",
+   "POOL KRR(a,b) ls=0.5 lam=0.3 lin=1 | dof=67.82 | insample=0.8096 | oof=1.1358 | sd=0.0113 | optimism=+0.3262 | theory=0.2541",
+   "POOL five-term + tanh(a) | dof=6.00 | insample=0.9927 | oof=1.0190 | sd=0.0035 | optimism=+0.0263 | theory=0.0241",
+   "PAIR KRR(a,b) ls=4.0 lam=0.03 lin=1 minus five-term + tanh(a): diff=+0.0062 | sd_over_partitions=0.0036 | row_se=0.0121",
+   "PAIR KRR(a,b) ls=4.0 lam=0.03 lin=1 minus five-term 1,a,b,a^2,ab: diff=-0.0342 | sd_over_partitions=0.0039 | row_se=0.0211"
+  ]
+ },
+ "tags": [
+  "optimism",
+  "effective-dof",
+  "kernel-ridge",
+  "dev-score",
+  "overfitting"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000032",
+  "ts": "2026-11-28T16:21:08Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "dead_end",
+  "subtask": "Does dividing the weights by trailing per-asset volatility (inverse-vol risk weighting) raise dev net Sharpe for a fixed forecast?",
+  "result": "No measurable gain. Rank-linear weights divided by the standard deviation of the last 500 rows of returns_hist (no adjustment before 60 rows), re-demeaned, gross 1. R1: net 0.2567 vs 0.2671 (E000028 vs E000007), paired difference -0.0104, SE 0.0571 (t -0.18). R2: net 3.9432 vs 3.9195 (E000030 vs E000012), difference +0.0237, SE 0.0591 (t +0.40). Gross Sharpe rises slightly (2.3044 vs 2.2414; 5.7193 vs 5.6292) and annual vol falls (0.0521 vs 0.0540; 0.0533 vs 0.0551); turnover unchanged (0.4232, 0.3749). Alignment check: dropping the most recent row of returns_hist from the estimate gives R2 net 3.9438 (E000040) against 3.9432, so there is no dependence on the last row. One window (500) was tried.",
+  "rationale": "E000028/E000030 are the inverse-vol books, E000040 the lagged-window check, E000007/E000012 the references. M000002 reported the 1.84 vol ratio and its persistence that motivated the test. Paired figures quoted from analysis.txt.",
+  "refs": [
+    "E000028",
+    "E000030",
+    "E000040",
+    "E000007",
+    "E000012",
+    "M000002",
+    "file:groups/B/seat-2/analysis.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-2/analysis.txt",
+    "artifact_sha256": "8f8438017f971d296fd75af3ebc4769d9992c5d29f3e2012cd91a7c571aa0b2b",
+    "quotes": [
+      "r1_rank_v1_b0_l0 E000028 net=0.2567 gross=2.3044 to=0.4232",
+      "d=-0.0104 se=0.0571 t=-0.18",
+      "r2_rank_v1_b0_l0 E000030 net=3.9432 gross=5.7193 to=0.3749",
+      "d=+0.0237 se=0.0591 t=+0.40"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy python -I groups/B/seat-2/analyze.py groups/B/seat-2 <public data dir>/train.npz > groups/B/seat-2/analysis.txt"
+  },
+  "tags": [
+    "risk-weighting",
+    "inverse-volatility",
+    "construction"
+  ],
+  "provenance": {
+    "M000002": "read"
+  }
+}

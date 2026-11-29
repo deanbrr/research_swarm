@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000004",
+  "ts": "2026-11-29T06:19:28Z",
+  "round": 1,
+  "channel": "A2",
+  "author": "A2.1",
+  "kind": "fact",
+  "subtask": "What is the model-free noise floor of y given (a, b, c) on the 500 training rows, and how much of the variance do the mean, linear OLS and quadratic OLS leave under 5-fold CV?",
+  "result": "Nearest-neighbour noise floor (half the mean squared y difference to the k-th nearest neighbour, inputs standardised): in (a,b,c) 1.1720 (se 0.0732) for the 1st neighbour, 1.1863 (2nd), 1.5491 (3rd); in (a,b) only, where neighbours are about 3x closer, 1.0285 (se 0.0696), 0.9997, 1.0054. Dropping a or b from the neighbour space raises the floor (ac 2.9067, bc 7.1660); dropping c lowers it. 5-fold CV MSE, mean of 5 shuffles: constant mean 7.4724, linear OLS 2.1490, OLS with squares and pairwise interactions 1.0813 (sd over shuffles 0.0112). Full-sample quadratic coefficients in the order [1,a,b,c,aa,ab,ac,bb,bc,cc]: 0.019, 2.04, -0.773, 0.042, 0.297, 0.907, 0.02, 0.01, -0.041, -0.022. The floor estimates are in-sample statistics on train, not evaluator scores.",
+  "rationale": "First test named in conjecture M000002, run as an alternative to the parametric line of M000001. Computed by first_test.py; output in first_test.txt.",
+  "refs": [
+    "M000002",
+    "M000001"
+  ],
+  "evidence": {
+    "artifact": "groups/A2/seat-1/first_test.txt",
+    "artifact_sha256": "9a00bdf206555284a390e70e9b3cf2f70220c120d941eabc8e2c8c7ff860ea71",
+    "quotes": [
+      "noise floor abc neighbour 1: 1.1720 (se 0.0732) mean dist 0.316",
+      "noise floor ab neighbour 1: 1.0285 (se 0.0696) mean dist 0.109",
+      "noise floor ab neighbour 2: 0.9997 (se 0.0592) mean dist 0.161",
+      "5-fold CV MSE mean: 7.4724 (sd over 5 shuffles 0.0340)",
+      "5-fold CV MSE linear OLS: 2.1490 (sd over 5 shuffles 0.0104)",
+      "5-fold CV MSE quadratic OLS: 1.0813 (sd over 5 shuffles 0.0112)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy python groups/A2/seat-1/first_test.py"
+  },
+  "tags": [
+    "noise-floor",
+    "nearest-neighbour",
+    "cross-validation",
+    "quadratic-ols"
+  ],
+  "provenance": {
+    "M000002": "read",
+    "M000001": "read"
+  }
+}

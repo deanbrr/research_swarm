@@ -1,0 +1,498 @@
+{
+  "schema": "swarm-certificate/1",
+  "ts": "2026-11-29T07:31:11Z",
+  "run": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-1",
+  "problem": "finance-signal",
+  "domain": "finance",
+  "regime": "statistical",
+  "objective": {
+    "metric": "net annualised Sharpe ratio",
+    "aggregate": "sharpe",
+    "periods_per_year": 252,
+    "description": "Sharpe ratio of daily returns after proportional transaction costs, dollar neutral, gross exposure at most 1, computed over every scored day (flat days included)"
+  },
+  "champion": "e52cd0ec8099",
+  "baseline": "ed42f8a4f1e8",
+  "contract_sha256": "0d29e15d483c23fad05aa652fb621feaecb4c439d4c5f66e98fdeccf681ff3dd",
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "lineage": {
+    "gates_attempted": 2,
+    "releases": 1,
+    "per_gate_alpha": 0.049984905539121355,
+    "chance_of_at_least_one_false_release_if_all_challengers_were_null": 0.09747132029648786,
+    "history": [
+      {
+        "gate": "G001",
+        "round": 1,
+        "decision": "flat",
+        "slice": "confirm_1",
+        "challengers": [
+          {
+            "cand_id": "0d09b3933d43",
+            "outcome": "flat",
+            "delta": 0.0950189705768677,
+            "se": 0.8588582786817455,
+            "z": 0.1106340509667224,
+            "median_unbiased_delta": null,
+            "mde80": 2.2042630325382473
+          }
+        ]
+      },
+      {
+        "gate": "G002",
+        "round": 2,
+        "decision": "released",
+        "slice": "confirm_2",
+        "challengers": [
+          {
+            "cand_id": "e52cd0ec8099",
+            "outcome": "released",
+            "delta": 1.467676634901457,
+            "se": 0.5006123304649235,
+            "z": 2.931762854379578,
+            "median_unbiased_delta": 1.3689602408638946,
+            "mde80": 1.2848234465066526
+          }
+        ]
+      }
+    ]
+  },
+  "search": {
+    "selection_trials": 14,
+    "evaluations": 170,
+    "by_split": {
+      "train": {
+        "calls": 117,
+        "valid": 117,
+        "distinct_candidates": 82
+      },
+      "selection": {
+        "calls": 27,
+        "valid": 27,
+        "distinct_candidates": 14
+      },
+      "placebo": {
+        "calls": 22,
+        "valid": 22,
+        "distinct_candidates": 12
+      },
+      "confirm_1": {
+        "calls": 2,
+        "valid": 2,
+        "distinct_candidates": 2
+      },
+      "confirm_2": {
+        "calls": 2,
+        "valid": 2,
+        "distinct_candidates": 2
+      }
+    },
+    "selection_optimism_in_standard_errors": 1.703,
+    "selection_t_hurdle_for_this_many_trials": 2.914,
+    "note": "the best of N noisy selection scores is inflated by about this many standard errors even with no real effect; this is why selection scores are never reported as results"
+  },
+  "champion_record": {
+    "result_messages": [
+      "M000108",
+      "M000113"
+    ],
+    "status": {
+      "M000108": "verified",
+      "M000113": "verified"
+    },
+    "verdicts": [
+      {
+        "id": "M000144",
+        "by": "host.verify",
+        "lens": "mechanical",
+        "verdict": "verified",
+        "standing": true,
+        "why": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000158: identical score."
+      },
+      {
+        "id": "M000130",
+        "by": "host.verify",
+        "lens": "mechanical",
+        "verdict": "verified",
+        "standing": true,
+        "why": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000132: identical score; placebo 'placebo': no gain (z -0.09)."
+      },
+      {
+        "id": "M000149",
+        "by": "skeptic.leakage.M000113",
+        "lens": "leakage",
+        "verdict": "verified",
+        "standing": true,
+        "why": "No leak found in the candidate's code. Attacks run on the snapshot r2_R1_k050.py: (1) Input trace: the base reads the last 49 feature rows up to today; the burst flag of day s compares today's f05 cross-sectional std with the median of the spreads of days s-250..s-1 only; the sign uses returns_hist[d] for flagged days d < today, each of which is a realised label; there is no fit function and no fu"
+      },
+      {
+        "id": "M000158",
+        "by": "replicator",
+        "lens": "replication",
+        "verdict": "verified",
+        "standing": true,
+        "why": "Yes. Replica written from reports/method_card.md alone (candidate a7e797292bd4) scored on dev split train as E000168: net Sharpe 2.137351232294682 (se 0.40647745773582084) against stated 2.137351232294682; champion_correlation 1.0, max_abs_unit_difference 0.0 over 1500 days; turnover 0.2165279669249901, gross Sharpe 3.094382493232285 and all other metrics identical to the card. First and only eval"
+      },
+      {
+        "id": "M000159",
+        "by": "skeptic.redteam.leakage",
+        "lens": "redteam-leakage",
+        "verdict": "verified",
+        "standing": true,
+        "why": "No leak demonstrated. The code-level attacks of M000149 were not repeated; these are data-level tests on the public dev data (own analysis, no scores), using the candidate's own detector (84 burst days of 1500, 29/26/29 by third, flag lag-1 autocorrelation -0.009). (1) Lead/lag: cross-sectional Spearman of burst-day f05[t] with fwd_returns[t+h] is +0.263 (t +16.3) at h=0 and inside 2 se at h=-3..-"
+      },
+      {
+        "id": "M000160",
+        "by": "replicator",
+        "lens": "replication",
+        "verdict": "verified",
+        "standing": true,
+        "why": "Yes. Replica written from reports/method_card.md alone (candidate a7e797292bd4) scored on dev split train as E000168 (re-requested as E000170, served from the cache of E000168): net Sharpe 2.137351232294682 (se 0.40647745773582084) against stated 2.137351232294682; champion_correlation 1.0, max_abs_unit_difference 0.0 over 1500 days; turnover 0.2165279669249901, gross Sharpe 3.094382493232285 and "
+      }
+    ],
+    "replication_checks": [
+      {
+        "verdict_id": "M000158",
+        "by": "replicator",
+        "claims": "verified",
+        "backed": true,
+        "result": "pass",
+        "detail": "rebuilt candidate a7e797292bd4 (E000168): correlation with the champion's per-unit scores 1.0000, largest per-unit difference 0",
+        "rebuilt_candidate": "a7e797292bd4",
+        "eval_id": "E000168",
+        "split": "train",
+        "correlation": 1.0,
+        "max_abs_unit_difference": 0.0,
+        "rebuilt_score": 2.137351232294682,
+        "champion_score": 2.137351232294682
+      },
+      {
+        "verdict_id": "M000160",
+        "by": "replicator",
+        "claims": "verified",
+        "backed": true,
+        "result": "pass",
+        "detail": "rebuilt candidate a7e797292bd4 (E000168): correlation with the champion's per-unit scores 1.0000, largest per-unit difference 0",
+        "rebuilt_candidate": "a7e797292bd4",
+        "eval_id": "E000168",
+        "split": "train",
+        "correlation": 1.0,
+        "max_abs_unit_difference": 0.0,
+        "rebuilt_score": 2.137351232294682,
+        "champion_score": 2.137351232294682
+      }
+    ],
+    "reported_by": [
+      "A.2"
+    ],
+    "groups": [
+      "A"
+    ]
+  },
+  "tier": "certified",
+  "headline": "Certified: the champion beats the baseline on untouched data, reproduces, and survived every check that was run.",
+  "reasons": [],
+  "checks": [
+    {
+      "check": "evaluator unchanged",
+      "result": "pass",
+      "scope": "the evaluator directory hashes to the value frozen when the run started",
+      "detail": ""
+    },
+    {
+      "check": "data unchanged",
+      "result": "pass",
+      "scope": "public and held-out data directories match their fingerprints from the start of the run",
+      "detail": ""
+    },
+    {
+      "check": "held-out data access",
+      "result": "pass",
+      "scope": "every request that went through the host (an evaluation on a held-out split, a host command, the issue of the host token), granted or denied, is in the audit log; this does not detect a process that read the files directly",
+      "detail": "32 events; 0 denied; 0 held-out evaluations granted to a non-host seat; 0 evaluations on the vault outside certification; host token issued 0 time(s)",
+      "denied_by": [],
+      "granted_to_non_host": []
+    },
+    {
+      "check": "lineage follows from the host's records",
+      "result": "pass",
+      "scope": "the champion is the one the host's own gate records release, and each release is recomputed from the stored per-unit series of the evaluations it rests on",
+      "detail": ""
+    },
+    {
+      "check": "champion snapshot intact",
+      "result": "pass",
+      "scope": "the scored code is byte-identical to its snapshot",
+      "detail": ""
+    },
+    {
+      "check": "sandbox policy",
+      "result": "pass",
+      "scope": "static check that the candidate touches no file, network or interpreter facility; not a security sandbox",
+      "detail": ""
+    },
+    {
+      "check": "reproducible",
+      "result": "pass",
+      "scope": "re-running the frozen evaluator on the split 'selection' returns the recorded score",
+      "detail": ""
+    },
+    {
+      "check": "mechanical verification",
+      "result": "pass",
+      "scope": "host re-execution during the round: snapshot, policy, identical score, placebo control where the contract defines one",
+      "detail": "2 host verdict(s)"
+    },
+    {
+      "check": "placebo control (placebo)",
+      "result": "pass",
+      "scope": "on data built so that no real effect can exist, the champion shows no significant gain over the placebo reference",
+      "detail": "gain -1.475e-05, SE 0.0001664, z -0.09"
+    },
+    {
+      "check": "adversarial review",
+      "result": "pass",
+      "scope": "reviewer agents, one lens each, posted verdicts on the champion; a refutation had to carry its demonstration, a 'verified' verdict is the reviewer's word that its attacks failed. All reviewers are instances of one model family, so their errors are correlated: treat this as weaker than it looks",
+      "detail": "2 could not break it, 0 refuted it, 0 inconclusive; of these 1 were the final red team; 0 verdict(s) were withdrawn"
+    },
+    {
+      "check": "clean-room replication",
+      "result": "pass",
+      "scope": "the replicator's rebuilt candidate was scored by the evaluator, and the host compared its per-unit dev scores with the champion's (correlation, largest difference). The host cannot check that the rebuild was made without seeing the champion's code: that rests on the replicator's instructions",
+      "detail": "rebuilt candidate a7e797292bd4 (E000168): correlation with the champion's per-unit scores 1.0000, largest per-unit difference 0"
+    },
+    {
+      "check": "vault: champion vs baseline",
+      "result": "pass",
+      "scope": "one paired test on data no decision of this run depended on; this is the only unbiased estimate in the run",
+      "detail": "paired gain 1.0761, SE 0.4338, z 2.48 (needs 1.725: the contract's z of 1.645 is a one-sided 0.05 test, read here on Student-t with 20 degrees of freedom); champion 2.0113, baseline 0.93671, 355 units"
+    },
+    {
+      "check": "deflated Sharpe ratio",
+      "result": "info",
+      "scope": "how distinguishable the champion's selection-period Sharpe is from the best of that many skill-less trials; describes the search, does not decide the tier",
+      "detail": "DSR 0.595 over 14 trials (0.95 is the conventional, conservative bar)"
+    }
+  ],
+  "vault": {
+    "ts": "2026-11-29T07:31:13Z",
+    "regime": "statistical",
+    "champion": "e52cd0ec8099",
+    "baseline": "ed42f8a4f1e8",
+    "champion_is_baseline": false,
+    "split": "vault",
+    "vault_opens": 1,
+    "stained": false,
+    "champion_eval": "E000174",
+    "baseline_eval": "E000175",
+    "champion_valid": true,
+    "champion_health": {
+      "ok": true,
+      "violations": []
+    },
+    "champion_score": 2.0113211390266197,
+    "champion_score_se": 0.8358743512914941,
+    "baseline_score": 0.9367070973016609,
+    "baseline_score_se": 0.8401611203195513,
+    "champion_metrics": {
+      "turnover": 0.2186994093938156,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.036413824560110775,
+      "hit_rate": 0.5380281690140845,
+      "gross_sharpe": 2.935087480282513,
+      "annual_return": 0.11846436685100867,
+      "annual_volatility": 0.05889878277137762,
+      "annual_cost": 0.05511225116724154,
+      "n_days": 355.0
+    },
+    "baseline_metrics": {
+      "turnover": 0.4279436619718309,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.06991838753415708,
+      "hit_rate": 0.5098591549295775,
+      "gross_sharpe": 2.902576802999729,
+      "annual_return": 0.05135955571993913,
+      "annual_volatility": 0.054829899194624235,
+      "annual_cost": 0.10784180281690141,
+      "n_days": 355.0
+    },
+    "n_units": 355,
+    "champion_ci95": [
+      0.37303751489451,
+      3.649604763158729
+    ],
+    "vs_baseline": {
+      "statistic": "sharpe_diff",
+      "delta": 1.0761307877751274,
+      "se": 0.43379589177354494,
+      "z": 2.4807307035007637,
+      "p_one_sided": 0.011062111725712628,
+      "df": 20.0,
+      "n": 355,
+      "method": "ledoit_wolf_ewc",
+      "challenger": 2.0141599846723937,
+      "incumbent": 0.9380291968972663,
+      "wilcoxon_p": 0.006542133480510853,
+      "wins": 201,
+      "losses": 154,
+      "n_informative": 355
+    },
+    "beats_baseline": true
+  },
+  "domain_statistics": {
+    "profile": "finance",
+    "selection": {
+      "n": 355,
+      "mean": 0.0003215220756365518,
+      "sd": 0.004041293179521743,
+      "sr": 0.07955920576754631,
+      "sr_annual": 1.2629632378004592,
+      "skew": -0.15022962742623652,
+      "kurt": 3.4820707122314443,
+      "degenerate": false
+    },
+    "selection_sharpe": 0.07955920576754631,
+    "selection_sharpe_annual": 1.2629632378004592,
+    "t_stat": 1.4990102948074724,
+    "passes_t3_hurdle": false,
+    "psr": 0.9312482175219594,
+    "trials": 14,
+    "effective_trials": 5.545781437808781,
+    "avg_trial_correlation": 0.390548406141929,
+    "effective_trials_detail": {
+      "n": 14,
+      "n_eff": 5.545781437808781,
+      "avg_corr": 0.390548406141929,
+      "method": "expected_max",
+      "n_varying": 14,
+      "n_eff_expected_max": 5.545781437808781,
+      "n_eff_avg_corr": 8.922870720154924,
+      "n_eff_rank": 5.030146517401041,
+      "expected_max_z": 1.254424852950654,
+      "expected_max_z_se": 0.01145761303449006,
+      "draws": 4096
+    },
+    "expected_max_sharpe": 0.066671928712535,
+    "expected_max_sharpe_annual": 1.0583840568143663,
+    "dsr": 0.5950558326774833,
+    "dsr_detail": {
+      "dsr": 0.5950558326774833,
+      "sr0": 0.066671928712535,
+      "sr": 0.07955920576754631,
+      "se": 0.05356973965170685,
+      "n": 355.0,
+      "skew": -0.15022962742623652,
+      "kurt": 3.4820707122314443,
+      "n_trials": 5.545781437808781,
+      "var_trials": 0.002824858757062147,
+      "expected_max_z": 1.2544248529506539,
+      "psr_zero": 0.9312482175219594,
+      "n_trials_raw": 14,
+      "var_trials_sample": 0.002584818702867151,
+      "var_trials_null": 0.002824858757062147,
+      "avg_corr": 0.390548406141929,
+      "n_eff_method": "expected_max",
+      "effective_trials": {
+        "n": 14,
+        "n_eff": 5.545781437808781,
+        "avg_corr": 0.390548406141929,
+        "method": "expected_max",
+        "n_varying": 14,
+        "n_eff_expected_max": 5.545781437808781,
+        "n_eff_avg_corr": 8.922870720154924,
+        "n_eff_rank": 5.030146517401041,
+        "expected_max_z": 1.254424852950654,
+        "expected_max_z_se": 0.01145761303449006,
+        "draws": 4096
+      }
+    },
+    "pbo": 0.27397047397047397,
+    "pbo_detail": {
+      "pbo": 0.27397047397047397,
+      "pbo_strict": 0.27397047397047397,
+      "n_combinations": 12870,
+      "exhaustive": true,
+      "logit_median": 1.8718021769015918,
+      "logits_quantiles": {
+        "q05": -1.3862943611198906,
+        "q25": -0.13353139262452263,
+        "q50": 1.8718021769015918,
+        "q75": 2.639057329615259,
+        "q95": 2.639057329615259
+      },
+      "degradation_slope": -0.555150339407641,
+      "degradation_intercept": 0.08170905677800464,
+      "prob_oos_loss": 0.3242424242424242,
+      "n_trials": 14,
+      "n_blocks": 16,
+      "rows_per_block": 22,
+      "rows_used": 352,
+      "metric": "sharpe",
+      "tie_convention": "pbo counts logit <= 0; IS ties take the first trial; OOS ties take the average rank"
+    },
+    "reality_check_p": 0.23976023976023977,
+    "reality_check_detail": {
+      "p_value": 0.23976023976023977,
+      "statistic": 0.006057940080438314,
+      "best": 13,
+      "best_mean": 0.0003215220756365518,
+      "n": 355,
+      "n_models": 14,
+      "dropped_constant": 0,
+      "block": 8.0,
+      "B": 1000,
+      "method": "white_reality_check_stationary_bootstrap"
+    },
+    "spa_p": 0.3516483516483517,
+    "spa_detail": {
+      "p_value": 0.3516483516483517,
+      "p_lower": 0.26073926073926074,
+      "p_consistent": 0.3516483516483517,
+      "p_upper": 0.3866133866133866,
+      "statistic": 1.466183994316885,
+      "best": 13,
+      "best_t": 1.466183994316885,
+      "n_recentred": 13,
+      "n": 355,
+      "n_models": 14,
+      "dropped_constant": 0,
+      "block": 8.0,
+      "B": 1000,
+      "studentize": "resample",
+      "method": "hansen_spa_stationary_bootstrap"
+    },
+    "bootstrap_null": "no trial beats zero",
+    "min_track_record_length": 435.2261451139817,
+    "vault_n": 355,
+    "vault_long_enough": false,
+    "vault": {
+      "n": 355,
+      "mean": 0.00047009669385320897,
+      "sd": 0.003710274565178115,
+      "sr": 0.12670132239408582,
+      "sr_annual": 2.0113211390266197,
+      "skew": 0.2279643751172064,
+      "kurt": 3.5840956423844776,
+      "degenerate": false,
+      "psr": 0.9919413443902347
+    },
+    "periods_per_year": 252.0,
+    "reasons": {},
+    "warnings": [
+      "The selection t-statistic is 1.50, below the hurdle of 3 that a newly mined strategy should clear.",
+      "Deflated Sharpe ratio 0.595 is below 0.95: the selection Sharpe ratio is not distinguishable from the best of 5.5 effective trials with no skill (expected maximum 1.06 annual).",
+      "Probability of backtest overfitting 0.27 is inconclusive: its standard deviation under pure noise is about 0.2, so only values at or below 0.1 are reassuring.",
+      "Neither the Reality Check (p = 0.240) nor the SPA test (p = 0.352) rejects 'no trial beats zero' at 5%: the best trial's edge is within what the search alone produces.",
+      "The vault has 355 rows; a Sharpe ratio of 1.26 annual with these tails needs 435 to be distinguished from zero at 95%. A vault this short cannot confirm the champion on its own Sharpe ratio."
+    ]
+  },
+  "unchecked": [
+    "whether the frozen evaluator measures what you actually care about (its cost model, its data, its metric)",
+    "performance after the last date or instance in the data, and under conditions absent from it",
+    "processes that read held-out files directly instead of going through the evaluator (the audit log cannot see them)",
+    "errors shared by every agent: explorers, skeptics and the replicator are instances of one model family",
+    "for real market data: whether the model that wrote the candidate remembers the vault period (use a vault that post-dates the model's training data, or anonymised data)"
+  ]
+}

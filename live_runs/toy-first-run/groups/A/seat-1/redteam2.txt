@@ -1,0 +1,8 @@
+== PER-ROW DEV SQUARED ERROR, EVALUATOR UNIT FILES: five-term vs six-term (in-sample rows) ==
+region=all                      n=500 mse_five=1.0332 mse_six=0.9927 gain=+0.0405 se_over_rows=0.0182 rows_six_better=265 share_of_total_gain=1.000
+region=core |a|<=2 and |b|<=2   n=457 mse_five=1.0377 mse_six=1.0051 gain=+0.0325 se_over_rows=0.0150 rows_six_better=244 share_of_total_gain=0.735
+region=tail |a|>2 or |b|>2      n= 43 mse_five=0.9857 mse_six=0.8609 gain=+0.1248 se_over_rows=0.1402 rows_six_better=21 share_of_total_gain=0.265
+region=corner |a|>2 and |b|>1   n=  9 mse_five=2.3421 mse_six=1.4185 gain=+0.9236 se_over_rows=0.4720 rows_six_better=7 share_of_total_gain=0.411
+region=|a|>2                    n= 28 mse_five=1.0810 mse_six=0.8817 gain=+0.1993 se_over_rows=0.2109 rows_six_better=14 share_of_total_gain=0.276
+region=|a|<=1                   n=337 mse_five=1.0673 mse_six=1.0304 gain=+0.0369 se_over_rows=0.0189 rows_six_better=180 share_of_total_gain=0.614
+region=1<|a|<=2                 n=135 mse_five=0.9382 mse_six=0.9217 gain=+0.0166 se_over_rows=0.0207 rows_six_better=71 share_of_total_gain=0.111

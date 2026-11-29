@@ -1,0 +1,37 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-11-29T05:55:32Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Why is f05 so heavy-tailed (excess kurtosis 35), and is its relation to the next-day return the same on all days?",
+  "result": "f05 has two kinds of day. On 84 of 1500 days (5.6%) the whole cross-section of f05 is about ten times wider: daily cross-sectional std 7.2-13.5 on those days against 0.65-1.36 on all others, with nothing in between. Within a day f05 is Gaussian in both cases (excess kurtosis -0.24 and -0.14 after dividing by the day's std), so the pooled kurtosis of 35 is entirely this day-level scale switch, not cell outliers. All 40 assets take part. The relation to the label is concentrated on those days: f05 rank IC against the next-day return is 0.263 (t 16.3) on the 84 burst days and 0.024 (t 5.5) on the other 1416. A gross-1 book proportional to demeaned f05 has a mean same-row gross return of 60.0 bp on burst days against 5.0 bp on other days (before any cost; such a book turns over about 1.33 per day); 41.7% of that book's summed return comes from the 5.6% of days. The effect lasts one day: on burst days the IC against the return one row later is 0.016 (t 1.0), and against the return already realised -0.021 (t -1.3). Timing of bursts: they look unpredictable from what was measured. Gaps between bursts have median 12 days (max 76); 4 adjacent pairs where 4.7 are expected under independence; the burst indicator is uncorrelated with the previous day's f05 scale (-0.013), the previous row's return dispersion (-0.053), the f09 level (-0.016) and the f08 scale (-0.008). No burst falls in days 0-33 or 1470-1499. A burst is, however, observable at the close of the day it happens (it is in features[t]), before the weights for that day are chosen. Other features do not change scale on burst days. On burst days the f03 rank IC is -0.0005 (0.026 otherwise) and f01's is 0.047 (0.059 otherwise); with 84 days these two differences are within noise. Processing consequence: the whole-file std of f05 is 2.574 but 1.005 on non-burst days, so a z-score using one global std shrinks f05 on ordinary days by a factor 0.39; ranking f05 within the day removes the scale switch altogether.",
+  "rationale": "Computed by recon3.py on the public file only; output in 08_f05_bursts_f08_tail.txt. The threshold 3 on the daily std separates two clearly disjoint groups (max 1.36 vs min 7.15). ICs and gross returns are descriptive dev statistics, not evaluator scores. No references.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/08_f05_bursts_f08_tail.txt",
+    "artifact_sha256": "15fb4be97d9dec5d5abe29546ac2f969fcbda7857bccdeade506d5c5450104ad",
+    "quotes": [
+      "burst days: 84 of 1500 (0.0560); std of f05 on burst days: min 7.15 median 9.85 max 13.46; on other days: min 0.65 median 0.98 max 1.36",
+      "f05 rank IC against the label on burst days: mean 0.2632 t 16.33 days 84",
+      "f05 rank IC against the label on the other days: mean 0.0236 t 5.53 days 1416",
+      "f05[t] on burst days against the return 1 row(s) after the label: mean rank IC 0.0164 t 0.96 days 84",
+      "same-row return of a gross-1 book proportional to demeaned f05: burst days mean 60.04 bp (std 34.7 bp); other days mean 4.98 bp (std 36.8 bp)",
+      "share of the summed same-row return of that book that falls on burst days: 0.4171",
+      "gaps between consecutive burst days: min 1 median 12 max 76; consecutive burst days (gap 1): 4; first burst day 34 last 1469",
+      "pooled std of f05 over the whole file 2.5743; over non-burst days only 1.0050; a z-score with the whole-file std shrinks an ordinary day's f05 by a factor 0.390"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/scout/seat-1/recon3.py <public data dir>/train.npz groups/scout/seat-1"
+  },
+  "tags": [
+    "f05",
+    "regime",
+    "heavy-tails",
+    "event-days",
+    "scaling",
+    "information-coefficient"
+  ]
+}

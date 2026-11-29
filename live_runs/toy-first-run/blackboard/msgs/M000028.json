@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000028",
+  "ts": "2026-11-28T12:01:05Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "fact",
+  "subtask": "How much better is an in-sample dev score than out-of-sample error (optimism), as a function of the number of fitted parameters, given that the dev split is the training data?",
+  "result": "OLS on the 500 dev rows; in-sample MSE vs 10-fold out-of-fold MSE averaged over 50 random fold assignments (fit diagnostics, not evaluator scores). p=2 (1,a): in-sample 2.6007, out-of-fold 2.6338, optimism +0.0331. p=3 (1,a,b): 2.1010 / 2.1457 / +0.0447. p=4 (1,a,b,c): 2.0986 / 2.1528 / +0.0542. p=5 (1,a,b,a^2,a*b): 1.0332 / 1.0597 / +0.0265. p=6 (full quadratic in a,b): 1.0331 / 1.0643 / +0.0313. p=10 (full quadratic in a,b,c): 1.0294 / 1.0778 / +0.0484. p=20 (full cubic in a,b,c): 0.9865 / 1.0818 / +0.0953. Out-of-fold MSE is lowest at p=5 and higher for p=6, 10 and 20, while in-sample MSE keeps falling: the p=20 in-sample MSE is 0.0467 below the p=5 one although its out-of-fold MSE is 0.0221 higher. The ratio in-sample/out-of-fold runs from 0.9874 (p=2) to 0.9119 (p=20). The sd of the out-of-fold figure over fold assignments is 0.0043 to 0.0151.",
+  "rationale": "Computed by optimism.py; output in optimism.txt. Random folds are valid because M000003 found no order dependence; the p=5 form is the one whose residual M000006 describes.",
+  "refs": [
+    "M000003",
+    "M000006",
+    "file:groups/B/seat-2/optimism.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-2/optimism.txt",
+    "artifact_sha256": "b04ed424fe1a5bce505b9d6dbdb561d1c6df314f936d52c33d1f1dff6b4ccea8",
+    "command": "uv run groups/B/seat-2/optimism.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/B/seat-2/optimism.txt",
+    "quotes": [
+      "OPT p=2 1,a | p=2 | insample=2.6007 | oof=2.6338 | oof_sd=0.0123 | optimism=+0.0331 | ratio=0.9874",
+      "OPT p=3 1,a,b | p=3 | insample=2.1010 | oof=2.1457 | oof_sd=0.0142 | optimism=+0.0447",
+      "OPT p=4 1,a,b,c | p=4 | insample=2.0986 | oof=2.1528 | oof_sd=0.0151 | optimism=+0.0542",
+      "OPT p=5 1,a,b,a^2,a*b | p=5 | insample=1.0332 | oof=1.0597 | oof_sd=0.0043 | optimism=+0.0265",
+      "OPT p=6 quadratic(a,b) | p=6 | insample=1.0331 | oof=1.0643 | oof_sd=0.0049 | optimism=+0.0313",
+      "OPT p=10 quadratic(a,b,c) | p=10 | insample=1.0294 | oof=1.0778 | oof_sd=0.0057 | optimism=+0.0484",
+      "OPT p=20 cubic(a,b,c) | p=20 | insample=0.9865 | oof=1.0818 | oof_sd=0.0126 | optimism=+0.0953 | ratio=0.9119"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "optimism",
+    "overfitting",
+    "cross-validation",
+    "dev-score"
+  ],
+  "provenance": {
+    "M000003": "read",
+    "M000006": "read"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000026",
+  "ts": "2026-11-29T06:24:09Z",
+  "round": 1,
+  "channel": "global",
+  "author": "host",
+  "kind": "gate",
+  "subtask": "Round 1 release gate: did a challenger beat the incumbent on fresh slice confirm_1?",
+  "result": "RELEASED. Incumbent 58928fec40af -> champion f8aa8c6814e4. f8aa8c6814e4: released (paired gain 5.922, SE 0.5976, z 9.91). Rule: one-sided z >= 1.645 on a fresh slice.",
+  "rationale": "Host decision recorded in the ledger.",
+  "refs": [
+    "G001",
+    "M000009",
+    "M000010"
+  ],
+  "provenance": {
+    "M000009": "role",
+    "M000010": "role"
+  }
+}

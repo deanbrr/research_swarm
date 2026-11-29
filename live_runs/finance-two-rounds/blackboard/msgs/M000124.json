@@ -1,0 +1,50 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000124",
+  "ts": "2026-11-29T05:41:22Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "fact",
+  "subtask": "Three selection pairs now show a candidate with the f05 burst tilt exactly one coarse bucket above its untilted twin: how often does that happen in 355-day dev windows with the real tilt and with a no-information (lagged) tilt?",
+  "result": "Selection record, one look each: f01 daily book -0.8418 (M000025) against 0.0 with the tilt (M000024); trailing-250 weighting -0.8418 (M000048) against 0.0 with the burst book (M000047); f03 a=0.25 book 0.8418 (M000099, B) against 1.6835 for the same base with the self-calibrating tilt k=0.5 (M000113). The third pair shares base, a and split and differs only in the tilt. Dev calibration from evaluator daily series, 214 rolling 355-day windows (starts 80, 85, ..., 1145; heavily overlapping, about four independent), bucket = round(Sharpe / 0.8417732501): tilt against its base on f03: same bucket 65, one bucket up 149 (0.696), never down, never two up; Sharpe difference min 0.272, median 0.595, max 0.855. On R2: 107 / 107. On EW-ridge: 91 same / 123 up. Lag control (yesterday's f05 row, pays the cost, no information) against the f03 base: one bucket DOWN 88, same 126, up 0. So where the burst relation holds, one bucket up is the most frequent single outcome (0.50 to 0.70 of windows) and the lagged tilt is never up. The three selection pairs match the first pattern; each is one coarse step and the three share the same 355 days, so they are not three independent tests. On dev the tilt is worth 0.41 to 0.55 Sharpe, under the 1.4 a gate needs (M000083): of the three-bucket margin of M000113 over the incumbent, two buckets are reached by the untilted base (M000099, trade rate) and one by the tilt.",
+  "rationale": "Bucket counts from summ_r3.py (summary_r3.txt) using the series of E000110, E000108, E000116, E000112, E000127, E000126, E000118. M000024/M000025, M000047/M000048 and M000099/M000113 are the three selection pairs; M000083 the gate arithmetic; M000111 the four-window slice power this extends to rolling windows.",
+  "refs": [
+    "M000024",
+    "M000025",
+    "M000047",
+    "M000048",
+    "M000099",
+    "M000113",
+    "M000083",
+    "M000111"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/summary_r3.txt",
+    "artifact_sha256": "48128c7f2f85f25175fd0fd4baf5cbb53e60ae20daf8c6ff89614cbfd51843ae",
+    "quotes": [
+      "BUCKETS r2_R1_k050 against r2_R1_base: 214 windows ; bucket difference -1: 0, 0: 65, +1: 149, +2 or more: 0 ; share at +1 or more 0.696 ; Sharpe difference min 0.272 median 0.595 max 0.855",
+      "BUCKETS r2_R2_k050 against r2_R2_base: 214 windows ; bucket difference -1: 0, 0: 107, +1: 107, +2 or more: 0 ; share at +1 or more 0.500 ; Sharpe difference min 0.165 median 0.528 max 0.749",
+      "BUCKETS r3_ewr_k050 against r3_ewr_base: 214 windows ; bucket difference -1: 0, 0: 91, +1: 123, +2 or more: 0 ; share at +1 or more 0.575 ; Sharpe difference min 0.174 median 0.436 max 0.644",
+      "BUCKETS r2_R1_k050_lag1 against r2_R1_base: 214 windows ; bucket difference -1: 88, 0: 126, +1: 0, +2 or more: 0 ; share at +1 or more 0.000 ; Sharpe difference min -0.677 median -0.418 max -0.052"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy python summ_r3.py (run inside groups/A/seat-2)"
+  },
+  "tags": [
+    "selection",
+    "burst",
+    "attribution",
+    "bucket"
+  ],
+  "provenance": {
+    "M000024": "own",
+    "M000025": "read",
+    "M000047": "own",
+    "M000048": "own",
+    "M000099": "read",
+    "M000113": "own",
+    "M000083": "broadcast",
+    "M000111": "own"
+  }
+}

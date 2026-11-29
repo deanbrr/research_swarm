@@ -1,0 +1,46 @@
+{
+  "id": "E000098",
+  "ts": "2026-11-28T17:12:38Z",
+  "round": 1,
+  "stage": "gate-r1",
+  "seat": "gatekeeper",
+  "purpose": "gate",
+  "split": "confirm_1",
+  "split_role": "confirm",
+  "cand_id": "0d09b3933d43",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.044,
+  "score": 1.3351602095974309,
+  "reported_score": 1.3351602095974306,
+  "score_se": 0.8419481554092793,
+  "metrics": {
+    "turnover": 0.1354226923160897,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.023441708408151567,
+    "hit_rate": 0.5408450704225352,
+    "gross_sharpe": 1.9658133516918972,
+    "annual_return": 0.07247575528042574,
+    "annual_volatility": 0.05428244098307738,
+    "annual_cost": 0.034126518463654616,
+    "n_days": 355.0
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 1.044,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

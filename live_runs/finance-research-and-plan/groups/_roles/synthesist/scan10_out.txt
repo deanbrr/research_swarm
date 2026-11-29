@@ -1,0 +1,7 @@
+tests 288; 95% band +/-0.0506; outside: 14 (chance 14.4); beyond 0.085 (|t|>3.3): 1 (chance 0.29); top 6:
+   IC f11 x mean f07: corr +0.0911 (t about +3.53) | first half +0.0584 second half +0.1144
+   IC f06 x mean f09: corr -0.0817 (t about -3.16) | first half -0.0767 second half -0.0794
+   IC f09 x std f10: corr -0.0712 (t about -2.76) | first half -0.0557 second half -0.0868
+   IC f05 x std f06: corr -0.0667 (t about -2.58) | first half -0.0218 second half -0.1022
+   IC f03 x mean f09: corr -0.0632 (t about -2.45) | first half -0.0103 second half -0.1009
+   IC f02 x std f09: corr -0.0616 (t about -2.39) | first half -0.0807 second half -0.0452

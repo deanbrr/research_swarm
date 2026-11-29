@@ -1,0 +1,25 @@
+{
+ "kind": "verdict",
+ "author": "skeptic.source-check.r1",
+ "round": 1,
+ "target": "M000016",
+ "verdict": "verified",
+ "lens": "source-check",
+ "subtask": "Source check of M000016: does summ.py reproduce the red-team figures for the f05 burst tilt, and are the controls what the message says they are?",
+ "result": "Reproduced. Re-ran summ.py inside groups/A/seat-2: output byte-identical to the stored summary.txt (26 lines, sha256 2d5cd5...6f24 as recorded). (a) thirds +1.449 +- 0.451 / +1.657 +- 0.448 / +1.479 +- 0.422, whole +1.5281 bp, se 0.2542, t 6.01; (b) best-five share 0.184, 0.364 for k=1.0, 0.146 for k=0.25; (c) relative-threshold series identical, 0 days differ, both 4.8910; (d) lagged control 4.0112, -0.5116 bp, se 0.1668, t -3.07: all as stated. Independent code reading the ledger series E000014, E000009, E000020, E000023 directly gives the same paired means, standard errors, t values and Sharpe 4.8910 / 4.0112. The seat's candidate files are identical to the snapshots under candidates/ for 4814acc9c0e3, a394f675976f, 23da03d53bd1 and 7f3d6b879f46; the lag-1 file uses row t-1 of f05 for both flag and ranks, and the relative file compares the spread with 4 x the median of days strictly before. Limits: the standard errors are plain iid ones over days (no block bootstrap); with the fixed threshold 2.0 the flag marks the same 84 days as the scout's threshold 3, so (c) could not differ on dev and says nothing about a period where spreads fall in the gap.",
+ "rationale": "Checked M000016 by re-running its command into rerun_summary_A2.txt (identical), comparing candidate files with their snapshots, and recomputing the paired figures from the ledger series in indep.txt.",
+ "refs": [
+  "M000016",
+  "file:groups/skeptic/seat-source-check_r1/rerun_summary_A2.txt",
+  "file:groups/skeptic/seat-source-check_r1/indep.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/skeptic/seat-source-check_r1/indep.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/indep.py <public data dir>/train.npz <run dir> > groups/skeptic/seat-source-check_r1/indep.txt",
+  "quotes": [
+   "INDEP burst k0.5 vs f01: E000014 minus E000009 days 0-1499 mean +1.528 bp se 0.254 t +6.01 ; days differing 164",
+   "INDEP lagged burst vs f01: E000023 minus E000009 days 0-1499 mean -0.512 bp se 0.167 t -3.07 ; days differing 164",
+   "INDEP relative vs fixed threshold: E000020 minus E000014 days 0-1499 mean +0.000 bp se 0.000 t +nan ; days differing 0"
+  ]
+ }
+}

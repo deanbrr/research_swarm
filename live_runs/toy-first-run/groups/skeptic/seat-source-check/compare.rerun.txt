@@ -1,0 +1,25 @@
+== REAL: n=500 var(y)=7.4137, 20 repeats of 10-fold, per-row squared error averaged over repeats
+REAL OOF [five]: mse=1.0611 se_rows=0.0706
+REAL OOF [five+tanh]: mse=1.0209 se_rows=0.0669
+REAL OOF [five+a^3]: mse=1.0268 se_rows=0.0675
+REAL OOF [KRR(ab) ls4 lam.03 lin1]: mse=1.0262 se_rows=0.0681
+REAL OOF [spline f(a)+b+ab [K by inner CV]]: mse=1.0278 se_rows=0.0680
+REAL OOF [spline f(a)+b*g(a) [K by inner CV]]: mse=1.0292 se_rows=0.0691
+REAL PICKS [spline f(a)+b+ab [K by inner CV]]: K=3:0 K=4:127 K=5:62 K=6:11
+REAL PICKS [spline f(a)+b*g(a) [K by inner CV]]: K=3:0 K=4:177 K=5:21 K=6:2
+REAL PAIRED [five+tanh] minus [five]: diff=-0.0402 se_rows=0.0201 | |a|<=2: -0.0288 (n=472) |a|>2: -0.2320 (n=28)
+REAL PAIRED [spline f(a)+b+ab [K by inner CV]] minus [five]: diff=-0.0332 se_rows=0.0221 | |a|<=2: -0.0201 (n=472) |a|>2: -0.2549 (n=28)
+REAL PAIRED [spline f(a)+b+ab [K by inner CV]] minus [five+tanh]: diff=+0.0070 se_rows=0.0066 | |a|<=2: +0.0088 (n=472) |a|>2: -0.0230 (n=28)
+REAL PAIRED [KRR(ab) ls4 lam.03 lin1] minus [five]: diff=-0.0348 se_rows=0.0213 | |a|<=2: -0.0082 (n=472) |a|>2: -0.4837 (n=28)
+REAL PAIRED [KRR(ab) ls4 lam.03 lin1] minus [five+tanh]: diff=+0.0053 se_rows=0.0122 | |a|<=2: +0.0206 (n=472) |a|>2: -0.2517 (n=28)
+REAL PAIRED [spline f(a)+b*g(a) [K by inner CV]] minus [spline f(a)+b+ab [K by inner CV]]: diff=+0.0014 se_rows=0.0064 | |a|<=2: +0.0059 (n=472) |a|>2: -0.0760 (n=28)
+REAL PAIRED [five+a^3] minus [five+tanh]: diff=+0.0060 se_rows=0.0082 | |a|<=2: +0.0053 (n=472) |a|>2: +0.0169 (n=28)
+== SHUFFLED-Y: n=500 var(y)=7.4137, 2 repeats of 10-fold, per-row squared error averaged over repeats
+SHUFFLED-Y OOF [five]: mse=7.5359 se_rows=0.6018
+SHUFFLED-Y OOF [five+tanh]: mse=7.5619 se_rows=0.6027
+SHUFFLED-Y OOF [five+a^3]: mse=7.5689 se_rows=0.6035
+SHUFFLED-Y OOF [KRR(ab) ls4 lam.03 lin1]: mse=7.5937 se_rows=0.5964
+SHUFFLED-Y OOF [spline f(a)+b+ab [K by inner CV]]: mse=7.5331 se_rows=0.6017
+SHUFFLED-Y OOF [spline f(a)+b*g(a) [K by inner CV]]: mse=7.5169 se_rows=0.5977
+SHUFFLED-Y PICKS [spline f(a)+b+ab [K by inner CV]]: K=3:19 K=4:0 K=5:1 K=6:0
+SHUFFLED-Y PICKS [spline f(a)+b*g(a) [K by inner CV]]: K=3:20 K=4:0 K=5:0 K=6:0

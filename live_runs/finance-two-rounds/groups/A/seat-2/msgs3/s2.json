@@ -1,0 +1,24 @@
+{
+ "kind": "result",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Does bounding the burst tilt's sign memory to the last 20 past bursts change its dev score, and how fast does it turn after a simulated f05 sign reversal?",
+ "result": "On unmodified dev nothing changes: r3_R1_k050_m20.py (f03 a=0.25 base, tilt 0.5, sign = sign of the mean f05-book return over the last 20 past bursts; the value 20 fixed before the eval, one variant) scores E000128 net Sharpe 2.1374, turnover 0.2165, and its evaluator daily series is identical to r2_R1_k050's (E000110): max abs difference 0.0, 0 days differ. Own simulation, NOT an evaluator score, f05 multiplied by -1 from day 750 (41 bursts follow): the all-history rule trades all 41 bursts with the old sign, tilt minus base -2.437 bp/day (se 0.390) on days 750-1499, Sharpe 0.377 against base 1.526; the 20-burst rule trades 12 bursts with the old sign and turns at the burst on day 1015, 265 days after the reversal; tilt minus base +0.229 bp/day (se 0.347) on days 750-1499, by 150-day block -1.791 / -1.193 / +0.575 / +1.606 / +1.946; Sharpe 1.593 against base 1.526. So the bounded rule repairs the never-turns failure reported in M000112, but 265 days is most of a 355-day slice: after a reversal at the start of a slice the tilt would lose for most of that slice under either rule.",
+ "rationale": "E000128 is the bounded-memory candidate; E000110 the all-history one (M000108); M000112 reported that the all-history sign never turns. Simulation by summ_r3.py, output summary_r3.txt (lines starting 'SIM f05 sign flipped').",
+ "refs": [
+  "E000128",
+  "E000110",
+  "M000108",
+  "M000112"
+ ],
+ "evidence": {
+  "eval_id": "E000128"
+ },
+ "tags": [
+  "f05",
+  "burst",
+  "sign",
+  "red-team",
+  "simulation"
+ ]
+}

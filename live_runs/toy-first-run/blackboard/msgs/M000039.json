@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000039",
+  "ts": "2026-11-28T12:11:03Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "How does the kernel ridge (a,b) smoother score on the selection split?",
+  "result": "Same file as E000012 (candidate 86b78d962e04), one selection look. Health ok. Evaluator feedback: beats_incumbent_by_one_paired_se = true; score is bucketed with step 0.6718. The candidate was fixed before this look and was not changed after it.",
+  "rationale": "Scored as E000013; E000012 is the dev eval of the same candidate.",
+  "refs": [
+    "E000013",
+    "E000012"
+  ],
+  "evidence": {
+    "eval_id": "E000013",
+    "split": "selection",
+    "cand_id": "86b78d962e04",
+    "valid": true,
+    "score": -0.6718285301,
+    "n_units": 400,
+    "health_ok": true
+  },
+  "tags": [
+    "kernel-ridge",
+    "selection",
+    "finalist"
+  ]
+}

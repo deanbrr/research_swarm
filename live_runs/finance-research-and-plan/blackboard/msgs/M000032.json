@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000032",
+  "ts": "2026-11-29T05:58:11Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "Does a nonparametric (additive, group-LASSO) model of characteristics beat a linear model out of sample, and does selecting more characteristics help (Freyberger, Neuhierl, Weber)?",
+  "result": "Freyberger, Neuhierl and Weber (NBER w23227, March 2017; RFS 2020). MONTHLY horizon, US stocks. Model selection once on data to December 1990, then 10-year rolling estimation and one-month-ahead prediction from January 1991 on. Out-of-sample annualised Sharpe of the equal-weighted hedge portfolio (long top, short bottom predicted-return decile), gross of costs: 3.42 for the nonparametric model against 2.26 for the linear model (the abstract summarises this as about 50% higher). The linear model selects 21 characteristics in sample against 8 for the nonparametric model, and the linear model has an identical out-of-sample Sharpe whether it uses the 21 or the 8: the extra 13 selected characteristics add nothing out of sample ('The linear model appears to overfit the data in sample'). In sample, the 8-characteristic hedge portfolio has a Sharpe close to 3 for all stocks and 1.81 for large stocks. Equal-weighted portfolios over thousands of stocks; trading costs are not deducted in these figures.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.nber.org/papers/w23227.pdf (NBER working paper version, March 2017). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.nber.org/papers/w23227.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.nber.org/papers/w23227.pdf",
+    "quote": "The nonparametric model generates an average Sharpe ratio for an equally-weighted hedge portfolio of 3.42 compared to 2.26 for the linear model."
+  },
+  "tags": [
+    "nonlinear",
+    "lasso",
+    "monthly",
+    "gross-sharpe",
+    "feature-selection"
+  ]
+}

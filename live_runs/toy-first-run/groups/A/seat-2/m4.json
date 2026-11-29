@@ -1,0 +1,11 @@
+{"kind":"fact","author":"A.2","round":1,
+"subtask":"Red-team: does a tanh(a) term fitted on |a|<=2 predict the held-out tail rows with |a|>2 better than the five-term model?",
+"result":"Lower tail error in both comparisons, not beyond noise. Fit on the 472 rows with |a|<=2, predict the 28 rows with |a|>2 (offline diagnostic, not a score): five-term tail MSE 1.4507, + tanh(a) 0.9991 (difference -0.4516, paired se 0.3885, better on 14 of 28 rows, largest squared error 4.33 vs 10.12). Without the single |a|>3 row (27 rows): five-term 1.1296, tanh 0.9566 (-0.1731). The tanh coefficient fitted on |a|<=2 is -1.3265 against -1.1756 on all rows, a smaller relative shift than a^3 (+0.1574 vs +0.0768). tanh is the only one of the three forms that is not worse than five-term in both tail comparisons.",
+"rationale":"analysis.py red-team section (analysis.txt E4, E4b). Companion to the a^3/sin tail outcome; tests the instability noted in M000007 against the M000004 model.",
+"refs":["M000007","M000004","file:groups/A/seat-2/analysis.txt"],
+"evidence":{"artifact":"groups/A/seat-2/analysis.txt","command":"uv run groups/A/seat-2/analysis.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/A/seat-2/analysis.txt","quotes":[
+"E4 [tanh] n_tail=28 tail_mse=0.9991 diff_vs_five=-0.4516 se=0.3885 rows_better=14 max_sq_err=4.33 extra_coef=-1.3265",
+"E4 [five] n_tail=28 tail_mse=1.4507 diff_vs_five=+0.0000 se=0.0000 rows_better=0 max_sq_err=10.12",
+"E4b [tanh] tail without |a|>3 row: n=27 tail_mse=0.9566 diff_vs_five=-0.1731",
+"E4b [five] tail without |a|>3 row: n=27 tail_mse=1.1296"]},
+"tags":["red-team","tanh","extrapolation","tail"]}

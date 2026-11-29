@@ -1,0 +1,15 @@
+{
+  "schema": "swarm-run/1",
+  "run_id": "e2e-toy-regression-20261128T130940Z",
+  "created": "2026-11-28T13:09:40Z",
+  "label": "independent arm 8",
+  "kit_root": "C:/Users/dean/ai_envs/swarm_research/swarm-research",
+  "contract_name": "e2e-toy-regression",
+  "contract_sha256": "8c82a8f49e4e0163c2857b79c4e86e4385981b75993e876a48b4e57155315551",
+  "domain": "predictive",
+  "regime": "statistical",
+  "host_token_sha256": "2b46f77d0e9e29312a50a82bdcc3af1c76e47af1def2342b5d26070e994a8e4b",
+  "seat_keys": false,
+  "selection_step": 0.671828530136866,
+  "baseline_selection_public": -6.7182853014
+}

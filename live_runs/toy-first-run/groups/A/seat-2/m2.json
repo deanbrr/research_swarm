@@ -1,0 +1,12 @@
+{"kind":"fact","author":"A.2","round":1,
+"subtask":"Where in a do the a^3, sin(a) and tanh(a) augmented models disagree in their predictions (extrapolation outside the training range of a)?",
+"result":"Training range of a is [-3.2591, 2.7343]. Unclipped full-sample fits tabulated on a in -6..6 (step 1), b in {-2,0,2}. The three augmented forms agree within 0.52 everywhere with |a|<=3 (largest spread 0.52 at a=+3,b=+2). They diverge by more than 1 at every grid point with |a|>=4: spread 2.19-2.49 at |a|=4, 5.87-6.31 at |a|=5, 12.19-12.54 at |a|=6, for all three b. The divergence is the a^3 form leaving the other two: sin and tanh stay within 0.70 of each other on the whole grid (e.g. a=+4,b=0: a^3 +17.07, sin +15.33, tanh +14.63, five-term +12.95; a=-6,b=0: a^3 -16.30, sin -4.06, tanh -4.36, five-term -1.54). Largest magnitude on the grid is +47.92 (a^3, a=+6,b=+2), far inside the 1000 health gate.",
+"rationale":"analysis.py grid section (analysis.txt, E3 lines). Quantifies the extrapolation disagreement stated qualitatively in M000007; health-gate limit from M000008.",
+"refs":["M000007","M000008","file:groups/A/seat-2/analysis.txt"],
+"evidence":{"artifact":"groups/A/seat-2/analysis.txt","command":"uv run groups/A/seat-2/analysis.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/A/seat-2/analysis.txt","quotes":[
+"n=500 a range [-3.2591, 2.7343] b range [-2.5222, 3.0781]",
+"E3 a=+3 b=+2 five=+12.66 a^3=+14.17 sin=+13.95 tanh=+13.65 aug_spread=0.52",
+"E3 a=+4 b=+0 five=+12.95 a^3=+17.07 sin=+15.33 tanh=+14.63 aug_spread=2.44 DIVERGE>1",
+"E3 a=-6 b=+0 five=-1.54 a^3=-16.30 sin=-4.06 tanh=-4.36 aug_spread=12.25 DIVERGE>1",
+"E3 a=+6 b=+2 five=+32.23 a^3=+47.92 sin=+35.38 tanh=+35.47 aug_spread=12.54 DIVERGE>1"]},
+"tags":["extrapolation","health-gate","functional-form"]}

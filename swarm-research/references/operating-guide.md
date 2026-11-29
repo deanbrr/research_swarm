@@ -1,0 +1,359 @@
+# Operating guide
+
+## Requirements
+
+- Claude Code with the Workflow tool (multi-agent orchestration) available.
+- [uv](https://docs.astral.sh/uv/). Every Python entry point in the kit runs through
+  `uv run`, which provisions Python 3.10+ with numpy and scipy on first use. A system Python is
+  not needed and is not used.
+- Check the installation once: `uv run "<kit>/scripts/swarm.py" selftest` must print `"ok": true`.
+
+## Scale and cost
+
+One "agent session" is a full agentic run (reading, coding, running experiments), not one model
+call. The counts below are what `workflows/swarm-loop.js` launches for each preset on a scored
+problem when every group delivers a finalist:
+
+| | smoke | wide | standard | deep |
+|---|---|---|---|---|
+| groups x seats x stages | 2 x 2 x 2 | 6 x 1 x 1 | 3 x 2 x 2 | 4 x 3 x 3 |
+| rounds | 1 | 1 | 3 | 5 |
+| preflight (once) | 1 | 1 | 1 | 1 |
+| scouting (first round only): the data scout, and for each web share a lead that plans, its researchers, a second pass in `standard` and `deep`, and the lead's synthesis | 1 (data only) | 11 (2 web shares) | 19 (2 web shares) | 41 (4 web shares) |
+| explorer sessions per round | 8 | 6 | 12 | 36 |
+| skeptic lenses per finalist | 1 | 1 | 2 | 3 |
+| finalists sent to skeptics per round | 2 (each group's best) | 3 (`attack: 3`) | 3 (each group's best) | 8 (each group's best two) |
+| other sessions per round: synthesist, director, verify, skeptics, source-check, consolidator, gate | 8 | 9 | 12 | 30 |
+| research the director may ask for, per later round | none (one round) | none (one round) | up to 2 | up to 2 |
+| certification: champion check, scribe, replicator, red team, certify | 5 (1 red-team lens) | 6 (2) | 7 (3) | 8 (4) |
+| **total when every round releases** | **23** | **33** | **103** | **388** |
+| total when nothing is released | 20 | 29 | 72 | 178 |
+
+When nothing is released the method card, the replication and the red team are skipped
+(certification is then two sessions), and `standard` and `deep` stop after two rounds in a row
+without a release (`patience`). A group with no finalist gets no skeptics, so real runs land at or
+below these totals. With `web: false` the scouting row is 1 for every preset. Measured on the
+current build: one `smoke` round on the trading example, 19 to 21 sessions and 1.8 to 1.9 million
+tokens; the research, the leap conjectures and the plan of a `wide` run, 14 sessions, 2.0 million
+tokens and 54 minutes; a question with no evaluator with three groups, 17 sessions and 1.6
+million tokens. The larger presets have not been run live.
+
+What the presets are for:
+
+- `smoke`: find out that the contract, the evaluator and the permissions work end to end. Not a
+  search.
+- `wide`: the first real run after a smoke run. Six groups of one seat with one blind stage, so
+  the lines are independent and nothing is exchanged between seats; then the same mechanical
+  verification, one skeptic lens on the best three finalists, the same gate and the same
+  certificate. It is the cheapest configuration that still ends in a certificate, and it has one
+  round, so it makes at most one release attempt.
+- `standard`, `deep`: several rounds, with an exchange stage inside each group. Exchange between
+  seats has to earn its cost; the ladder is how that is measured (see "Token accounting").
+
+Every number is an argument you can override (`groups`, `seats`, `rounds`, `stages`, `scouts`,
+`skeptics`, `finalists`, `attack`, `experiments`, `redteam`, `patience`). `experiments` is the
+number of dev-split experiments each seat aims for per stage and is the main dial on the cost of
+one session. `attack` is the number of finalists per round sent to the skeptics, best first by
+the host's rank (0 means every group's top `finalists`); the gate takes only reviewed finalists,
+so it also bounds what can be released. The script caps groups at 8, seats per group at 6 and
+stages at 4; a missing or misspelt `scale` runs `standard`. The runtime runs at most 16 agents at
+a time (fewer on a machine with few CPUs) and at most 1,000 per workflow run.
+
+Rules of thumb:
+
+- Start every new problem with `smoke`, then `wide`.
+- More rounds are only useful while release attempts remain. A statistical-regime contract with
+  three confirmation slices supports three release attempts, whatever `rounds` says, and a
+  candidate that was tested and not released is not offered again.
+- Two or three seats per group is the tested default. More seats per group mostly add repeated
+  work; add groups (different lines) before seats.
+- A stronger model for skeptics, consolidator and director than for explorers is a sound way to
+  cut cost: `models: {explorer: "sonnet"}`. A weaker reviewer than the workers is not.
+
+## Permissions
+
+The swarm's agents run `uv run ...` many times (the host command, and their own experiment
+scripts) and write files in the run directory. In a session that asks before each of those, a
+background workflow stalls waiting for approval.
+
+Every command an agent sends to the host starts the same way:
+
+    uv run "<kit>/scripts/swarm.py" --run "<run>" --key <key> <command> ...
+
+(`init`, `init-many` and `selftest` follow the script path directly, a run without seat keys
+has no `--key`, and an exploring seat's prefix continues with `--stage <stage id>`.) The rules
+below match on that beginning, so they cover the keyed command lines as they are; do not put a
+key or a run directory into a rule.
+
+Options, least to most permissive:
+
+1. Allow only the host command, and approve the agents' own experiment scripts as they come up
+   (workable for a smoke run you are watching). In the project's `.claude/settings.local.json`:
+
+   ```json
+   {"permissions": {"allow": [
+     "Bash(uv run \"<kit>/scripts/swarm.py\" *)",
+     "PowerShell(uv run \"<kit>/scripts/swarm.py\" *)"
+   ]}}
+   ```
+
+2. Allow `uv run` in general. This lets an agent run any Python script it writes without asking,
+   which is what exploring needs, and it is a real grant of trust:
+
+   ```json
+   {"permissions": {"allow": ["Bash(uv run *)", "PowerShell(uv run *)"]}}
+   ```
+
+3. Run the session in a permission mode that accepts edits and commands for the duration of the
+   run.
+
+Notes: write `<kit>` with forward slashes and no trailing slash, which is how the workflow
+scripts write it in every agent's command prefix. On Windows add the `PowerShell(...)` twin of
+every `Bash(...)` rule, since agents use either shell. A rule matches the start of the command:
+agents are told to use their command prefix verbatim, and a command that is prefixed with an
+environment-variable assignment or chained with `&&` no longer starts that way. Deny rules always
+win. Scouts with a web share use the web search and fetch tools; if your session asks before
+those, allow them too, or launch with `web: false`, which leaves only the scout that works on the
+dev data. Allowing the host command
+is not a way of limiting what an agent can reach: host commands are refused without the host key,
+but the files of the run, held-out data included, are on disk. Consider running long swarms in a
+container, a VM or a dedicated user account: agents execute code they wrote, on your machine,
+with your permissions.
+
+## Identities: seats, seat keys, the host key
+
+A *seat* is one agent's identity in a run (`A.1`, `scout.1`, `director`,
+`skeptic.leakage.M000012`). The *host* is the part of the kit that scores held-out data, runs the
+gate, opens the vault and writes the certificate. The host commands are `verify`, `gate`,
+`vault`, `certify`, `ladder`, `probe`, `key`, `token` and `round save`.
+
+- `init` creates a run with seat keys unless you pass `--no-seat-keys`. Such a run holds one
+  secret, `<run>/.host/seat_secret`. A seat's key is an HMAC-SHA256 of its seat id under that
+  secret, cut to 24 hexadecimal characters; the **host key** is the key of the seat id `host`.
+  Knowing one key does not let you compute another.
+- A key travels as `--key`, before or after the subcommand. With seat keys on, the host refuses
+  `eval`, `seat`, `bb post`, `bb read`, `bb search`, `bb thread`, `bb find` and `ledger evals`
+  unless the command names a seat (`--seat`, or the message's `author`) and the key belongs to
+  that seat, and refuses a host command unless it comes with the host key (or the host token as
+  `--token`). Every board lookup is therefore made as somebody; the host key may run `bb
+  search`, `bb thread` and `bb find` without a seat. `bb dump` is for coordination roles and the
+  host. `state`, `report` and `ledger sealed` need no key.
+- **Stage keys.** A key can be bound to one stage: the HMAC of `<seat id>@<stage id>`. The host
+  accepts a stage key only together with the stage it was issued for, passed as `--stage` (a
+  global option, like `--key`). A stage-free key is accepted with any `--stage`, and the stage
+  is then taken on the caller's word. The blind first stage of a round (`r<round>e1`) and the
+  per-stage count of selection looks depend on the stage, so exploring seats get stage keys and
+  cannot declare themselves into another stage.
+- **Roles.** The role of an id is its first dot-separated part, matched exactly
+  (`skeptic.leakage.M000012` is a skeptic; `directorX` is not the director). The CLI, the
+  blackboard, the gate and the certificate read roles this way.
+- `init` prints `host_key` and `seat_secret` once and does not print the host token. No command
+  prints them again. `state` shows `seat_key_fingerprint`, a check value of the secret that
+  reveals no key. `key --seat director,replicator` (a host command) returns stage-free seat
+  keys and `key --seat A.1,A.2 --stage r1e1` stage keys, for steering by hand.
+- In the loop, the preflight agent reads `.host/seat_secret` and reports it to the script, which
+  checks it against the fingerprint (a mismatch stops the run at preflight), derives every key
+  and writes each into that agent's command prefix: a host operator gets the host key, every
+  exploring seat a stage key (its prefix ends `--key <key> --stage r<round>e<stage>`), and
+  reviewers, the director, the consolidator, scouts, the scribe and the replicator stage-free
+  keys. Each reviewer has its own seat (`skeptic.<lens>.<message id>`,
+  `skeptic.source-check.r<round>`, `skeptic.redteam.<lens>`). In a run with seat keys no prompt
+  contains the host token, and the workflow's result contains no key.
+- **The session that owns the run.** The session a person talks to launched the run and may be
+  asked for a host command after the workflow has returned (grading the ladder, `certify
+  --allow-unreviewed`). It never held the host key: the preflight agent saw the secret once. For
+  such a command it reads the one line in `<run>/.host/token` and passes it as `--token`. That
+  file is the only thing under `.host` it reads, and the token never goes to a subagent. The
+  audit log records the command with `auth: token`. Used this way the token does not make the
+  certificate's access check warn; an issue through `swarm token` in a keyed run does.
+- **A run without seat keys** (`init --no-seat-keys`, or `seat_keys: false` to the loop) has no
+  identity checks: seat ids are taken on trust, and `token --seat <who>` hands the host token to
+  anyone who can run it. It is for work by hand and for tests. The ladder's independent arm also
+  uses such runs (`init-many`), one agent per run, where there is nobody to be mistaken for.
+  Do not run a swarm in one.
+
+What this is and is not. Keys make identities mean something for commands that go through the
+host: a seat cannot spend another seat's selection looks, sign a verdict in a reviewer's name,
+read ahead of its blind stage or run a host command. They are not a sandbox. The secret, the host token and the held-out scores
+are files under `<run>/.host`, readable by any process running with your permissions; role cards
+forbid reading them, and nothing in the kit prevents it.
+
+The audit log (`swarm --run <run> ledger sealed`) records what goes through the host: every host
+command, granted or refused, with how it was authenticated; every request to evaluate a held-out
+split, granted or refused; each issue of the host token; and rejected attempts to cite the host's
+files as evidence. A refused evaluation or citation is recorded with the seat that asked; a
+refused host command with the seat whose key came with it, when the run has seen that seat
+(it has an evaluation or a message), and otherwise with `seat: "?"`. The log
+does not record a seat command refused for a wrong seat key, and it cannot see a process that
+reads the files directly. The certificate's "held-out data access" check reads this log: `fail`
+if a held-out evaluation was granted to a non-host seat or the vault was evaluated outside
+certification and the ladder, `warn` if there were refused attempts or if the host token was
+issued through `swarm token` in a run with seat keys, otherwise `pass`. A `pass` means the log is
+clean, not that nothing read the files.
+
+## Token accounting
+
+Two counts exist, and they are not the same thing.
+
+- `output_tokens` in the loop's result (`total`, `by_kind`, `exploration_share`) is read from the
+  session's token meter between phases. That meter is shared by the main session and every
+  workflow in the turn, so anything else that ran at the same time is included. Treat the split
+  by kind of work as indicative.
+- `subagent_tokens` in the workflow's completion notification counts the workflow's own agents
+  and nothing else. The solve skill stores it under `usage` in
+  `<run>/reports/workflow_result.json` (with `agent_count` and `duration_ms`), and the report
+  prints it. This is the swarm's cost.
+
+The ladder's budget is the swarm's cost divided by the mean cost of one independent agent, and it
+is set in two steps. Inside `swarm-ladder` both arms are costed from the token meter
+(`swarm_tokens` as passed in, and the meter's change while the independent agents ran); if
+either is missing the budgets are assumed equal and the result says so. Afterwards the solve
+session grades once more with `swarm ladder --swarm-cost ... --independent-cost ...` from the two
+completion records, and reports that grading. The ladder's completion record also counts its two
+host sessions (preflight and grading), so it overstates the independent arm a little and the
+budget comes out slightly small. `budget.basis` in the ladder's output states whether costs were
+measured or assumed. A pool smaller than the budget is graded at the pool size, which is a more
+lenient test: level 0 there is conclusive, a higher level is provisional.
+
+Measured once: the smoke run above cost 1,642,869 tokens; eight independent agents cost 594,601
+tokens, about 74,000 each; the swarm's budget was therefore about 22 independent agents, and the
+ladder placed it at level 0.
+
+If a token target was set for the turn, the loop does not start a round with fewer than 150,000
+tokens left and a group skips its remaining stages below 75,000; `stop_reason` and `warnings` in
+the result say when that happened.
+
+## Starting the workflows
+
+The solve skill launches the loop by name (`swarm-research:swarm-loop`). If the plugin's
+workflows are not registered in the session, it falls back to `scriptPath`, and if the session
+refuses script paths outside its own workflow store, to reading the file and passing its text as
+the `script` argument. All three run the same script.
+
+After editing a workflow script or a role card, run `/reload-plugins` (and
+`uv run scripts/build_agents.py` if you changed a role card, to regenerate the subagent
+definitions). `uv run tests/check_workflows.py` parses both workflow scripts, dry-runs them
+against stub agents without spending a token, and compares the keys the scripts derive with the
+host's; run it after any edit to a workflow.
+
+## More than one session on one run
+
+A run can be worked by several Claude Code windows at once. One leads: it runs the loop and owns
+verification, the digest, the gate and the vault. The others join as wings (`wing: 2` to `9`):
+each waits for the lead director's charters, adds its own groups (`A2`, `B2`, ... under
+`director.w2`) to the open round, explores and reports done. All of them write to the same
+blackboard and ledger, which are safe for many processes. The coordination is a few small files
+under `<run>/state/wings/` behind the host command `swarm wing` (`next`, `join`, `done` for a
+wing; `wait`, `close`, `finish` for the lead; `status`). A round is open for wings from the
+moment the lead director's charters are posted until the lead closes it, just before it
+verifies. A lead with no wings asks once and gets its answer at once. A wing that dies leaves
+its round marked running; the lead waits for a bounded time (`wing_wait`, default 45 minutes),
+closes the round and reports which wings had not finished. Wings need the seat secret like the
+lead, so they are sessions of the run's owner on the same machine, not a way to let someone
+else in.
+
+## Resuming and continuing
+
+- A run folder can be moved or copied. It carries its own frozen copy of the evaluator and uses
+  that copy wherever the folder sits; the copy's recorded hash is what is checked. The data is
+  not in the run: it stays in the problem folder the run was created from. If that folder moves,
+  an evaluation stops with a message naming the path, while the commands that only read the run
+  (`state`, `report`, the blackboard, `credit`) keep working.
+- A run directory is the whole state of a run. To continue a run for more rounds, launch
+  `swarm-loop` again with the same `run` and no `contract`. It starts at the round after the last
+  completed one, with the last digest as shared context. A launch that continues a run leaves the
+  vault sealed unless it is given `certify: true`: opening the vault cannot be undone and closes
+  the run to further rounds, so it is never a side effect of asking for more rounds.
+- If a workflow is interrupted mid-round, the evidence already posted stays on the blackboard.
+  Relaunching repeats the interrupted round's exploration with that evidence visible. If the gate
+  for that round had not run, no slice was spent; if it had, the round is complete and the
+  relaunch starts the next one. A round is decided once: asking the gate again for a decided
+  round returns the recorded decision and runs nothing. Selection looks already used in the
+  interrupted round still count, because the budget is kept per seat between two round closes.
+- `swarm --run <run> state --rounds` shows where a run stands: champion, release attempts left
+  (`splits.confirm_left`), whether the vault is open, `closed`, `acceptance_run`, counts.
+- To run only the certification phase (a run stopped with `certify: false`, or one whose
+  certification did not complete), launch `swarm-loop` with the same `run`, `rounds: 0` and
+  `certify: true`.
+
+## Closed runs and acceptance runs
+
+**Closed.** A statistical-regime run is closed once its vault has been opened; `state` shows
+`closed: true`. The vault gives one unbiased estimate, and it was spent on the champion it was
+opened for. From then on the gate refuses every request, `swarm-loop` returns `ok: false` at
+preflight when asked for rounds, and `certify`, if run again, returns the stored vault result
+without a second look. The report and the certificate stay valid for that champion, and the
+ladder can still be graded. To continue the search, start a new run; a new vault needs data the
+closed run never scored.
+
+A run certified as `no_improvement` is not closed: when the baseline is still the incumbent,
+`certify` leaves the vault sealed, and more rounds are possible while release attempts remain.
+
+**Before the vault opens.** `certify` refuses to open the vault when the champion (not the
+baseline) lacks either of two things on its result messages: a replication verdict by the
+`replicator` seat that cites the replicator's own evaluation, on an open split, of a rebuilt
+candidate (not the champion's own snapshot), or a standing reviewer verdict of `verified` or
+`refuted` (an `inconclusive` one is not a review). It checks this before it runs anything, and
+the error names what is missing. In the loop this happens when the scribe, the replicator or
+the red team did not deliver; repeat the certification phase (`rounds: 0`). For a replication
+that is on record the host compares the rebuilt candidate's per-unit scores with the champion's:
+below a correlation of 0.995 the certificate's replication check fails and the tier is
+`supported` at best. `certify --allow-unreviewed` opens the
+vault anyway, and the tier is then `supported` at best. That decision belongs to the person who
+started the run; host operators are told not to take it, and the solve skill does not. An
+exact-regime run has no vault: there `certify` does not stop for a missing verdict, the tier is
+then `supported`, and the run is never closed.
+
+**Acceptance run.** `swarm probe --candidate <path> --split <split>` (a host command) scores a
+candidate on any split, held-out ones included, and returns the exact score under `host_view`. It
+exists for testing an evaluator while framing a problem. A probe that scored a held-out split
+(selection, confirm, vault or placebo) marks the run (`acceptance_run: true` in `state`), and
+`certify` refuses such a run from then on, because its held-out data has been looked at outside
+the gate. A probe of the dev split, or one that fails before anything is scored, leaves the run
+as it was. Probe in a scratch run and create a fresh run for the search.
+
+## Unattended runs
+
+    claude -p "/swarm-research:solve <problem folder> wide" --output-format json
+
+Requirements that are easy to miss: the slash command must be the first thing in the prompt; the
+permission rules above must be in place (a headless run denies what an interactive one would ask
+about); `Workflow` must be allowed; and the default ceiling on how long a headless run waits for
+background work is ten minutes, far too short for a swarm, so set
+`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. Bare mode cannot run workflows. Set a spending limit
+with `--max-budget-usd`.
+
+## Troubleshooting
+
+| symptom | cause and fix |
+|---|---|
+| `init` fails with "invalid problem contract" | The `problems` list says exactly what is missing. A statistical contract needs `selection`, at least one `confirm` slice and a `vault`. |
+| `init` fails on the baseline | The baseline is invalid on the dev split, or the evaluator gave two different scores for it: read the error. Fix the evaluator or the baseline, or declare the evaluator non-deterministic as the message says; a swarm cannot start without an incumbent. |
+| `init` fails with "a run already exists" or "is not empty and holds no run" | `init` needs a new or empty run directory, never the problem folder. Inspect an existing run with `state`, or choose another directory. |
+| a command is refused as "a host command" | It needs the host key of the run as `--key` (or the host token as `--token`). The refused attempt is in the audit log and makes the certificate's access check `warn`. An exploring agent that runs into this is ignoring its role card. |
+| "this run requires a seat key" | The command named a seat without that seat's key, or with a stage key and not the stage it was issued for (the message then says so). Agents must use their command prefix verbatim and add no `--stage` of their own; by hand, mint the key with `key --seat <seat>` (add `--stage <stage id>` for an exploring seat). |
+| "`bb search` needs --seat" (also `bb thread`, `bb find`) | In a run with seat keys every board lookup is made as a seat: add `--seat <your seat id>`; the key in the prefix must be that seat's. |
+| the loop stops at preflight: "the seat secret ... does not match the run" | The preflight agent copied `.host/seat_secret` wrongly. Nothing was started; launch again. |
+| the loop stops at preflight: "this run is closed" | The vault has been opened. See "Closed runs and acceptance runs". |
+| every round is `flat` | Either the selection split is being overfitted (ask for simpler candidates, larger effects), or the confirmation slices are too small to detect the gains on offer. Each gate reports `mde80`, the gain it could have detected; compare it with the gains being claimed. With `gate.se: ewc` or `bootstrap` a slice that is short for the persistence of its per-unit differences is tested with a much wider standard error, or not at all; `references/contract.md`, "How often the gate releases by chance", says when. |
+| every round is `no_challenger` | No finalist qualified. `selection.passed_over` in the gate's output gives the reason for each: the host has not re-executed it (`verify` did not run for the round; a reviewer's verdict does not replace it), it is not verified (the host's re-execution or a reviewer refuted it), its selection score does not beat the incumbent's, it or a candidate that behaves like it already had its confirmation attempt, or no reviewer examined it (a skeptic failed, or `attack` left it out). Look also at the refutations and dead ends in the digest; the lines may be exhausted, or a health gate may be rejecting everything (a candidate that was scored on other units than the baseline fails the rule `units_scored` and is not listed at all). |
+| "selection budget for this stage is spent" / "for this round is spent" | Working as intended. Seats iterate on the dev split and bring finalists only; the budget is counted per stage and per seat between two round closes. |
+| "message rejected by the blackboard host" | The `problems` list says why: a missing reference, an unbacked claim, a quote that is not verbatim, an evaluation that belongs to another seat. Nothing was written; fix and repost. |
+| "the frozen evaluator has been modified" | Something changed a file under `<run>/evaluator`. Scores are no longer comparable. Restore it from the problem folder or start a new run. |
+| "the frozen contract of this run was modified" | `<run>/contract.json` no longer matches the hash the host kept. Every command that reads the contract fails until it is restored (only `key`, `token`, `seat`, `credit`, `round list`, `stats` and `selftest` still answer). |
+| `certify` refuses: "has not been through certification review" | The champion has no replication verdict that cites the replicator's own evaluation of a rebuilt candidate, or no reviewer verdict of `verified` or `refuted`; the error says which, and nothing was run. See "Before the vault opens". |
+| `certify` refuses: "used for acceptance probes" | A held-out split of the run was scored with `probe`. See "Acceptance run". |
+| denied attempts in the certificate | A request for a held-out evaluation, a host command without the host key, or an attempt to cite the host's files was refused and logged; `ledger sealed` shows when and which seat (for a refused host command: the seat whose key came with it, if the run has seen that seat, else `?`). Repeated attempts mean a role card is being ignored. |
+| the certificate says `supported`, not `certified` | A secondary check is missing or adverse; `reasons` lists which. Most often there was no clean-room replication or the rebuilt candidate did not behave like the champion (per-unit correlation below 0.995), a reviewer's evidenced refutation stands (one is enough; verdicts are not tallied), the champion's result has no standing host verdict ("mechanical verification: not run"), or the vault was opened with `--allow-unreviewed`. |
+| the ladder workflow says "certify the swarm run first" | In the statistical regime the ladder scores on the vault, so the champion's own look must come first. A run that released nothing is not asked for this: the ladder returns level 0 for it without running an independent arm, and its vault stays sealed. |
+| a native package fails to load on Windows | Application-control policies sometimes block a wheel's DLL. Use an alternative (for example Clarabel instead of SCS) and keep the kit itself to numpy and scipy. |
+
+## Hygiene
+
+- One run directory per run. Never point two workflows at the same run at once.
+- Do not edit anything under a run directory by hand. The contract's hash is re-checked by every
+  command that reads the contract, and `certify` checks the evaluator, the data, the champion's snapshot and that the
+  public gate records match the host's own copies.
+- Keep `swarm_runs/` out of version control, or commit runs you want to keep as records.
+- At a model upgrade, re-run the ladder on a problem you care about. Coordination machinery that
+  earned its cost with one model can be dead weight with the next.

@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000004",
+  "ts": "2026-11-28T15:52:20Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Which of the 12 features are related to the next-day return on the dev split, how strongly, and is the relation stable across sub-periods?",
+  "result": "Mean daily cross-sectional Spearman between features[t] and fwd_returns[t] (the tradable label), 1500 days, standard error about 0.0041: f01 +0.058 (t 14.3), f05 +0.037 (t 8.5), f03 +0.025 (t 5.9), f06 +0.012 (t 2.9). The other eight (f00, f02, f04, f07, f08, f09, f10, f11) lie between -0.0025 and +0.0031, |t| < 1. Stability by third (days 0-499 / 500-999 / 1000-1499): f01 0.059/0.054/0.062; f05 0.042/0.039/0.031; f03 0.028/0.032/0.014; f06 0.011/0.020/0.005. By 250-day block f03 reads 0.022 0.034 0.032 0.033 0.021 0.007 (block standard error about 0.010), i.e. the incumbent's feature is weakest in the last 250 dev days; f01 stays 0.049-0.068 in all six blocks. Noise floor for comparison: among the eight null features single 250-day block means reach +0.028 (f02) and -0.027 (f10). Quintile means of next-day demeaned return (bp): f01 -14.8/-7.7/+2.6/+4.7/+15.3 (monotone), f05 -7.9/-3.8/-1.0/+3.3/+9.4 (monotone), f03 -4.7/-1.4/-1.9/-0.4/+8.3 (the top quintile carries most of it). Jointly (per-day cross-sectional OLS on within-day z-scores, recon3.txt section F): f01 +11.2 bp per sd (t 11.8), f05 +5.8 (t 6.1), f03 +5.2 (t 4.0), all with the same sign and similar size in both halves; every other coefficient has |t| <= 1.4 on the full period. Daily IC series of f01, f03 and f05 are mutually uncorrelated (|corr| <= 0.053) and serially uncorrelated (recon3.txt section D). Per asset, the time-series relation is positive for 39/40 (f01), 37/40 (f03), 39/40 (f05) with across-asset spread equal to sampling noise (recon3.txt section E). All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+  "rationale": "recon2.py sections C and E produced the quoted lines of recon2.txt; the joint regression, IC co-movement and per-asset figures are in recon3.txt sections D-F (file ref).",
+  "refs": [
+    "file:groups/scout/seat-1/recon2.txt",
+    "file:groups/scout/seat-1/recon3.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/recon2.txt",
+    "artifact_sha256": "b52610314ddef858005b1b78e2283e1f3b9335e1ffe6f02301812e9af5a71247",
+    "quotes": [
+      "f01 +0.0583(+14.3) +0.0587( +8.1) +0.0543( +7.9) +0.0620( +8.7)",
+      "f05 +0.0370( +8.5) +0.0415( +5.7) +0.0385( +4.9) +0.0311( +4.1)",
+      "f03 +0.0246( +5.9) +0.0279( +3.8) +0.0321( +4.5) +0.0137( +2.0) | +0.0223 +0.0336 +0.0315 +0.0328 +0.0206 +0.0069",
+      "f06 +0.0120( +2.9) +0.0114( +1.6) +0.0196( +2.7) +0.0051( +0.7)",
+      "standard error of a mean daily IC over 1500 days ~ 0.0041; over 500 days ~ 0.0072; over 250 days ~ 0.0101",
+      "f01 Q1 -14.83 Q2 -7.70 Q3 +2.59 Q4 +4.70 Q5 +15.25",
+      "f03 Q1 -4.68 Q2 -1.40 Q3 -1.86 Q4 -0.36 Q5 +8.32",
+      "f05 Q1 -7.85 Q2 -3.84 Q3 -0.97 Q4 +3.28 Q5 +9.38"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon2.py <public data dir>/train.npz > groups/scout/seat-1/recon2.txt"
+  },
+  "tags": [
+    "information-coefficient",
+    "f01",
+    "f03",
+    "f05",
+    "stability",
+    "null-features"
+  ]
+}

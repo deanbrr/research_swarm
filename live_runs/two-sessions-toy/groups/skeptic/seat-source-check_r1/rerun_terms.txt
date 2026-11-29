@@ -1,0 +1,55 @@
+== 5-fold CV (seed 0 permutation), training rows only ==
+mean only                    5-fold CV MSE mean 7.4507 fold sd 0.8141
+y ~ a                        5-fold CV MSE mean 2.6585 fold sd 0.5529 | gain vs parent 4.7922 sd of per-fold gain 1.1042 folds improved 5/5
+y ~ b                        5-fold CV MSE mean 6.9348 fold sd 0.5947 | gain vs parent 0.5159 sd of per-fold gain 0.3548 folds improved 5/5
+y ~ c                        5-fold CV MSE mean 7.4850 fold sd 0.7871 | gain vs parent -0.0343 sd of per-fold gain 0.0444 folds improved 0/5
+OLS a,b,c                    5-fold CV MSE mean 2.1704 fold sd 0.3662 | gain vs parent 5.2803 sd of per-fold gain 1.0620 folds improved 5/5
+OLS a,b,c full-sample coefs (1,a,b,c): 0.320623 2.091098 -0.771684 -0.048129 in-sample MSE 2.0986
+== residuals of OLS a,b,c: correlation with candidate terms (2 s.e. band +-0.0894) ==
+corr(resid, a*b) = 0.6395
+corr(resid, a*c) = 0.0459
+corr(resid, b*c) = 0.0326
+corr(resid, a^2) = 0.2948
+corr(resid, b^2) = 0.0120
+corr(resid, c^2) = 0.0322
+corr(resid, fitted^2) = -0.0313
+corr(resid^2, fitted) = -0.0075
+corr(resid^2, a^2) = 0.4375   corr(resid, a^3) = 0.0334
+corr(resid^2, b^2) = 0.2909   corr(resid, b^3) = 0.0150
+corr(resid^2, c^2) = 0.0099   corr(resid, c^3) = -0.0288
+== add one term to OLS a,b,c ==
+a,b,c + a*b                  5-fold CV MSE mean 1.2519 fold sd 0.1625 | gain vs parent 0.9185 sd of per-fold gain 0.2531 folds improved 5/5
+a,b,c + a*c                  5-fold CV MSE mean 2.2111 fold sd 0.3731 | gain vs parent -0.0406 sd of per-fold gain 0.0778 folds improved 2/5
+a,b,c + b*c                  5-fold CV MSE mean 2.2116 fold sd 0.3685 | gain vs parent -0.0412 sd of per-fold gain 0.0627 folds improved 0/5
+a,b,c + a^2                  5-fold CV MSE mean 2.0122 fold sd 0.3029 | gain vs parent 0.1582 sd of per-fold gain 0.1591 folds improved 3/5
+a,b,c + b^2                  5-fold CV MSE mean 2.1842 fold sd 0.3637 | gain vs parent -0.0138 sd of per-fold gain 0.0135 folds improved 1/5
+a,b,c + c^2                  5-fold CV MSE mean 2.1775 fold sd 0.3548 | gain vs parent -0.0071 sd of per-fold gain 0.0151 folds improved 2/5
+best single addition: a*b
+== second step: add one more term to a,b,c + a*b ==
+... + a*c                    5-fold CV MSE mean 1.2637 fold sd 0.1618 | gain vs parent -0.0118 sd of per-fold gain 0.0340 folds improved 3/5
+... + b*c                    5-fold CV MSE mean 1.2613 fold sd 0.1673 | gain vs parent -0.0094 sd of per-fold gain 0.0123 folds improved 2/5
+... + a^2                    5-fold CV MSE mean 1.0619 fold sd 0.1508 | gain vs parent 0.1900 sd of per-fold gain 0.0786 folds improved 5/5
+... + b^2                    5-fold CV MSE mean 1.2483 fold sd 0.1662 | gain vs parent 0.0036 sd of per-fold gain 0.0061 folds improved 3/5
+... + c^2                    5-fold CV MSE mean 1.2584 fold sd 0.1649 | gain vs parent -0.0064 sd of per-fold gain 0.0071 folds improved 1/5
+== pruning: drop one term from a,b,c + a*b ==
+without a                    5-fold CV MSE mean 5.8578 fold sd 0.4806 | gain vs parent -4.6058 sd of per-fold gain 0.5885 folds improved 0/5
+without b                    5-fold CV MSE mean 1.8162 fold sd 0.2143 | gain vs parent -0.5643 sd of per-fold gain 0.0717 folds improved 0/5
+without c                    5-fold CV MSE mean 1.2517 fold sd 0.1646 | gain vs parent 0.0002 sd of per-fold gain 0.0032 folds improved 2/5
+without a*b                  5-fold CV MSE mean 2.1704 fold sd 0.3662 | gain vs parent -0.9185 sd of per-fold gain 0.2531 folds improved 0/5
+FULL a,b,c,a*b terms ['1', 'a', 'b', 'c', 'a*b'] coefs 0.330990 2.027594 -0.791323 0.027711 0.894686 in-sample MSE 1.2298 resid var share of var(y) 0.1659
+   t-stats 6.59 42.41 -14.55 0.57 18.70
+   corr(final resid, a*c) = 0.0460
+   corr(final resid, b*c) = -0.0266
+   corr(final resid, a^2) = 0.4003
+   corr(final resid, b^2) = 0.0490
+   corr(final resid, c^2) = -0.0059
+   corr(final resid, fitted) = 0.0000  corr(final resid^2, fitted) = 0.0559 corr(final resid, a*b*c) = -0.0413
+SMALL without c terms ['1', 'a', 'b', 'a*b'] coefs 0.332033 2.028062 -0.791554 0.892399 in-sample MSE 1.2306 resid var share of var(y) 0.1660
+   t-stats 6.62 42.45 -14.56 18.73
+   corr(final resid, c) = 0.0256
+   corr(final resid, a*c) = 0.0463
+   corr(final resid, b*c) = -0.0219
+   corr(final resid, a^2) = 0.4000
+   corr(final resid, b^2) = 0.0503
+   corr(final resid, c^2) = -0.0017
+   corr(final resid, fitted) = -0.0000  corr(final resid^2, fitted) = 0.0573 corr(final resid, a*b*c) = -0.0399

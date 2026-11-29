@@ -1,0 +1,9 @@
+A. size of the next residual move (|residual| / asset vol) against features, squares and pairwise products: tests 90; |t|>2: 6 (chance 4.1); |t|>3: 1 (chance 0.24); top 4:
+    f05*f11 IC +0.0127 t +3.02
+    f01*f05 IC -0.0112 t -2.73
+    f05*f08 IC +0.0098 t +2.37
+    f01*f03 IC +0.0095 t +2.26
+B. per-asset slope of the day-demeaned label on the four-term fitted value (1.0 = the pooled effect), against the asset's residual volatility
+   asset residual vol: min 137 bp max 251 bp; slopes: mean 0.991 sd across assets 0.319; mean standard error of one slope 0.266
+   correlation of slope with vol across the 40 assets: +0.520 (95% band about +/-0.31); log-log slope +0.98 (0 = effect in return units is the same for all assets; 1 = effect proportional to the asset's vol)
+   20 lowest-vol assets: mean slope 0.851 (mean vol 157 bp); 20 highest-vol: mean slope 1.132 (mean vol 209 bp); se of each group mean about 0.059

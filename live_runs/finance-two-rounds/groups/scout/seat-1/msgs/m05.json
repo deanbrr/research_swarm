@@ -1,0 +1,33 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "What are the extreme values of f05 on the dev split: data errors, heavy tails or a regime, and how do they interact with the label?",
+ "result": "f05's heavy tail is a day-level scale switch, not cell-level outliers. On 84 of 1500 days (5.6%) the whole cross-section of f05 is about 10 times wider: cross-sectional std 7.1-13.5 (mean 9.9) on those days against a mean of 0.99 (max 1.36) on the other 1416 days, with no day in between (none between 1.5 and 3). The burst days are scattered (first at day 34, last at 1469, median gap 12, 9-20 per 250-day block), not serially dependent (P(burst | burst the day before) 0.048 vs 0.056 unconditional), and no other feature changes scale on them (ratios 0.98-1.02). After per-day z-scoring f05 is close to normal on both kinds of day (excess kurtosis -0.14 and -0.24). The label relation differs sharply: mean daily Spearman of f05 with the next-day return is +0.263 (t 16.3, n 84) on burst days and +0.024 (t 5.5, n 1416) on the others. Burst days hold 86% of the pooled sum of squares of raw f05, so any pooled, un-normalised statistic of f05 is determined by them: pooled Pearson correlation with the demeaned next-day return is +0.064 raw and +0.035 after per-day z-scoring. A burst is identifiable from the feature row of the day itself (its cross-sectional spread), i.e. from information available at the close. f05 is serially independent, and its relation to returns exists only at the label offset (offset +1 day: +0.008, see recon2.txt section B). Returns on burst days: mean |market return| 0.0088 vs 0.0075, cross-sectional dispersion 0.0191 vs 0.0183. On burst days f01 keeps its relation (+0.047) while f03 shows none (-0.0005, n 84, noisy). All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+ "rationale": "recon3.py section A produced the quoted lines of recon3.txt; the offset profile of f05 is in recon2.txt section B (file ref).",
+ "refs": [
+  "file:groups/scout/seat-1/recon3.txt",
+  "file:groups/scout/seat-1/recon2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon3.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon3.py <public data dir>/train.npz > groups/scout/seat-1/recon3.txt",
+  "quotes": [
+   "per-day cross-sectional std of f05, percentiles: p1=0.724 p25=0.915 p50=0.994 p75=1.079 p90=1.170 p94=1.284 p95=8.427 p97=9.742 p99=10.895 max=13.458",
+   "days with xs std of f05 > 3: 84 of 1500 (0.0560); days with xs std between 1.5 and 3: 0",
+   "xs std of f05 on burst days: mean=9.895 min=7.148 max=13.458; on other days: mean=0.985 max=1.355; ratio of means=10.04",
+   "label IC of f05 (daily Spearman) on burst days: mean=+0.2632 t=+16.3 n=84; on other days: mean=+0.0236 t=+5.5 n=1416",
+   "pooled Pearson corr of f05 with demeaned fwd return: raw=+0.06446; after per-day z-scoring of f05=+0.03462",
+   "share of the pooled sum of squares of raw f05 that sits on burst days = 0.8561",
+   "P(burst at t | burst at t-1) = 0.0476 vs unconditional 0.0560",
+   "burst days per 250-day block: [13, 16, 14, 12, 9, 20]"
+  ]
+ },
+ "tags": [
+  "f05",
+  "outliers",
+  "regime",
+  "scale-switch",
+  "normalisation"
+ ]
+}

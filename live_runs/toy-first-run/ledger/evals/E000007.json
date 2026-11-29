@@ -1,0 +1,28 @@
+{
+  "id": "E000007",
+  "ts": "2026-11-28T11:54:31Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.2",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "0002b20e656a",
+  "valid": true,
+  "error": null,
+  "n_units": 400,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.627,
+  "public_score": -0.6718285301,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.671828530136866,
+    "run_best_before": -6.7182853014,
+    "beats_incumbent_by_one_paired_se": true,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  }
+}

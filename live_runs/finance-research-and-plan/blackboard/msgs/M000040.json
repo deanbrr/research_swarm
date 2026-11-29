@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000040",
+  "ts": "2026-11-29T05:58:14Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "On daily S&P 500 data, how does a simple regularised linear classifier compare with random forest, deep net and LSTM before and after costs (Fischer, Krauss)?",
+  "result": "Fischer and Krauss (FAU Discussion Paper 11/2017; EJOR 2018). DAILY horizon, S&P 500 constituents, out-of-sample December 1992 to October 2015; inputs are lagged daily returns (a 240-day sequence for the LSTM); long top 10, short bottom 10 each day; costs 5 bp per half-turn. Table 3, mean daily return before / after costs and annualised Sharpe before / after costs: LSTM 0.46% / 0.26%, Sharpe 5.83 / 2.34; random forest 0.43% / 0.23%, 5.00 / 1.87; deep net 0.32% / 0.12%, 2.43 / 0.52; L2-regularised logistic regression 0.26% / 0.06%, 1.70 / 0.10. The linear baseline's after-cost mean is not significantly different from zero (Newey-West t = 1.67). All four models turn the book over daily, so the cost drag is the same 0.20% per day for each and the weakest forecast is the one wiped out. From 2010 to 2015 the random forest loses money after costs and the LSTM only keeps capital about constant. The traded stocks have high volatility and a short-term reversal profile, and a rules-based reversal strategy explains part of the LSTM return.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf (FAU discussion paper version, May 2017). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf",
+    "quote": "The simplest model achieves mean returns of 0.06 percent per day after transaction costs, which are no longer significantly different from zero"
+  },
+  "tags": [
+    "daily",
+    "linear-vs-nonlinear",
+    "net-sharpe",
+    "decay",
+    "costs",
+    "turnover"
+  ]
+}

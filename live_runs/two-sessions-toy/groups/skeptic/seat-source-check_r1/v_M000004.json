@@ -1,0 +1,5 @@
+{"kind":"verdict","author":"skeptic.source-check.r1","round":1,"target":"M000004","verdict":"verified","lens":"source-check",
+ "subtask":"Source-check: does re-running first_test.py reproduce the noise-floor and CV numbers of M000004?",
+ "result":"Reproduced. Re-ran the command (exit 0); stdout is identical to the stored first_test.txt (diff empty, sha256 matches). Numbers match: abc floor 1.1720 (se 0.0732), 1.1863, 1.5491; ab floor 1.0285 (se 0.0696), 0.9997, 1.0054; ac 2.9067, bc 7.1660; mean neighbour distance 0.316 in abc against 0.109 in ab; CV MSE 7.4724, 2.1490, 1.0813 (sd 0.0112); the ten quadratic coefficients. The script computes what the message describes (half the squared y difference to the k-th nearest neighbour in standardised inputs; 5 shuffles of 5-fold CV). Not shown: the floor is an in-sample nearest-neighbour statistic whose bias grows with neighbour distance, and the printed se treats the 500 pair terms as independent; reproduction does not test either.",
+ "rationale":"Checked M000004 by re-running first_test.py into rerun_first_test.txt and comparing.",
+ "refs":["M000004"]}

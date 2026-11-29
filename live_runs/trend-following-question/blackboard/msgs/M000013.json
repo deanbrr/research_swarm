@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000013",
+  "ts": "2026-11-29T06:53:35Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "source",
+  "subtask": "Does any published study test capacity or crowding as the cause of the post-2008 decline in trend-following returns, by signal speed and by market?",
+  "result": "Kurth, Eisler, Rej, Bouchaud, 'Is Trend Still Your Friend? A Microstructural Account of the Demise of Short-Term Trend-Following', arXiv 2607.01550, 2 July 2026 (working paper, not peer reviewed; two authors at Capital Fund Management, a trend manager). Data: about 100 liquid futures, 1995-2025, hypothetical trend signals; Table 1 Sharpe ratios (their convention, costs treatment per paper): fastest signal 0.84 +/- 0.27 for 1995-2009 against 0.12 +/- 0.24 for 2009-2025; slowest signal 0.70 +/- 0.27 against 0.40 +/- 0.26. The paper reports the decline as concentrated in equity-index and currency futures and absent in yields and most commodities, and split by volatility-normalised tick size, not by liquidity. It rejects capacity on four grounds: timing (AUM peaked in 2022, after returns went flat), no recovery after 2018 when liquidity rose, an impact estimate of about 0.1 Sharpe at 1% participation, and equally flat post-2008 returns when costs and one day of execution lag are removed. Last data 2025.",
+  "rationale": "Primary document read in full text (arXiv PDF). No message references.",
+  "refs": [
+    "https://arxiv.org/pdf/2607.01550"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/pdf/2607.01550",
+    "quote": "CTA AUM (Fig. 5) grew through the 2000s, plateaued around 2012, and peaked in 2022 - several years after trend PnL went flat. The temporal ordering is the opposite of what the capacity story predicts."
+  },
+  "tags": [
+    "trend-following",
+    "crowding",
+    "capacity",
+    "signal-speed"
+  ]
+}

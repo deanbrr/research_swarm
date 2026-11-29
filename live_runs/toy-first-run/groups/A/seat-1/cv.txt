@@ -1,0 +1,13 @@
+== FIVE-TERM OLS, all 500 rows ==
+coef const=+0.005765 a=+2.044261 b=-0.779693 a^2=+0.297825 a*b=+0.899875 resid_sd=1.0216 insample_mse=1.0332
+
+== REPEATED 10-FOLD CV, 20 repeats (seeds 0..19), out-of-fold MSE; fit diagnostic, not a score ==
+form=mean only                        k= 1 oof_mse=7.4479 sd_over_repeats=0.0154 diff_vs_five=+6.3883 (min +6.3609 max +6.4223 over repeats)
+form=linear a,b                       k= 3 oof_mse=2.1411 sd_over_repeats=0.0111 diff_vs_five=+1.0814 (min +1.0600 max +1.1044 over repeats)
+form=a,b,a*b                          k= 4 oof_mse=1.2566 sd_over_repeats=0.0059 diff_vs_five=+0.1969 (min +0.1883 max +0.2109 over repeats)
+form=a,b,a^2                          k= 4 oof_mse=1.9723 sd_over_repeats=0.0122 diff_vs_five=+0.9126 (min +0.8915 max +0.9360 over repeats)
+form=five-term a,b,a^2,a*b            k= 5 oof_mse=1.0597 sd_over_repeats=0.0050 diff_vs_five=+0.0000 (min +0.0000 max +0.0000 over repeats)
+form=five-term + c                    k= 6 oof_mse=1.0617 sd_over_repeats=0.0050 diff_vs_five=+0.0020 (min -0.0002 max +0.0046 over repeats)
+form=five-term + b^2                  k= 6 oof_mse=1.0640 sd_over_repeats=0.0058 diff_vs_five=+0.0043 (min +0.0002 max +0.0103 over repeats)
+form=full quadratic a,b,c (10)        k=10 oof_mse=1.0765 sd_over_repeats=0.0081 diff_vs_five=+0.0169 (min +0.0089 max +0.0298 over repeats)
+form=five-term + a^3 (ref, A.2 lane)  k= 6 oof_mse=1.0256 sd_over_repeats=0.0042 diff_vs_five=-0.0340 (min -0.0402 max -0.0290 over repeats)

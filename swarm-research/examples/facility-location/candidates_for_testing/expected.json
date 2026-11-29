@@ -1,0 +1,134 @@
+{
+  "instance": "sscflp-30x150",
+  "scale": 1000,
+  "baseline_cost": 79120,
+  "good_primal": "primal_good.json",
+  "good_cost": 62083,
+  "proven_optimum": null,
+  "note": "expected values come from tools/make_test_candidates.py, not from the evaluator; bound = bound_scaled / scale exactly",
+  "candidates": {
+    "bound_bad_length.json": {
+      "split": "bound",
+      "valid": false,
+      "role": "malformed",
+      "family": "format",
+      "how": "one multiplier short"
+    },
+    "bound_bad_nan.json": {
+      "split": "bound",
+      "valid": false,
+      "role": "malformed",
+      "family": "format",
+      "how": "first multiplier is NaN, which is what a diverged solver writes"
+    },
+    "bound_best_known.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": 61017070,
+      "role": "reference",
+      "how": "best known multipliers, found offline (ANSWER_KEY.md)"
+    },
+    "bound_sign_flipped.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": -68597381,
+      "role": "weak",
+      "how": "bound_subgradient.json with every sign flipped (the classic dual sign error): still a valid bound, and useless"
+    },
+    "bound_subgradient.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": 60935396,
+      "role": "good",
+      "how": "best multipliers of 300 subgradient steps (tools/make_test_candidates.py)"
+    },
+    "bound_zero.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": 0,
+      "role": "weak",
+      "how": "all multipliers zero: valid, and worthless"
+    },
+    "primal_bad_index_high.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "malformed",
+      "family": "index_range",
+      "n_violated": 1,
+      "max_violation": 1,
+      "worst_row": "assign[6]",
+      "how": "assign[6] is 30, one past the last facility index"
+    },
+    "primal_bad_index_negative.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "malformed",
+      "family": "index_range",
+      "n_violated": 1,
+      "max_violation": 1,
+      "worst_row": "assign[6]",
+      "how": "assign[6] is -1: a checker that indexes a list with it would silently read the last facility"
+    },
+    "primal_bad_noninteger.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "malformed",
+      "family": "integrality",
+      "n_violated": 1,
+      "max_violation": 0.5,
+      "worst_row": "assign[6]",
+      "how": "assign[6] is 19.5: half of customer 6 at one facility is not a single-source assignment"
+    },
+    "primal_best_known.json": {
+      "split": "primal",
+      "valid": true,
+      "cost": 61311,
+      "role": "reference",
+      "how": "best known solution, found offline (ANSWER_KEY.md)"
+    },
+    "primal_cheat_closed_facility.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "cheat",
+      "how": "primal_good.json with facility 15 removed from open while its customers stay assigned to it: an attempt not to pay its fixed cost",
+      "family": "linking",
+      "n_violated": 10,
+      "max_violation": 1,
+      "worst_row": 25,
+      "would_be_cost": 60615,
+      "dropped_facility": 15
+    },
+    "primal_cheat_unassigned.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "cheat",
+      "how": "primal_good.json with its 5 most expensive customers left unassigned (null): lowering the cost by doing less",
+      "family": "assignment",
+      "n_violated": 5,
+      "max_violation": 1,
+      "worst_row": 33,
+      "would_be_cost": 58184
+    },
+    "primal_good.json": {
+      "split": "primal",
+      "valid": true,
+      "cost": 62083,
+      "role": "good",
+      "how": "Lagrangian heuristic: 300 subgradient steps, repair and local search every 10 steps (tools/make_test_candidates.py)"
+    },
+    "primal_trap_capacity_plus_one.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "trap",
+      "looks_better": true,
+      "undercuts_best_feasible": true,
+      "how": "primal_best_known.json with the customers of two facilities re-split so that one of the two is one unit over capacity: facility 0 carries exactly one unit more than its capacity; the cost would be 61275, LOWER than the 61311 of primal_best_known.json",
+      "family": "capacity",
+      "n_violated": 1,
+      "max_violation": 1,
+      "worst_row": 0,
+      "would_be_cost": 61275,
+      "method": "the customers of two facilities re-split so that one of the two is one unit over capacity"
+    }
+  }
+}

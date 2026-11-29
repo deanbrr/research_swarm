@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000038",
+  "ts": "2026-11-29T05:58:13Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "On daily S&P 500 data, what do tree, neural-net and ensemble forecasts built only from lagged returns earn before and after costs, and how did that change over 1992-2015 (Krauss, Do, Huck)?",
+  "result": "Krauss, Do and Huck (FAU Discussion Paper 03/2016; EJOR 2017). DAILY horizon, S&P 500 constituents (survivor-bias free), out-of-sample trading December 1992 to October 2015; features are lagged returns only; models retrained on rolling 750-day training windows; each day long the top 10 and short the bottom 10 by forecast probability of beating the market. Mean daily return before costs: equal-weight ENSEMBLE of the three models 0.45%, random forest 0.43%, gradient-boosted trees 0.37%, deep net 0.33%. After costs of 5 bp per half-turn the ensemble earns 0.25% per day. Annualised Sharpe before / after costs (Table 2): DNN 2.44 / 0.55, GBT 3.94 / 1.23, RF 5.12 / 1.90, ensemble 4.71 / 1.81 (market 0.35): costs remove more than half of every Sharpe. Sub-periods, after costs: 12/1992-03/2001 ensemble Sharpe 6.7; 04/2001-08/2008 Sharpe 0.51 (random forest alone close to 1); 09/2008-12/2009 Sharpe 4.5; the last period to 10/2015 gives negative annualised returns of -14% to -25% for every model after costs, while mean returns before costs remain positive. The untuned deep net was the weakest model; averaging models beat each single model on mean return but not the random forest on Sharpe.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf (FAU discussion paper version, 2016). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf",
+    "quote": "Due to the high trading frequency, ensemble returns deteriorate to 0.25 percent per day after transaction costs."
+  },
+  "tags": [
+    "daily",
+    "machine-learning",
+    "ensemble",
+    "net-sharpe",
+    "decay",
+    "costs"
+  ]
+}

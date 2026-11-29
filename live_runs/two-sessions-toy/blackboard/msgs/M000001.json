@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-11-29T06:17:22Z",
+  "round": 1,
+  "channel": "A",
+  "author": "director",
+  "kind": "charter",
+  "subtask": "Round 1 charter, group A: which of a, b, c drive y and in what functional form; can a small explicit formula beat the constant-mean baseline?",
+  "result": "Group A, 1 seat (A.1). Family: diagnostics-led parametric regression (OLS on a, b, c, then single interaction/square terms kept only if residual diagnostics and 5-fold CV both support them), constants written into the candidate. Information share: 500 public training rows, baseline candidate 58928fec40af, dev diagnostics. Success: dev gain of several paired SE over baseline that survives the red-team tests, health ok, one selection look. Stop: residuals show no structure left under CV, or nothing beats the mean under CV (post as dead end). Red team: half-split refit across seeds to compare held-out with in-sample gain; share of improvement carried by the top 5% of rows by baseline error. Forecast 0.85. Not a long shot; flexible/nonparametric families and any leap are left uncovered for the wing session. Full charter and brief in the referenced file.",
+  "rationale": "The charter file holds the full text and the seat brief. No scout evidence, digest or conjectures exist in round 1.",
+  "refs": [
+    "file:groups/A/charter-r1.md"
+  ],
+  "tags": [
+    "charter",
+    "round-1",
+    "regression",
+    "structure"
+  ]
+}

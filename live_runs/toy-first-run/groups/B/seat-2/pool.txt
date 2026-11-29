@@ -1,0 +1,27 @@
+== POOLED OUT-OF-FOLD COMPARISON: n=500, 10-fold, 20 random partitions (seeds 0..19), same folds for all models ==
+model | effective_dof | insample_mse | oof_mse_mean | sd_over_partitions | optimism=oof-insample | 2*dof*insample/(n-dof)
+POOL five-term 1,a,b,a^2,ab | dof=5.00 | insample=1.0332 | oof=1.0594 | sd=0.0032 | optimism=+0.0262 | theory=0.0209
+POOL quadratic(a,b) 6 terms | dof=6.00 | insample=1.0331 | oof=1.0642 | sd=0.0039 | optimism=+0.0311 | theory=0.0251
+POOL five-term + tanh(a) | dof=6.00 | insample=0.9927 | oof=1.0190 | sd=0.0035 | optimism=+0.0263 | theory=0.0241
+POOL KRR(a,b) ls=1.0 lam=0.03 lin=1 | dof=42.09 | insample=0.9124 | oof=1.1212 | sd=0.0148 | optimism=+0.2088 | theory=0.1677
+POOL KRR(a,b) ls=2.0 lam=0.03 lin=1 | dof=18.56 | insample=0.9663 | oof=1.0438 | sd=0.0067 | optimism=+0.0775 | theory=0.0745
+POOL KRR(a,b) ls=4.0 lam=0.03 lin=1 | dof=9.50 | insample=0.9885 | oof=1.0252 | sd=0.0036 | optimism=+0.0367 | theory=0.0383
+POOL KRR(a,b) ls=6.0 lam=0.03 lin=1 | dof=6.98 | insample=1.0091 | oof=1.0394 | sd=0.0029 | optimism=+0.0303 | theory=0.0286
+POOL KRR(a,b) ls=4.0 lam=0.3 lin=1 | dof=6.65 | insample=1.0310 | oof=1.0652 | sd=0.0036 | optimism=+0.0342 | theory=0.0278
+POOL KRR(a,b) ls=1.0 lam=1.0 lin=1 | dof=21.66 | insample=0.9710 | oof=1.0777 | sd=0.0080 | optimism=+0.1066 | theory=0.0879
+POOL KRR(a,b) ls=0.5 lam=0.3 lin=1 | dof=67.82 | insample=0.8096 | oof=1.1358 | sd=0.0113 | optimism=+0.3262 | theory=0.2541
+
+== PAIRED OUT-OF-FOLD DIFFERENCES (first minus second; negative = first is better); row_se = se over rows of the partition-averaged per-row difference ==
+PAIR KRR(a,b) ls=4.0 lam=0.03 lin=1 minus five-term 1,a,b,a^2,ab: diff=-0.0342 | sd_over_partitions=0.0039 | row_se=0.0211 | first better in 20/20 partitions
+PAIR KRR(a,b) ls=4.0 lam=0.03 lin=1 minus quadratic(a,b) 6 terms: diff=-0.0390 | sd_over_partitions=0.0041 | row_se=0.0213 | first better in 20/20 partitions
+PAIR five-term + tanh(a) minus five-term 1,a,b,a^2,ab: diff=-0.0403 | sd_over_partitions=0.0044 | row_se=0.0200 | first better in 20/20 partitions
+PAIR KRR(a,b) ls=4.0 lam=0.03 lin=1 minus five-term + tanh(a): diff=+0.0062 | sd_over_partitions=0.0036 | row_se=0.0121 | first better in 0/20 partitions
+PAIR KRR(a,b) ls=2.0 lam=0.03 lin=1 minus five-term + tanh(a): diff=+0.0248 | sd_over_partitions=0.0084 | row_se=0.0103 | first better in 0/20 partitions
+PAIR KRR(a,b) ls=1.0 lam=1.0 lin=1 minus five-term + tanh(a): diff=+0.0586 | sd_over_partitions=0.0084 | row_se=0.0250 | first better in 0/20 partitions
+POOL blend 0.5*KRR(ls=4)+0.5*tanh-six-term | oof=1.0166 | sd=0.0030
+PAIR blend 0.5*KRR(ls=4)+0.5*tanh-six-term minus five-term + tanh(a): diff=-0.0025 | sd_over_partitions=0.0020 | row_se=0.0070 | first better in 19/20 partitions
+
+== WHERE: partition-averaged out-of-fold MSE by region of a ==
+REGION |a|<=1 rows=337: five-term=1.0788 tanh-six-term=1.0449 KRR(ls=4)=1.0580 KRR(ls=2)=1.0695
+REGION 1<|a|<=2 rows=135: five-term=0.9672 tanh-six-term=0.9502 KRR(ls=4)=0.9943 KRR(ls=2)=1.0077
+REGION |a|>2 rows=28: five-term=1.2707 tanh-six-term=1.0399 KRR(ls=4)=0.7791 KRR(ls=2)=0.9095

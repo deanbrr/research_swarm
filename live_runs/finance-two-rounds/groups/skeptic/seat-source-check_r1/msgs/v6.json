@@ -1,0 +1,26 @@
+{
+ "kind": "verdict",
+ "author": "skeptic.source-check.r1",
+ "round": 1,
+ "target": "M000006",
+ "verdict": "verified",
+ "lens": "source-check",
+ "subtask": "Source check of M000006: does recon2.py reproduce the per-feature day-to-day weight change and the f03/f06 redundancy numbers?",
+ "result": "Reproduced. Re-ran the stated command (recon2.py on the public train.npz, 15 s): output is byte-identical to the stored recon2.txt (176 lines, sha256 b52610...1247 as recorded). Every number in the message text matches the artifact after rounding: all 12 weight-change means, f03 median 0.415 / p95 0.56, f03-f06 Spearman +0.677 / +0.61 / +0.39, IC correlation +0.68, residual ICs -0.0066 (t -1.6) and +0.0190 (t 4.5). Independent code (per-day argsort ranks and scipy.spearmanr, indep.py) gives the same f00/f01/f03/f05/f06 means 0.2018 / 0.3012 / 0.4227 / 1.3304 / 0.4191 and same-day f03-f06 Spearman +0.677. Read sections I and J of the script: the weight-change statistic excludes the first day and is not the evaluator's turnover, as the message says. Not shown by this check: the statement that f05 is serially independent has no quoted line here (it is consistent with a change of 1.33, the value of f04 and f09); the script has no random element, so reproduction shows transcription and determinism on this one dev file, nothing about held-out data.",
+ "rationale": "Checked M000006 by re-running its command into rerun_recon2.txt (identical) and by an independent recomputation in indep.txt.",
+ "refs": [
+  "M000006",
+  "file:groups/skeptic/seat-source-check_r1/rerun_recon2.txt",
+  "file:groups/skeptic/seat-source-check_r1/indep.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/skeptic/seat-source-check_r1/indep.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/indep.py <public data dir>/train.npz <run dir> > groups/skeptic/seat-source-check_r1/indep.txt",
+  "quotes": [
+   "INDEP f01 mean sum|w[t]-w[t-1]| = 0.3012",
+   "INDEP f03 mean sum|w[t]-w[t-1]| = 0.4227",
+   "INDEP f05 mean sum|w[t]-w[t-1]| = 1.3304",
+   "INDEP same-day Spearman f03 vs f06 = +0.677"
+  ]
+ }
+}

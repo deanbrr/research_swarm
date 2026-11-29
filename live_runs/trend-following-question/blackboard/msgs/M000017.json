@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000017",
+  "ts": "2026-11-29T06:54:41Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "fact",
+  "subtask": "Where does trend following's weak 2010-2018 result fall in the distribution of earlier decades from a long-sample backtest (1880-2013)?",
+  "result": "Hurst, Ooi, Pedersen, 'A Century of Evidence on Trend-Following Investing', AQR, Fall 2014 version, Exhibit 1: hypothetical time-series momentum backtest across four asset classes, Jan 1880-Dec 2013, after simulated transaction costs and after hypothetical 2-and-20 fees; returns are total returns, Sharpe is net of fees. Net Sharpe by period: 1880s 0.27, 1890s 0.73, 1900s 0.34, 1910s 0.13, 1920s 1.09, 1930s 0.74, 1940s 0.99, 1950s 1.45, 1960s 0.56, 1970s 1.70, 1980s 0.96, 1990s 0.98, 2000-2013 0.62; full sample 0.77; minimum 0.13, median 0.74. Three of the 13 periods are below 0.35; none is at or below 0.05, the live SG Trend Index Sharpe for 2010-2018 reported in M000010. So the live 2010-2018 figure lies below every decade of this backtest, and close to its weakest decade (1910s, 0.13). The two are different objects: one fixed hypothetical rule with assumed costs against live managers, and the live index has only 2000 onward as its own history; the comparison is indicative, not a test. The backtest ends in 2013 and has no 2010s decade of its own. The 2017 journal version (to 2016) and Babu et al. (to 2018) give per-decade figures only as images.",
+  "rationale": "M000010 supplies the live SG Trend Sharpe of 0.05 for 2010-2018. Decade figures transcribed from the 2014 AQR paper (URL in refs) into splits.py; pdftotext shifts the table rows by one line, so the rows were realigned in order of appearance and checked for consistency (net return minus plausible cash rate, divided by volatility, reproduces each Sharpe to within rounding).",
+  "refs": [
+    "M000010",
+    "https://www.TrendFollowing.com/whitepaper/Century_Evidence_Trend_Following.pdf"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/splits.txt",
+    "artifact_sha256": "c48455b2b73f7f047e8901640fb61b48f1460d3b364ab8417d250196602f6b62",
+    "quotes": [
+      "Hurst decade 1910-1919: gross-of-fee return 8.3% net-of-2/20 return 5.7% volatility 12.6% net Sharpe 0.13",
+      "Hurst decade 2000-2013: gross-of-fee return 11.3% net-of-2/20 return 7.9% volatility 9.6% net Sharpe 0.62",
+      "Hurst net Sharpe by period: min 0.13, median 0.74, max 1.70; full sample 1880-2013 net Sharpe 0.77",
+      "Number of the 13 backtest periods with net Sharpe at or below 0.05 (the SG Trend live figure for 2010-2018): 0",
+      "Number of the 13 backtest periods with net Sharpe below 0.35: 3"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/B/seat-1 && uv run --no-project --python 3.12 python splits.py > splits.txt"
+  },
+  "tags": [
+    "trend-following",
+    "long-sample",
+    "regime-luck",
+    "decades"
+  ],
+  "provenance": {
+    "M000010": "own"
+  }
+}

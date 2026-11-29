@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000079",
+  "ts": "2026-11-29T05:58:38Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.1",
+  "kind": "source",
+  "subtask": "Far field empirical check and criticism (data-centre traces, 2021): on real traces, do history-based, memoryless and lookahead (receding-horizon) switching-cost trackers differ much, and does a longer forecast window always help?",
+  "result": "Hubotter, 'Implementation of algorithms for right-sizing data centers' (TU Munich thesis, arXiv 2108.09489, Aug 2021): an independent implementation and comparison of the smoothed-online-optimisation algorithms (lazy capacity provisioning LCP and its integral variant, the memoryless rule of Bansal et al., the probabilistic 2-competitive rule, online balanced descent variants, receding horizon control RHC and averaging fixed horizon control AFHC) on public load traces (Facebook 2009-0, 2009-1, 2010; LANL Mustang; Microsoft Fiddle; Alibaba; peak-to-mean ratios 1.34 to 6.58, table 7.4). FINDINGS as stated in the text: (1) the online algorithms 'perform nearly optimally with respect to the observed normalized cost when compared to the dynamic offline optimum' (normalised cost = online cost / offline dynamic optimum; plotted values lie roughly between 1 and 1.4 for the one-coordinate algorithms, read off figures 7.6-7.7, not tabulated); (2) the realised saving versus a static allocation is 'dominated by the potential cost reduction', i.e. by the ratio of static to dynamic optimum (itself driven by the peak-to-mean ratio); a 'significant cost reduction' appears when that ratio exceeds 1.5, and the cost reductions plotted in figure 7.8 include NEGATIVE values (online worse than the best static choice; read off the plot) for some traces and models; (3) memoryless and LCP are 'very fast' per step, the probabilistic rule slower; (4) with a forecast window, LCP improves with both perfect and real forecasts (Prophet, fitted on four preceding days), but 'the MPC-style algorithms do not necessarily perform better for a growing prediction window': for the Alibaba trace RHC and AFHC do best with no window (w = 0). MAPPING: load = ideal allocation, servers = held allocation, static optimum = the never-change benchmark. CONDITIONS FOR TRANSFER: what an adaptive rule can gain over holding still is bounded by how much the hindsight-optimal path actually moves; when the target's persistent variation is small relative to the charge, every online tracker in this comparison loses to the constant; lookahead beyond the current step is not reliably beneficial for receding-horizon planners on real forecasts. Single-author thesis, one model family (two cost models), traces of days to weeks.",
+  "rationale": "Read: chapters 5.1, 5.3 and 7 (case studies) of the thesis; figures' numerical values are read off plots and marked as approximate. Serves as the independent check on the claims of Lin et al. 2011 and Bansal et al. 2015.",
+  "refs": [
+    "https://arxiv.org/abs/2108.09489"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/abs/2108.09489",
+    "quote": "Alibaba trace, RHC and AFHC achieve their best result when used without a prediction"
+  },
+  "tags": [
+    "far-field",
+    "switching-cost",
+    "empirical",
+    "lookahead",
+    "criticism",
+    "memoryless"
+  ]
+}

@@ -1,0 +1,92 @@
+== S1 per-row dev squared error, tanh candidate (E000006) minus five-term (E000005), by |a| band
+S1 series key=unit_scores mean_five=1.0332 mean_tanh=0.9927
+S1 |a| in [0,0.5) n=173 five=1.0601 tanh=1.0424 diff=-0.0177 se=0.0174 share_of_total_gain=0.151
+S1 |a| in [0.5,1) n=164 five=1.0748 tanh=1.0177 diff=-0.0571 se=0.0343 share_of_total_gain=0.463
+S1 |a| in [1,1.5) n=78 five=0.7873 tanh=0.7818 diff=-0.0055 se=0.0293 share_of_total_gain=0.021
+S1 |a| in [1.5,2) n=57 five=1.1448 tanh=1.1131 diff=-0.0317 se=0.0282 share_of_total_gain=0.089
+S1 |a| in [2,9) n=28 five=1.0810 tanh=0.8817 diff=-0.1993 se=0.2109 share_of_total_gain=0.276
+S1 |a|<=2 n=472 diff=-0.0311 se=0.0148; all rows diff=-0.0405 se=0.0182
+== S2/S3 full-sample fits
+FIT [five] p=5 resid_sd=1.0216 last_coef=+0.8999 last_t=+20.59
+FIT [tanh] p=6 resid_sd=1.0024 last_coef=-1.1756 last_t=-4.49
+FIT [softsign a/(1+|a|)] p=6 resid_sd=1.0024 last_coef=-1.7422 last_t=-4.49
+FIT [arctan] p=6 resid_sd=1.0024 last_coef=-1.3867 last_t=-4.49
+FIT [tanh(a/2)] p=6 resid_sd=1.0039 last_coef=-3.6109 last_t=-4.31
+FIT [tanh(2a)] p=6 resid_sd=1.0029 last_coef=-0.6015 last_t=-4.43
+FIT [sign(a)] p=6 resid_sd=1.0123 last_coef=-0.2407 last_t=-3.18
+FIT [tanh + b*tanh] p=7 resid_sd=1.0013 last_coef=+0.3908 last_t=+1.45
+FIT [tanh, b*tanh replaces a*b] p=6 resid_sd=1.0186 last_coef=+1.4997 last_t=+20.37
+FIT [tanh + b^2] p=7 resid_sd=1.0031 last_coef=+0.0199 last_t=+0.52
+FIT [tanh + tanh(b)] p=7 resid_sd=1.0032 last_coef=-0.1470 last_t=-0.47
+FIT [tanh + a^3] p=7 resid_sd=1.0034 last_coef=-0.0026 last_t=-0.05
+FIT [tanh + a^2*b] p=7 resid_sd=1.0030 last_coef=-0.0186 last_t=-0.63
+FIT [tanh + a*b^2] p=7 resid_sd=1.0027 last_coef=+0.0275 last_t=+0.80
+== S2/S3 repeated 10-fold CV, 50 repeats (diff = form minus reference; negative = form better)
+CV reference [five] oof_mse mean=1.0591 sd_across_repeats=0.0053
+CV [tanh] vs [five] oof_mse=1.0197 diff mean=-0.0394 sd_across_repeats=0.0024 repeats_better=50/50
+CV [softsign a/(1+|a|)] vs [five] oof_mse=1.0197 diff mean=-0.0394 sd_across_repeats=0.0022 repeats_better=50/50
+CV [arctan] vs [five] oof_mse=1.0196 diff mean=-0.0395 sd_across_repeats=0.0024 repeats_better=50/50
+CV [tanh(a/2)] vs [five] oof_mse=1.0226 diff mean=-0.0364 sd_across_repeats=0.0030 repeats_better=50/50
+CV [tanh(2a)] vs [five] oof_mse=1.0209 diff mean=-0.0382 sd_across_repeats=0.0020 repeats_better=50/50
+CV [sign(a)] vs [five] oof_mse=1.0411 diff mean=-0.0179 sd_across_repeats=0.0021 repeats_better=50/50
+CV [tanh + b*tanh] vs [five] oof_mse=1.0180 diff mean=-0.0410 sd_across_repeats=0.0030 repeats_better=50/50
+CV [tanh, b*tanh replaces a*b] vs [five] oof_mse=1.0513 diff mean=-0.0078 sd_across_repeats=0.0053 repeats_better=46/50
+CV [tanh + b^2] vs [five] oof_mse=1.0233 diff mean=-0.0357 sd_across_repeats=0.0031 repeats_better=50/50
+CV [tanh + tanh(b)] vs [five] oof_mse=1.0230 diff mean=-0.0360 sd_across_repeats=0.0027 repeats_better=50/50
+CV [tanh + a^3] vs [five] oof_mse=1.0321 diff mean=-0.0270 sd_across_repeats=0.0048 repeats_better=50/50
+CV [tanh + a^2*b] vs [five] oof_mse=1.0273 diff mean=-0.0317 sd_across_repeats=0.0047 repeats_better=50/50
+CV [tanh + a*b^2] vs [five] oof_mse=1.0236 diff mean=-0.0354 sd_across_repeats=0.0041 repeats_better=50/50
+CV reference [tanh] oof_mse mean=1.0197 sd_across_repeats=0.0052
+CV [softsign a/(1+|a|)] vs [tanh] oof_mse=1.0197 diff mean=-0.0000 sd_across_repeats=0.0008 repeats_better=30/50
+CV [arctan] vs [tanh] oof_mse=1.0196 diff mean=-0.0001 sd_across_repeats=0.0001 repeats_better=38/50
+CV [tanh(a/2)] vs [tanh] oof_mse=1.0226 diff mean=+0.0030 sd_across_repeats=0.0011 repeats_better=0/50
+CV [tanh(2a)] vs [tanh] oof_mse=1.0209 diff mean=+0.0012 sd_across_repeats=0.0011 repeats_better=7/50
+CV [sign(a)] vs [tanh] oof_mse=1.0411 diff mean=+0.0215 sd_across_repeats=0.0023 repeats_better=0/50
+CV [tanh + b*tanh] vs [tanh] oof_mse=1.0180 diff mean=-0.0017 sd_across_repeats=0.0023 repeats_better=43/50
+CV [tanh, b*tanh replaces a*b] vs [tanh] oof_mse=1.0513 diff mean=+0.0316 sd_across_repeats=0.0042 repeats_better=0/50
+CV [tanh + b^2] vs [tanh] oof_mse=1.0233 diff mean=+0.0036 sd_across_repeats=0.0021 repeats_better=0/50
+CV [tanh + tanh(b)] vs [tanh] oof_mse=1.0230 diff mean=+0.0034 sd_across_repeats=0.0017 repeats_better=0/50
+CV [tanh + a^3] vs [tanh] oof_mse=1.0321 diff mean=+0.0124 sd_across_repeats=0.0043 repeats_better=0/50
+CV [tanh + a^2*b] vs [tanh] oof_mse=1.0273 diff mean=+0.0077 sd_across_repeats=0.0040 repeats_better=0/50
+CV [tanh + a*b^2] vs [tanh] oof_mse=1.0236 diff mean=+0.0040 sd_across_repeats=0.0037 repeats_better=1/50
+== S2/S3 held-out tail: fit on |a|<=2, predict |a|>2 rows (and without the |a|>3 row)
+TAIL [five] n=28 tail_mse=1.4507 diff_vs_five=+0.0000 diff_vs_tanh=+0.0000 without_a>3_row=1.1296
+TAIL [tanh] n=28 tail_mse=0.9991 diff_vs_five=-0.4516 diff_vs_tanh=+0.0000 without_a>3_row=0.9566
+TAIL [softsign a/(1+|a|)] n=28 tail_mse=0.9763 diff_vs_five=-0.4745 diff_vs_tanh=-0.0228 without_a>3_row=0.8881
+TAIL [arctan] n=28 tail_mse=1.0010 diff_vs_five=-0.4497 diff_vs_tanh=+0.0019 without_a>3_row=0.9665
+TAIL [tanh(a/2)] n=28 tail_mse=1.2488 diff_vs_five=-0.2019 diff_vs_tanh=+0.2498 without_a>3_row=1.2911
+TAIL [tanh(2a)] n=28 tail_mse=0.9968 diff_vs_five=-0.4539 diff_vs_tanh=-0.0023 without_a>3_row=0.8676
+TAIL [sign(a)] n=28 tail_mse=1.1976 diff_vs_five=-0.2531 diff_vs_tanh=+0.1985 without_a>3_row=0.9596
+TAIL [tanh + b*tanh] n=28 tail_mse=1.0387 diff_vs_five=-0.4121 diff_vs_tanh=+0.0396 without_a>3_row=0.9844
+TAIL [tanh, b*tanh replaces a*b] n=28 tail_mse=1.1856 diff_vs_five=-0.2651 diff_vs_tanh=+0.1865 without_a>3_row=1.1886
+TAIL [tanh + b^2] n=28 tail_mse=0.9932 diff_vs_five=-0.4576 diff_vs_tanh=-0.0059 without_a>3_row=0.9499
+TAIL [tanh + tanh(b)] n=28 tail_mse=1.0007 diff_vs_five=-0.4500 diff_vs_tanh=+0.0016 without_a>3_row=0.9581
+TAIL [tanh + a^3] n=28 tail_mse=0.9995 diff_vs_five=-0.4512 diff_vs_tanh=+0.0004 without_a>3_row=0.9579
+TAIL [tanh + a^2*b] n=28 tail_mse=0.9947 diff_vs_five=-0.4560 diff_vs_tanh=-0.0043 without_a>3_row=0.9373
+TAIL [tanh + a*b^2] n=28 tail_mse=1.0529 diff_vs_five=-0.3978 diff_vs_tanh=+0.0538 without_a>3_row=1.0035
+== S4 residuals of the full-sample tanh model by bins of a, b, c (mean, se)
+S4 a bin0 [-3.26,-1.26] n=63 resid_mean=+0.0031 se=0.1345 resid_var=1.1401
+S4 a bin1 [-1.26,-0.75] n=62 resid_mean=-0.0043 se=0.1303 resid_var=1.0531
+S4 a bin2 [-0.75,-0.37] n=63 resid_mean=-0.0030 se=0.1088 resid_var=0.7461
+S4 a bin3 [-0.37,-0.00] n=62 resid_mean=-0.0097 se=0.1431 resid_var=1.2688
+S4 a bin4 [-0.00,+0.32] n=62 resid_mean=-0.0378 se=0.1301 resid_var=1.0492
+S4 a bin5 [+0.32,+0.66] n=63 resid_mean=+0.0547 se=0.1196 resid_var=0.9005
+S4 a bin6 [+0.66,+1.15] n=62 resid_mean=+0.0026 se=0.1351 resid_var=1.1312
+S4 a bin7 [+1.15,+2.73] n=63 resid_mean=-0.0065 se=0.1116 resid_var=0.7848
+S4 b bin0 [-2.52,-0.99] n=63 resid_mean=-0.0089 se=0.1303 resid_var=1.0697
+S4 b bin1 [-0.99,-0.48] n=62 resid_mean=+0.2026 se=0.1394 resid_var=1.2048
+S4 b bin2 [-0.48,-0.18] n=63 resid_mean=-0.0230 se=0.1241 resid_var=0.9703
+S4 b bin3 [-0.18,+0.04] n=62 resid_mean=-0.2219 se=0.1248 resid_var=0.9651
+S4 b bin4 [+0.04,+0.36] n=62 resid_mean=+0.0380 se=0.1191 resid_var=0.8800
+S4 b bin5 [+0.36,+0.70] n=63 resid_mean=-0.0651 se=0.1231 resid_var=0.9541
+S4 b bin6 [+0.70,+1.18] n=62 resid_mean=+0.0128 se=0.1218 resid_var=0.9192
+S4 b bin7 [+1.18,+3.08] n=63 resid_mean=+0.0662 se=0.1263 resid_var=1.0052
+S4 c bin0 [-2.57,-1.12] n=63 resid_mean=-0.0197 se=0.1340 resid_var=1.1305
+S4 c bin1 [-1.12,-0.72] n=62 resid_mean=-0.1672 se=0.1421 resid_var=1.2518
+S4 c bin2 [-0.72,-0.33] n=63 resid_mean=+0.1416 se=0.1168 resid_var=0.8593
+S4 c bin3 [-0.33,+0.02] n=62 resid_mean=-0.1113 se=0.1303 resid_var=1.0522
+S4 c bin4 [+0.02,+0.38] n=62 resid_mean=+0.1227 se=0.1261 resid_var=0.9862
+S4 c bin5 [+0.38,+0.74] n=63 resid_mean=+0.0149 se=0.1209 resid_var=0.9214
+S4 c bin6 [+0.74,+1.21] n=62 resid_mean=-0.0737 se=0.1302 resid_var=1.0508
+S4 c bin7 [+1.21,+2.96] n=63 resid_mean=+0.0891 se=0.1079 resid_var=0.7337
+S4 corr(resid, c)=+0.0236 corr(resid^2, |a|)=-0.0277 corr(resid^2, |b|)=+0.0080 corr(resid^2, |c|)=-0.0575

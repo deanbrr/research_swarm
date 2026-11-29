@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000107",
+  "ts": "2026-11-29T05:35:37Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "fact",
+  "subtask": "What does a pure f05 rank book earn on f05 burst days only, by third of dev, and what does entering and leaving it cost?",
+  "result": "Dev, own computation (f1.py), burst = today's f05 cross-sectional std > 4x median of the previous 250 days' spreads (84 of 1500 days; 29/26/29 per third; 10th burst on day 123). Gross return of the f05 rank book (gross 1) on burst days: 54.20 bp per burst day, se 3.57, t 15.18, 95.2% of burst days positive; by third 54.49 (se 6.36, n 29), 59.99 (se 6.26, n 26), 48.70 (se 5.96, n 29). On the 1416 other days: 4.113 bp/day (t 4.51), against an own-turnover cost near 13 bp (M000006). Round trip of a stand-alone one-day book: turnover 2.0 = 20 bp. Measured against the f03 partial-adjustment (a=0.25) path on 76 isolated bursts, extra round-trip cost / extra gross / extra net per burst: k=0.25: 3.85 / 16.99 / 13.13 bp; k=0.5: 12.45 / 41.10 / 28.65 bp; k=1.0: 23.72 / 58.23 / 34.51 bp. A sign learned as the sign of the mean return over all past bursts is positive at every one of the 74 bursts that have at least 10 predecessors (smallest trailing mean 50.17 bp). These are descriptive dev statistics, not evaluator scores.",
+  "rationale": "Computed by f1.py, output f1.txt. M000005 is the scout's burst fact (84 days, IC +0.263) which this converts into bp per burst and cost; M000013 is the detector used; M000006 gives the f05 book's own turnover of 1.33.",
+  "refs": [
+    "M000005",
+    "M000013",
+    "M000006"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/f1.txt",
+    "artifact_sha256": "6e2b0532708fb660fb45fe41f1a16344a2d54b738ca9ca93cb2ed3b3abb9f4b5",
+    "quotes": [
+      "pure f05 rank book GROSS return on burst days: mean 54.20 bp per burst day, se 3.57, t 15.18, n 84, share of burst days positive 0.952",
+      "third days 0-499: mean 54.49 bp per burst day, se 6.36, t 8.57, n 29",
+      "third days 500-999: mean 59.99 bp per burst day, se 6.26, t 9.58, n 26",
+      "third days 1000-1499: mean 48.70 bp per burst day, se 5.96, t 8.17, n 29",
+      "pure f05 rank book GROSS return on non-burst days: mean 4.113 bp per day, se 0.912, t 4.51, n 1416",
+      "tilt k=0.50 over the f03 slow base path, isolated burst days n=76 (f05 sign +1, no warm-up): extra turnover in 0.619 out 0.626, extra round-trip cost 12.45 bp, extra gross 41.10 bp, extra net 28.65 bp per burst (se 2.78, t 10.30)",
+      "sign learned from trailing mean of past bursts: bursts with at least 10 past bursts 74 ; of these learned sign positive 74 ; smallest trailing mean 50.17 bp"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy python f1.py (run inside groups/A/seat-2)"
+  },
+  "tags": [
+    "f05",
+    "burst",
+    "cost"
+  ],
+  "provenance": {
+    "M000005": "read",
+    "M000013": "own",
+    "M000006": "read"
+  }
+}

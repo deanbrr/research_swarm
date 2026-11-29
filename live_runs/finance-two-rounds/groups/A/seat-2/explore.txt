@@ -1,0 +1,23 @@
+f05 cross-sectional std: n>3 = 84, n in [1.5,3] = 0, max of rest = 1.355, min of bursts = 7.148
+flagged days (std > 2.0): 84 of 1500
+flagged per third: [29, 26, 29]
+relative detector (>4x trailing-250 median of past days, from day 20): 84 flagged; disagreements with fixed on days>=20: 0; fixed flags in first 20 days: 0
+f01 rank book                      gross 5.683 net 4.295 turnover 0.302 gross_bp 12.33 cost_bp 3.02
+f03 rank book (incumbent)          gross 2.242 net 0.267 turnover 0.423 gross_bp 4.80 cost_bp 4.23
+f05 rank book                      gross 3.041 net -2.802 turnover 1.330 gross_bp 6.92 cost_bp 13.30
+burst tilt k=0.25                  gross 6.019 net 4.550 turnover 0.316 gross_bp 12.93 cost_bp 3.16
+   paired diff vs f01: mean 0.458 bp/day, se 0.094, t 4.88; thirds t: ['2.31', '3.35', '2.82']; top5 share of gain 0.27
+  lagged-1 tilt k=0.25             gross 5.699 net 4.231 turnover 0.316 gross_bp 12.27 cost_bp 3.16
+   lagged paired diff: mean -0.203 bp/day, t -2.91
+burst tilt k=0.50                  gross 6.283 net 4.695 turnover 0.344 gross_bp 13.54 cost_bp 3.44
+   paired diff vs f01: mean 0.781 bp/day, se 0.184, t 4.24; thirds t: ['1.95', '3.02', '2.40']; top5 share of gain 0.31
+  lagged-1 tilt k=0.50             gross 5.681 net 4.073 turnover 0.344 gross_bp 12.21 cost_bp 3.44
+   lagged paired diff: mean -0.546 bp/day, t -3.84
+burst tilt k=1.00                  gross 6.572 net 4.795 turnover 0.411 gross_bp 14.74 cost_bp 4.11
+   paired diff vs f01: mean 1.325 bp/day, se 0.363, t 3.65; thirds t: ['1.63', '2.72', '2.02']; top5 share of gain 0.36
+  lagged-1 tilt k=1.00             gross 5.546 net 3.631 turnover 0.411 gross_bp 12.09 cost_bp 4.11
+   lagged paired diff: mean -1.333 bp/day, t -4.60
+every-day f05 tilt k=0.10          gross 6.027 net 4.445 turnover 0.310 gross_bp 11.79 cost_bp 3.10
+   paired diff vs f01: mean -0.620 bp/day, t -4.71
+every-day f05 tilt k=0.20          gross 6.338 net 4.265 turnover 0.368 gross_bp 11.25 cost_bp 3.68
+   paired diff vs f01: mean -1.741 bp/day, t -6.62

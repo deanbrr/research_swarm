@@ -1,0 +1,19 @@
+{
+  "id": "R000011",
+  "ts": "2026-11-28T16:20:27Z",
+  "seat": "A.1",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000006",
+    "M000007",
+    "M000005",
+    "M000003",
+    "M000008",
+    "M000004",
+    "M000024",
+    "M000009",
+    "M000016"
+  ],
+  "query": "non-stationarity regime change feature IC decay selection adaptive trailing window"
+}

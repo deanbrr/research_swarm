@@ -1,0 +1,47 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000037",
+  "ts": "2026-11-28T16:55:35Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "fact",
+  "subtask": "Is the dev net-Sharpe gain from partial adjustment (a=0.25) over the daily rebuild larger than two paired standard errors, and present in each third of dev, for both reference scores R1 and R2?",
+  "result": "Paired differences of the evaluator daily net-return series on dev (1,500 days), standard error from a 21-day block bootstrap of the Sharpe difference (4,000 draws, seed 0). R1 (f03): a=0.25 minus daily rebuild = +1.3220 Sharpe, se 0.1982, by third +1.220 / +0.972 / +1.758, mean daily difference 2.89 bp (t 6.36). R2 (z(f01)+z(f03)): +1.0324, se 0.1660, by third +0.992 / +0.868 / +1.241, mean daily difference 2.35 bp (t 5.82). a=0.5: R1 +1.0253 (se 0.1101), R2 +0.8579 (se 0.0932), positive in every third. a=0.1: R1 +0.8203 (se 0.3760), R2 +0.4414 (se 0.3016) with the middle third negative on R2 (-0.167). Red-team reading: at zero cost the evaluator gives R2 a=0.25 5.575 against 5.629 for the rebuild (M000028), so on R2 the whole gain is the cost line (turnover 0.137 against 0.373 at an unchanged gross exposure of 1.0 and active fraction 1.0); on R1 the zero-cost Sharpe is 2.308 against 2.241 (M000027). The gain therefore depends on the cost rate. a=0.25 was the best of four pre-fixed grid values on both references; that choice is in-sample.",
+  "rationale": "Computed by paired.py from the series files of E000033, E000041, E000035, E000027 (and E000029, E000031, E000036, E000037 for the other grid points). M000027 and M000028 carry the evaluator zero-cost figures quoted here.",
+  "refs": [
+    "E000033",
+    "E000041",
+    "E000035",
+    "E000027",
+    "E000029",
+    "E000031",
+    "E000036",
+    "E000037",
+    "M000027",
+    "M000028",
+    "file:groups/B/seat-1/paired.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/paired.txt",
+    "artifact_sha256": "0f031fb0f231965132648c1372b384499ccdb88d4b3bea58610166080151adb7",
+    "quotes": [
+      "pa_R1_a0p25 minus pa_R1_a1p0 (E000033, E000041): sharpe_diff=1.3220 block_bootstrap_se=0.1982 mean_daily_diff_bp=2.8914 t_mean_diff=6.36 sharpe_diff_by_third=[1.220, 0.972, 1.758] corr=0.868",
+      "pa_R2_a0p25 minus pa_R2_a1p0 (E000035, E000027): sharpe_diff=1.0324 block_bootstrap_se=0.1660 mean_daily_diff_bp=2.3500 t_mean_diff=5.82 sharpe_diff_by_third=[0.992, 0.868, 1.241] corr=0.899",
+      "pa_R2_a0p1 minus pa_R2_a1p0 (E000037, E000027): sharpe_diff=0.4414 block_bootstrap_se=0.3016 mean_daily_diff_bp=1.0361 t_mean_diff=1.52 sharpe_diff_by_third=[0.470, -0.167, 0.984] corr=0.713"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/B/seat-1 && uv run --no-project --with numpy python -I paired.py > paired.txt"
+  },
+  "tags": [
+    "paired-test",
+    "red-team",
+    "partial-adjustment",
+    "sub-periods",
+    "cost-effect"
+  ],
+  "provenance": {
+    "M000027": "own",
+    "M000028": "own"
+  }
+}

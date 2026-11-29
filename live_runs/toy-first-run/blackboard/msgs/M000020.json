@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000020",
+  "ts": "2026-11-28T11:57:53Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "Is the five-term model 1,a,b,a^2,a*b missing a term that out-of-fold error can detect (a^3)?",
+  "result": "Yes, one: adding a^3 (unclipped, plain OLS) lowers repeated 10-fold out-of-fold MSE from 1.0597 to 1.0256, a difference of -0.0340 that is negative in all 20 repeats (range -0.0402..-0.0290; sd over repeats of either form about 0.005). This is an offline fit diagnostic on train.json, not an evaluator score. A.1 did not build or evaluate an a^3 candidate (that term belongs to the brief of seat A.2); the A.1 candidate is the five-term form. The gain is about 3% of the five-term out-of-fold MSE and is below the selection bucket step of about 0.67.",
+  "rationale": "Row of cv.txt from cv.py. Out-of-fold check of the in-sample a^3 term reported in M000007.",
+  "refs": [
+    "M000007",
+    "file:groups/A/seat-1/cv.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/cv.txt",
+    "artifact_sha256": "bb9690ec02e1de7bc6a30eea1da22ab32ef8cde4a47bcac0b69442bbe9b8d469",
+    "command": "uv run groups/A/seat-1/cv.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/A/seat-1/cv.txt",
+    "quotes": [
+      "form=five-term + a^3 (ref, A.2 lane) k= 6 oof_mse=1.0256 sd_over_repeats=0.0042 diff_vs_five=-0.0340 (min -0.0402 max -0.0290 over repeats)"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "cubic",
+    "cross-validation",
+    "functional-form"
+  ],
+  "provenance": {
+    "M000007": "read"
+  }
+}

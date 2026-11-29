@@ -1,0 +1,63 @@
+n=500 a range [-3.2591, 2.7343] b range [-2.5222, 3.0781]
+== E1 full-sample fits
+E1 [five] resid_sd=1.0216 insample_mse=1.0332 coefs=+0.005765 +2.044261 -0.779693 +0.297825 +0.899875 last_t=+20.59
+E1 [a^3] resid_sd=1.0058 insample_mse=0.9995 coefs=-0.006094 +1.803250 -0.779299 +0.308922 +0.912124 +0.076839 last_t=+4.08
+E1 [sin] resid_sd=1.0045 insample_mse=0.9968 coefs=-0.002950 +2.473730 -0.778114 +0.305409 +0.907845 -0.732010 last_t=-4.24
+E1 [tanh] resid_sd=1.0024 insample_mse=0.9927 coefs=+0.000795 +2.740128 -0.777365 +0.302787 +0.904555 -1.175607 last_t=-4.49
+== E2 repeated 10-fold CV, 50 repeats, paired OOF MSE (diff = form minus five; negative = form better)
+E2 [five] oof_mse mean=1.0589 sd_across_repeats=0.0056
+E2 [a^3] oof_mse mean=1.0246 diff_vs_five mean=-0.0343 sd_across_repeats=0.0038 min=-0.0418 max=-0.0257 repeats_better=50/50
+E2 [sin] oof_mse mean=1.0223 diff_vs_five mean=-0.0366 sd_across_repeats=0.0037 min=-0.0440 max=-0.0277 repeats_better=50/50
+E2 [tanh] oof_mse mean=1.0183 diff_vs_five mean=-0.0405 sd_across_repeats=0.0033 min=-0.0473 max=-0.0332 repeats_better=50/50
+E2b [a^3] one partition: row-paired diff mean=-0.0353 se_over_rows=0.0208; inside |a|<=2 mean=-0.0244 (n=472); |a|>2 mean=-0.2179 (n=28)
+E2b [sin] one partition: row-paired diff mean=-0.0374 se_over_rows=0.0204; inside |a|<=2 mean=-0.0272 (n=472); |a|>2 mean=-0.2096 (n=28)
+E2b [tanh] one partition: row-paired diff mean=-0.0408 se_over_rows=0.0202; inside |a|<=2 mean=-0.0295 (n=472); |a|>2 mean=-0.2322 (n=28)
+== E3 grid predictions from full-sample fits (unclipped)
+E3 a=-6 b=-2 five=+10.82 a^3=-3.80 sin=+8.40 tanh=+8.05 aug_spread=12.19 DIVERGE>1
+E3 a=-5 b=-2 five=+7.79 a^3=-0.22 sin=+5.20 tanh=+5.65 aug_spread=5.87 DIVERGE>1
+E3 a=-4 b=-2 five=+5.35 a^3=+1.66 sin=+3.25 tanh=+3.85 aug_spread=2.19 DIVERGE>1
+E3 a=-3 b=-2 five=+3.51 a^3=+2.32 sin=+2.43 tanh=+2.66 aug_spread=0.34
+E3 a=-2 b=-2 five=+2.27 a^3=+2.22 sin=+2.12 tanh=+2.04 aug_spread=0.18
+E3 a=-1 b=-2 five=+1.62 a^3=+1.81 sin=+1.82 tanh=+1.82 aug_spread=0.02
+E3 a=+0 b=-2 five=+1.57 a^3=+1.55 sin=+1.55 tanh=+1.56 aug_spread=0.00
+E3 a=+1 b=-2 five=+2.11 a^3=+1.92 sin=+1.90 tanh=+1.89 aug_spread=0.02
+E3 a=+2 b=-2 five=+3.25 a^3=+3.36 sin=+3.43 tanh=+3.50 aug_spread=0.13
+E3 a=+3 b=-2 five=+4.98 a^3=+6.34 sin=+6.17 tanh=+5.90 aug_spread=0.44
+E3 a=+4 b=-2 five=+7.31 a^3=+11.33 sin=+9.63 tanh=+8.95 aug_spread=2.38 DIVERGE>1
+E3 a=+5 b=-2 five=+10.23 a^3=+18.78 sin=+13.18 tanh=+12.60 aug_spread=6.17 DIVERGE>1
+E3 a=+6 b=-2 five=+13.75 a^3=+29.14 sin=+16.70 tanh=+16.87 aug_spread=12.44 DIVERGE>1
+E3 a=-6 b=+0 five=-1.54 a^3=-16.30 sin=-4.06 tanh=-4.36 aug_spread=12.25 DIVERGE>1
+E3 a=-5 b=+0 five=-2.77 a^3=-10.90 sin=-5.44 tanh=-4.95 aug_spread=5.95 DIVERGE>1
+E3 a=-4 b=+0 five=-3.41 a^3=-7.19 sin=-5.57 tanh=-4.94 aug_spread=2.25 DIVERGE>1
+E3 a=-3 b=+0 five=-3.45 a^3=-4.71 sin=-4.57 tanh=-4.32 aug_spread=0.39
+E3 a=-2 b=+0 five=-2.89 a^3=-2.99 sin=-3.06 tanh=-3.13 aug_spread=0.14
+E3 a=-1 b=+0 five=-1.74 a^3=-1.58 sin=-1.56 tanh=-1.54 aug_spread=0.04
+E3 a=+0 b=+0 five=+0.01 a^3=-0.01 sin=-0.00 tanh=+0.00 aug_spread=0.01
+E3 a=+1 b=+0 five=+2.35 a^3=+2.18 sin=+2.16 tanh=+2.15 aug_spread=0.03
+E3 a=+2 b=+0 five=+5.29 a^3=+5.45 sin=+5.50 tanh=+5.56 aug_spread=0.11
+E3 a=+3 b=+0 five=+8.82 a^3=+10.26 sin=+10.06 tanh=+9.78 aug_spread=0.48
+E3 a=+4 b=+0 five=+12.95 a^3=+17.07 sin=+15.33 tanh=+14.63 aug_spread=2.44 DIVERGE>1
+E3 a=+5 b=+0 five=+17.67 a^3=+26.34 sin=+20.70 tanh=+20.10 aug_spread=6.24 DIVERGE>1
+E3 a=+6 b=+0 five=+22.99 a^3=+38.53 sin=+26.04 tanh=+26.17 aug_spread=12.49 DIVERGE>1
+E3 a=-6 b=+2 five=-13.90 a^3=-28.81 sin=-16.51 tanh=-16.77 aug_spread=12.30 DIVERGE>1
+E3 a=-5 b=+2 five=-13.33 a^3=-21.58 sin=-16.07 tanh=-15.55 aug_spread=6.03 DIVERGE>1
+E3 a=-4 b=+2 five=-12.16 a^3=-16.05 sin=-14.38 tanh=-13.73 aug_spread=2.32 DIVERGE>1
+E3 a=-3 b=+2 five=-10.41 a^3=-11.74 sin=-11.58 tanh=-11.31 aug_spread=0.43
+E3 a=-2 b=+2 five=-8.05 a^3=-8.20 sin=-8.25 tanh=-8.31 aug_spread=0.11
+E3 a=-1 b=+2 five=-5.10 a^3=-4.96 sin=-4.93 tanh=-4.91 aug_spread=0.06
+E3 a=+0 b=+2 five=-1.55 a^3=-1.56 sin=-1.56 tanh=-1.55 aug_spread=0.01
+E3 a=+1 b=+2 five=+2.59 a^3=+2.45 sin=+2.42 tanh=+2.40 aug_spread=0.05
+E3 a=+2 b=+2 five=+7.33 a^3=+7.54 sin=+7.58 tanh=+7.62 aug_spread=0.08
+E3 a=+3 b=+2 five=+12.66 a^3=+14.17 sin=+13.95 tanh=+13.65 aug_spread=0.52
+E3 a=+4 b=+2 five=+18.59 a^3=+22.81 sin=+21.04 tanh=+20.31 aug_spread=2.49 DIVERGE>1
+E3 a=+5 b=+2 five=+25.11 a^3=+33.90 sin=+28.23 tanh=+27.59 aug_spread=6.31 DIVERGE>1
+E3 a=+6 b=+2 five=+32.23 a^3=+47.92 sin=+35.38 tanh=+35.47 aug_spread=12.54 DIVERGE>1
+== E4 red team: fit on |a|<=2, predict the |a|>2 rows
+E4 [five] n_tail=28 tail_mse=1.4507 diff_vs_five=+0.0000 se=0.0000 rows_better=0 max_sq_err=10.12 extra_coef=+0.9568
+E4 [a^3] n_tail=28 tail_mse=1.9575 diff_vs_five=+0.5068 se=0.6628 rows_better=11 max_sq_err=8.98 extra_coef=+0.1574
+E4 [sin] n_tail=28 tail_mse=1.3523 diff_vs_five=-0.0984 se=0.5682 rows_better=12 max_sq_err=6.00 extra_coef=-1.1642
+E4 [tanh] n_tail=28 tail_mse=0.9991 diff_vs_five=-0.4516 se=0.3885 rows_better=14 max_sq_err=4.33 extra_coef=-1.3265
+E4b [five] tail without |a|>3 row: n=27 tail_mse=1.1296 diff_vs_five=+0.0000
+E4b [a^3] tail without |a|>3 row: n=27 tail_mse=1.9473 diff_vs_five=+0.8177
+E4b [sin] tail without |a|>3 row: n=27 tail_mse=1.4019 diff_vs_five=+0.2722
+E4b [tanh] tail without |a|>3 row: n=27 tail_mse=0.9566 diff_vs_five=-0.1731

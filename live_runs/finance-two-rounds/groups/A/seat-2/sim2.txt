@@ -1,0 +1,18 @@
+a_w250           dev                    net 4.103 gross 5.487 turnover 0.295 active 0.960 | net by 250-day block: 4.26 3.75 4.18 3.14 4.84 4.37
+a_w250           cols swapped at 750    net 3.372 gross 4.703 turnover 0.290 active 0.960 | net by 250-day block: 4.26 3.75 4.18 -0.89 4.84 4.37
+a_w250           f01 sign flipped at 750 net 3.402 gross 4.729 turnover 0.288 active 0.960 | net by 250-day block: 4.26 3.75 4.18 -0.83 4.85 4.37
+a_w120           dev                    net 3.624 gross 5.079 turnover 0.311 active 0.960 | net by 250-day block: 4.19 3.07 4.15 1.97 4.61 3.72
+a_w120           cols swapped at 750    net 3.450 gross 4.857 turnover 0.305 active 0.960 | net by 250-day block: 4.19 3.07 4.15 1.11 4.61 3.72
+a_w120           f01 sign flipped at 750 net 3.438 gross 4.892 turnover 0.313 active 0.960 | net by 250-day block: 4.19 3.07 4.15 0.94 4.61 3.71
+a_w250_burst     dev                    net 4.454 gross 5.908 turnover 0.313 active 0.960 | net by 250-day block: 4.46 4.12 4.74 3.51 4.98 4.85
+a_w250_burst     cols swapped at 750    net 3.812 gross 5.234 turnover 0.314 active 0.960 | net by 250-day block: 4.46 4.12 4.74 -0.01 4.98 4.85
+a_w250_burst     f01 sign flipped at 750 net 3.805 gross 5.211 turnover 0.311 active 0.960 | net by 250-day block: 4.46 4.12 4.74 -0.13 4.98 4.85
+a_w120_burst     dev                    net 3.864 gross 5.374 turnover 0.326 active 0.960 | net by 250-day block: 4.31 3.25 4.64 2.15 4.70 4.09
+a_w120_burst     cols swapped at 750    net 3.692 gross 5.168 turnover 0.321 active 0.960 | net by 250-day block: 4.31 3.25 4.64 1.20 4.70 4.09
+a_w120_burst     f01 sign flipped at 750 net 3.690 gross 5.204 turnover 0.329 active 0.960 | net by 250-day block: 4.31 3.25 4.64 1.18 4.70 4.09
+a_w250_lagctl    dev                    net 4.111 gross 5.496 turnover 0.294 active 0.959 | net by 250-day block: 4.25 3.76 4.21 3.14 4.86 4.37
+a_w250_lagctl    cols swapped at 750    net 3.402 gross 4.731 turnover 0.289 active 0.959 | net by 250-day block: 4.25 3.76 4.21 -0.77 4.86 4.37
+a_w250_lagctl    f01 sign flipped at 750 net 3.361 gross 4.689 turnover 0.288 active 0.959 | net by 250-day block: 4.25 3.76 4.21 -1.16 4.86 4.37
+c_f01            dev                    net 4.295 gross 5.683 turnover 0.302 active 1.000 | net by 250-day block: 5.09 3.86 4.27 3.19 4.85 4.38
+c_f01            cols swapped at 750    net 1.470 gross 2.692 turnover 0.274 active 1.000 | net by 250-day block: 5.09 3.86 4.27 -2.44 -1.35 -0.55
+c_f01            f01 sign flipped at 750 net -1.128 gross 0.185 turnover 0.303 active 1.000 | net by 250-day block: 5.09 3.86 4.27 -6.22 -7.52 -7.22

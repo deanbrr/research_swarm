@@ -1,0 +1,63 @@
+{
+  "schema": "swarm-contract/1",
+  "name": "demand-forecast",
+  "domain": "predictive",
+  "regime": "statistical",
+  "problem_statement": "PROBLEM.md",
+
+  "objective": {
+    "metric": "negative MASE of 7-day-ahead daily demand forecasts",
+    "aggregate": "mean",
+    "description": "One unit per forecast origin: minus the mean scaled absolute error over 50 series and 7 horizons, each series scaled by its seasonal-naive error in the dev period. Higher is better; the seasonal-naive forecast scores about -1."
+  },
+
+  "candidate": {
+    "kind": "python_file",
+    "entry": "candidate.py",
+    "interface_doc": "CANDIDATE.md",
+    "max_bytes": 200000,
+    "policy": {
+      "lint": true,
+      "allowed_imports": ["numpy", "scipy", "math", "statistics", "itertools", "functools", "collections", "bisect", "heapq"],
+      "extra_banned_names": ["__file__", "__array_interface__", "__array_struct__"],
+      "extra_banned_attrs": ["testing", "rundocs", "doctest", "extbuild", "test", "get_type_hints", "stride_tricks", "as_strided"]
+    }
+  },
+
+  "evaluator": {
+    "dir": "evaluator",
+    "timeout_s": 300,
+    "deterministic": true,
+    "command": ["{python}", "{evaluator_dir}/evaluate.py", "--candidate", "{candidate}", "--split", "{split}",
+                "--out", "{out}", "--public", "{public_dir}", "--sealed", "{sealed_dir}"]
+  },
+
+  "data": {"public_dir": "data/public", "sealed_dir": "data/sealed", "manifest": "data/manifest.json"},
+
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm": ["confirm_1", "confirm_2", "confirm_3"],
+    "vault": "vault",
+    "aux": [],
+    "placebo": ["placebo"]
+  },
+
+  "placebo": {"reference": "baseline/placebo_reference.py", "z": 2.326},
+
+  "gate": {"aggregate": "mean", "se": "ewc", "ewc_dof": 6, "z": 1.645, "min_effect": 0.0, "max_challengers": 1,
+           "alpha_schedule": "fixed", "reuse": "fresh", "require_wilcoxon": false},
+
+  "selection_feedback": {"mechanism": "bucket", "step_se": 1.0, "budget_per_stage": 2},
+
+  "health": [
+    {"metric": "coverage", "op": ">=", "value": 1.0,
+     "why": "every series needs a complete 7-day forecast at every origin: the score averages only over the forecasts it is given, so leaving hard series out raises it"},
+    {"metric": "bad_forecast_share", "op": "<=", "value": 0.0,
+     "why": "every forecast must be finite, not negative and at most 1e9"}
+  ],
+
+  "baseline": {"path": "baseline/candidate.py"},
+  "verification": {"profile": "predictive", "options": {"horizon": 7}},
+  "defaults": {"groups": 3, "seats": 2, "rounds": 3}
+}

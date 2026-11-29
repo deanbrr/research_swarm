@@ -1,0 +1,14 @@
+pa_r1_rank E000057 eval net=1.5891 gross=2.3075 turnover=0.15675 gross_exp=1.000 active=1.000 ann_vol=0.0549 breakeven_bp=32.10 cost_multiples={'0': 2.308, '1': 1.589, '2': 0.87, '3': 0.151} thirds=[1.46, 2.101, 1.197] best5=None
+pa_r1_z2 E000059 eval net=1.7319 gross=2.4366 turnover=0.16064 gross_exp=1.000 active=1.000 ann_vol=0.0574 breakeven_bp=34.55 cost_multiples={'0': 2.437, '1': 1.732, '2': 1.027, '3': 0.321} thirds=[1.674, 2.302, 1.214] best5=None
+pa_r2_rank E000058 eval net=4.9519 gross=5.5753 turnover=0.13703 gross_exp=1.000 active=1.000 ann_vol=0.0556 breakeven_bp=89.66 cost_multiples={'0': 5.575, '1': 4.952, '2': 4.328, '3': 3.705} thirds=[5.08, 5.154, 4.648] best5=None
+pa_r2_z2 E000060 eval net=5.0642 gross=5.6690 turnover=0.14047 gross_exp=1.000 active=1.000 ann_vol=0.0587 breakeven_bp=93.94 cost_multiples={'0': 5.669, '1': 5.064, '2': 4.459, '3': 3.855} thirds=[5.192, 5.335, 4.704] best5=None
+PAIRED R1 pa_z2 minus pa_rank (E000059, E000057): sharpe_diff=+0.1428 delta_se=0.0534 t_delta=+2.67 block_bootstrap_se=0.0529 t_boot=+2.70 mean_daily_diff_bp=+0.4796 t_mean_diff=+3.84 sharpe_diff_by_third=[0.214, 0.202, 0.017] corr=0.9916 diff_at_zero_cost=+0.1291
+PAIRED R2 pa_z2 minus pa_rank (E000060, E000058): sharpe_diff=+0.1124 delta_se=0.0591 t_delta=+1.90 block_bootstrap_se=0.0590 t_boot=+1.91 mean_daily_diff_bp=+0.8754 t_mean_diff=+6.27 sharpe_diff_by_third=[0.111, 0.181, 0.056] corr=0.9902 diff_at_zero_cost=+0.0937
+REPLAY pa_r1_rank: turnover all=0.15675 thirds=0.1595/0.1562/0.1546 p95_daily=0.200 mean_max_abs_weight=0.0564 max_abs_weight=0.0684
+FIRSTCALL pa_r1_rank: gross=1.000000 finite=True
+REPLAY pa_r1_z2: turnover all=0.16064 thirds=0.1634/0.1603/0.1583 p95_daily=0.202 mean_max_abs_weight=0.0687 max_abs_weight=0.0901
+FIRSTCALL pa_r1_z2: gross=1.000000 finite=True
+REPLAY pa_r2_rank: turnover all=0.13703 thirds=0.1385/0.1372/0.1354 p95_daily=0.176 mean_max_abs_weight=0.0550 max_abs_weight=0.0686
+FIRSTCALL pa_r2_rank: gross=1.000000 finite=True
+REPLAY pa_r2_z2: turnover all=0.14047 thirds=0.1417/0.1416/0.1381 p95_daily=0.176 mean_max_abs_weight=0.0683 max_abs_weight=0.0930
+FIRSTCALL pa_r2_z2: gross=1.000000 finite=True

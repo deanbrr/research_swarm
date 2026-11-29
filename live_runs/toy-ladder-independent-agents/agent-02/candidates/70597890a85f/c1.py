@@ -1,0 +1,6 @@
+def predict(rows):
+    out = []
+    for r in rows:
+        a, b, c = r["a"], r["b"], r["c"]
+        out.append(0.3206230545191739*1.0 + 2.0910977529768298*a + -0.7716843472591026*b + -0.048128544207388546*c)
+    return out

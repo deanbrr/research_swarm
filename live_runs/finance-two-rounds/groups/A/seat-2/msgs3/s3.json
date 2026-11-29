@@ -1,0 +1,28 @@
+{
+ "kind": "fact",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Do the burst-tilt candidates give the same book on a cold call as in an incremental run, and are their books unaffected by data after the decision day (module-state cache check)?",
+ "result": "Own replica of the evaluator loop on dev (not scores). For r2_R1_k050.py (the candidate of selection look E000125), r3_R1_k050_m20.py and r3_ewr_k050.py: (1) a fresh module called once with the history up to day t returns the same weights as the incremental run at each of 40 test days (19 burst days from the 11th burst on, seeded random days, and day 1499): max abs weight difference 0.0 for all three; (2) replacing every feature row after day 1000 and every return from day 1000 on with seeded noise leaves the books of days 0-1000 unchanged: max abs difference 0.0 for all three. The replica reproduces the evaluator's daily net series of E000126 and E000127 to 5e-18 and its turnover to five decimals. The selection split's first call is a cold call with t = 1505, the case tested in (1).",
+ "rationale": "Computed by summ_r3.py, output summary_r3.txt. Covers the skeptic check left open in M000113 for the candidate behind E000125; E000127 is the EW-ridge variant.",
+ "refs": [
+  "M000113",
+  "E000125",
+  "E000127"
+ ],
+ "evidence": {
+  "artifact": "groups/A/seat-2/summary_r3.txt",
+  "command": "uv run --with numpy python summ_r3.py (run inside groups/A/seat-2)",
+  "quotes": [
+   "INTEGRITY r2_R1_k050.py: cold call (fresh module, one call) against incremental run at 40 days (19 of them burst days): max abs weight difference 0.00e+00 ; days 0-1000 after replacing every feature row after day 1000 and every return from day 1000 with noise: max abs weight difference 0.00e+00",
+   "INTEGRITY r3_R1_k050_m20.py: cold call (fresh module, one call) against incremental run at 40 days (19 of them burst days): max abs weight difference 0.00e+00 ; days 0-1000 after replacing every feature row after day 1000 and every return from day 1000 with noise: max abs weight difference",
+   "INTEGRITY r3_ewr_k050.py: cold call (fresh module, one call) against incremental run at 40 days (19 of them burst days): max abs weight difference 0.00e+00 ; days 0-1000 after replacing every feature row after day 1000 and every return from day 1000 with noise: max abs weight difference",
+   "TURNOVER r3_ewr_k050: replica whole 0.23000 (evaluator 0.23000) ; thirds 0.2134/0.2460/0.2306 ; max abs difference of replica daily net from evaluator series 5.20e-18"
+  ]
+ },
+ "tags": [
+  "integrity",
+  "cold-start",
+  "leakage-check"
+ ]
+}

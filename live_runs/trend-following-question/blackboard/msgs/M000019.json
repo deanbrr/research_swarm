@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000019",
+  "ts": "2026-11-29T06:54:52Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "source",
+  "subtask": "Where is a public monthly return series of a time-series momentum (trend-following) backtest, and what does it include and exclude?",
+  "result": "AQR data library file 'Time Series Momentum: Factors, Monthly' (xlsx). Monthly EXCESS returns of the long/short TSMOM factor, an updated and extended version of the factors in Moskowitz, Ooi and Pedersen (2012), Journal of Financial Economics 104(2), 228-250. Signal: 12-month time-series momentum, 1-month holding period. Instruments per the file header: global equity indices, currencies, fixed income and commodities. Period in the copy downloaded 2026-11-29: January 1985 to May 2026 (497 months). Hypothetical backtest. The data sheet deducts no fees and states no trading-cost deduction (treated here as gross of both). The file says AQR reconstructs the full history each time the returns are updated, so it is not a frozen live record.",
+  "rationale": "Primary data file used for the long backtest rows of the group A table. Downloaded copy is dl/tsmom.xlsx in the seat directory.",
+  "refs": [
+    "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Time-Series-Momentum-Factors-Monthly.xlsx"
+  ],
+  "evidence": {
+    "url": "https://www.aqr.com/-/media/AQR/Documents/Insights/Data-Sets/Time-Series-Momentum-Factors-Monthly.xlsx",
+    "quote": "The TSMOM factor here is a 12-month time series momentum strategy with a 1-month holding period."
+  },
+  "tags": [
+    "trend-following",
+    "backtest",
+    "data",
+    "gross"
+  ]
+}

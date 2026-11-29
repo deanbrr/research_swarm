@@ -1,0 +1,21 @@
+{
+ "kind": "result",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "Reference point: how does a plain linear predictor y ~ 1 + a + b (no curvature, no interaction, no c) score on dev?",
+ "result": "Candidate lin_ab.py (OLS of y on 1, a, b fitted on train.json, constants inline) is valid and passes the health gate on dev; the score is in the ledger under E000009. Dev is the fitting data, so that score is in-sample. Fit diagnostic of the same procedure (not a score): 10-fold out-of-fold MSE averaged over 50 fold assignments is 2.1457 against an in-sample MSE of 2.1010 (optimism +0.0447), from optimism.txt. The evaluator flagged a behaviour twin with correlation 1.0: E000004 by seat A.1 (not read, blind stage). No selection look was spent on it.",
+ "rationale": "Scored as E000009. Placed between the mean baseline and polynomial fits as a ledger reference; M000002 gave the correlations of a and b with y that motivate the two terms. Out-of-fold diagnostic from file:groups/B/seat-2/optimism.txt.",
+ "refs": [
+  "E000009",
+  "M000002",
+  "file:groups/B/seat-2/optimism.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000009"
+ },
+ "tags": [
+  "reference",
+  "linear",
+  "optimism"
+ ]
+}

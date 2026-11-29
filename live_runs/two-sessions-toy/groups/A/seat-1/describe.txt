@@ -1,0 +1,21 @@
+rows: 500 fields: ['a', 'b', 'c', 'id', 'y']
+non-finite values: {'a': 0, 'b': 0, 'c': 0, 'y': 0}
+duplicate input rows: 0
+a: mean -0.0289 sd 1.0463 min -3.259 p1 -2.394 p25 -0.754 median -0.004 p75 0.663 p99 2.393 max 2.734 n_abs_z_gt_4 0
+b: mean 0.1006 sd 0.9176 min -2.522 p1 -1.892 p25 -0.478 median 0.039 p75 0.699 p99 2.227 max 3.078 n_abs_z_gt_4 0
+c: mean 0.0375 sd 1.0328 min -2.566 p1 -2.161 p25 -0.722 median 0.020 p75 0.736 p99 2.463 max 2.965 n_abs_z_gt_4 0
+y: mean 0.1807 sd 2.7255 min -9.904 p1 -7.012 p25 -1.302 median 0.128 p75 1.588 p99 7.521 max 8.224 n_abs_z_gt_4 0
+corr(a,b) = -0.0122
+corr(a,c) = 0.0114
+corr(a,y) = 0.8057
+corr(b,c) = -0.0092
+corr(b,y) = -0.2694
+corr(c,y) = -0.0067
+ids in file order sequential: True
+corr(row index, y) = 0.0117  (approx 2 s.e. band +-0.0894)
+corr(row index, a) = 0.0172
+corr(row index, b) = 0.0282
+corr(row index, c) = -0.0412
+lag-1 autocorrelation of y in id order = -0.0195
+mean of y by fifth of id order: -0.032 0.127 0.634 0.087 0.086
+variance of y (ddof=0) = 7.4137

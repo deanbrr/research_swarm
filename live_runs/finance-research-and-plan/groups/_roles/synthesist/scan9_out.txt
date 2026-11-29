@@ -1,0 +1,4 @@
+slow book only, gross 1 every day: daily net mean 12.65 bp, std 38.51 bp; ordinary days mean 13.22 std 38.58; burst days mean 2.78 std 36.28; mean turnover 0.338; share of days with gross >= 0.5: 1.000
+gross 1 every day, all-signal book on burst days: daily net mean 14.30 bp, std 39.10 bp; ordinary days mean 12.73 std 38.71; burst days mean 41.56 std 36.05; mean turnover 0.433; share of days with gross >= 0.5: 1.000
+gross 0.51 on ordinary days, all-signal book at gross 1 on burst days: daily net mean 8.33 bp, std 22.69 bp; ordinary days mean 6.29 std 19.85; burst days mean 43.74 std 36.24; mean turnover 0.261; share of days with gross >= 0.5: 1.000
+standard error of a mean over 750 days at std 38 bp: about 1.39 bp; over 41 burst days at std 36 bp: about 5.6 bp

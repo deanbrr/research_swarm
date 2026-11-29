@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000029",
+  "ts": "2026-11-29T05:57:40Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.3",
+  "kind": "source",
+  "subtask": "Far field (statistical signal processing, radar clutter): how is a loaded covariance estimated robustly when snapshots are heavy-tailed, and how much better is it than a loaded sample covariance?",
+  "result": "MAPPING: channels=the 40 units; steering vector=expected-outcome vector built from covariates; noise covariance=outcome covariance; snapshots=periods; output SNR (a power ratio)=square of the per-period mean/std score before change charges, so a loss of x dB multiplies the score by 10^(-x/20). Heavy-tailed outcomes = 'compound-Gaussian / elliptical' snapshots in the radar literature. METHOD (Chen, Wiesel, Hero, 'Robust shrinkage estimation of high-dimensional covariance matrices', arXiv 1009.5331, 2010; IEEE TSP 2011): regularised Tyler fixed point. Iterate S <- (1-rho) * (p/n) * sum_i x_i x_i' / (x_i' S^-1 x_i) + rho*I, then renormalise trace to p; each snapshot is weighted by the inverse of its own Mahalanobis length, so large-magnitude periods cannot dominate. They prove convergence to a unique limit for any 0<rho<1 and any n, p, and give a closed-form data-dependent rho. EVIDENCE: simulation with multivariate Student-t, 3 degrees of freedom, p=100, AR(1) covariance r=0.7, n from 5 to 225, 100 trials: the method 'performs significantly better than the Ledoit-Wolf estimator' and is close to the oracle; even a clairvoyant sample-covariance shrinkage with known scale factors does not beat it at small n. Real data (wireless sensor network, p=182, n=200, fitted tail index d about 2): detection ranking 'Proposed > Ledoit-Wolf > Tyler's ML > Sample covariance'. For truly Gaussian samples they report 'very little performance degradation'. TRANSFER CONDITIONS: (a) the estimator recovers the SHAPE of the covariance only (trace fixed); overall scale is irrelevant for a max-ratio direction but per-period scale changes are discarded, so it suits the case where a common scale factor fluctuates over time (elliptical model) and not the case where tails are unit-specific jumps; (b) the gain is largest at n comparable to p and tail index near 3; at n=1500, p=40 the sample-size part of the gain vanishes and only the outlier-resistance part remains; (c) cost: a few 40x40 inversions per refit, feasible daily in numpy, cheaper if refitted every few periods.",
+  "rationale": "Read in full (pdf text) https://arxiv.org/abs/1009.5331 : sections II-V (algorithm eq. 8-9, Theorem 1, shrinkage coefficient, simulations Fig. 1-2, sensor-network experiment). Addresses the heavy-tail caveat raised in my Besson posts.",
+  "refs": [
+    "https://arxiv.org/abs/1009.5331"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/abs/1009.5331",
+    "quote": "Simulations demonstrate that the proposed method achieves low estimation error and is robust to heavy-tailed samples."
+  },
+  "tags": [
+    "far-field",
+    "robust-covariance",
+    "tyler",
+    "heavy-tails",
+    "diagonal-loading",
+    "radar"
+  ]
+}

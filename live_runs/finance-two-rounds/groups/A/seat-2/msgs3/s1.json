@@ -1,0 +1,26 @@
+{
+ "kind": "result",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Does the self-calibrating f05 burst tilt k=0.5 add net Sharpe on top of the online EW-ridge base (half-life 80, partial adjustment a=0.25), as it did on the f03 and R2 slow bases?",
+ "result": "Yes on dev, walk-forward, by a similar amount. r3_ewr_k050.py = A.1's ewr_h080.py base path unchanged plus the burst tilt of r2_R1_k050.py unchanged (detector 4x trailing-250 median f05 spread, sign from past bursts, size 0.5 declared before the eval; one variant evaluated, no fit). Dev E000127: net Sharpe 5.0359 (se 0.4187), gross 6.0376, turnover 0.2300 (thirds 0.213/0.246/0.231 by own replica), active fraction 1.0, gross exposure 1.0, thirds 5.187/4.598/5.311, at 2x cost 4.0121. Base (E000126, byte-identical copy of ewr_h080.py, cached from E000106): 4.6270, gross 5.4149, turnover 0.1723, thirds 5.030/3.997/4.834. Incumbent 0.2671, turnover 0.423 (M000017). Paired tilt minus base, evaluator daily series: +1.041 bp/day, se 0.207, t 5.03; thirds 0.459 +- 0.247 / 1.463 +- 0.422 / 1.200 +- 0.381; Sharpe added 0.409 (block-bootstrap se 0.086). 355-day windows from 80/435/790/1145: Sharpe added 0.174 / 0.594 / 0.403 / 0.556, gain above one SE in 4 of 4. Without the five best paired days (22.8% of the gain): +0.804 bp/day, t 4.51. The gain on three bases is now +1.274 (f03), +1.182 (R2), +1.041 (EW-ridge) bp/day; it is under 1.0 Sharpe on each. Not taken to selection (this seat's one look of the round was spent on E000125).",
+ "rationale": "E000127 is the combined candidate, E000126 its base re-evaluated under this seat (cached from A.1's E000106, M000093). M000108 and M000109 are the same tilt on the f03 and R2 bases; M000017 the incumbent. Paired figures from summ_r3.py, output summary_r3.txt.",
+ "refs": [
+  "E000127",
+  "E000126",
+  "M000093",
+  "M000108",
+  "M000109",
+  "M000017"
+ ],
+ "evidence": {
+  "eval_id": "E000127"
+ },
+ "tags": [
+  "f05",
+  "burst",
+  "ew-ridge",
+  "partial-adjustment",
+  "walk-forward"
+ ]
+}

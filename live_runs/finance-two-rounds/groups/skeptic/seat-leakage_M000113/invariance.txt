@@ -1,0 +1,12 @@
+Installed 2 packages in 4.77s
+keys ['features', 'fwd_returns', 'day_index', 'scored_from', 'feature_names', 'asset_ids']
+days 1500 flagged burst days 84 bursts with learned return 84
+days on which the tilt is applied 74
+cut 300: max abs weight diff for days <= cut = 0.000e+00 ; for days > cut = 1.806e-01
+cut 700: max abs weight diff for days <= cut = 0.000e+00 ; for days > cut = 1.518e-01
+cut 1100: max abs weight diff for days <= cut = 0.000e+00 ; for days > cut = 1.470e-01
+cut 1400: max abs weight diff for days <= cut = 0.000e+00 ; for days > cut = 1.400e-01
+sequential re-run reproducibility: max abs diff = 0.000e+00
+fresh-start at day t vs sequential, 28 sampled days (11 tilted): max abs diff = 0.000e+00
+extra future return row supplied (interface violated on purpose), 29 days: max abs diff = 0.000e+00
+inputs mutated: False

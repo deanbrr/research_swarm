@@ -1,0 +1,40 @@
+{
+  "id": "E000006",
+  "ts": "2026-11-28T13:13:59Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.2",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "c0a095f60323",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.87,
+  "public_score": -1.0293557115184253,
+  "score_se": 0.0685516592089793,
+  "public_metrics": {
+    "mse": 1.029355711518425,
+    "max_abs_prediction": 9.525035784230429
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "7f1a4c5a9062",
+      "eval_id": "E000005",
+      "correlation": 0.99635,
+      "seat": "I.2"
+    }
+  ],
+  "diagnostics": {
+    "rmse": 1.0145716887033784,
+    "mean_prediction": 0.1807091980000012
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/ladder-toy-1/agent-02/ledger/series/E000006.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

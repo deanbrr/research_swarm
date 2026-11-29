@@ -1,0 +1,32 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000010",
+  "ts": "2026-11-28T11:50:58Z",
+  "round": 1,
+  "channel": "B",
+  "author": "director",
+  "kind": "charter",
+  "subtask": "Round 1 charter, group B: is there structure in y that a polynomial in a and b misses, and what is the smallest MSE the data supports?",
+  "result": "Group B, 2 seats, approach family: nonparametric smoothing and problem-structure measurement, independent of group A's polynomial. B.1 (form-free smoother): hold out a private 20% of train.json, tune a kernel-ridge or spline smoother by 5-fold CV on the rest, with and without c, write it as inline constants with in-range fallback; red team: dev-vs-holdout gap (overfit if dev MSE is under 80% of holdout MSE) and a shuffled-y refit. B.2 (floor and optimism): model-free noise variance by nearest-neighbour differences with bootstrap interval, core vs shell; in-sample vs out-of-fold MSE for OLS models of 2 to 20 parameters; one plain linear reference candidate on dev; red team: calibrate the estimator's bias on synthetic data with known noise. Cautions: dev split is train.json, so every dev result must carry its out-of-fold diagnostic; selection bucketed at about 0.67 MSE. Success: a flexible candidate scored with its out-of-fold error, and a measured floor with interval; a negative answer counts. Stop: both numbers posted, or the smoother is worse out-of-fold than a linear fit. Forecast 0.55 of a verified improvement over baseline this round; 0.15 of beating group A out-of-fold. Full briefs in groups/B/charter-r1.md.",
+  "rationale": "Built on scout facts: M000002 (input and y distributions), M000006 (residual near normal, weak kNN sign of leftover structure), M000008 (support and health gate), M000001 (no replicates), M000003 (no order dependence, random folds valid). Charter text in file:groups/B/charter-r1.md.",
+  "refs": [
+    "M000001",
+    "M000002",
+    "M000003",
+    "M000006",
+    "M000008",
+    "file:groups/B/charter-r1.md"
+  ],
+  "tags": [
+    "charter",
+    "nonparametric",
+    "noise-floor"
+  ],
+  "provenance": {
+    "M000001": "unseen",
+    "M000002": "unseen",
+    "M000003": "unseen",
+    "M000006": "unseen",
+    "M000008": "unseen"
+  }
+}

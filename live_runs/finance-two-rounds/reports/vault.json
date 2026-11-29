@@ -1,0 +1,67 @@
+{
+  "ts": "2026-11-29T07:31:13Z",
+  "regime": "statistical",
+  "champion": "e52cd0ec8099",
+  "baseline": "ed42f8a4f1e8",
+  "champion_is_baseline": false,
+  "split": "vault",
+  "vault_opens": 1,
+  "stained": false,
+  "champion_eval": "E000174",
+  "baseline_eval": "E000175",
+  "champion_valid": true,
+  "champion_health": {
+    "ok": true,
+    "violations": []
+  },
+  "champion_score": 2.0113211390266197,
+  "champion_score_se": 0.8358743512914941,
+  "baseline_score": 0.9367070973016609,
+  "baseline_score_se": 0.8401611203195513,
+  "champion_metrics": {
+    "turnover": 0.2186994093938156,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.036413824560110775,
+    "hit_rate": 0.5380281690140845,
+    "gross_sharpe": 2.935087480282513,
+    "annual_return": 0.11846436685100867,
+    "annual_volatility": 0.05889878277137762,
+    "annual_cost": 0.05511225116724154,
+    "n_days": 355.0
+  },
+  "baseline_metrics": {
+    "turnover": 0.4279436619718309,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.06991838753415708,
+    "hit_rate": 0.5098591549295775,
+    "gross_sharpe": 2.902576802999729,
+    "annual_return": 0.05135955571993913,
+    "annual_volatility": 0.054829899194624235,
+    "annual_cost": 0.10784180281690141,
+    "n_days": 355.0
+  },
+  "n_units": 355,
+  "champion_ci95": [
+    0.37303751489451,
+    3.649604763158729
+  ],
+  "vs_baseline": {
+    "statistic": "sharpe_diff",
+    "delta": 1.0761307877751274,
+    "se": 0.43379589177354494,
+    "z": 2.4807307035007637,
+    "p_one_sided": 0.011062111725712628,
+    "df": 20.0,
+    "n": 355,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 2.0141599846723937,
+    "incumbent": 0.9380291968972663,
+    "wilcoxon_p": 0.006542133480510853,
+    "wins": 201,
+    "losses": 154,
+    "n_informative": 355
+  },
+  "beats_baseline": true
+}

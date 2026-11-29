@@ -1,0 +1,25 @@
+== A. evaluator dev figures (copied) ==
+EVAL inc E000101 cand=ed42f8a4f1e8 net_sharpe=0.2671 se=0.4097 gross_sharpe=2.2414 turnover=0.42311 gross_exposure=1.000 active_fraction=1.000 annual_return=0.01442 annual_volatility=0.05399 annual_cost=0.10662 breakeven_bp=11.35 net_by_third=[0.24, 1.129, -0.561]
+EVAL f03_pa E000100 cand=d922e555e22e net_sharpe=1.5891 se=0.4076 gross_sharpe=2.3075 turnover=0.15675 gross_exposure=1.000 active_fraction=1.000 annual_return=0.08728 annual_volatility=0.05492 annual_cost=0.03950 breakeven_bp=32.10 net_by_third=[1.46, 2.101, 1.197]
+EVAL null_pa E000099 cand=0d3808b923ec net_sharpe=-0.1154 se=0.4099 gross_sharpe=0.2163 turnover=0.07410 gross_exposure=1.000 active_fraction=1.000 annual_return=-0.00650 annual_volatility=0.05630 annual_cost=0.01867 breakeven_bp=6.52 net_by_third=[0.672, -0.672, -0.401]
+== B. local replay of each candidate under the evaluator's rules (gross and cost series) ==
+REPLAY inc: max_abs_diff_of_net_series_vs_evaluator=3.47e-18 replay_net_sharpe=0.2672 replay_gross_sharpe=2.2422 turnover_by_third=0.4258/0.4250/0.4185
+REPLAY f03_pa: max_abs_diff_of_net_series_vs_evaluator=3.47e-18 replay_net_sharpe=1.5897 replay_gross_sharpe=2.3083 turnover_by_third=0.1595/0.1562/0.1546
+REPLAY null_pa: max_abs_diff_of_net_series_vs_evaluator=5.20e-18 replay_net_sharpe=-0.1154 replay_gross_sharpe=0.2164 turnover_by_third=0.0758/0.0721/0.0744
+== C. red-team (a): gross Sharpe of each book by third (replay), SE by delta method ==
+GROSS_THIRDS inc: days 0-499: gross_sharpe=+2.200 se=0.704 z=+3.13 | days 500-999: gross_sharpe=+3.136 se=0.705 z=+4.45 | days 1000-1499: gross_sharpe=+1.403 se=0.712 z=+1.97 | all: gross_sharpe=+2.242 se=0.409
+GROSS_THIRDS f03_pa: days 0-499: gross_sharpe=+2.194 se=0.705 z=+3.11 | days 500-999: gross_sharpe=+2.812 se=0.695 z=+4.05 | days 1000-1499: gross_sharpe=+1.913 se=0.712 z=+2.69 | all: gross_sharpe=+2.308 se=0.407
+GROSS_THIRDS null_pa: days 0-499: gross_sharpe=+0.997 se=0.713 z=+1.40 | days 500-999: gross_sharpe=-0.346 se=0.710 z=-0.49 | days 1000-1499: gross_sharpe=-0.055 se=0.710 z=-0.08 | all: gross_sharpe=+0.216 se=0.410
+== D. paired differences against the incumbent (evaluator dev net series) ==
+PAIRED f03_pa minus inc (E000100, E000101): net_sharpe_diff=+1.3225 delta_se=0.2097 block_bootstrap_se=0.1945 z_delta=+6.31 sharpe_diff_by_third=[1.221, 0.973, 1.759] corr=+0.8684
+PAIRED_RETURN f03_pa minus inc: annual_net_return_diff=+0.07286 annual_cost_diff=-0.06712 annual_gross_return_diff=+0.00574 annual_volatility=0.05492 vs 0.05399 gross_sharpe_diff=+0.0661 mean_daily_net_diff_bp=+2.8914 t_mean_diff=+6.36
+WINDOWS355 f03_pa minus inc, starts 80/435/790/1145: sharpe_diff=+1.222/+1.212/+1.460/+1.446 delta_se=0.441/0.399/0.432/0.446 mean_window_se=0.430 gain_needed_for_z1.645=0.707
+PAIRED null_pa minus inc (E000099, E000101): net_sharpe_diff=-0.3826 delta_se=0.5881 block_bootstrap_se=0.5867 z_delta=-0.65 sharpe_diff_by_third=[0.432, -1.802, 0.16] corr=-0.0314
+PAIRED_RETURN null_pa minus inc: annual_net_return_diff=-0.02092 annual_cost_diff=-0.08795 annual_gross_return_diff=-0.10887 annual_volatility=0.05630 vs 0.05399 gross_sharpe_diff=-2.0251 mean_daily_net_diff_bp=-0.8300 t_mean_diff=-0.64
+WINDOWS355 null_pa minus inc, starts 80/435/790/1145: sharpe_diff=-0.753/+0.398/-2.200/+0.636 delta_se=1.167/1.184/1.245/1.229 mean_window_se=1.206 gain_needed_for_z1.645=1.984
+== E. cost-floor arithmetic (from the evaluator figures in A) ==
+FLOOR incumbent: gross_sharpe 2.2414 minus net_sharpe 0.2671 = 1.9743 Sharpe lost to costs; annual_cost/annual_volatility = 1.9751
+FLOOR zero-forecast book at turnover 0.1400: annual_cost=0.03528 expected_net_sharpe=-0.6415 (volatility 0.055); paired gain over a zero-forecast incumbent (expected -1.9751) = +1.3336; gate needs 1.4 at paired SE 0.86
+FLOOR zero-forecast book at turnover 0.1568: annual_cost=0.03950 expected_net_sharpe=-0.7182 (volatility 0.055); paired gain over a zero-forecast incumbent (expected -1.9751) = +1.2568; gate needs 1.4 at paired SE 0.86
+FLOOR zero-forecast book at turnover 0.0741: annual_cost=0.01867 expected_net_sharpe=-0.3395 (volatility 0.055); paired gain over a zero-forecast incumbent (expected -1.9751) = +1.6356; gate needs 1.4 at paired SE 0.86
+FLOOR measured null slow book: net_sharpe -0.1154 against -annual_cost/annual_volatility = -0.3317

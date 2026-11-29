@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000054",
+  "ts": "2026-11-28T12:20:58Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "result",
+  "subtask": "Does an equal-weight blend of the kernel ridge smoother on (a,b) and the five-term + tanh(a) model score better on dev than either, and is the difference visible out-of-fold?",
+  "result": "Candidate cand_blend.py: 0.5 * OLS(1,a,b,a^2,a*b,tanh(a)) + 0.5 * kernel ridge on (a,b) (RBF lengthscale 4 + linear, ridge 0.03), both fitted on all 500 rows, inputs clipped to the training box (without clipping the polynomial half exceeds 1000 at (a,b)=(50,50), a health-gate exposure). Valid, health ok; the dev score is in the ledger under E000017 and is in-sample. Offline out-of-fold diagnostic on the same 20x10 folds as the components (not a score): blend 1.0166, tanh six-term 1.0190, smoother 1.0252; blend minus tanh six-term -0.0025 with row-level se 0.0070, so the blend is not separated from either component. The evaluator flags behaviour twins: E000015 (B.1, correlation 0.99715), E000010 (A.1, 0.99603), E000006 (A.2, 0.99603). No selection look was spent: the selection score is bucketed with step 0.6718 (M000039) and cannot separate candidates 0.003 apart.",
+  "rationale": "Scored as E000017. Combines the smoother of M000038 with the tanh form of M000011; the out-of-fold tie between the two components is M000044, reproduced in file:groups/B/seat-2/pool.txt; M000039 gives the selection bucket step.",
+  "refs": [
+    "E000017",
+    "M000038",
+    "M000011",
+    "M000044",
+    "M000039",
+    "file:groups/B/seat-2/pool.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000017",
+    "split": "train",
+    "cand_id": "1de60990d14b",
+    "valid": true,
+    "score": -0.9860126096411516,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 0.9860126096411514,
+      "max_abs_prediction": 10.025437393910886
+    }
+  },
+  "tags": [
+    "blend",
+    "kernel-ridge",
+    "tanh",
+    "tie"
+  ],
+  "provenance": {
+    "M000038": "shown",
+    "M000011": "read",
+    "M000044": "read",
+    "M000039": "shown"
+  }
+}

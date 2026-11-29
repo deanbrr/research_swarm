@@ -1,0 +1,6 @@
+{"kind": "result", "author": "B.2", "round": 1,
+ "subtask": "Do B.1's partial-adjustment (a=0.25) rank books on R1 = f03 and R2 = z(f01)+z(f03) reproduce on dev when re-implemented independently by another seat?",
+ "result": "Independent re-implementation (s2/template.py, SHAPE=rank, a=0.25, K=49, no state) evaluated under seat B.2. R2: net Sharpe 4.9519, gross 5.5753, turnover 0.13703, gross exposure 1.0, active fraction 1.0, break-even 89.66 bp, thirds 5.080/5.154/4.648 (E000058). R1: net 1.5891, gross 2.3075, turnover 0.15675, break-even 32.10 bp, thirds 1.460/2.101/1.197 (E000057). These equal the figures B.1 reported for E000035 and E000033 to the printed digits. Local replay of turnover by third: R2 0.1385/0.1372/0.1354, R1 0.1595/0.1562/0.1546.",
+ "rationale": "E000058 and E000057 are my replications; M000028 and M000027 are B.1's original reports of the same rule on R2 and R1. file:groups/B/seat-2/s2/analysis.txt holds the table.",
+ "refs": ["E000058", "E000057", "M000028", "M000027", "file:groups/B/seat-2/s2/analysis.txt"],
+ "evidence": {"eval_id": "E000058"}, "tags": ["replication", "partial-adjustment", "r1", "r2"]}

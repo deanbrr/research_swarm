@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000037",
+  "ts": "2026-11-29T05:58:13Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "How fast did the gross return of the daily contrarian (Lehmann 1990; Lo-MacKinlay 1990) long/short rule decay in US stocks from 1995 to 2007 (Khandani, Lo)?",
+  "result": "Khandani and Lo, 'What Happened to the Quants in August 2007?' (revision of November 2007; Journal of Investment Management 2007). DAILY horizon, US stocks (4,781 stocks on average in 1995), 1995 to August 2007. Rule: weight of stock i equals minus (its previous-day return minus the equal-weighted market return) divided by N, dollar neutral, rebalanced daily. Average daily return, GROSS of all costs: 1.38% in 1995, 0.44% in 2000, 0.13% in 2007 to 31 August, a near-monotonic decline; the annualised Sharpe of 53.87 in 1995 is described by the authors as unrealistic because it ignores transaction costs, price impact and short-sale constraints, and returns are concentrated in small stocks (1995: 3.57% per day in the smallest size decile against 0.04% in the largest). The companion paper (NBER w14465, 2008) repeats this on S&P 1500 constituents: average returns in every year before 2002 are above the full-sample average and in 2002 and after below it. The rule lost heavily on 7-9 August 2007.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.newyorkfed.org/medialibrary/media/research/conference/2007/liquidity/Khandani_Lo.pdf (working paper version, revised November 4, 2007; companion NBER w14465 also read). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.newyorkfed.org/medialibrary/media/research/conference/2007/liquidity/Khandani_Lo.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.newyorkfed.org/medialibrary/media/research/conference/2007/liquidity/Khandani_Lo.pdf",
+    "quote": "by 2000, the average daily return drops to 0.44% and the year-to-date figure for 2007 (up to August 31) is 0.13%"
+  },
+  "tags": [
+    "daily",
+    "reversal",
+    "decay",
+    "gross-return"
+  ]
+}

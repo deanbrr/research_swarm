@@ -1,0 +1,137 @@
+{
+  "schema": "swarm-contract/1",
+  "domain": "finance",
+  "regime": "judgment",
+  "objective": {
+    "metric": "score",
+    "aggregate": "mean",
+    "periods_per_year": 1.0,
+    "description": ""
+  },
+  "candidate": {
+    "kind": "python_file",
+    "entry": "candidate.py",
+    "interface_doc": null,
+    "max_bytes": 2000000,
+    "policy": {
+      "lint": true,
+      "allowed_imports": [
+        "math",
+        "cmath",
+        "statistics",
+        "itertools",
+        "functools",
+        "collections",
+        "dataclasses",
+        "typing",
+        "enum",
+        "heapq",
+        "bisect",
+        "operator",
+        "random",
+        "decimal",
+        "fractions",
+        "numbers",
+        "abc",
+        "copy",
+        "datetime",
+        "time",
+        "warnings",
+        "re",
+        "string",
+        "json",
+        "numpy",
+        "pandas",
+        "scipy",
+        "sklearn",
+        "statsmodels",
+        "numba",
+        "lightgbm",
+        "xgboost",
+        "catboost",
+        "cvxpy",
+        "ortools",
+        "highspy",
+        "pyomo",
+        "networkx",
+        "sympy",
+        "arch",
+        "pmdarima",
+        "torch"
+      ],
+      "extra_banned_names": [],
+      "extra_banned_attrs": []
+    }
+  },
+  "evaluator": {
+    "dir": null,
+    "command": null,
+    "timeout_s": 900,
+    "deterministic": true
+  },
+  "data": {
+    "public_dir": null,
+    "sealed_dir": null,
+    "manifest": null,
+    "fingerprint": {
+      "public": null,
+      "sealed": null
+    }
+  },
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm": [],
+    "vault": null,
+    "aux": [],
+    "placebo": []
+  },
+  "placebo": {
+    "reference": null,
+    "z": 2.326
+  },
+  "gate": {
+    "aggregate": "mean",
+    "se": "ewc",
+    "z": 1.645,
+    "min_effect": 0.0,
+    "hac_lags": null,
+    "ewc_dof": null,
+    "block": null,
+    "bootstrap_B": 2000,
+    "max_challengers": 1,
+    "reuse": "fresh",
+    "exact_tolerance": 1e-09,
+    "require_wilcoxon": false,
+    "min_shared_units": 1.0,
+    "alpha_schedule": "fixed"
+  },
+  "selection_feedback": {
+    "mechanism": "bucket",
+    "step_se": 1.0,
+    "min_step": 0.0,
+    "budget_per_stage": 2
+  },
+  "health": [],
+  "baseline": {
+    "path": null
+  },
+  "verification": {
+    "profile": null,
+    "options": {}
+  },
+  "defaults": {
+    "groups": 3,
+    "seats": 2,
+    "rounds": 3
+  },
+  "blackboard": {
+    "read_budget_per_stage": 12,
+    "decay": 0.9
+  },
+  "name": "trend-following-in-a-balanced-portfolio",
+  "problem_statement": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/thesis-problem/PROBLEM.md",
+  "_contract_path": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/thesis-problem/contract.json",
+  "_contract_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/thesis-problem",
+  "_sha256": "428fde556ea832a96d57023d8566f39995b5858ddb6a0a5cf8311591b7318bc6"
+}

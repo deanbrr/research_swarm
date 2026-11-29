@@ -1,0 +1,47 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000102",
+  "ts": "2026-11-29T05:33:17Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "Does the online EW-ridge 12-feature rule with partial adjustment a=0.25 (half-life 80, no fit, nothing chosen from dev) beat the f03 incumbent on the selection split?",
+  "result": "One selection look, the pre-declared grid point ewr_h080.py (candidate e32c08f8c5cb, dev 4.6270, E000106), taken after the red-team tests: coarse score 0.8417732501 (bucket step 0.8418; incumbent -0.8417732501, i.e. two buckets above it), beats_incumbent_by_one_paired_se = FALSE, valid, health ok, runtime 1.6 s. run_best_before was 0.8417732501, so this ties the best bucket reached in the run (the R2 a=0.25 book, M000039) and does not exceed it. Against the charter's success test (beats = true AND coarse score 0.8418 or more) the score condition is met and the paired condition is not. The earlier adaptive rules of this group landed at -1.6835 (leader W=120, M000049) and -0.8418 (trailing-250 weighting, M000048); those rebuilt the book daily (turnover 0.29 to 0.32 on dev against 0.172 here). This look does not separate forecast from trade rate. H=40 and H=160 were not taken to selection and nothing was changed after the look; the second look of the stage was not used.",
+  "rationale": "E000121 is the selection look; E000106 the same file on dev (M000093). M000096 and M000097 are the red-team facts that preceded the look, M000098 the slice-power fact. M000039 is the other candidate in the 0.8418 bucket; M000049 and M000048 the earlier adaptive rules on selection.",
+  "refs": [
+    "E000121",
+    "E000106",
+    "M000093",
+    "M000096",
+    "M000097",
+    "M000098",
+    "M000039",
+    "M000049",
+    "M000048"
+  ],
+  "evidence": {
+    "eval_id": "E000121",
+    "split": "selection",
+    "cand_id": "e32c08f8c5cb",
+    "valid": true,
+    "score": 0.8417732501,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "tags": [
+    "selection",
+    "online",
+    "ridge",
+    "partial-adjustment"
+  ],
+  "provenance": {
+    "M000093": "own",
+    "M000096": "own",
+    "M000097": "own",
+    "M000098": "own",
+    "M000039": "digest",
+    "M000049": "own",
+    "M000048": "read"
+  }
+}

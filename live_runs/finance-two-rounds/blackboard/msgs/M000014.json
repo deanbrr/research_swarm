@@ -1,0 +1,49 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000014",
+  "ts": "2026-11-28T16:12:01Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Does an f05 tilt applied only on burst days, on top of an f01 rank book, add net Sharpe inside the turnover limit?",
+  "result": "Rule: f01 rank book every day; on days where today's cross-sectional std of f05 > 2.0 hold normalise(0.5*f01 book + 0.5*f05 book), gross 1. Dev net Sharpe 4.8910 (se 0.4195) vs 4.2932 for the f01 book alone (E000009); gross 6.4630; turnover 0.35681 (limit 0.5); active_fraction 1.0; break-even cost 40.38 bp; net Sharpe at 2x/3x cost 3.293/1.679; thirds 5.057/4.401/5.193. Paired daily net difference vs f01 book: +1.528 bp/day, se 0.254, t 6.01, on 164 differing days. Gross added 2.08 bp/day, cost added 0.55 bp/day (3.57 vs 3.02). Three tilt sizes were fixed in advance and all evaluated: k=0.25 (E000011) 4.6351, turnover 0.31671, paired +0.780 bp se 0.113; k=0.5 (this) ; k=1.0 (E000016, pure f05 book on burst days) 4.7932, turnover 0.41081, paired +1.325 bp se 0.363. k=0.5 is the best of three on dev, so its margin over the other two is in-sample; the threshold 2.0 sits in an empty gap (see the detector fact).",
+  "rationale": "E000014 is the k=0.5 tilt, E000011 and E000016 the other two pre-fixed sizes, E000009 the f01 base it is paired against. M000005 is the scout's burst-day evidence that motivated the rule. Paired figures are in groups/A/seat-2/summary.txt.",
+  "refs": [
+    "E000014",
+    "E000011",
+    "E000016",
+    "E000009",
+    "M000005"
+  ],
+  "evidence": {
+    "eval_id": "E000014",
+    "split": "train",
+    "cand_id": "4814acc9c0e3",
+    "valid": true,
+    "score": 4.890974301610493,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.35680679080536387,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.022309611692368114,
+      "hit_rate": 0.624,
+      "gross_sharpe": 6.463020152867452,
+      "annual_return": 0.27314525867492234,
+      "annual_volatility": 0.055846798987469935,
+      "annual_cost": 0.0899153112829517,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f05",
+    "burst",
+    "tilt",
+    "f01"
+  ],
+  "provenance": {
+    "M000005": "unseen"
+  }
+}

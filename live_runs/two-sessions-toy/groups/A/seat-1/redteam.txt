@@ -1,0 +1,19 @@
+== red-team (i): refit on a random half (250 rows), score the other half; 20 seeds (1000..1019) ==
+mean             held-out MSE mean 7.5753 seed sd 0.7102 | fit-half MSE mean 7.2734
+a                held-out MSE mean 2.7099 seed sd 0.2361 | fit-half MSE mean 2.5218
+a,b              held-out MSE mean 2.1616 seed sd 0.1852 | fit-half MSE mean 2.0789
+a,b,a*b          held-out MSE mean 1.2845 seed sd 0.0835 | fit-half MSE mean 1.2015
+a,b,a*b,a^2      held-out MSE mean 1.0893 seed sd 0.0600 | fit-half MSE mean 1.0000
+a,b,c,a*b,a^2    held-out MSE mean 1.0927 seed sd 0.0602 | fit-half MSE mean 0.9971
+== gain over the mean predictor ==
+a                held-out gain mean 4.8654 seed sd 0.5467 min 3.7888 | fit-half gain mean 4.7516 | held-out/fit-half ratio 1.024
+a,b              held-out gain mean 5.4138 seed sd 0.5706 min 4.3377 | fit-half gain mean 5.1945 | held-out/fit-half ratio 1.042
+a,b,a*b          held-out gain mean 6.2908 seed sd 0.6715 min 5.0641 | fit-half gain mean 6.0719 | held-out/fit-half ratio 1.036
+a,b,a*b,a^2      held-out gain mean 6.4861 seed sd 0.6796 min 5.2544 | fit-half gain mean 6.2734 | held-out/fit-half ratio 1.034
+a,b,c,a*b,a^2    held-out gain mean 6.4826 seed sd 0.6791 min 5.2448 | fit-half gain mean 6.2763 | held-out/fit-half ratio 1.033
+== incremental held-out gain of each added term (previous rung minus this rung) ==
+add -> a                gain mean 4.8654 seed sd 0.5467 min 3.7888 seeds positive 20/20
+add -> a,b              gain mean 0.5484 seed sd 0.1001 min 0.2539 seeds positive 20/20
+add -> a,b,a*b          gain mean 0.8771 seed sd 0.1818 min 0.5253 seeds positive 20/20
+add -> a,b,a*b,a^2      gain mean 0.1952 seed sd 0.0460 min 0.1121 seeds positive 20/20
+add -> a,b,c,a*b,a^2    gain mean -0.0034 seed sd 0.0060 min -0.0183 seeds positive 9/20

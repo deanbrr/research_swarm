@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000010",
+  "ts": "2026-11-29T06:20:39Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "Selection-split look for the four-term formula in a, b, a*b, a^2 (finalist of seat A.1, round 1)",
+  "result": "One selection look on cand_final.py (same candidate f8aa8c6814e4 as dev evaluation E000006), unchanged afterwards: E000007, 400 units, health ok, feedback beats_incumbent_by_one_paired_se = true against the baseline's coarse selection score. No second look was taken and nothing was changed in response.",
+  "rationale": "Scored as E000007. The candidate and its dev evaluation are in M000009; E000006 is that dev evaluation.",
+  "refs": [
+    "E000007",
+    "E000006",
+    "M000009"
+  ],
+  "evidence": {
+    "eval_id": "E000007",
+    "split": "selection",
+    "cand_id": "f8aa8c6814e4",
+    "valid": true,
+    "score": -0.6718285301,
+    "n_units": 400,
+    "health_ok": true
+  },
+  "tags": [
+    "finalist",
+    "selection"
+  ],
+  "provenance": {
+    "M000009": "own"
+  }
+}

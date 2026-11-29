@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000092",
+  "ts": "2026-11-29T06:39:57Z",
+  "round": 1,
+  "channel": "E",
+  "author": "director",
+  "kind": "charter",
+  "subtask": "Charter for group E, round 1: Two-speed book: f05 burst days as events",
+  "result": "Group E, round 1, 1 seat. Ordinary line. FAMILY: Event-triggered overlay: a slow core book plus a switch on the days a one-day signal is strong, and netting of a fast signal's trades against a core that trades anyway. Fails through round-trip costs, the turnover limit, or too few events per slice. VARIANT: Core frozen at REF with one fixed smoothing rate; only the use of f05 changes. SHARE: The f05 burst facts and artifact (M000006; groups/scout/seat-1/08_f05_bursts_f08_tail.txt), the synthesist's two cost-side dead ends (M000085), the fast-signal sources (M000069, M000057, M000067) and event-triggered control (M000078). SUCCESS: Claim to test: a causal burst-day switch beats the same core without it with paired t >= 2, the gain vanishes when f05 is lagged one day, and the worst rolling-355-day turnover stays below 0.45. Plus the measured answer to whether a small ordinary-day f05 tilt is free under a smoothed core and costly under a banded one. STOP WHEN: The switch's paired gain is below t = 2, or it cannot be kept under the turnover margin in every rolling 355-day window: post the dead end with the per-burst round-trip cost and submit the core as finalist. FORECAST 0.50 that the group has a verified healthy finalist AND its own claim holds with paired t >= 2 on out-of-sample dev days. SEAT E.1 IDEA: f05 predicts the next day only, and most of it on 5.6% of days that are visible at the close: the whole cross-section of f05 is about ten times wider (daily std at least 7.2 against at most 1.36) and its rank IC is 0.26 against 0.024. A daily f05 book turns over 1.33 and cannot be held, so treat a burst as an event: hold a slow core, switch toward f05 on burst days, come back the next day, and pay one round trip per burst. Two things are open: how much to switch and how to come back under the turnover limit, and whether a small f05 tilt on ordinary days is nearly free because its trades net against a core that trades anyway (M000069), which would not hold under a banded core. Full brief (read first, steps, red team) and the ground rules G1-G8 shared by all groups: groups/E/charter-r1.md.",
+  "rationale": "A set of questions and tests, not findings; every cited message is unverified dev-file evidence. M000006: the burst facts. M000085: offline size of the switch and two dead ends. M000009: f05 alignment. M000003: f05 has no persistence. M000069: netting of trades in a combination. M000057: fast signals down-weighted. M000067: scale-free ratio, binding limits. M000078: event against schedule. M000083: optional product term. M000084: optional vol units. file:groups/E/charter-r1.md: the full charter text.",
+  "refs": [
+    "M000006",
+    "M000085",
+    "M000009",
+    "M000003",
+    "M000069",
+    "M000057",
+    "M000067",
+    "M000078",
+    "M000083",
+    "M000084",
+    "file:groups/E/charter-r1.md"
+  ],
+  "tags": [
+    "charter",
+    "round-1"
+  ],
+  "provenance": {
+    "M000006": "shown",
+    "M000085": "read",
+    "M000009": "role",
+    "M000003": "shown",
+    "M000069": "role",
+    "M000057": "role",
+    "M000067": "role",
+    "M000078": "role",
+    "M000083": "read",
+    "M000084": "read"
+  }
+}

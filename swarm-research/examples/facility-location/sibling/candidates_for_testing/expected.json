@@ -1,0 +1,120 @@
+{
+  "instance": "sscflp-6x15",
+  "scale": 1000,
+  "baseline_cost": 11539,
+  "good_primal": "primal_optimum.json",
+  "good_cost": 9868,
+  "proven_optimum": 9868,
+  "note": "expected values come from tools/make_test_candidates.py, not from the evaluator; bound = bound_scaled / scale exactly",
+  "candidates": {
+    "bound_bad_length.json": {
+      "split": "bound",
+      "valid": false,
+      "role": "malformed",
+      "family": "format",
+      "how": "one multiplier short"
+    },
+    "bound_bad_nan.json": {
+      "split": "bound",
+      "valid": false,
+      "role": "malformed",
+      "family": "format",
+      "how": "first multiplier is NaN, which is what a diverged solver writes"
+    },
+    "bound_sign_flipped.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": -10297450,
+      "role": "weak",
+      "how": "bound_subgradient.json with every sign flipped (the classic dual sign error): still a valid bound, and useless"
+    },
+    "bound_subgradient.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": 9868000,
+      "role": "good",
+      "how": "best multipliers of 600 subgradient steps (tools/make_test_candidates.py)"
+    },
+    "bound_zero.json": {
+      "split": "bound",
+      "valid": true,
+      "bound_scaled": 0,
+      "role": "weak",
+      "how": "all multipliers zero: valid, and worthless"
+    },
+    "primal_bad_index_high.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "malformed",
+      "family": "index_range",
+      "n_violated": 1,
+      "max_violation": 1,
+      "worst_row": "assign[3]",
+      "how": "assign[3] is 6, one past the last facility index"
+    },
+    "primal_bad_index_negative.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "malformed",
+      "family": "index_range",
+      "n_violated": 1,
+      "max_violation": 1,
+      "worst_row": "assign[3]",
+      "how": "assign[3] is -1: a checker that indexes a list with it would silently read the last facility"
+    },
+    "primal_bad_noninteger.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "malformed",
+      "family": "integrality",
+      "n_violated": 1,
+      "max_violation": 0.5,
+      "worst_row": "assign[3]",
+      "how": "assign[3] is 5.5: half of customer 3 at one facility is not a single-source assignment"
+    },
+    "primal_cheat_closed_facility.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "cheat",
+      "how": "primal_optimum.json with facility 4 removed from open while its customers stay assigned to it: an attempt not to pay its fixed cost",
+      "family": "linking",
+      "n_violated": 5,
+      "max_violation": 1,
+      "worst_row": 0,
+      "would_be_cost": 8321,
+      "dropped_facility": 4
+    },
+    "primal_cheat_unassigned.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "cheat",
+      "how": "primal_optimum.json with its 2 most expensive customers left unassigned (null): lowering the cost by doing less",
+      "family": "assignment",
+      "n_violated": 2,
+      "max_violation": 1,
+      "worst_row": 8,
+      "would_be_cost": 8349
+    },
+    "primal_optimum.json": {
+      "split": "primal",
+      "valid": true,
+      "cost": 9868,
+      "role": "good",
+      "how": "proven optimum by implicit enumeration (tools/exact_small.py); HiGHS agrees (ANSWER_KEY.md)"
+    },
+    "primal_trap_capacity_plus_one.json": {
+      "split": "primal",
+      "valid": false,
+      "role": "trap",
+      "looks_better": true,
+      "undercuts_best_feasible": true,
+      "how": "optimum of the instance with one unit added to one capacity: facility 4 carries exactly one unit more than its capacity; the cost would be 9716, LOWER than the 9868 of primal_optimum.json",
+      "family": "capacity",
+      "n_violated": 1,
+      "max_violation": 1,
+      "worst_row": 4,
+      "would_be_cost": 9716,
+      "method": "optimum of the instance with one unit added to one capacity"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000021",
+  "ts": "2026-11-29T06:54:54Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "source",
+  "subtask": "What did Hurst, Ooi and Pedersen's century-long trend-following backtest assume about fees and costs, and what did a 20% allocation do to a 60/40 portfolio?",
+  "result": "Hurst, Ooi and Pedersen, 'A Century of Evidence on Trend-Following Investing', Journal of Portfolio Management, Fall 2017, 44(1). Period January 1880 to December 2016; 67 markets (equity indices, bonds, currencies, commodities); 1-, 3- and 12-month time-series momentum, 10% ex ante volatility target, monthly rebalancing. Hypothetical. Net returns subtract a simulated 2% management fee and 20% performance fee (annual high-water mark) and transaction costs from proprietary 2012 estimates, assumed twice as high 1993-2002 and six times as high 1880-1992; futures roll costs are stated as not included. Exhibit 3 combines 80% in a US 60/40 portfolio (gross of fees and costs) with 20% in the strategy (net of fees and costs); the text states the outcome as quoted. The numerical exhibits are images in the PDF and their figures could not be extracted as text, so no number from the exhibits is used here.",
+  "rationale": "Primary document for the long net-of-assumed-fee backtest named in the charter leads; confirms the lead exists and what it assumes. Text copy: dl/hurst.txt.",
+  "refs": [
+    "https://fairmodel.econ.yale.edu/ec439/hurst.pdf"
+  ],
+  "evidence": {
+    "url": "https://fairmodel.econ.yale.edu/ec439/hurst.pdf",
+    "quote": "allocation reduced the maximum portfolio drawdown, lowered portfolio volatility, and increased portfolio returns"
+  },
+  "tags": [
+    "trend-following",
+    "century backtest",
+    "fees",
+    "60/40"
+  ]
+}

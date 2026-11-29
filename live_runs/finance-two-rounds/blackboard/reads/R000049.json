@@ -1,0 +1,18 @@
+{
+  "id": "R000049",
+  "ts": "2026-11-29T05:45:22Z",
+  "seat": "skeptic.leakage.M000113",
+  "stage": "r2verify",
+  "mode": "shown",
+  "ids": [
+    "M000007",
+    "M000016",
+    "M000113",
+    "M000024",
+    "M000110",
+    "M000006",
+    "M000003",
+    "M000027"
+  ],
+  "query": "leakage future perturbation invariance f05 burst lag control"
+}

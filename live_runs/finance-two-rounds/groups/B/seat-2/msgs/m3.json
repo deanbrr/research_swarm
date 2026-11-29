@@ -1,0 +1,30 @@
+{
+ "kind": "dead_end",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "Does an equal-weighted top-8 / bottom-8 book beat rank-linear weights for the same forecast on dev?",
+ "result": "No. On R1 (f03) the top/bottom-8 book has turnover 0.5265, above the 0.5 hard limit (E000022, health.ok false), with net 0.4275 vs 0.2671 and paired difference +0.1604, SE 0.2123 (t +0.76). On R2 (z(f01)+z(f03)) it loses: net 3.5291 vs 3.9195 (E000026 vs E000012), gross Sharpe 5.0862 vs 5.6292, turnover 0.4641 vs 0.3729, annual vol 0.0754 vs 0.0551; paired difference -0.3905, SE 0.2086 (t -1.87), negative in every third (-0.127/-0.375/-0.633). Turnover by third on R1 (local replay): 0.5308/0.5302/0.5185.",
+ "rationale": "E000022 (R1) and E000026 (R2) are the top/bottom-8 books; E000007 and E000012 the rank-linear references. Paired figures quoted from analysis.txt; turnover by third from turnover_thirds.txt.",
+ "refs": [
+  "E000022",
+  "E000026",
+  "E000007",
+  "E000012",
+  "file:groups/B/seat-2/analysis.txt",
+  "file:groups/B/seat-2/turnover_thirds.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/B/seat-2/analysis.txt",
+  "command": "uv run --no-project --with numpy python -I groups/B/seat-2/analyze.py groups/B/seat-2 <public data dir>/train.npz > groups/B/seat-2/analysis.txt",
+  "quotes": [
+   "r1_tb8_v0_b0_l0 E000022 net=0.4275 gross=2.2411 to=0.5265",
+   "r2_tb8_v0_b0_l0 E000026 net=3.5291 gross=5.0862 to=0.4641",
+   "d=-0.3905 se=0.2086 t=-1.87"
+  ]
+ },
+ "tags": [
+  "weight-shape",
+  "top-bottom",
+  "turnover-limit"
+ ]
+}

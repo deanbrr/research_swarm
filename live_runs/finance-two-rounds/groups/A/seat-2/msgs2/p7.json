@@ -1,0 +1,11 @@
+{
+ "kind": "result",
+ "author": "A.2",
+ "round": 2,
+ "subtask": "Does the slow f03 book (partial adjustment a=0.25) with a self-calibrating f05 burst-day tilt k=0.5, no fit, beat the f03 incumbent on the selection split?",
+ "result": "One selection look, taken once on the size declared before any score (r2_R1_k050.py, candidate e52cd0ec8099, dev E000110 = 2.1374): coarse score 1.6835 (bucket step 0.8418), beats_incumbent_by_one_paired_se = true, valid, health ok. For comparison: incumbent -0.8418; R2 a=0.25 book 0.8418 (M000039); the reply reported run_best_before = 0.8417732501. The candidate has no fit function; its base forecast is the incumbent's own f03; the detector constants (4x trailing-250 median) and a=0.25 are carried over from round 1 and were not scanned this round. What this look does not show: the share of the margin due to the burst tilt, because the f03 a=0.25 base alone (E000108, dev 1.5891) was not taken to selection; on dev the tilt adds 0.548 Sharpe to the base and under 1.0 in every 355-day window (M000111), and the sign rule is in effect a fixed positive sign on held-out data (M000112). Nothing was changed after the look and the seat's second look of the stage was not used.",
+ "rationale": "E000125 is the selection look; E000110 and M000108 the same candidate on dev with its grid; M000110 the lag control; M000111 slice power and best-five-days test; M000112 the detector and sign simulation; M000039 the earlier best selection bucket; E000108 the untilted base on dev.",
+ "refs": ["E000125", "E000110", "M000108", "M000110", "M000111", "M000112", "M000039", "E000108"],
+ "evidence": {"eval_id": "E000125"},
+ "tags": ["selection", "f05", "burst", "partial-adjustment", "no-fit"]
+}

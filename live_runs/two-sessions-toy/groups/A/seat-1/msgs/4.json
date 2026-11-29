@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.1","round":1,
+"subtask":"Does the four-term formula y = k0 + k1*a + k2*b + k3*a*b + k4*a^2 beat the constant-mean baseline on the dev split?",
+"result":"Candidate cand_final.py: y = 0.005765 + 2.044261*a - 0.779693*b + 0.899875*a*b + 0.297825*a^2 (c unused). Dev evaluation E000006, health ok, max absolute prediction 9.64. Paired against the baseline dev evaluation E000004 from the per-unit score files: mean per-unit improvement 6.3805, paired se 0.5909 (ratio 10.8), 367/500 units improved; against OLS a,b,c (E000005) mean improvement 1.0654, paired se 0.1357. The dev figure is in-sample for the 5 constants; held-out checks are in the red-team messages.",
+"rationale":"Scored as E000006. E000004 is the baseline on dev, E000005 the OLS a,b,c candidate reported in M000007. Term choice is from M000008. Paired numbers are in redteam2.txt.",
+"refs":["E000006","E000004","E000005","M000007","M000008","file:groups/A/seat-1/redteam2.txt"],"evidence":{"eval_id":"E000006"},"tags":["finalist","formula","interaction"]}

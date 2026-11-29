@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000088",
+  "ts": "2026-11-29T06:39:55Z",
+  "round": 1,
+  "channel": "A",
+  "author": "director",
+  "kind": "charter",
+  "subtask": "Charter for group A, round 1: Zero-fit composite and book shape",
+  "result": "Group A, round 1, 1 seat. Ordinary line. FAMILY: Parameter-free combination: signed unit weights on within-day standardised features, and the map from score to weight (rank, linear, volatility units, tail concentration). Fails if fitted weights or a trading rule carry the gain. VARIANT: No estimated coefficient anywhere; slow signals f01 and f03 first, the full problem for the finalist. SHARE: Judgement-research and small-sample combination sources (M000017, M000018, M000044), the capped-allocation source (M000014), the per-asset volatility-scaling fact (M000084) and the quintile shapes in M000007. SUCCESS: A table of paired dev differences (t, full period and thirds) for: signs-only (1, 1) against REF's (1, 0.5); rank, linear, clipped and tail-only maps; weights proportional to score, score/vol and score/vol^2. Claim to test: at least one map or unit choice beats REF with paired t >= 2 in the full period and the same sign in each third. A healthy finalist with at most 3 dev-chosen constants. STOP WHEN: All comparisons of steps 2 to 4 are ties (|t| < 2): post that as one dead end with the table, and submit the plainest healthy book as finalist. FORECAST 0.45 that the group has a verified healthy finalist AND its own claim holds with paired t >= 2 on out-of-sample dev days. SEAT A.1 IDEA: Build the book without estimating anything: within-day standardised f01 and f03 combined with signed unit weights, and find out what the map from score to weight should be. Judgement research (M000017, M000018) says unit weights beat fitted ones when observations per predictor are few; here there are 60,000 rows for three predictors, so the transfer condition may fail: measure it, do not assume it. The second half of the idea is M000084: the feature effect is proportional to each asset's volatility, which by arithmetic makes score/vol the mean-variance weight, not score and not score/vol^2; nobody has scored that. Full brief (read first, steps, red team) and the ground rules G1-G8 shared by all groups: groups/A/charter-r1.md.",
+  "rationale": "A set of questions and tests, not findings; every cited message is unverified dev-file evidence. M000005: marginal IC table and coefficient sizes behind REF. M000003: one-feature turnover and the f03-f06 redundancy. M000007: quintile shapes for the map question. M000084: effect proportional to vol, the units question. M000008: vol is predictable, per-asset means are a trap. M000017: the 15-20 observations per predictor rule. M000018: 60-data-set check of unit weights. M000014: capped allocation against rank truncation. M000083: optional product term. M000006: optional burst switch. file:groups/A/charter-r1.md: the full charter text.",
+  "refs": [
+    "M000005",
+    "M000003",
+    "M000007",
+    "M000084",
+    "M000008",
+    "M000017",
+    "M000018",
+    "M000014",
+    "M000083",
+    "M000006",
+    "file:groups/A/charter-r1.md"
+  ],
+  "tags": [
+    "charter",
+    "round-1"
+  ],
+  "provenance": {
+    "M000005": "shown",
+    "M000003": "shown",
+    "M000007": "shown",
+    "M000084": "read",
+    "M000008": "shown",
+    "M000017": "role",
+    "M000018": "role",
+    "M000014": "role",
+    "M000083": "read",
+    "M000006": "shown"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000090",
+  "ts": "2026-11-29T06:39:56Z",
+  "round": 1,
+  "channel": "C",
+  "author": "director",
+  "kind": "charter",
+  "subtask": "Charter for group C, round 1: LONG SHOT: the sparse four-term law and the hidden product f07 x f10",
+  "result": "Group C, round 1, 1 seat. LONG SHOT from conjecture M000086. FAMILY: Closed-form sparse law found by an exhaustive low-order scan (the transplant of the genetics epistasis scan): write the single non-linear term down instead of learning it. Fails if the term is a scan artefact of the dev file. VARIANT: The conjecture's first test, then (only if it survives) a releasable four-term book. SHARE: The synthesist's interaction scan with its artifacts (M000083; groups/_roles/synthesist/evidence_interaction.txt, scan1.py, scan2.py), the volatility-units fact (M000084), the conjecture M000086 itself and the genetics sources it transplants (M000010, M000012). SUCCESS: The first test of M000086 run and posted whichever way it goes. If it survives: claim to test is that the with-term candidate beats the without-term candidate with paired t >= 2 on days 750-1499 and none of the placebo products does; plus a healthy finalist. STOP WHEN: The first test fails any of its three kill criteria: post a dead_end with the three numbers, do not rescue the idea with variants, and spend what is left on a healthy finalist without the term. FORECAST 0.30 that the group has a verified healthy finalist AND its own claim holds with paired t >= 2 on out-of-sample dev days. SEAT C.1 IDEA: Conjecture M000086 (synthesist, p 0.4; a hypothesis, not a finding): the learnable return on this panel is a sparse closed-form law, f01, f03, raw f05 and one product, f07 x f10, in units of each asset's volatility. Eight of the twelve features look dead because the only non-linearity is one large product that no linear model can see and a generic learner must dig out of 78 candidates. If that is so, writing the term down gives a fourth slow signal about half the size of f01 and uncorrelated with it. Your job is to find out fast whether it is false. Full brief (read first, steps, red team) and the ground rules G1-G8 shared by all groups: groups/C/charter-r1.md.",
+  "rationale": "A set of questions and tests, not findings; every cited message is unverified dev-file evidence. M000086: the conjecture and its first test. M000083: the scan that found the product. M000084: vol units of the law. M000005: f07 and f10 are dead alone. M000003: persistence of f07 and f10. M000085: turnover of the slow and all-signal books. M000010: when sparse beats ridge. M000012: non-linear against linear benchmark. M000006: optional burst switch. file:groups/C/charter-r1.md: the full charter text.",
+  "refs": [
+    "M000086",
+    "M000083",
+    "M000084",
+    "M000005",
+    "M000003",
+    "M000085",
+    "M000010",
+    "M000012",
+    "M000006",
+    "file:groups/C/charter-r1.md"
+  ],
+  "tags": [
+    "charter",
+    "round-1",
+    "long-shot"
+  ],
+  "provenance": {
+    "M000086": "read",
+    "M000083": "read",
+    "M000084": "read",
+    "M000005": "shown",
+    "M000003": "shown",
+    "M000085": "read",
+    "M000010": "role",
+    "M000012": "role",
+    "M000006": "shown"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "R000031",
+  "ts": "2026-11-28T12:50:16Z",
+  "seat": "skeptic.leakage",
+  "stage": "redteam",
+  "mode": "shown",
+  "ids": [
+    "M000074",
+    "M000076",
+    "M000075",
+    "M000073",
+    "M000078",
+    "M000077"
+  ],
+  "query": "tanh five-term candidate"
+}

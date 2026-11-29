@@ -1,0 +1,5 @@
+{"kind":"dead_end","author":"A.1","round":1,
+"subtask":"Does adding f06 at equal weight to an f01+f03 rank composite help net of costs?",
+"result":"No. Equal-weight rank composite of f01, f03, f06: dev net Sharpe 2.080 (SE 0.409) against 3.696 without f06; gross 4.016 against 5.542; turnover 0.420; break-even cost 20.8 bp; thirds 1.946 / 2.901 / 1.421; correlation with the incumbent daily series 0.805. Paired daily difference against the two-feature composite: -3.492 bp/day, SE 0.444 bp, t -7.86. Consistent with the scout finding that f06 carries nothing beyond f03 (M000006): adding it doubles the weight on the f03 direction and dilutes f01.",
+"rationale":"E000010 is the three-feature composite, E000008 the two-feature one it is paired with. M000006 is the scout f06-residual statistic that predicted this.",
+"refs":["E000010","E000008","M000006","file:groups/A/seat-1/paired.txt"],"evidence":{"eval_id":"E000010"},"tags":["f06","redundancy"]}

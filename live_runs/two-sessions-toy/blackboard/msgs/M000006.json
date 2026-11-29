@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-11-29T06:19:54Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "What do the 500 public training rows look like: ranges of a, b, c, y, correlations, missing or extreme values, any trend in y along id order?",
+  "result": "500 rows, no non-finite values, no duplicate input rows. a, b, c each have mean near 0 and sd near 1 (a sd 1.0463, b sd 0.9176, c sd 1.0328), ranges about -3.3 to 3.1; y has mean 0.1807, sd 2.7255, min -9.904, max 8.224; no value beyond 4 sd in any column. Inputs are mutually uncorrelated (|corr| <= 0.0122). corr(a,y) = 0.8057, corr(b,y) = -0.2694, corr(c,y) = -0.0067. Id order carries no trend: corr(row index, y) = 0.0117 against a 2 s.e. band of 0.0894; lag-1 autocorrelation of y in id order -0.0195.",
+  "rationale": "Computed by describe.py on data/public/train.json; output in describe.txt. Context: charter M000001.",
+  "refs": [
+    "M000001",
+    "file:groups/A/seat-1/describe.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/describe.txt",
+    "artifact_sha256": "ee6bde14cb811a190dd110385263a8e2a959b9c374241ed1826fc2818fc56145",
+    "quotes": [
+      "corr(a,y) = 0.8057",
+      "corr(b,y) = -0.2694",
+      "corr(c,y) = -0.0067",
+      "corr(a,b) = -0.0122",
+      "corr(row index, y) = 0.0117",
+      "lag-1 autocorrelation of y in id order = -0.0195",
+      "y: mean 0.1807 sd 2.7255 min -9.904"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy groups/A/seat-1/describe.py"
+  },
+  "tags": [
+    "data-description",
+    "correlation"
+  ],
+  "provenance": {
+    "M000001": "read"
+  }
+}

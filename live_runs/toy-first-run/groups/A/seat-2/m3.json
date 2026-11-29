@@ -1,0 +1,12 @@
+{"kind":"dead_end","author":"A.2","round":1,
+"subtask":"Does an a^3 or sin(a) term fitted on |a|<=2 predict the held-out tail rows with |a|>2 better than the five-term model (is the cubic usable as an extrapolator)?",
+"result":"No for a^3; not reliably for sin(a). Fit on the 472 rows with |a|<=2, predict the 28 rows with |a|>2 (offline diagnostic, not a score). Tail MSE: five-term 1.4507; + a^3 1.9575 (worse by +0.5068, paired se 0.6628, better on 11 of 28 rows; fitted coefficient +0.1574, twice the full-sample +0.0768); + sin(a) 1.3523 (-0.0984, se 0.5682, better on 12 of 28). Removing the single row with |a|>3 from the tail (27 rows): five-term 1.1296, a^3 1.9473 (+0.8177), sin 1.4019 (+0.2722), so the sin advantage rests on that one row. With 28 rows no difference exceeds 1.2 paired standard errors.",
+"rationale":"analysis.py red-team section (analysis.txt, E4 and E4b lines). Tests the coefficient instability reported in M000007 by held-out-tail prediction against the M000004 model.",
+"refs":["M000007","M000004","file:groups/A/seat-2/analysis.txt"],
+"evidence":{"artifact":"groups/A/seat-2/analysis.txt","command":"uv run groups/A/seat-2/analysis.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/A/seat-2/analysis.txt","quotes":[
+"E4 [five] n_tail=28 tail_mse=1.4507",
+"E4 [a^3] n_tail=28 tail_mse=1.9575 diff_vs_five=+0.5068 se=0.6628 rows_better=11 max_sq_err=8.98 extra_coef=+0.1574",
+"E4 [sin] n_tail=28 tail_mse=1.3523 diff_vs_five=-0.0984 se=0.5682 rows_better=12 max_sq_err=6.00 extra_coef=-1.1642",
+"E4b [a^3] tail without |a|>3 row: n=27 tail_mse=1.9473 diff_vs_five=+0.8177",
+"E4b [sin] tail without |a|>3 row: n=27 tail_mse=1.4019 diff_vs_five=+0.2722"]},
+"tags":["red-team","cubic","extrapolation","tail"]}

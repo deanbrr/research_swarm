@@ -1,0 +1,8 @@
+F1 incumbent dev: gross_sharpe 2.2414 - net_sharpe 0.2671 = 1.9743 Sharpe lost to costs (annual_cost 0.10662 / annual_volatility 0.05399 = 1.9751)
+F2 incumbent with zero forecast: expected net_sharpe = -1.9751
+F3 zero-forecast book at turnover 0.14 (brief): annual_cost 0.03528, expected net_sharpe -0.6415 at volatility 0.055; expected paired gain over a zero-forecast incumbent +1.3336
+F3 zero-forecast book at turnover 0.1568 (f03 a=0.25 measured): annual_cost 0.03950, expected net_sharpe -0.7182 at volatility 0.055; expected paired gain over a zero-forecast incumbent +1.2568
+F3 zero-forecast book at turnover 0.0741 (f00 a=0.25 measured): annual_cost 0.01867, expected net_sharpe -0.3395 at volatility 0.055; expected paired gain over a zero-forecast incumbent +1.6356
+F4 gain needed for one-sided z 1.645 on 355 days: 1.413 at paired SE 0.859 (M000083, R2 a=0.25); 0.707 at paired SE 0.430 (f03 a=0.25 against incumbent, dev windows); 1.984 at paired SE 1.206 (f00 a=0.25 against incumbent, dev windows)
+F5 f03 a=0.25 against incumbent: annual cost saved 0.06712 = 1.2204 Sharpe at volatility 0.055; ratio to the 0.707 needed = 1.73; ratio of the zero-forecast 0.14-turnover gain to the 1.413 needed = 0.94
+F6 a book holding nothing scores 0.0 and would gain +1.9751 over a zero-forecast incumbent; the active_fraction >= 0.8 limit excludes it

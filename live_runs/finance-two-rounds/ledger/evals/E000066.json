@@ -1,0 +1,27 @@
+{
+  "id": "E000066",
+  "ts": "2026-11-28T17:00:45Z",
+  "round": 1,
+  "stage": "placebo",
+  "seat": "host",
+  "purpose": "replicate",
+  "split": "placebo",
+  "split_role": "placebo",
+  "cand_id": "6fe80e4f97c8",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": false,
+    "violations": [
+      {
+        "metric": "active_fraction",
+        "rule": ">= 0.8",
+        "hard": true,
+        "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+      }
+    ]
+  },
+  "cached_from": null,
+  "runtime_s": 1.895
+}

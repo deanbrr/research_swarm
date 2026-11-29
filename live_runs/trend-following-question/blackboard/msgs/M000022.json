@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000022",
+  "ts": "2026-11-29T06:54:54Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "source",
+  "subtask": "What did investors in CTAs (managed futures managers) actually keep after fees once database backfill and survivorship are removed?",
+  "result": "Bhardwaj, Gorton and Rouwenhorst, 'Fooling Some of the People All of the Time: The Inefficient Performance and Persistence of Commodity Trading Advisors', NBER Working Paper 14424, October 2008. Data: CTAs reporting to Lipper-TASS, 1994-2007, net of manager fees. After removing backfilled and survivor-only returns the average CTA return was 4.9% per year, 85 basis points over T-bills and statistically indistinguishable from zero, against 9.4% for all funds including backfill (average backfilled return 11.3%). The authors estimate gross excess returns before fees of 5.4% per year. The paper covers all CTAs, not trend followers only, ends in 2007 (before 2008), and reports average fund returns, not the effect on a stock and bond portfolio.",
+  "rationale": "Study of investable net returns named in the charter leads; it is the comparison red-team item (b) asks for against manager-index construction. Text copy: dl/bgr.txt.",
+  "refs": [
+    "https://www.nber.org/system/files/working_papers/w14424/w14424.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.nber.org/system/files/working_papers/w14424/w14424.pdf",
+    "quote": "correction for survivorship bias and backfill bias would lower the average return to CTAs by"
+  },
+  "tags": [
+    "cta",
+    "net of fees",
+    "backfill bias",
+    "survivorship"
+  ]
+}

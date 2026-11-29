@@ -1,0 +1,6 @@
+units 500 first train-0000..train-0249 second train-0250..train-0499
+full-fit E000013 mean unit score: rows 0-249 -1.0479  rows 250-499 -1.0185
+half1-fit E000014 (fit on rows 0-249): in-fit rows 0-249 -1.0349  held-out rows 250-499 -1.0546
+half2-fit E000015 (fit on rows 250-499): held-out rows 0-249 -1.1113  in-fit rows 250-499 -1.0004
+cross-fit held-out unit score over all 500 rows: mean -1.0829 se 0.0717
+in-sample minus cross-fit held-out (optimism), paired: mean 0.0498 se 0.0160

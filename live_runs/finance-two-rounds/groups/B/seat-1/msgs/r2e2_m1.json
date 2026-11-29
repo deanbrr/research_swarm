@@ -1,0 +1,6 @@
+{"kind": "result", "author": "B.1", "round": 2,
+ "subtask": "Replication: what does the null-feature slow book (f00 rank book, partial adjustment a=0.25) score on dev when rebuilt independently in another seat?",
+ "result": "pa_F00_a0p25.py = pa_R1_a0p25.py with only the column changed (f03 to f00), written in seat B.1. Dev: net Sharpe -0.1154 (se 0.4099), gross Sharpe 0.2163, turnover 0.0741, annual cost 0.0187, annual volatility 0.0563, active_fraction 1.0, mean gross exposure 1.0, health ok; net by third +0.672 / -0.672 / -0.401; net at 0x/2x/3x cost 0.2163 / -0.4470 / -0.7786. The evaluator lists B.2's candidate 0d3808b923ec (E000099) as a behaviour twin at correlation 1.0: the figures of M000086 are reproduced. Cold call at t=1499 without state: gross 1.000000, max abs difference from the full recursion 3.64e-08. No selection look was taken for it in this seat.",
+ "rationale": "E000122 is the dev evaluation. M000086 is B.2's result that it replicates; M000100 is B.2's selection look for the same book. The series of E000122 is used in the pooled table of this stage.",
+ "refs": ["E000122", "M000086", "M000100", "file:groups/B/seat-1/pa_F00_a0p25.py", "file:groups/B/seat-1/firstcall_r2e2.txt"],
+ "evidence": {"eval_id": "E000122"}, "tags": ["replication", "null-feature", "f00", "cost-floor", "partial-adjustment"]}

@@ -1,0 +1,44 @@
+# Live runs
+
+Run folders from the live tests of the kit, kept as records. Five are normal run directories;
+`toy-ladder-independent-agents` holds eight small ones (one per agent) and
+`trend-following-question-problem` is a problem folder, not a run. Commands that only read the
+board work on a run folder. From this folder, for example:
+
+    uv run ../swarm-research/scripts/swarm.py --run finance-research-and-plan bb stats
+
+`state` and `report` work on them too (`report` writes `reports/REPORT.md` again in place):
+
+    uv run ../swarm-research/scripts/swarm.py --run finance-two-rounds state
+
+A run folder carries its own frozen evaluator, so it can be read wherever it sits. It does not
+carry the data: these runs were made from problem folders in a temporary place, so they cannot
+score anything new. They are records, not runs to continue.
+
+Where to look first in each: `reports/` (the report, certificate or findings), `context/` (the
+digests), `groups/<group>/charter-r<n>.md` (what each group was asked to do), `blackboard/msgs/`
+(every message, one JSON file each), `ledger/` (every evaluation and gate the host ran).
+
+| folder | what it is | start with |
+|---|---|---|
+| `finance-two-rounds` | The bundled trading example, two rounds, then certified. Round 1's best idea leaned on the planted trap and was stopped at the gate; round 2, after the director's redirect, was released. | `reports/REPORT.md`, `reports/certificate.json`, `context/digest-r2.md` |
+| `finance-research-and-plan` | The same problem on a fresh run with deep research switched on, stopped after the plan. 72 sourced notes, two long-shot hypotheses, six charters. No exploration was run. | `groups/C/charter-r1.md` (the long shot), `groups/D/charter-r1.md` (the band rule from distant fields), the `conjecture` messages |
+| `trend-following-question` | A question no program can score: does a trend-following allocation improve a stock and bond portfolio? Three groups, three challengers, a ballot of fifteen, three judges. | `reports/FINDINGS.md`, `reports/REPORT.md`, `reports/panel.json` |
+| `trend-following-question-problem` | The two files that framed that question (`contract.json`, `PROBLEM.md`): a template for your own unscored questions. | `PROBLEM.md` |
+| `two-sessions-toy` | Two sessions on one run: a lead and a wing, on a toy regression problem. | `state/wings/`, `context/digest-r1.md` |
+| `toy-first-run` | The first live run of an earlier build, on the toy regression problem, certified. | `reports/REPORT.md` |
+| `toy-ladder-independent-agents` | Eight independent agents on the same toy problem, the comparison pool of the equal-budget ladder. The swarm came out level with them. | `../toy-first-run/reports/ladder.json` |
+
+These runs were made by agents of one model on small or synthetic problems. They show that the
+machinery works and what it does; they are not evidence that a swarm beats independent agents.
+
+Each run folder has a `.host/` directory with the host's own records of that run. On the machine
+that made the run it also holds the run's two key files, `token` and `seat_secret`; those are
+not in the repository. They open nothing but that finished run. Do not copy a `.host/` folder
+into a run you care about.
+
+Two of these runs did web research: `finance-research-and-plan` and `trend-following-question`.
+The papers, pages and data sets their agents downloaded are other people's work and are not in
+the repository either. From those agents' working folders only their own notebooks and scripts
+are kept, so the scripts that read a downloaded file will not run from a clone. The sources
+themselves are cited in the messages on the blackboard.

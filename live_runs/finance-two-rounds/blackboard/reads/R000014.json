@@ -1,0 +1,23 @@
+{
+  "id": "R000014",
+  "ts": "2026-11-28T16:53:39Z",
+  "seat": "A.1",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000004",
+    "M000005",
+    "M000006",
+    "M000007",
+    "M000008",
+    "M000003",
+    "M000002",
+    "M000035",
+    "M000024",
+    "M000009",
+    "M000012",
+    "M000030",
+    "M000029"
+  ],
+  "query": "selection split transfer non-stationarity regime sign flip"
+}

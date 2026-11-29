@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000046",
+  "ts": "2026-11-29T05:58:15Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.1",
+  "kind": "source",
+  "subtask": "Does choosing portfolio weights directly as a linear function of standardised characteristics (parametric portfolio policy) hold up out of sample (Brandt, Santa-Clara, Valkanov)?",
+  "result": "Brandt, Santa-Clara and Valkanov (NBER w10996, Dec 2004; RFS 2009). MONTHLY horizon, all listed US stocks, January 1964 to December 2002. The weight of each stock is its benchmark weight plus a linear function of its cross-sectionally standardised characteristics (size, book-to-market, 12-month momentum) divided by N; the 3 coefficients are chosen to maximise average CRRA utility of the portfolio return, so no return forecast or covariance matrix is estimated. Out-of-sample test by swapping halves (1964-06/1983 and 07/1983-2002): in the second half the in-sample optimum has mean 24.5% and volatility 16.3% per year, the policy with coefficients estimated on the first half has 26.5% and 22.4%; certainty equivalent 17.7% in sample against 12.1% out of sample (risk aversion 5). Coefficient signs are the same in both halves. Turnover of the optimised portfolio is 50% per year. For the 500 largest stocks the optimised portfolio has mean 20%, volatility 17.6%, alpha 10%, and a Sharpe 'more than twice the market's' (in sample). Conditions: thousands of stocks, 3 slow characteristics, 19.5-year estimation samples; the low parameter count is what the authors credit for the small out-of-sample loss.",
+  "rationale": "Primary source read as text extracted from the PDF at https://www.nber.org/papers/w10996.pdf (NBER working paper version, December 2004). The quote is a passage of that text; the numbers in the result come from its abstract, text and tables.",
+  "refs": [
+    "https://www.nber.org/papers/w10996.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.nber.org/papers/w10996.pdf",
+    "quote": "The resulting certainty equivalents are 17.7% in-sample and 12.1% out-of-sample."
+  },
+  "tags": [
+    "portfolio-construction",
+    "parametric-policy",
+    "monthly",
+    "linear",
+    "out-of-sample"
+  ]
+}

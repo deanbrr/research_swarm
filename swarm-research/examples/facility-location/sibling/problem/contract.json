@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-contract/1",
+  "name": "facility-location-sibling",
+  "domain": "optimization",
+  "regime": "exact",
+  "problem_statement": "../../problem/PROBLEM.md",
+  "objective": {
+    "metric": "negative total cost",
+    "aggregate": "exact",
+    "description": "a 6 x 15 instance of the facility-location problem, checked by the same evaluator. primal split: minus the total cost of a feasible single-source assignment, recomputed in integers. bound split (aux): a Lagrangian lower bound on the optimal cost, computed exactly from submitted multipliers"
+  },
+  "candidate": {
+    "kind": "json_solution",
+    "entry": "solution.json",
+    "interface_doc": "../../problem/CANDIDATE.md",
+    "max_bytes": 1000000,
+    "policy": {"lint": false}
+  },
+  "evaluator": {
+    "dir": "../../problem/evaluator",
+    "timeout_s": 120,
+    "deterministic": true,
+    "command": ["{python}", "{evaluator_dir}/evaluate.py", "--candidate", "{candidate}", "--split", "{split}",
+                "--out", "{out}", "--instance", "{public_dir}/instance.json"]
+  },
+  "data": {"public_dir": "data/public", "sealed_dir": null, "manifest": "data/manifest.json"},
+  "splits": {"dev": "primal", "selection": "primal", "confirm": [], "vault": null, "aux": ["bound"], "placebo": []},
+  "gate": {"aggregate": "exact", "exact_tolerance": 1e-9, "max_challengers": 1},
+  "selection_feedback": {"mechanism": "raw", "budget_per_stage": null},
+  "health": [],
+  "verification": {"profile": "optimization", "options": {"sense": "min"}},
+  "baseline": {"path": "baseline/solution.json"},
+  "defaults": {"groups": 1, "seats": 2, "rounds": 1}
+}

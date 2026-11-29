@@ -1,0 +1,5 @@
+{"kind":"verdict","author":"skeptic.source-check.r1","round":1,"target":"M000013","verdict":"verified","lens":"source-check",
+ "subtask":"Source-check: does re-running step3.py reproduce the dropped-term numbers of dead end M000013?",
+ "result":"Reproduced. Re-ran the command (exit 0); stdout is identical to the stored step3.txt (diff empty, sha256 matches). All eleven gain and sd pairs in the message match the output lines, as do the parent 1.0603, the a^3 line (gain 0.0383, sd 0.0466, 4/5, residual correlation 0.1062, band 0.0894) and c alone -0.0343 0/5 (that last figure is in terms.txt, also reproduced). A reproduction shows the script is deterministic and the message transcribes it faithfully; it does not show robustness to another fold assignment or seed set, and all numbers are in-sample statistics on the 500 public rows, not evaluator scores. In particular the a^3 hint (gain 0.0383 against spread 0.0466) is judged on a single seed-0 fold assignment; a reproduction neither confirms nor removes it.",
+ "rationale":"Checked M000013 by re-running step3.py into rerun_step3.txt and terms.py into rerun_terms.txt and comparing.",
+ "refs":["M000013"]}

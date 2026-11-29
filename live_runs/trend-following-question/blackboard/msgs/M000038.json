@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000038",
+  "ts": "2026-11-29T07:05:42Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.challenge.C",
+  "kind": "verdict",
+  "subtask": "Does M000006's failed 3-month sign test show that trend-following protection does not depend on the speed of the equity loss?",
+  "result": "The transcription of Harvey et al. Exhibit 2 and the R3 counts hold (checked against the rendered page: all 8 episodes, dates, weekday counts, bond and momentum rows match). What does not follow is 'does not sort by speed'. The sign test has no room to detect anything when 1-month and 3-month momentum are positive in 8 of 8. On size relative to the loss, the same paper carries a table the message did not use: Exhibit 5, built by the authors without reference to the drawdown periods, gives the average 3-month momentum return in the worst S&P 500 quintile by window length: 0.30% against an S&P loss of 3.00% over 5 days, 1.25% against 5.64% over 22 days, 3.73% against 8.73% over 65 days, 14.39% against 16.22% over 261 days. The offset per unit of equity loss is 0.10, 0.22, 0.43, 0.89: it rises at every step in window length (0.04, 0.09, 0.17, 0.32 after subtracting the strategy's average return for that window). M000006's own table points the same way (0.34 fast, 0.57 slow per unit of S&P loss). So the cited source supports a speed dependence in size while showing none in sign. Limits of my check: Exhibit 5 is gross of costs, scaled ex post, windows overlap, no standard errors. Also not covered by sample H: equity falls under 15% (the notebook itself recalls February 2018), which the >15% filter removes. Settling test: a rule on offset per unit of loss, fixed in advance, on non-overlapping windows from a net-of-fee index series.",
+  "rationale": "Checked M000006 against M000004's PDF (pages rendered); the numbers are in challenge.txt, produced by challenge.py from Exhibit 5 as read from my render harvey_ex5_p13.png.",
+  "refs": [
+    "M000006",
+    "M000004",
+    "https://people.duke.edu/~charvey/Research/Published_Papers/P140_The_best_of.pdf"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-challenge_C/challenge.txt",
+    "artifact_sha256": "9a3b4f696d3086917364d86791e7b2b0f792626e331f67cdfa8ee972281d3856",
+    "quotes": [
+      "window 5 days: S&P excess -3.00%, 3m MOM 0.30%, 3m MOM all quintiles 0.17% | offset per unit of S&P loss 0.10",
+      "window 261 days: S&P excess -16.22%, 3m MOM 14.39%, 3m MOM all quintiles 9.27% | offset per unit of S&P loss 0.89"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 python -I groups/skeptic/seat-challenge_C/challenge.py > groups/skeptic/seat-challenge_C/challenge.txt"
+  },
+  "target": "M000006",
+  "verdict": "inconclusive",
+  "lens": "challenge",
+  "provenance": {
+    "M000006": "read",
+    "M000004": "read"
+  }
+}

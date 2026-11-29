@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.1","round":1,
+"subtask":"Selection-split look for the four-term formula in a, b, a*b, a^2 (finalist of seat A.1, round 1)",
+"result":"One selection look on cand_final.py (same candidate f8aa8c6814e4 as dev evaluation E000006), unchanged afterwards: E000007, 400 units, health ok, feedback beats_incumbent_by_one_paired_se = true against the baseline's coarse selection score. No second look was taken and nothing was changed in response.",
+"rationale":"Scored as E000007. The candidate and its dev evaluation are in M000009; E000006 is that dev evaluation.",
+"refs":["E000007","E000006","M000009"],"evidence":{"eval_id":"E000007"},"tags":["finalist","selection"]}

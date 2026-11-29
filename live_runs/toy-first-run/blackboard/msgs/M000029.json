@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000029",
+  "ts": "2026-11-28T12:02:21Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "fact",
+  "subtask": "Is the dev gain of the tanh(a) term over the five-term model confined to the tail rows with |a|>2, or spread over the core?",
+  "result": "Spread over the core. Per-row dev squared error from the evaluator series files, tanh candidate (E000006) minus five-term (E000005), in-sample on dev: all 500 rows -0.0405 (row se 0.0182); the 472 rows with |a|<=2 -0.0311 (se 0.0148); the 28 rows with |a|>=2 -0.1993 (se 0.2109). Share of the total gain by |a| band: [0,0.5) 0.151, [0.5,1) 0.463, [1,1.5) 0.021, [1.5,2) 0.089, >=2 0.276. No single band's difference exceeds about 2 of its own standard errors.",
+  "rationale": "analysis2.py section S1 on the per-unit series of E000005 and E000006; follows up M000014 (held-out tail test of tanh) and M000016 (the tanh dev result).",
+  "refs": [
+    "E000005",
+    "E000006",
+    "M000014",
+    "M000016",
+    "file:groups/A/seat-2/analysis2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/analysis2.txt",
+    "artifact_sha256": "de032e137204fe45caa77d28ea408e1d1d18eba14e43468b76f90d33b8ea885f",
+    "command": "uv run groups/A/seat-2/analysis2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json ledger/series/E000005.json ledger/series/E000006.json > groups/A/seat-2/analysis2.txt",
+    "quotes": [
+      "S1 |a| in [0.5,1) n=164 five=1.0748 tanh=1.0177 diff=-0.0571 se=0.0343 share_of_total_gain=0.463",
+      "S1 |a| in [2,9) n=28 five=1.0810 tanh=0.8817 diff=-0.1993 se=0.2109 share_of_total_gain=0.276",
+      "S1 |a|<=2 n=472 diff=-0.0311 se=0.0148; all rows diff=-0.0405 se=0.0182"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "tanh",
+    "segments",
+    "tail",
+    "per-row"
+  ],
+  "provenance": {
+    "M000014": "own",
+    "M000016": "own"
+  }
+}

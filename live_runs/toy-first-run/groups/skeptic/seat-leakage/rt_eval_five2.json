@@ -1,0 +1,46 @@
+{
+  "id": "E000072",
+  "ts": "2026-11-28T12:55:50Z",
+  "round": 1,
+  "stage": "redteam",
+  "seat": "skeptic.leakage",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "9e455c1f75e6",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 3.154,
+  "public_score": -1.0357455543058773,
+  "score_se": 0.06880661542498895,
+  "public_metrics": {
+    "mse": 1.0357455543058773,
+    "max_abs_prediction": 9.599902105182165
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "b085845745b4",
+      "eval_id": "E000023",
+      "correlation": 0.99755,
+      "seat": "host"
+    },
+    {
+      "cand_id": "b607d16e03ca",
+      "eval_id": "E000018",
+      "correlation": 0.99755,
+      "seat": "host"
+    }
+  ],
+  "diagnostics": {
+    "rmse": 1.0177158514565239,
+    "mean_prediction": 0.13903214236124348
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/ledger/series/E000072.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

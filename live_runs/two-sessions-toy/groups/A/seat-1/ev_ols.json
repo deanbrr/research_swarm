@@ -1,0 +1,36 @@
+{
+  "id": "E000005",
+  "ts": "2026-11-29T06:19:04Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "b14cac6c9022",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.156,
+  "public_score": -2.0985693896463045,
+  "score_se": 0.15421530311913223,
+  "public_metrics": {
+    "mse": 2.0985693896463045,
+    "max_abs_prediction": 7.28145331545
+  },
+  "champion_correlation": {
+    "champion": "58928fec40af",
+    "correlation": 0.4348,
+    "max_abs_unit_difference": 81.76317673499815
+  },
+  "diagnostics": {
+    "rmse": 1.4486439830566737,
+    "mean_prediction": 0.18070915415862795
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-wing-test/ledger/series/E000005.json"
+}

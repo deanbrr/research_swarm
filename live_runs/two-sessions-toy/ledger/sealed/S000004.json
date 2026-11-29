@@ -1,0 +1,10 @@
+{
+  "id": "S000004",
+  "ts": "2026-11-29T06:21:10Z",
+  "event": "host_command",
+  "command": "verify",
+  "role": "host",
+  "seat": "host",
+  "granted": true,
+  "auth": "host_key"
+}

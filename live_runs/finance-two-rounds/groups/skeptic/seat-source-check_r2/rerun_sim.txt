@@ -1,0 +1,52 @@
+0. COLD-START: book of a fresh module called once at t=1499 minus book of the incremental run (max abs diff)
+COLD H040: max abs diff 0.000e+00 gross of cold book 1.000000
+COLD H080: max abs diff 0.000e+00 gross of cold book 1.000000
+COLD H160: max abs diff 0.000e+00 gross of cold book 1.000000
+1. UNMODIFIED dev (simulation): net Sharpe, turnover, 150-day blocks
+DEV inc: sharpe +0.2671 turnover 0.4231 from-day-250 +0.3352 | blocks -0.04 +0.02 +1.79 +0.44 +0.15 +0.95 +0.32 +1.65 -0.32 -2.21
+DEV w250: sharpe +4.1016 turnover 0.2946 from-day-250 +4.0710 | blocks +3.61 +4.63 +3.25 +5.26 +3.52 +3.41 +3.83 +5.15 +3.60 +4.55
+DEV H040: sharpe +4.3251 turnover 0.1780 from-day-250 +4.1924 | blocks +4.22 +5.19 +5.57 +4.56 +4.70 +2.73 +2.15 +5.38 +3.64 +5.08
+DEV H080: sharpe +4.6270 turnover 0.1723 from-day-250 +4.5313 | blocks +4.35 +5.50 +5.65 +5.01 +4.98 +3.36 +2.83 +5.69 +3.47 +5.35
+DEV H160: sharpe +4.8293 turnover 0.1700 from-day-250 +4.7682 | blocks +4.41 +5.54 +5.28 +5.45 +5.24 +4.11 +3.12 +5.97 +3.57 +5.54
+2. (a) NO SIGNAL: from day 750 each day's returns permuted across assets; days 750-1499
+NOSIG seed 0 inc: sharpe -2.020 net -4.424 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00 | blocks +1.34 -3.56 -1.83 -3.88 -2.16
+NOSIG seed 0 w250: sharpe -0.036 net -0.080 bp/day turnover 0.126 | minus incumbent +4.344 bp/day se 1.893 t +2.29 | blocks -3.47 +2.05 +0.64 -0.14 +0.70
+NOSIG seed 0 H040: sharpe -0.866 net -1.988 bp/day turnover 0.203 | minus incumbent +2.436 bp/day se 1.870 t +1.30 | blocks -0.95 +1.10 -0.79 -1.76 -1.75
+NOSIG seed 0 H080: sharpe -0.369 net -0.840 bp/day turnover 0.200 | minus incumbent +3.584 bp/day se 1.839 t +1.95 | blocks -0.71 +0.77 -0.08 -0.50 -1.18
+NOSIG seed 0 H160: sharpe +0.037 net +0.083 bp/day turnover 0.204 | minus incumbent +4.508 bp/day se 1.724 t +2.61 | blocks -0.64 +0.28 +0.39 +0.05 +0.09
+NOSIG seed 1 inc: sharpe -2.722 net -5.862 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00 | blocks -3.78 -1.62 -4.08 -1.82 -2.48
+NOSIG seed 1 w250: sharpe -1.239 net -2.809 bp/day turnover 0.088 | minus incumbent +3.052 bp/day se 1.811 t +1.69 | blocks -1.94 -1.07 -0.35 -1.64 -1.18
+NOSIG seed 1 H040: sharpe -1.169 net -2.762 bp/day turnover 0.207 | minus incumbent +3.099 bp/day se 1.921 t +1.61 | blocks -1.94 +1.54 -2.27 -1.68 -1.16
+NOSIG seed 1 H080: sharpe -1.566 net -3.645 bp/day turnover 0.215 | minus incumbent +2.216 bp/day se 1.871 t +1.18 | blocks -3.93 +0.81 -2.25 -1.83 -0.42
+NOSIG seed 1 H160: sharpe -1.872 net -4.337 bp/day turnover 0.232 | minus incumbent +1.525 bp/day se 1.765 t +0.86 | blocks -3.74 -1.31 -2.91 -1.63 +0.04
+NOSIG seed 2 inc: sharpe -1.607 net -3.503 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00 | blocks -0.70 -1.28 -1.65 -0.33 -3.89
+NOSIG seed 2 w250: sharpe -1.268 net -2.696 bp/day turnover 0.068 | minus incumbent +0.808 bp/day se 1.772 t +0.46 | blocks -3.00 +1.03 -1.42 -1.52 -1.46
+NOSIG seed 2 H040: sharpe -0.587 net -1.333 bp/day turnover 0.200 | minus incumbent +2.170 bp/day se 1.695 t +1.28 | blocks +0.12 +0.12 -2.44 -0.35 -0.47
+NOSIG seed 2 H080: sharpe -0.777 net -1.740 bp/day turnover 0.193 | minus incumbent +1.763 bp/day se 1.580 t +1.12 | blocks -0.62 +0.14 -2.71 -0.45 -0.41
+NOSIG seed 2 H160: sharpe -0.843 net -1.890 bp/day turnover 0.185 | minus incumbent +1.613 bp/day se 1.457 t +1.11 | blocks -1.43 +0.50 -1.93 -0.64 -0.94
+NOSIG seed 3 inc: sharpe -1.237 net -2.668 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00 | blocks -2.03 -1.33 +0.00 -2.86 +0.28
+NOSIG seed 3 w250: sharpe -0.149 net -0.325 bp/day turnover 0.095 | minus incumbent +2.343 bp/day se 1.740 t +1.35 | blocks -0.88 -0.29 +0.35 +0.77 -0.68
+NOSIG seed 3 H040: sharpe -0.906 net -1.974 bp/day turnover 0.205 | minus incumbent +0.694 bp/day se 1.655 t +0.42 | blocks -2.54 -1.83 +0.06 +0.26 -0.62
+NOSIG seed 3 H080: sharpe -0.717 net -1.530 bp/day turnover 0.194 | minus incumbent +1.139 bp/day se 1.589 t +0.72 | blocks -1.60 -2.14 +0.18 +0.56 -0.72
+NOSIG seed 3 H160: sharpe -0.814 net -1.716 bp/day turnover 0.182 | minus incumbent +0.952 bp/day se 1.500 t +0.63 | blocks -0.85 -2.25 +0.40 -0.44 -1.03
+NOSIG seed 4 inc: sharpe -1.566 net -3.461 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00 | blocks -0.67 -0.26 -2.24 -1.81 -2.89
+NOSIG seed 4 w250: sharpe -0.939 net -2.016 bp/day turnover 0.099 | minus incumbent +1.445 bp/day se 1.793 t +0.81 | blocks -2.04 -1.63 -0.38 +0.36 -1.20
+NOSIG seed 4 H040: sharpe -0.315 net -0.704 bp/day turnover 0.204 | minus incumbent +2.758 bp/day se 1.737 t +1.59 | blocks -0.76 +0.98 -1.13 -0.91 +0.33
+NOSIG seed 4 H080: sharpe -0.342 net -0.771 bp/day turnover 0.196 | minus incumbent +2.690 bp/day se 1.674 t +1.61 | blocks -0.51 +1.12 -2.05 -0.95 +0.85
+NOSIG seed 4 H160: sharpe -0.248 net -0.557 bp/day turnover 0.183 | minus incumbent +2.904 bp/day se 1.564 t +1.86 | blocks -0.22 +1.03 -2.26 -0.57 +0.87
+NOSIG mean over 5 seeds inc: minus incumbent +0.000 bp/day
+NOSIG mean over 5 seeds w250: minus incumbent +2.398 bp/day
+NOSIG mean over 5 seeds H040: minus incumbent +2.231 bp/day
+NOSIG mean over 5 seeds H080: minus incumbent +2.278 bp/day
+NOSIG mean over 5 seeds H160: minus incumbent +2.300 bp/day
+3. (b) CHANGE at day 750; days 750-1499, Sharpe in 150-day blocks
+SWAP f01<->f07 inc: sharpe +0.045 turnover 0.418 | blocks +0.95 +0.32 +1.65 -0.32 -2.21
+SWAP f01<->f07 w250: sharpe +2.855 turnover 0.287 | blocks -2.22 +3.40 +5.15 +3.60 +4.55
+SWAP f01<->f07 H040: sharpe +3.362 turnover 0.182 | blocks +0.83 +2.08 +5.38 +3.64 +5.08
+SWAP f01<->f07 H080: sharpe +3.464 turnover 0.181 | blocks +0.27 +2.66 +5.76 +3.45 +5.34
+SWAP f01<->f07 H160: sharpe +3.493 turnover 0.185 | blocks -0.18 +2.17 +6.32 +3.65 +5.45
+FLIP f01 inc: sharpe +0.045 turnover 0.418 | blocks +0.95 +0.32 +1.65 -0.32 -2.21
+FLIP f01 w250: sharpe +2.776 turnover 0.294 | blocks -2.78 +3.17 +5.16 +3.60 +4.54
+FLIP f01 H040: sharpe +3.280 turnover 0.182 | blocks +0.51 +2.11 +5.37 +3.64 +5.08
+FLIP f01 H080: sharpe +3.040 turnover 0.183 | blocks -0.99 +2.37 +5.62 +3.42 +5.32
+FLIP f01 H160: sharpe +2.462 turnover 0.195 | blocks -2.89 +1.04 +5.72 +3.39 +5.43

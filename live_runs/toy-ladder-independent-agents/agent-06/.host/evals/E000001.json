@@ -1,0 +1,46 @@
+{
+  "id": "E000001",
+  "ts": "2026-11-28T13:09:33Z",
+  "round": 0,
+  "stage": "init",
+  "seat": "host",
+  "purpose": "baseline",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "58928fec40af",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 3.44,
+  "public_score": -7.413662700929898,
+  "score_se": 0.5919851201380005,
+  "public_metrics": {
+    "mse": 7.4136627009298985,
+    "max_abs_prediction": 0.180709
+  },
+  "score": -7.413662700929898,
+  "reported_score": -7.4136627009298985,
+  "metrics": {
+    "mse": 7.4136627009298985,
+    "max_abs_prediction": 0.180709
+  },
+  "diagnostics": {
+    "rmse": 2.7228041980520556,
+    "mean_prediction": 0.180709
+  },
+  "evaluator_sha256": "0e1dcab89121124b5c43ae7e2bd56d12ceded68f62bb106635749f552b1b82c7",
+  "proc": {
+    "runtime_s": 3.44,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

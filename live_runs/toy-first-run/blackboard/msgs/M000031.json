@@ -1,0 +1,44 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000031",
+  "ts": "2026-11-28T12:02:24Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "dead_end",
+  "subtask": "After five-term plus tanh(a), does any seventh term (b*tanh(a), b^2, tanh(b), a^3, a^2*b, a*b^2) lower out-of-fold error, or does a saturating interaction b*tanh(a) replace a*b?",
+  "result": "No. Repeated 10-fold CV, 50 repeats, out-of-fold MSE difference from the six-term tanh model (1.0197; offline diagnostic, not a score): + b^2 +0.0036 (better in 0/50 repeats), + tanh(b) +0.0034 (0/50), + a^3 +0.0124 (0/50), + a^2*b +0.0077 (0/50), + a*b^2 +0.0040 (1/50), + b*tanh(a) -0.0017 (sd across repeats 0.0023, 43/50; full-sample t +1.45) and on the held-out tail (fit |a|<=2, predict |a|>2) b*tanh(a) is worse than tanh alone, 1.0387 vs 0.9991. Replacing a*b by b*tanh(a) is worse by +0.0316 (0/50). Residuals of the six-term model in octile bins of a, b and c have means within about 1.8 of their standard errors (largest: b bin [-0.18,+0.04] -0.2219, se 0.1248), corr(resid, c) +0.0236, and the six-term residual sd of 1.0024 (variance about 1.005) lies inside the model-free noise-floor intervals of M000026.",
+  "rationale": "analysis2.py FIT, CV, TAIL and S4 sections. M000023 (a*b coefficient larger in the core) motivated the saturating-interaction test; M000019 is A.1's matching dead end for the five-term model; M000026 supplies the noise floor compared against.",
+  "refs": [
+    "M000023",
+    "M000019",
+    "M000026",
+    "file:groups/A/seat-2/analysis2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/analysis2.txt",
+    "artifact_sha256": "de032e137204fe45caa77d28ea408e1d1d18eba14e43468b76f90d33b8ea885f",
+    "command": "uv run groups/A/seat-2/analysis2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json ledger/series/E000005.json ledger/series/E000006.json > groups/A/seat-2/analysis2.txt",
+    "quotes": [
+      "CV [tanh + b*tanh] vs [tanh] oof_mse=1.0180 diff mean=-0.0017 sd_across_repeats=0.0023 repeats_better=43/50",
+      "CV [tanh, b*tanh replaces a*b] vs [tanh] oof_mse=1.0513 diff mean=+0.0316 sd_across_repeats=0.0042 repeats_better=0/50",
+      "CV [tanh + a^3] vs [tanh] oof_mse=1.0321 diff mean=+0.0124 sd_across_repeats=0.0043 repeats_better=0/50",
+      "CV [tanh + b^2] vs [tanh] oof_mse=1.0233 diff mean=+0.0036 sd_across_repeats=0.0021 repeats_better=0/50",
+      "TAIL [tanh + b*tanh] n=28 tail_mse=1.0387 diff_vs_five=-0.4121 diff_vs_tanh=+0.0396 without_a>3_row=0.9844",
+      "FIT [tanh + b*tanh] p=7 resid_sd=1.0013 last_coef=+0.3908 last_t=+1.45",
+      "S4 b bin3 [-0.18,+0.04] n=62 resid_mean=-0.2219 se=0.1248 resid_var=0.9651"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "seventh-term",
+    "interaction",
+    "residuals",
+    "noise-floor"
+  ],
+  "provenance": {
+    "M000023": "shown",
+    "M000019": "shown",
+    "M000026": "read"
+  }
+}

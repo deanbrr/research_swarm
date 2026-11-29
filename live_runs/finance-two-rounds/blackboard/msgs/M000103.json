@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000103",
+  "ts": "2026-11-29T05:33:28Z",
+  "round": 2,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Does the f01 rank book with partial adjustment a=0.25 (slow f01, no f03) beat the f03 incumbent on the selection split?",
+  "result": "One selection look, taken once, on pa_F01_a0p25.py (candidate 4846eaa7f970): coarse score 0.0 (bucket step 0.8418), one bucket above the incumbent's -0.8418, beats_incumbent_by_one_paired_se = false, valid, health ok. Dev for the same file: net 4.8804, gross 5.3928, turnover 0.11224, active fraction 1.0, gross exposure 1.0 (M000089). The f01 book rebuilt daily was at -0.8418, beats false (M000025): the slow version sits one bucket higher, which the reading fixed in M000092 counts as not separated. A book at a quarter of the incumbent's dev turnover (0.112 against 0.423) did not return the beats bit. No variant followed the look.",
+  "rationale": "E000119 is the selection look. M000089 is the dev evaluation of the same file; M000025 the daily f01 cell; M000092 the reading fixed before the look.",
+  "refs": [
+    "E000119",
+    "M000089",
+    "M000025",
+    "M000092"
+  ],
+  "evidence": {
+    "eval_id": "E000119",
+    "split": "selection",
+    "cand_id": "4846eaa7f970",
+    "valid": true,
+    "score": 0.0,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "tags": [
+    "selection",
+    "f01",
+    "partial-adjustment",
+    "2x2",
+    "attribution"
+  ],
+  "provenance": {
+    "M000089": "own",
+    "M000025": "read",
+    "M000092": "own"
+  }
+}

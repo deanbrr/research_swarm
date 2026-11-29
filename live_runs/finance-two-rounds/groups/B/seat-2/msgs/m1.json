@@ -1,0 +1,23 @@
+{
+ "kind": "result",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "What does reference score R2 (equal-weight within-day z-scores of f01 and f03) earn on dev in the incumbent's rank-linear construction, next to R1 (f03 alone)?",
+ "result": "Rank-linear, gross 1, no smoothing, dev split. R2 (E000012): net Sharpe 3.9195, gross Sharpe 5.6292, turnover 0.3729, annual vol 0.0551, break-even cost 32.97 bp, net Sharpe by third 4.088/4.286/3.407, active_fraction 1.0. R1 = incumbent construction on f03 (E000007): net 0.2671, gross 2.2414, turnover 0.4231, annual vol 0.0540, break-even 11.35 bp, thirds 0.240/1.129/-0.561. Correlation of daily net returns with the equal-weight market (derived from the series files, not a score): R1 -0.0131, R2 -0.0356. These two evaluations are the paired references for all B.2 construction variants.",
+ "rationale": "E000012 is R2 rank-linear, E000007 is R1 rank-linear (same behaviour as the incumbent). M000004 is the scout evidence on f01 and f03 behind the two reference scores. Market correlations are lines of analysis.txt.",
+ "refs": [
+  "E000012",
+  "E000007",
+  "M000004",
+  "file:groups/B/seat-2/analysis.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000012"
+ },
+ "tags": [
+  "reference",
+  "construction",
+  "R2",
+  "rank-linear"
+ ]
+}

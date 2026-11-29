@@ -1,0 +1,14 @@
+{
+  "id": "R000015",
+  "ts": "2026-11-28T16:53:47Z",
+  "seat": "A.2",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000007",
+    "M000004",
+    "M000032",
+    "M000008"
+  ],
+  "query": "adaptive trailing window sign selection out of sample"
+}

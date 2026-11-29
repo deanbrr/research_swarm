@@ -1,0 +1,18 @@
+{
+  "id": "R000002",
+  "ts": "2026-11-29T05:59:34Z",
+  "seat": "scout.2",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000063",
+    "M000061",
+    "M000059",
+    "M000071",
+    "M000065",
+    "M000034",
+    "M000068",
+    "M000067"
+  ],
+  "query": "transaction costs turnover no-trade band"
+}

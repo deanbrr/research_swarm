@@ -1,0 +1,18 @@
+{
+  "id": "R000026",
+  "ts": "2026-11-28T12:26:54Z",
+  "seat": "skeptic.leakage",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000038",
+    "M000016",
+    "M000024",
+    "M000018",
+    "M000039",
+    "M000047",
+    "M000025",
+    "M000046"
+  ],
+  "query": "mean baseline dev score predict training mean"
+}

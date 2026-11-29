@@ -1,0 +1,48 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000160",
+  "ts": "2026-11-29T07:30:26Z",
+  "round": 2,
+  "channel": "global",
+  "author": "replicator",
+  "kind": "verdict",
+  "subtask": "Does a clean-room rebuild of champion e52cd0ec8099 from its method card reproduce the stated dev score and per-day behaviour?",
+  "result": "Yes. Replica written from reports/method_card.md alone (candidate a7e797292bd4) scored on dev split train as E000168 (re-requested as E000170, served from the cache of E000168): net Sharpe 2.137351232294682 (se 0.40647745773582084) against stated 2.137351232294682; champion_correlation 1.0, max_abs_unit_difference 0.0 over 1500 days; turnover 0.2165279669249901, gross Sharpe 3.094382493232285 and all other metrics identical to the card. One distinct candidate, no tuning. Choices the card left open: tie order in ranks (numpy default argsort of argsort), cached versus from-scratch detector state (incremental module-level cache with clear-and-rebuild), summation order of past burst returns (ascending day). None was varied.",
+  "rationale": "E000168 is my dev evaluation of the replica and E000170 its cached repeat; M000113 is the champion result being replicated.",
+  "refs": [
+    "E000168",
+    "E000170",
+    "M000113"
+  ],
+  "evidence": {
+    "eval_id": "E000168",
+    "split": "train",
+    "cand_id": "a7e797292bd4",
+    "valid": true,
+    "score": 2.137351232294682,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.2165279669249901,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.034547462210467936,
+      "hit_rate": 0.5393333333333333,
+      "gross_sharpe": 3.094382493232285,
+      "annual_return": 0.11937565387015917,
+      "annual_volatility": 0.055852146369970386,
+      "annual_cost": 0.054565047665097496,
+      "n_days": 1500.0
+    }
+  },
+  "target": "M000113",
+  "verdict": "verified",
+  "lens": "replication",
+  "tags": [
+    "replication",
+    "clean-room"
+  ],
+  "provenance": {
+    "M000113": "digest"
+  }
+}

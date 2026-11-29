@@ -1,0 +1,28 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "Which inputs drive y in the dev data, and with what functional form (linear terms, squares, interactions)?",
+ "result": "OLS on all 500 rows (in-sample fit diagnostics, not evaluator scores). Linear in a,b,c: R2 0.717, residual sd 1.45, coefficients a +2.09 (t +33.6), b -0.77 (t -10.9), c -0.05 (t -0.8). The linear residual correlates +0.64 with a*b and +0.29 with a^2, and its spread is larger in the outer quintiles of a and of b (sd about 1.8 vs 1.1). Full quadratic in a,b,c (10 parameters): R2 0.861, residual sd 1.025; only four non-constant terms have |t| > 1: a +2.04 (t +46.1), b -0.77 (t -14.9), a^2 +0.30 (t +9.6), a*b +0.91 (t +20.5); b^2, c^2, a*c, b*c and c all have |t| < 1. Five-parameter model 1, a, b, a^2, a*b: residual sd 1.022, R2 0.861, const +0.006 (se 0.057), a +2.044 (se 0.044), b -0.780 (se 0.050), a^2 +0.298 (se 0.031), a*b +0.900 (se 0.044). Dropping a*b raises residual sd to 1.39; dropping a^2 raises it to 1.11. Coefficients are stable across halves of the file (first 250 vs last 250, even vs odd rows): a 2.01..2.08, b -0.71..-0.85, a^2 0.22..0.36, a*b 0.88..0.96.",
+ "rationale": "Quadratic and linear fits from recon.py (recon.txt); reduced and ablated models from recon2.py (recon2.txt); split-half fits in recon3.txt.",
+ "refs": [
+  "file:groups/scout/seat-1/recon.txt",
+  "file:groups/scout/seat-1/recon2.txt",
+  "file:groups/scout/seat-1/recon3.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon2.txt",
+  "command": "uv run groups/scout/seat-1/recon2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/scout/seat-1/recon2.txt",
+  "quotes": [
+   "[reduced a,b,a^2,a*b] resid_sd=1.0216 R2=0.8606 n_params=5  const=+0.0058(se 0.0569)  a=+2.0443(se 0.0438)  b=-0.7797(se 0.0499)  a^2=+0.2978(se 0.0306)  a*b=+0.8999(se 0.0437)",
+   "[no a*b: a,b,a^2] resid_sd=1.3905 R2=0.7413",
+   "[no a^2: a,b,a*b] resid_sd=1.1138 R2=0.8340"
+  ]
+ },
+ "tags": [
+  "signal",
+  "interaction",
+  "quadratic",
+  "functional-form"
+ ]
+}

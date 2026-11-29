@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000004",
+  "ts": "2026-11-29T05:55:31Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "What do dev-split returns look like: tails, factor structure, volatility clustering, serial dependence, regime changes?",
+  "result": "Level and tails: pooled daily return std 209 bp, mean -0.7 bp, excess kurtosis 1.92, skew -0.05; 111 cells beyond 4 per-asset std where a normal gives 3.8. Per-asset daily vol 152-279 bp (ratio 1.84), stable over time (rank correlation of per-asset vol between first and last 300-day block 0.87). Factor structure: exactly one common factor. Mean pairwise correlation 0.197; the first eigenvalue carries 22.4% of the correlation matrix and it is the only one above the Marchenko-Pastur noise edge; betas to the equal-weight market 0.65-1.28; after removing the daily cross-sectional mean the largest eigenvalue is 1.40 (no sector-like blocks). Market vol 15.1% annualised; cross-sectional dispersion 184 bp per day on average. No volatility clustering: autocorrelation of squared returns, of |market return| and of daily dispersion is inside the noise band at lags 1, 5, 20 (e.g. dispersion lag-1 0.0001). No regime change in the return process across five 300-day blocks: mean asset vol 203-208 bp, dispersion 182-185 bp, mean pairwise correlation 0.175-0.219, market vol 89-101 bp; the market drifts from -6.9 bp/day (days 300-599) to +7.1 bp/day (days 1200-1499), irrelevant to a dollar-neutral book. Serial dependence: time-series autocorrelation of single-asset returns is at most 0.016 in absolute value at the lags measured (1, 2, 3, 5, 10, 20). Cross-sectionally there is a weak positive relation between past and next returns (continuation, not reversal): daily rank IC of the past-L-day return against the next return is 0.009 (t 2.2) for L=1, 0.018 (t 4.4) for L=5, 0.016 (t 3.9) for L=10, 0.008 (t 2.0) for L=20 and not distinguishable from zero for L=60-250. Per-asset mean returns: 5 of 40 assets have |t| > 2 (2 expected).",
+  "rationale": "Computed by recon.py on the public file only; output in 03_returns.txt. Rank ICs are descriptive statistics of the dev data, not evaluator scores. No references.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/03_returns.txt",
+    "artifact_sha256": "a88d92cd3aab2889f29fbda9dc023d2ffc6ee14d129827826d259edb4917e1a5",
+    "quotes": [
+      "pooled: mean -0.695 bp std 209.22 bp skew -0.049 exkurt 1.918",
+      "cells beyond 4 per-asset standard deviations: 111 of 60000 (a normal would give 3.8)",
+      "mean pairwise return correlation between assets: 0.1966 (median 0.1949)",
+      "Marchenko-Pastur upper edge for pure noise at N/T=0.0267: eigenvalue 1.3533; eigenvalues above it: 1",
+      "lag 1: autocorrelation of |market return| 0.0088; of cross-sectional dispersion 0.0001; mean per-asset autocorrelation of squared return -0.0007",
+      "past 5-day return vs next return: mean rank IC 0.01834 std 0.1600 t 4.43 days 1495",
+      "days 300-599: market mean -6.89 bp market vol 100.8 bp mean asset vol 208.0 bp dispersion 182.4 bp mean pairwise corr 0.2194",
+      "rolling 60-day mean dispersion in bp: min 175.2 median 182.8 max 195.0 (ratio max/min 1.11)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/scout/seat-1/recon.py <public data dir>/train.npz groups/scout/seat-1"
+  },
+  "tags": [
+    "returns",
+    "tails",
+    "factor-structure",
+    "volatility",
+    "autocorrelation",
+    "regimes",
+    "momentum"
+  ]
+}

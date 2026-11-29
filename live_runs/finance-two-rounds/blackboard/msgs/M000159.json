@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000159",
+  "ts": "2026-11-29T05:57:52Z",
+  "round": 2,
+  "channel": "skeptic",
+  "author": "skeptic.redteam.leakage",
+  "kind": "verdict",
+  "subtask": "Final red team, leakage: is the burst-day f05 row that candidate e52cd0ec8099 trades on built from the same day's label in the data (the question the code-level leakage review left open)?",
+  "result": "No leak demonstrated. The code-level attacks of M000149 were not repeated; these are data-level tests on the public dev data (own analysis, no scores), using the candidate's own detector (84 burst days of 1500, 29/26/29 by third, flag lag-1 autocorrelation -0.009). (1) Lead/lag: cross-sectional Spearman of burst-day f05[t] with fwd_returns[t+h] is +0.263 (t +16.3) at h=0 and inside 2 se at h=-3..-1 and +1..+3; in particular nothing with the return already realised on day t (h=-1: -0.021, t -1.31). (2) Copy test: R^2 of the label on f05 per burst day has mean 0.083, max 0.267, one day of 84 with abs corr above 0.5; the f05 rank book earns +54.2 bp per burst day (hit 0.952), 25.9% of what a rank book of the label itself would earn. The row is not a copy or rescaling of the label. (3) Construction test: the label's cross-sectional std on burst days is 190.87 bp against 180.62 bp on the neighbouring non-burst days (paired t +2.84), and after regressing out f05 the residual std is 182.66 bp, equal to the neighbours (t +0.58). A noisy copy of an ordinary label predicts no rise in label dispersion and a residual below the neighbours; an extra next-day return component that f05 shows predicts what is observed. (4) No later feature records the label in a way that would let f05 be reconstructed (features[t+1] against fwd_returns[t]: f05 +0.0055; only the slow f01 and f03 show their own persistence), and burst-day f05 is unrelated to any other feature on days t-1, t, t+1 (all abs mean Spearman below 0.05). (5) Asset-permuted control: +0.008 (se 0.016). Limits: these tests cannot show that f05[t] was in fact observable at the close of day t; a correctly dated one-day event signal and a misdated one have the same footprint (h=0 only, gone with one day of lag, M000110), and the 0.26 same-day IC on 5.6% of days is the whole of the tilt's gain. That rests on the problem statement, not on evidence. Not tested: whether the evaluator's read-only views expose later rows through the array base; the candidate does not touch it.",
+  "rationale": "Checked M000113 by reading the snapshot r2_R1_k050.py and running datalevel.py and construct.py on the public train.npz; output redteam_leakage.txt. M000149 is the earlier code-level leakage verdict whose open caveat these tests address; M000110 is the lag control referred to in the limits.",
+  "refs": [
+    "M000113",
+    "M000149",
+    "M000110"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-redteam_leakage/redteam_leakage.txt",
+    "artifact_sha256": "5775d583e78a6483797947d32eaaa33f6c3789fc63375f76ed6b5864b4c4fb7a",
+    "quotes": [
+      "B. h=+0: burst days spearman +0.2632 (se 0.0161, t +16.33, max abs 0.575, n 84)",
+      "B. h=-1: burst days spearman -0.0210 (se 0.0160, t -1.31, max abs 0.326, n 84)",
+      "C. burst days: R^2 of fwd_returns[t] on f05[t]: mean 0.0827 median 0.0702 max 0.2668",
+      "E. ceiling: rank book of the label itself on burst days: mean +209.02 bp ; f05 book captures 25.9% of it",
+      "H. paired with neighbours: burst label std minus neighbour std +10.25 bp (se 3.61, t +2.84) ; burst residual std minus neighbour std +2.05 bp (se 3.55, t +0.58)",
+      "I. control, burst-day f05 against the label with assets permuted: mean pearson +0.0078 (se 0.0159)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --with numpy --with scipy python datalevel.py <train.npz> ; uv run --with numpy --with scipy python construct.py <train.npz> (inside groups/skeptic/seat-redteam_leakage; outputs concatenated)"
+  },
+  "target": "M000113",
+  "verdict": "verified",
+  "lens": "redteam-leakage",
+  "tags": [
+    "redteam",
+    "leakage",
+    "f05",
+    "burst"
+  ],
+  "provenance": {
+    "M000113": "read",
+    "M000149": "read",
+    "M000110": "read"
+  }
+}

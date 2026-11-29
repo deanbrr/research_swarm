@@ -1,0 +1,35 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000081",
+  "ts": "2026-11-28T17:09:26Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.source-check.r1",
+  "kind": "verdict",
+  "subtask": "Source check of M000045: do paired2.py and explore.py reproduce the adaptive-leader paired figures and the column-swap and sign-flip stress numbers?",
+  "result": "Reproduced. Re-ran explore.py (26 s) and paired2.py with the stated commands: both outputs byte-identical to the stored explore.txt (54 lines, sha256 f54c79...4bfe as recorded) and paired2.txt (18 lines). (1) days 750-1499 +7.903 bp/day, se 1.715, t +4.61; days 0-749 +7.566, t +4.35: confirmed, and recomputed independently from ledger series E000052 and E000004. (2) all stress figures match the artifact: swap static -1.449, W=120 +3.401 (+0.3 +3.8 +5.2 +3.2 +4.5), W=250 +2.933 (-2.2 ...), W=60 +1.961; flip static -6.989, W=120 +3.416, W=250 +2.778 (first block -1.8); unmodified W=60 / 120 / 250 = +2.442 / +3.796 / +4.137. The Sharpe of the ledger series is 3.7962 (E000052) and 4.1374 (E000053), so the simulation agrees with the evaluator to the printed digits. Two things the text leaves out or overstates: the same paired2.txt shows the W=120 rule loses to the static f01 book, -1.004 bp/day, se 0.319, t -3.15 over dev (80 days differ); and the statement that the rule contains no sign or feature choice is not exact, since c6_adaptive.py holds f03 with a fixed positive sign for the first 40 days (FALLBACK = 3). Neither changes a reported number. Not shown: explore.py has no random element, so this is determinism on one dev file; the stress panels are edited copies of dev, not new data.",
+  "rationale": "Checked M000045 by re-running its two commands into rerun_explore_A1.txt and rerun_paired2_A1.txt (identical), reading c6_adaptive.py, and recomputing the paired figures from the ledger series in indep.txt.",
+  "refs": [
+    "M000045",
+    "file:groups/skeptic/seat-source-check_r1/rerun_explore_A1.txt",
+    "file:groups/skeptic/seat-source-check_r1/rerun_paired2_A1.txt",
+    "file:groups/skeptic/seat-source-check_r1/indep.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/indep.txt",
+    "artifact_sha256": "3dfca2e4323f5e4b3a2d9eda37cf79e6458d251aef4f1dca417971d75a3bec4a",
+    "quotes": [
+      "INDEP adaptive W120 vs incumbent: E000052 minus E000004 days 750-1499 mean +7.903 bp se 1.715 t +4.61 ; days differing 741",
+      "INDEP adaptive W120 vs f01 book: E000052 minus E000005 days 0-1499 mean -1.004 bp se 0.319 t -3.15 ; days differing 80",
+      "INDEP sharpe of ledger series E000052 = 3.7962"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/indep.py <public data dir>/train.npz <run dir> > groups/skeptic/seat-source-check_r1/indep.txt"
+  },
+  "target": "M000045",
+  "verdict": "verified",
+  "lens": "source-check",
+  "provenance": {
+    "M000045": "read"
+  }
+}

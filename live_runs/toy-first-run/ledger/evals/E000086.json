@@ -1,0 +1,20 @@
+{
+  "id": "E000086",
+  "ts": "2026-11-28T13:23:53Z",
+  "round": 0,
+  "stage": "ladder",
+  "seat": "host",
+  "purpose": "ladder",
+  "split": "vault",
+  "split_role": "vault",
+  "cand_id": "69c6c010a971",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.642
+}

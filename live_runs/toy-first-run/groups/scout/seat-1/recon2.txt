@@ -1,0 +1,31 @@
+== REDUCED MODELS ==
+[reduced a,b,a^2,a*b] resid_sd=1.0216 R2=0.8606 n_params=5  const=+0.0058(se 0.0569)  a=+2.0443(se 0.0438)  b=-0.7797(se 0.0499)  a^2=+0.2978(se 0.0306)  a*b=+0.8999(se 0.0437)
+[no a^2: a,b,a*b] resid_sd=1.1138 R2=0.8340 n_params=4  const=+0.3320(se 0.0501)  a=+2.0281(se 0.0478)  b=-0.7916(se 0.0544)  a*b=+0.8924(se 0.0476)
+[no a*b: a,b,a^2] resid_sd=1.3905 R2=0.7413 n_params=4  const=+0.0045(se 0.0775)  a=+2.1067(se 0.0595)  b=-0.7596(se 0.0679)  a^2=+0.2867(se 0.0417)
+[|a| instead of a^2] resid_sd=1.0291 R2=0.8586 n_params=5  const=-0.2421(se 0.0773)  a=+2.0432(se 0.0442)  b=-0.7776(se 0.0502)  |a|=+0.6839(se 0.0737)  a*b=+0.9012(se 0.0440)
+[reduced + cubic terms] resid_sd=1.0076 R2=0.8655 n_params=9  const=-0.0103(se 0.0564)  a=+1.7811(se 0.0785)  b=-0.7747(se 0.0899)  a^2=+0.3100(se 0.0304)  a*b=+0.9065(se 0.0435)  a^3=+0.0765(se 0.0191)  b^3=+0.0090(se 0.0258)  a^2*b=-0.0200(se 0.0301)  a*b^2=+0.0231(se 0.0351)
+[reduced + all c terms] resid_sd=1.0242 R2=0.8613 n_params=10  const=+0.0180(se 0.0669)  a=+2.0404(se 0.0442)  b=-0.7744(se 0.0508)  a^2=+0.3038(se 0.0315)  a*b=+0.9032(se 0.0444)  c=+0.0395(se 0.0461)  c^2=-0.0170(se 0.0337)  a*c=+0.0138(se 0.0425)  b*c=-0.0415(se 0.0478)  a*b*c=+0.0335(se 0.0403)
+
+== RESIDUAL OF REDUCED MODEL ==
+reduced resid: sd=1.0216 skew=-0.108 exkurt=+0.198 min=-3.110 p1=-2.445 p5=-1.734 p50=0.040 p95=1.642 p99=2.398 max=3.152 n|z|>3=2 n|z|>4=0
+expected n|z|>3 under a normal at n=500: 1.35; se of skew ~0.110, se of exkurt ~0.219
+five largest |reduced resid| rows: train-0138 a=-0.83 b=-0.06 c=+0.83 y=+1.75 resid=+3.15; train-0150 a=+0.80 b=-0.08 c=-0.78 y=-1.27 resid=-3.11; train-0119 a=+1.20 b=+0.45 c=-1.12 y=+0.04 resid=-2.97; train-0411 a=+1.61 b=-0.88 c=-0.14 y=+0.60 resid=-2.88; train-0250 a=+0.83 b=-1.40 c=-1.23 y=+4.83 resid=+2.88
+reduced resid by quintile of a: means=-0.037,+0.229,-0.001,-0.216,+0.025  sds=1.030,0.961,1.104,0.989,0.967
+   corr(resid,a)=+0.0000 corr(resid,a^2)=+0.0000 corr(resid,a^3)=+0.1062 corr(|resid|,|a|)=-0.0175 corr(resid^2,a)=-0.0486
+reduced resid by quintile of b: means=+0.049,+0.005,-0.059,-0.022,+0.027  sds=1.150,0.958,1.027,0.958,0.999
+   corr(resid,b)=-0.0000 corr(resid,b^2)=+0.0112 corr(resid,b^3)=+0.0011 corr(|resid|,|b|)=+0.0392 corr(resid^2,b)=-0.0730
+reduced resid by quintile of c: means=-0.043,+0.003,-0.000,+0.048,-0.007  sds=1.103,1.021,1.015,1.065,0.888
+   corr(resid,c)=+0.0308 corr(resid,c^2)=-0.0221 corr(resid,c^3)=-0.0061 corr(|resid|,|c|)=-0.0549 corr(resid^2,c)=-0.0606
+corr(resid, a*c)=+0.0160 corr(resid, b*c)=-0.0310 corr(resid, b^2)=+0.0112 corr(resid, a*b*c)=+0.0436
+reduced resid vs file order: corr with row index=-0.0246 acf lag1=-0.0741 lag2=+0.0424; fifths means=+0.059,-0.069,+0.076,+0.020,-0.085 sds=0.986,1.009,1.115,1.070,0.904
+approx 95% band for a zero correlation at n=500: +/-0.0877
+
+== NEAREST-NEIGHBOUR CHECK FOR LEFTOVER STRUCTURE ==
+leave-one-out 15-NN R2 of reduced resid on (a,b): -0.0227
+leave-one-out 15-NN R2 of reduced resid on (a,b,c): -0.0964
+leave-one-out 15-NN R2 of reduced resid on (c): -0.0864
+same statistic on (a,b) with resid permuted, 200 draws (seed 0): mean=-0.0696 p95=-0.0323 max=-0.0034
+
+== SUPPORT OF INPUTS (extrapolation exposure) ==
+rows with |a|>2: 28  |b|>2: 16  |c|>2: 30  |a|>2 and |b|>1: 9  |a|>1.5 and |b|>1.5: 16
+reduced-model fitted value at far input points (a,b): (-4,-4)->+14.1; (4,4)->+24.2; (-4,4)->-20.9; (4,-4)->+1.7; (6,6)->+50.7; (-6,6)->-38.6   [health gate is |prediction| > 1000]

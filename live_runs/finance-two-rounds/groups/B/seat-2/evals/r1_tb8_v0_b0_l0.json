@@ -1,0 +1,70 @@
+{
+  "id": "E000022",
+  "ts": "2026-11-28T16:06:56Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "B.2",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "c274ff1447da",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": false,
+    "violations": [
+      {
+        "metric": "turnover",
+        "value": 0.5265,
+        "rule": "<= 0.5",
+        "hard": true,
+        "why": "average daily turnover above 0.5 is outside what the proportional cost model can be trusted for"
+      }
+    ]
+  },
+  "cached_from": null,
+  "runtime_s": 21.471,
+  "public_score": 0.4275049320819053,
+  "score_se": 0.41003081939762653,
+  "public_metrics": {
+    "turnover": 0.5265,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.12386047625652302,
+    "hit_rate": 0.5026666666666667,
+    "gross_sharpe": 2.2410773989287405,
+    "annual_return": 0.03127681790099336,
+    "annual_volatility": 0.07316130307240773,
+    "annual_cost": 0.13267800000000005,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.86618,
+    "max_abs_unit_difference": 0.008377606334657176
+  },
+  "diagnostics": {
+    "net_sharpe": 0.4275049320819053,
+    "gross_sharpe": 2.2410773989287405,
+    "mean_daily_gross_bp": 6.5061435674997385,
+    "mean_daily_cost_bp": 5.2650000000000015,
+    "mean_daily_net_bp": 1.2411435674997364,
+    "breakeven_cost_bp": 12.357347706552211,
+    "net_sharpe_at_cost_multiple": {
+      "0": 2.2410773989287405,
+      "1": 0.4275049320819053,
+      "2": -1.384100449574291,
+      "3": -3.186531916745424
+    },
+    "net_sharpe_by_third": [
+      0.4284853267050936,
+      1.1480743607176698,
+      -0.29193620505449397
+    ],
+    "share_of_net_return_from_best_5_days": 0.37725929210158926,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 6.97
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-1/ledger/series/E000022.json"
+}

@@ -1,0 +1,10 @@
+f09 daily mean: quintile means of the state -1.05 -0.32 +0.13 +0.56 +1.27
+  IC f01      by quintile: +0.0490 +0.0502 +0.0493 +0.0645 +0.0801 | se per quintile about 0.0093 | corr with state +0.0682 | halves +0.0846 +0.0596
+  IC f03      by quintile: +0.0328 +0.0240 +0.0352 +0.0276 +0.0044 | se per quintile about 0.0091 | corr with state -0.0502 | halves -0.0013 -0.0882
+  IC f06      by quintile: +0.0302 +0.0165 +0.0217 +0.0106 -0.0069 | se per quintile about 0.0092 | corr with state -0.0681 | halves -0.0650 -0.0656
+  IC f07*f10  by quintile: +0.0423 +0.0205 +0.0316 +0.0279 +0.0379 | se per quintile about 0.0093 | corr with state -0.0116 | halves +0.0113 -0.0345
+f09 daily mean, exponentially smoothed (0.9): quintile means of the state -0.79 -0.27 +0.10 +0.50 +1.05
+  IC f01      by quintile: +0.0434 +0.0486 +0.0620 +0.0755 +0.0637 | se per quintile about 0.0093 | corr with state +0.0630 | halves +0.0401 +0.0887
+  IC f03      by quintile: +0.0429 +0.0324 +0.0195 +0.0194 +0.0098 | se per quintile about 0.0091 | corr with state -0.0565 | halves -0.0284 -0.0750
+  IC f06      by quintile: +0.0322 +0.0208 +0.0199 +0.0017 -0.0024 | se per quintile about 0.0092 | corr with state -0.0669 | halves -0.0559 -0.0703
+  IC f07*f10  by quintile: +0.0355 +0.0241 +0.0473 +0.0248 +0.0284 | se per quintile about 0.0093 | corr with state -0.0130 | halves +0.0412 -0.0569

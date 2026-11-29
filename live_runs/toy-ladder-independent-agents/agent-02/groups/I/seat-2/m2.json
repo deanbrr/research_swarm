@@ -1,0 +1,5 @@
+{"kind":"dead_end","author":"I.2","round":1,
+"subtask":"Does input c, or any quadratic term beyond a*b and a^2, help predict y?",
+"result":"No measurable gain. Full 10-term quadratic in a,b,c (E000006) has dev MSE 1.0294 versus 1.0332 for the 5-term model 1,a,b,ab,a^2 (E000005): 0.0038 lower for 5 extra in-sample-fitted parameters, score SE 0.069; prediction correlation between the two 0.99635. Fitted c, c^2, a*c, b*c, b^2 coefficients are 0.042, -0.022, 0.020, -0.041, 0.010. Marginal correlation of c with y is -0.007. Full 20-term cubic (E000007) reaches 0.9865 in-sample, against 0.9995 for the 6-term model with only a^3 added (E000008).",
+"rationale":"E000006 is the full quadratic, E000005 the sparse model without c, E000007 the full cubic, E000008 the sparse cubic.",
+"refs":["E000006","E000005","E000007","E000008"],"evidence":{"eval_id":"E000006"},"tags":["c","irrelevant-input"]}

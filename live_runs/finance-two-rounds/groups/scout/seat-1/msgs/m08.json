@@ -1,0 +1,32 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "Is there a regime variable on the dev split? Does the market-wide feature f09 (or the sub-period) change how the other features relate to the next-day return, and do feature levels drift?",
+ "result": "f09's daily cross-sectional mean is a slow series: std 0.83, range -2.7..+2.8, autocorrelation 0.93 at lag 1, 0.73 at lag 5, 0.29 at lag 21, 0.21 at lag 63; 158 sign changes in 1500 days (mean run 9.4 days). Its level drifts across the sample: pooled mean of f09 is -0.03, -0.20, +0.59 in the three 500-day thirds, and the share of days with a positive cross-sectional mean is 0.67 0.42 0.43 0.38 0.72 0.79 by 250-day block. Any standardisation of f09 with full-dev-sample moments therefore uses a level that the early days did not have. The other eleven features have third-by-third means within +/-0.14 and stds within 5%. f09 does not predict the market (corr of its cross-sectional mean with the next-day market return +0.006) nor the cross-section (label IC 0.0001); with |market return| the correlation is -0.073. Conditioning the label ICs on the sign of f09's cross-sectional mean (854 positive days, 646 non-positive): f01 0.066 vs 0.049 (difference t +2.07), f03 0.020 vs 0.030 (t -1.16), f06 0.006 vs 0.021 (t -1.80), f00 -0.006 vs +0.010 (t -1.95), f05 0.037 vs 0.037 (t +0.07). By tercile of f09's mean, f03 reads 0.029 / 0.036 / 0.009 and f06 0.020 / 0.018 / -0.002 (low / mid / high). With twelve features tested, the largest |t| of 2.07 is what chance alone would produce; the f03 weakness in the high tercile coincides in time with the last 250-day blocks, where f09 is mostly positive, so the two readings (regime or period) are confounded on dev. No start-up transient in the first 20 days except that f05 has no burst day there (std 1.01 vs 2.59 after). All numbers are descriptive statistics computed on the public dev file by the seat's script, not evaluator scores.",
+ "rationale": "recon2.py sections D and H produced the quoted lines of recon2.txt.",
+ "refs": [
+  "file:groups/scout/seat-1/recon2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon2.txt",
+  "command": "uv run --no-project --with numpy --with scipy python -I groups/scout/seat-1/recon2.py <public data dir>/train.npz > groups/scout/seat-1/recon2.txt",
+  "quotes": [
+   "f09 cross-sectional mean series: mean=+0.1210 std=0.8313 min=-2.748 max=+2.802 acf1=0.9348 acf5=0.7270 acf21=0.2931 acf63=0.2125",
+   "share of days with f09 xs-mean > 0 in six 250-day blocks: 0.668 0.420 0.428 0.384 0.724 0.792",
+   "corr(f09 xs-mean[t], market fwd return[t]) = +0.0056",
+   "f01   +0.0656(+12.1)   +0.0486( +7.8)   +2.07",
+   "f03   +0.0204( +3.8)   +0.0302( +4.7)   -1.16",
+   "f03   low +0.0287   mid +0.0360   high +0.0092",
+   "f09      -0.0331      -0.1962      +0.5922 |     0.8760     0.8302     0.9075",
+   "f10      +0.1363      -0.0240      +0.0219 |     1.0057     0.9772     1.0101"
+  ]
+ },
+ "tags": [
+  "regime",
+  "f09",
+  "drift",
+  "conditional-ic",
+  "normalisation"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "What is the structure, coverage and missingness of the public dev data (train.json)? Any duplicates, nulls or type errors?",
+ "result": "train.json is a JSON list of 500 objects, every one with exactly the keys id, a, b, c, y. ids are unique and run train-0000..train-0499 in file order. a, b, c, y are all floats, stored to 6 decimals; zero null or non-finite cells in any column; zero duplicate input triples and zero duplicate rows; every column has 500 distinct values (continuous, no ties, no sentinel codes). No row has y exactly equal to an input.",
+ "rationale": "Measured by recon.py; output in recon.txt (STRUCTURE and LEAKAGE CHECKS sections).",
+ "refs": [
+  "file:groups/scout/seat-1/recon.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon.txt",
+  "command": "uv run groups/scout/seat-1/recon.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/scout/seat-1/recon.txt",
+  "quotes": [
+   "rows: 500  keysets: {('a', 'b', 'c', 'id', 'y'): 500}",
+   "unique ids: 500  ids in file order equal train-0000..: True",
+   "non-finite or null cells: a=0 b=0 c=0 y=0",
+   "duplicate input triples: 0  duplicate full rows: 0"
+  ]
+ },
+ "tags": [
+  "data",
+  "structure",
+  "missingness",
+  "duplicates"
+ ]
+}

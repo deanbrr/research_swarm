@@ -1,0 +1,43 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000055",
+  "ts": "2026-11-28T12:21:00Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Dev score of the kernel ridge smoother on (a,b) refitted on all 500 rows (stage-1 configuration, not retuned)",
+  "result": "cand_krr500.py: RBF lengthscale 4.0 + linear kernel, ridge 0.03, 500 support points inline, inputs clipped to the training box, c unused. Lint clean, health ok, scored on dev as E000015. Dev is the fitting data, so that score is in-sample. Offline diagnostics (build2.txt): effective dof 9.50, in-sample MSE 0.9885, out-of-fold MSE 1.0236 (se over rows 0.0681), ratio 0.966. Paired out-of-fold difference spline candidate (E000014) minus this one: -0.0034 (se 0.0118). The evaluator flags it as a behaviour twin of my 400-row fit E000012 (correlation 0.99834). Not taken to the selection split: the 400-row twin already had a look (M000039) and the 6-parameter spline is not separated from it.",
+  "rationale": "E000015 is the dev evaluation; E000012 / M000038 the 400-row fit it replaces; M000039 the selection look already spent on that 400-row twin; M000044 the paired comparison against group A forms.",
+  "refs": [
+    "E000015",
+    "E000012",
+    "M000038",
+    "M000039",
+    "M000044",
+    "file:groups/B/seat-1/build2.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000015",
+    "split": "train",
+    "cand_id": "a52a0bd2fd60",
+    "valid": true,
+    "score": -0.9884815815486422,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 0.9884815815486422,
+      "max_abs_prediction": 9.87494440021412
+    }
+  },
+  "tags": [
+    "kernel-ridge",
+    "candidate",
+    "refit"
+  ],
+  "provenance": {
+    "M000038": "own",
+    "M000039": "own",
+    "M000044": "own"
+  }
+}

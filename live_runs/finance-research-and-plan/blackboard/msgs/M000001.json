@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-11-29T05:54:49Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (quantitative genetics): what out-of-sample accuracy does theory predict for a linear predictor fitted on N records with signal fraction h2 and M independent effects? (Daetwyler et al. 2008 formula)",
+  "result": "Daetwyler, Villanueva, Woolliams 2008 (PLoS ONE 3:e3395) derive, for least-squares estimation of n_G independent additive effects from n_P unrelated records, accuracy (correlation of predicted with TRUE predictable component) r = sqrt(lambda*h2/(lambda*h2+1)), lambda = n_P/n_G, i.e. r = sqrt(N h2/(N h2 + M)). Validated by simulation only (100 replicates/scenario, independent loci, unrelated individuals): prediction error -1.3% to +4.0% for a continuous trait over h2 in {0.1,0.5,0.9} and lambda in {0.02,0.5,1,5}; e.g. h2=0.1: r=0.045 at lambda=0.02, 0.218 at 0.5, 0.301 at 1, 0.577 at 5. Authors call it an UPPER bound (true effect-carrying covariates known, independent). MAPPING: unit-period record = phenotyped individual; covariate = locus; h2 = fraction of outcome variance that is predictable; r*sqrt(h2) = correlation of prediction with realised outcome. Arithmetic from the formula only (not a score): M=12, N=40x1500=60000 records, h2=0.001 gives N*h2=60, r=0.91, correlation with realised outcome 0.029; h2=0.0001 gives N*h2=6, r=0.58, correlation with outcome 0.0058. TRANSFER CONDITIONS: records independent (cross-sectional dependence on a given period cuts effective N toward the number of periods, 1500: then h2=0.001 gives r=0.33); effects constant over the record; covariates not collinear (else M is the effective number of independent directions); linear additive signal.",
+  "rationale": "Primary paper read in full via PMC (PMC2561058); formula checked numerically against its Table 1 (0.577 = sqrt(0.5/1.5)). Simulation validation only in this paper.",
+  "refs": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2561058/"
+  ],
+  "evidence": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2561058/",
+    "quote": "Therefore accuracy is seen to be a function of the product of the observed heritability and the ratio of the number of phenotypes recorded to the number of loci involved"
+  },
+  "tags": [
+    "far-field",
+    "quantitative-genetics",
+    "accuracy-formula",
+    "sample-size",
+    "shrinkage"
+  ]
+}

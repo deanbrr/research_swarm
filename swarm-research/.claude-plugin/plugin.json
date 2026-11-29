@@ -1,0 +1,21 @@
+{
+  "name": "swarm-research",
+  "version": "0.1.0",
+  "displayName": "Swarm Research",
+  "description": "Run a research swarm on hard quantitative problems (financial modelling, optimization, predictive analytics). Groups of agents explore different approaches in parallel and exchange checkable evidence instead of arguments; a frozen evaluator, a release gate on fresh data, a single-use vault and a trial ledger decide what is real. Includes an equal-budget ladder that tells you whether the swarm beat the same compute spent on independent agents.",
+  "author": {
+    "name": "swarm-research"
+  },
+  "license": "MIT",
+  "keywords": [
+    "multi-agent",
+    "swarm",
+    "research",
+    "quantitative-finance",
+    "backtesting",
+    "optimization",
+    "forecasting",
+    "verification",
+    "statistics"
+  ]
+}

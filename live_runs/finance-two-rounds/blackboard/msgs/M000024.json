@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000024",
+  "ts": "2026-11-28T16:14:45Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Does the f01 rank book with an f05 burst-day tilt (dev net Sharpe 4.89) beat the f03 incumbent on the selection split?",
+  "result": "No. One selection look, candidate a394f675976f (f01 rank book; on days where today's f05 cross-sectional spread > 4x its trailing-250-day median, hold normalise(0.5*f01 book + 0.5*f05 book)): coarse selection score 0.0 (bucket step 0.84), beats_incumbent_by_one_paired_se = false, valid, health ok. The same candidate scores 4.8910 (se 0.4195) on dev (E000020), where it is 8.1 paired standard errors above the incumbent and passed all four red-team tests (M000016). The incumbent's coarse selection score is -0.8417732501. The selection reply does not say which part failed to carry over: the f01 base book, the f05 burst tilt, or the burst detector (burst frequency and spread scale on days 1505-1859 are unobserved). Not evaluated on selection: the f01 book alone, the fixed-threshold variant. No change was made in response to this look.",
+  "rationale": "E000038 is the selection look; E000020 the same candidate on dev; M000014 the dev result for the rule; M000016 its red-team tests; M000012 the f01 base book whose dev score of 4.29 the candidate inherits.",
+  "refs": [
+    "E000038",
+    "E000020",
+    "M000014",
+    "M000016",
+    "M000012"
+  ],
+  "evidence": {
+    "eval_id": "E000038",
+    "split": "selection",
+    "cand_id": "a394f675976f",
+    "valid": true,
+    "score": 0.0,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "tags": [
+    "selection",
+    "f01",
+    "f05",
+    "burst",
+    "dev-selection-gap"
+  ],
+  "provenance": {
+    "M000014": "own",
+    "M000016": "own",
+    "M000012": "own"
+  }
+}

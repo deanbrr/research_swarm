@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000069",
+  "ts": "2026-11-29T05:58:23Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "How much turnover does combining many signals save through netting of trades, and does it change which signals matter after costs (DeMiguel, Martin-Utrera, Nogales, Uppal)?",
+  "result": "DeMiguel, Martin-Utrera, Nogales and Uppal, RFS 2020 (accepted manuscript read). US stocks, 51 characteristics, monthly, Jan 1980 - Dec 2014, proportional costs that fall over time (about 180 / 100 bp for the smallest / largest firms in the 1980s, about 60 / 35 bp after 2002). Trading diversification: average monthly turnover to exploit one characteristic alone 24.09%, for an equal-weighted combination of the 51 only 6.71%, a 72.15% reduction. Analytically (Prop. 3; square roots restored by me from a garbled extraction) the ratio is sqrt((1 + (K-1)*rho)/K), i.e. 1/sqrt(K) when the K signals' trades are uncorrelated, where rho is the correlation between the signals' TRADES, not their levels. With costs in the objective the number of jointly significant characteristics rises from 6 to 15. Out of sample and net of costs, the regularised parametric portfolio on 51 characteristics has a Sharpe ratio about 100% higher than a 3-characteristic and 25% higher than a 4-characteristic parametric portfolio (all rescaled to about 100% monthly turnover). Short-term reversal is unprofitable alone after costs (the paper cites DeMiguel, Nogales and Uppal 2014: not profitable at even 10 bp proportional costs in isolation) but becomes useful inside the combination.",
+  "rationale": "Read: abstract, introduction, Section 4 (Proposition 3 and Figure 1 text), Section 7.2. Reference: https://lbsresearch.london.edu/id/eprint/1124/1/DeMiguel_TransactionCostPerspective.pdf",
+  "refs": [
+    "https://lbsresearch.london.edu/id/eprint/1124/1/DeMiguel_TransactionCostPerspective.pdf"
+  ],
+  "evidence": {
+    "url": "https://lbsresearch.london.edu/id/eprint/1124/1/DeMiguel_TransactionCostPerspective.pdf",
+    "quote": "weighted combination of characteristics is only 6.71%; that is, trading diversification"
+  },
+  "tags": [
+    "netting",
+    "signal-combination",
+    "turnover",
+    "proportional-costs",
+    "short-term-reversal"
+  ]
+}

@@ -1,0 +1,72 @@
+0. COLD-START and UNMODIFIED dev (simulation)
+COLD f03slow_k050: max abs diff 0.000e+00 gross of cold book 1.000000 ; DEV sharpe +2.1373 turnover 0.2165
+COLD ewr080_k050: max abs diff 0.000e+00 gross of cold book 1.000000 ; DEV sharpe +5.0359 turnover 0.2300
+1. F01 DEAD: from day 750 the f01 column is permuted across assets within each day (other features and returns intact); days 750-1499
+F01DEAD seed 0 inc: sharpe +0.045 net +0.095 bp/day turnover 0.418 | minus f03slow -3.190 bp/day se 0.647 t -4.93 | blocks +0.95 +0.32 +1.65 -0.32 -2.21
+F01DEAD seed 0 f03slow: sharpe +1.525 net +3.285 bp/day turnover 0.155 | minus f03slow +0.000 bp/day se 0.000 t +0.00 | blocks +1.67 +1.28 +4.43 +1.27 -1.14
+F01DEAD seed 0 R2slow: sharpe +0.755 net +1.667 bp/day turnover 0.242 | minus f03slow -1.618 bp/day se 0.520 t -3.11 | blocks +1.07 +0.67 +3.21 +0.45 -1.82
+F01DEAD seed 0 ewr080: sharpe +0.273 net +0.615 bp/day turnover 0.240 | minus f03slow -2.670 bp/day se 1.207 t -2.21 | blocks -0.15 -0.29 +1.38 +0.33 +0.25
+F01DEAD seed 0 f03slow_k050: sharpe +2.142 net +4.654 bp/day turnover 0.222 | minus f03slow +1.369 bp/day se 0.336 t +4.07 | blocks +2.14 +2.10 +4.68 +1.93 -0.15
+F01DEAD seed 0 ewr080_k050: sharpe +0.799 net +1.830 bp/day turnover 0.300 | minus f03slow -1.455 bp/day se 1.257 t -1.16 | blocks +0.16 +0.48 +1.60 +0.95 +0.94
+F01DEAD seed 0 ewr080 minus f03slow by 150-day block (bp/day): -4.14 -3.34 -6.48 -2.17 +2.79
+F01DEAD seed 0 ewr080_k050 minus f03slow by 150-day block (bp/day): -3.35 -1.57 -6.01 -0.72 +4.37
+F01DEAD seed 1 inc: sharpe +0.045 net +0.095 bp/day turnover 0.418 | minus f03slow -3.190 bp/day se 0.647 t -4.93 | blocks +0.95 +0.32 +1.65 -0.32 -2.21
+F01DEAD seed 1 f03slow: sharpe +1.525 net +3.285 bp/day turnover 0.155 | minus f03slow +0.000 bp/day se 0.000 t +0.00 | blocks +1.67 +1.28 +4.43 +1.27 -1.14
+F01DEAD seed 1 R2slow: sharpe +0.540 net +1.225 bp/day turnover 0.240 | minus f03slow -2.059 bp/day se 0.552 t -3.73 | blocks +1.11 -0.07 +2.53 +0.37 -1.49
+F01DEAD seed 1 ewr080: sharpe +0.263 net +0.596 bp/day turnover 0.242 | minus f03slow -2.688 bp/day se 1.200 t -2.24 | blocks -0.14 -0.63 +1.46 +0.56 +0.24
+F01DEAD seed 1 f03slow_k050: sharpe +2.142 net +4.654 bp/day turnover 0.222 | minus f03slow +1.369 bp/day se 0.336 t +4.07 | blocks +2.14 +2.10 +4.68 +1.93 -0.15
+F01DEAD seed 1 ewr080_k050: sharpe +0.801 net +1.838 bp/day turnover 0.301 | minus f03slow -1.447 bp/day se 1.249 t -1.16 | blocks +0.20 +0.14 +1.67 +1.18 +0.96
+F01DEAD seed 1 ewr080 minus f03slow by 150-day block (bp/day): -4.12 -4.11 -6.31 -1.68 +2.78
+F01DEAD seed 1 ewr080_k050 minus f03slow by 150-day block (bp/day): -3.26 -2.35 -5.84 -0.20 +4.41
+F01DEAD seed 2 inc: sharpe +0.045 net +0.095 bp/day turnover 0.418 | minus f03slow -3.190 bp/day se 0.647 t -4.93 | blocks +0.95 +0.32 +1.65 -0.32 -2.21
+F01DEAD seed 2 f03slow: sharpe +1.525 net +3.285 bp/day turnover 0.155 | minus f03slow +0.000 bp/day se 0.000 t +0.00 | blocks +1.67 +1.28 +4.43 +1.27 -1.14
+F01DEAD seed 2 R2slow: sharpe +1.262 net +2.776 bp/day turnover 0.238 | minus f03slow -0.509 bp/day se 0.528 t -0.96 | blocks +1.35 +0.72 +4.27 +1.34 -1.71
+F01DEAD seed 2 ewr080: sharpe +0.368 net +0.829 bp/day turnover 0.239 | minus f03slow -2.456 bp/day se 1.201 t -2.05 | blocks +0.09 -0.38 +1.46 +0.58 +0.23
+F01DEAD seed 2 f03slow_k050: sharpe +2.142 net +4.654 bp/day turnover 0.222 | minus f03slow +1.369 bp/day se 0.336 t +4.07 | blocks +2.14 +2.10 +4.68 +1.93 -0.15
+F01DEAD seed 2 ewr080_k050: sharpe +0.913 net +2.081 bp/day turnover 0.298 | minus f03slow -1.204 bp/day se 1.250 t -0.96 | blocks +0.45 +0.40 +1.68 +1.21 +0.94
+F01DEAD seed 2 ewr080 minus f03slow by 150-day block (bp/day): -3.53 -3.54 -6.31 -1.66 +2.76
+F01DEAD seed 2 ewr080_k050 minus f03slow by 150-day block (bp/day): -2.62 -1.77 -5.83 -0.17 +4.38
+2. (a) NO SIGNAL: from day 750 each day's returns permuted across assets; days 750-1499; difference to the incumbent
+NOSIG seed 0 inc: sharpe -2.020 net -4.424 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00
+NOSIG seed 0 f03slow: sharpe -0.645 net -1.410 bp/day turnover 0.155 | minus incumbent +3.015 bp/day se 0.695 t +4.34
+NOSIG seed 0 R2slow: sharpe -0.609 net -1.306 bp/day turnover 0.136 | minus incumbent +3.119 bp/day se 1.178 t +2.65
+NOSIG seed 0 ewr080: sharpe -0.369 net -0.840 bp/day turnover 0.200 | minus incumbent +3.584 bp/day se 1.839 t +1.95
+NOSIG seed 0 f03slow_k050: sharpe -0.927 net -2.047 bp/day turnover 0.222 | minus incumbent +2.377 bp/day se 0.740 t +3.21
+NOSIG seed 0 ewr080_k050: sharpe -0.633 net -1.441 bp/day turnover 0.267 | minus incumbent +2.984 bp/day se 1.843 t +1.62
+NOSIG seed 1 inc: sharpe -2.722 net -5.862 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00
+NOSIG seed 1 f03slow: sharpe -1.180 net -2.696 bp/day turnover 0.155 | minus incumbent +3.165 bp/day se 0.685 t +4.62
+NOSIG seed 1 R2slow: sharpe -1.881 net -4.150 bp/day turnover 0.136 | minus incumbent +1.711 bp/day se 1.180 t +1.45
+NOSIG seed 1 ewr080: sharpe -1.566 net -3.645 bp/day turnover 0.215 | minus incumbent +2.216 bp/day se 1.871 t +1.18
+NOSIG seed 1 f03slow_k050: sharpe -1.661 net -3.784 bp/day turnover 0.222 | minus incumbent +2.077 bp/day se 0.745 t +2.79
+NOSIG seed 1 ewr080_k050: sharpe -1.999 net -4.673 bp/day turnover 0.276 | minus incumbent +1.189 bp/day se 1.886 t +0.63
+NOSIG seed 2 inc: sharpe -1.607 net -3.503 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00
+NOSIG seed 2 f03slow: sharpe -0.744 net -1.666 bp/day turnover 0.155 | minus incumbent +1.837 bp/day se 0.666 t +2.76
+NOSIG seed 2 R2slow: sharpe -0.526 net -1.176 bp/day turnover 0.136 | minus incumbent +2.327 bp/day se 1.156 t +2.01
+NOSIG seed 2 ewr080: sharpe -0.777 net -1.740 bp/day turnover 0.193 | minus incumbent +1.763 bp/day se 1.580 t +1.12
+NOSIG seed 2 f03slow_k050: sharpe -0.920 net -2.065 bp/day turnover 0.222 | minus incumbent +1.438 bp/day se 0.706 t +2.04
+NOSIG seed 2 ewr080_k050: sharpe -0.930 net -2.106 bp/day turnover 0.257 | minus incumbent +1.397 bp/day se 1.595 t +0.88
+NOSIG seed 3 inc: sharpe -1.237 net -2.668 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00
+NOSIG seed 3 f03slow: sharpe -0.623 net -1.373 bp/day turnover 0.155 | minus incumbent +1.295 bp/day se 0.639 t +2.03
+NOSIG seed 3 R2slow: sharpe -0.827 net -1.783 bp/day turnover 0.136 | minus incumbent +0.885 bp/day se 1.182 t +0.75
+NOSIG seed 3 ewr080: sharpe -0.717 net -1.530 bp/day turnover 0.194 | minus incumbent +1.139 bp/day se 1.589 t +0.72
+NOSIG seed 3 f03slow_k050: sharpe -0.904 net -2.012 bp/day turnover 0.222 | minus incumbent +0.656 bp/day se 0.688 t +0.95
+NOSIG seed 3 ewr080_k050: sharpe -1.063 net -2.272 bp/day turnover 0.260 | minus incumbent +0.396 bp/day se 1.588 t +0.25
+NOSIG seed 4 inc: sharpe -1.566 net -3.461 bp/day turnover 0.418 | minus incumbent +0.000 bp/day se 0.000 t +0.00
+NOSIG seed 4 f03slow: sharpe -0.369 net -0.846 bp/day turnover 0.155 | minus incumbent +2.616 bp/day se 0.709 t +3.69
+NOSIG seed 4 R2slow: sharpe -0.348 net -0.776 bp/day turnover 0.136 | minus incumbent +2.685 bp/day se 1.201 t +2.24
+NOSIG seed 4 ewr080: sharpe -0.342 net -0.771 bp/day turnover 0.196 | minus incumbent +2.690 bp/day se 1.674 t +1.61
+NOSIG seed 4 f03slow_k050: sharpe -0.448 net -1.037 bp/day turnover 0.222 | minus incumbent +2.425 bp/day se 0.755 t +3.21
+NOSIG seed 4 ewr080_k050: sharpe -0.401 net -0.916 bp/day turnover 0.259 | minus incumbent +2.546 bp/day se 1.694 t +1.50
+NOSIG mean over 5 seeds inc: minus incumbent +0.000 bp/day
+NOSIG mean over 5 seeds f03slow: minus incumbent +2.386 bp/day
+NOSIG mean over 5 seeds R2slow: minus incumbent +2.146 bp/day
+NOSIG mean over 5 seeds ewr080: minus incumbent +2.278 bp/day
+NOSIG mean over 5 seeds f03slow_k050: minus incumbent +1.795 bp/day
+NOSIG mean over 5 seeds ewr080_k050: minus incumbent +1.702 bp/day
+3. (b) CHANGE at day 750; days 750-1499, Sharpe in 150-day blocks
+SWAP f01<->f07 ewr080: sharpe +3.464 turnover 0.181 | blocks +0.27 +2.66 +5.76 +3.45 +5.34
+SWAP f01<->f07 ewr080_k050: sharpe +3.997 turnover 0.246 | blocks +0.71 +3.44 +5.92 +4.06 +5.93
+SWAP f01<->f07 f03slow_k050: sharpe +2.142 turnover 0.222 | blocks +2.14 +2.10 +4.68 +1.93 -0.15
+FLIP f01 ewr080: sharpe +3.040 turnover 0.183 | blocks -0.99 +2.37 +5.62 +3.42 +5.32
+FLIP f01 ewr080_k050: sharpe +3.535 turnover 0.247 | blocks -0.63 +3.11 +5.78 +4.04 +5.92
+FLIP f01 f03slow_k050: sharpe +2.142 turnover 0.222 | blocks +2.14 +2.10 +4.68 +1.93 -0.15

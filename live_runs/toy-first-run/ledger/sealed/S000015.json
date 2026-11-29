@@ -1,0 +1,8 @@
+{
+  "id": "S000015",
+  "ts": "2026-11-28T12:59:04Z",
+  "event": "token_read",
+  "role": "host",
+  "seat": "certifier",
+  "granted": true
+}

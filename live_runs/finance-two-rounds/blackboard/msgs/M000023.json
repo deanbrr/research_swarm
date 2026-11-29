@@ -1,0 +1,35 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000023",
+  "ts": "2026-11-28T16:14:05Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "Red team: does the f01 rank book gain over the f03 incumbent hold on dev days 750-1499 when signs are fixed from days 0-749 only?",
+  "result": "Yes. The only choices in the candidate are the feature and its sign (no weights, no fit). On days 0-749 alone the mean daily rank IC with the label is f01 +0.0589 (t +10.10), f03 +0.0291 (t +4.84), f06 +0.0152 (t +2.60), trailing 5-day return +0.0083 (t +1.42): f01 is the strongest and positive, so the first half alone selects the same rule. On days 750-1499, from the evaluator daily net series (E000005 minus E000004): mean difference +8.777 bp/day, SE 1.720 bp, t +5.10 (first half: +8.701 bp, t +4.80). The f01+f03 composite on days 750-1499 against the incumbent: +7.202 bp/day, SE 0.962, t +7.48; against f01 alone: -1.575 bp/day, t -1.64. Half-period Sharpe figures printed in the artifact are computed by my script from the evaluator series, not returned by the evaluator. Caveat: the scout statistics that pointed this seat at f01 were computed on all of dev, so the choice of what to test was not blind to the second half.",
+  "rationale": "paired.py reads the series of E000004 (incumbent), E000005 (f01), E000008 (composite) and the public train.npz; output in paired.txt.",
+  "refs": [
+    "E000004",
+    "E000005",
+    "E000008",
+    "file:groups/A/seat-1/paired.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/paired.txt",
+    "artifact_sha256": "78e5a5a1d5d80ec65c1faed294ada00a143e64f1e9ea1b6296abf7a897e2e484",
+    "quotes": [
+      "PAIR f01 minus inc_f03 days 750-1499 [f01 vs incumbent]: sharpe +4.157 vs +0.045; mean diff +8.777 bp/day, se 1.720 bp, t +5.10",
+      "PAIR f01+f03 minus f01 days 750-1499 [does f03 earn its place]: sharpe +3.375 vs +4.157; mean diff -1.575 bp/day, se 0.958 bp, t -1.64",
+      "SIGN f01 days 0-749: mean IC +0.0589, t +10.10",
+      "SIGN f03 days 0-749: mean IC +0.0291, t +4.84"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy --with scipy python -I groups/A/seat-1/paired.py <run dir> <public data dir>/train.npz > groups/A/seat-1/paired.txt"
+  },
+  "tags": [
+    "red-team",
+    "split-half",
+    "f01"
+  ]
+}

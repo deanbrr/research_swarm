@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000056",
+  "ts": "2026-11-29T05:58:19Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.3",
+  "kind": "source",
+  "subtask": "How should two correlated strategies' Sharpe ratios be compared, and how badly does the standard (Jobson-Korkie-Memmel) test misbehave?",
+  "result": "Ledoit and Wolf, 'Robust performance hypothesis testing with the Sharpe ratio', Journal of Empirical Finance 15, 2008. The Jobson-Korkie test with Memmel's correction assumes iid bivariate normal returns and over-rejects under fat tails or serial dependence. Simulated rejection rates of a TRUE null of equal Sharpe ratios at nominal 5%, T=120, 5,000 repetitions: normal iid JKM 5.0%; t6 iid 10.7%; normal GARCH 7.2%; normal VAR 9.5%; t6 VAR 14.5%. HAC (delta-method with kernel covariance of means and second moments) is still liberal: 5.3% to 7.9%. The studentized circular block bootstrap of the paired returns, with calibrated block size, gives 4.8% to 5.7% in every design. Recommendation: always use the studentized time-series bootstrap interval for the Sharpe difference on financial data; in two real-data applications JKM rejects equality at 5% where HAC and the bootstrap do not.",
+  "rationale": "The URL is the published article on an author's page; the problem statement, both solutions, the simulation table and the applications were read.",
+  "refs": [
+    "http://www.ledoit.net/jef_2008pdf.pdf"
+  ],
+  "evidence": {
+    "url": "http://www.ledoit.net/jef_2008pdf.pdf",
+    "quote": "JKM works well for i.i.d. bivariate normal data but is not robust against fat tails or time series effects, where it becomes liberal."
+  },
+  "tags": [
+    "sharpe-comparison",
+    "bootstrap",
+    "hac",
+    "inference"
+  ]
+}

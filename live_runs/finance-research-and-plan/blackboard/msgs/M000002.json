@@ -1,0 +1,35 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-11-29T05:55:30Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Is the public dev file (train.npz) complete and clean: shapes, missing values, duplicates, stale values, outliers?",
+  "result": "train.npz holds features [1500, 40, 12] float32, fwd_returns [1500, 40] float32, day_index 0..1499 consecutive, scored_from 0. No NaN, no inf, no exact zeros in features or returns; no repeated day in either array; no return at or below -1 (range -0.1442 to +0.1629). Returns are effectively continuous (59,982 distinct values in 60,000 cells, no cell equal to the previous day's). Every feature is stored on a coarse grid: only about 12,900-14,800 distinct values per 60,000 cells so a few tens of cells per feature repeat the previous day by rounding alone. No two assets are near-duplicates (pairwise return correlation between 0.051 and 0.380). Robust outliers (|x - median| > 6 scaled MAD): none in ten of the features; 31 cells in returns (max 8.76); 56 cells in f08 (max 14.4); 1,783 cells in f05 (max 33.9). The f05 outliers are whole days, not cells (see the f05 burst message from this seat). Nothing in the file looks like a data error that needs repair: no fill values, no stuck series, no split-like jumps.",
+  "rationale": "Computed by recon.py on the public file only; output in 01_structure.txt. No references.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/01_structure.txt",
+    "artifact_sha256": "a58a017ab5131aeebeaf5f3836c9fca558c7c0fe38f2996206f2215c3f02c137",
+    "quotes": [
+      "features: NaN count 0 inf count 0",
+      "fwd_returns exact zeros: 0 of 60000",
+      "fwd_returns min -0.144210 max 0.162903; values <= -1: 0",
+      "feature f03: unchanged-from-yesterday cells 31 of 59960; distinct values 12967 of 60000",
+      "fwd_returns: unchanged-from-yesterday cells 0 of 59960; distinct values 59982 of 60000",
+      "max pairwise return correlation between two assets: 0.3802; min 0.0511",
+      "f05: cells with robust |z| > 6: 1783; > 10: 1002; max robust |z| 33.92",
+      "f08: cells with robust |z| > 6: 56; > 10: 6; max robust |z| 14.38"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/scout/seat-1/recon.py <public data dir>/train.npz groups/scout/seat-1"
+  },
+  "tags": [
+    "data-quality",
+    "structure",
+    "missingness",
+    "outliers"
+  ]
+}

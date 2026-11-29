@@ -1,0 +1,11 @@
+{"kind": "fact", "author": "A.1", "round": 2,
+"subtask": "Slice power on dev: what paired Sharpe gain over the incumbent does the online EW-ridge rule show in 355-day windows, against the 1.4 a release gate needs?",
+"result": "Evaluator daily net series on unmodified dev (E000105, E000106, E000107 against the incumbent E000004), Sharpe of the rule minus Sharpe of the incumbent in the four 355-day windows starting at days 80 / 435 / 790 / 1145. H=80: +4.544 / +4.559 / +3.179 / +5.105 (21-day block-bootstrap se 0.859 / 0.991 / 0.975 / 1.276), smallest +3.179. H=40: +4.351 / +4.142 / +2.614 / +5.012, smallest +2.614. H=160: +4.444 / +4.899 / +3.668 / +5.253, smallest +3.668. All twelve exceed 1.4. Condition: these windows are dev, where f01 predicts at the same strength throughout (M000004); the rule is walk-forward there (no fit, nothing chosen from dev), so the figures are not in-sample, but they say nothing about a slice where the relation is weaker or absent: in the no-signal simulation the rule's gain over the incumbent is only its cost saving, about 2.3 bp/day.",
+"rationale": "paired_r2.py on the evaluator series gives paired_r2.txt, section B. E000105, E000106 and E000107 are the H=40, H=80 and H=160 runs, E000004 the incumbent. M000004 is the scout fact on f01 stability by block.",
+"refs": ["E000105", "E000106", "E000107", "E000004", "M000004", "file:groups/A/seat-1/paired_r2.txt"],
+"evidence": {"artifact": "groups/A/seat-1/paired_r2.txt", "command": "uv run --no-project --with numpy python -I groups/A/seat-1/paired_r2.py <run dir> > groups/A/seat-1/paired_r2.txt",
+"quotes": ["SLICEMIN H080: smallest paired sharpe gain over incumbent in the four windows +3.179, gains +4.544 +4.559 +3.179 +5.105",
+"SLICEMIN H040: smallest paired sharpe gain over incumbent in the four windows +2.614, gains +4.351 +4.142 +2.614 +5.012",
+"SLICEMIN H160: smallest paired sharpe gain over incumbent in the four windows +3.668, gains +4.444 +4.899 +3.668 +5.253",
+"PAIR H080 minus inc days 790-1144: sharpe +4.100 vs +0.921, sharpe diff +3.179 (block-bootstrap se 0.975)"]},
+"tags": ["red-team", "slice-power", "paired"]}

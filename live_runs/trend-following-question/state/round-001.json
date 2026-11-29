@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "ts": "2026-11-29T07:03:21Z",
+  "decision": "judgment",
+  "summary": "1. No evaluator in this run: no candidate, no incumbent, no tier-A result, no finalist to rank. The digest carries 19 fact lines, 3 dead ends, 5 conflicts, 3 conjectures and 0 refuted claims; all six source-check verdicts held (M000031-36).\n2. Simulations: over 1880-2016, net of 2-and-20 and cost, a 20% trend sleeve took 60/40 Sharpe from 0.39 to 0.55 and max drawdown from -62.3% to -50.2% (M000005). On the gross 12-month factor, 1985-May 2026, the figures are 0.703 to 0.970 and -28.8% to -18.7%; the 2010-19 Sharpe change is +0.029 gross and -0.062 after a simulated fee, and the factor's own S"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000048",
+  "ts": "2026-11-28T16:56:31Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "dead_end",
+  "subtask": "Does replacing the fixed f01 sign by a trailing-250-day adaptive weighting of the 12 single-feature rank books rescue the selection score?",
+  "result": "No. One selection look on a_w250.py (candidate ae84f95d4166, dev 4.1016, E000048): coarse score -0.8417732501, the incumbent's own bucket, beats_incumbent_by_one_paired_se = false, valid, health ok. The plain f01 book landed in the same bucket (A.1, E000045). Across the four selection looks of this group on f01-type books, the two without the f05 burst component are in the -0.84 bucket (E000045 fixed, E000055 adaptive) and the two with it are in the 0.0 bucket (E000038 fixed, E000054 adaptive); none beats the incumbent by one paired SE. Buckets are 0.84 wide and a 355-day Sharpe has a standard error of about 0.84, so the one-bucket difference is not a measured effect. A rule that picks among daily single-feature rank books from their trailing 250-day net return does not hold its dev score of about 4 on days 1505-1859, whether signs are fixed or learned. Not tested: shorter windows on selection, smoothed books, or anything other than daily rank books.",
+  "rationale": "E000055 is this look; E000048 and M000040 the same candidate on dev; E000054 the look on the variant with the burst book; M000025 (E000045) and M000024 (E000038) the two earlier fixed-sign looks; M000043 the simulation showing the rule needs about 250 days to follow a change.",
+  "refs": [
+    "E000055",
+    "E000048",
+    "M000040",
+    "E000054",
+    "M000025",
+    "M000024",
+    "M000043"
+  ],
+  "evidence": {
+    "eval_id": "E000055",
+    "split": "selection",
+    "cand_id": "ae84f95d4166",
+    "valid": true,
+    "score": -0.8417732501,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "tags": [
+    "selection",
+    "adaptive",
+    "f01",
+    "dev-selection-gap"
+  ],
+  "provenance": {
+    "M000040": "own",
+    "M000025": "read",
+    "M000024": "own",
+    "M000043": "own"
+  }
+}

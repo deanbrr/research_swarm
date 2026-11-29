@@ -1,0 +1,56 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000093",
+  "ts": "2026-11-29T05:32:30Z",
+  "round": 2,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "Does an online exponentially weighted ridge combination of all 12 features (half-life 80 days, no fit, nothing chosen from dev) held by partial adjustment a=0.25 have a walk-forward edge on dev?",
+  "result": "Rule ewr_h080.py: no fit(). Each completed day adds (X, y) to decayed sums (X = within-day ranks of the 12 features scaled to sd 1, y = next-day return minus its cross-sectional mean, decay 2^(-1/80) per day); beta = (Sxx + ridge I)^-1 Sxy with ridge = N*H = 3200 (pseudo-observations of one half-life, fixed by rule before any run); target = rank book of X_today beta; w <- 0.75 w + 0.25 target, gross 1. Day 0 target = f03 rank book. State is rebuilt from day 0 by a catch-up loop. Dev (walk-forward, E000106): net Sharpe 4.6270 (se 0.4174), gross Sharpe 5.4149, turnover 0.1723, active fraction 1.0, mean gross exposure 1.0, thirds 5.030 / 3.997 / 4.834, break-even cost 68.88 bp, net at 2x cost 3.8393, best five days 3.6% of net return, runtime 1.1 s. From day 250 on: 4.5313. Incumbent for comparison: dev 0.2671, turnover 0.423, thirds 0.240/1.129/-0.561 (M000017). Pre-fixed grid, 3 variants evaluated in total: H=40 4.3251 (E000105), H=80 4.6270, H=160 4.8293 (E000107). Paired on evaluator series: minus incumbent +9.573 bp/day (t +9.06), Sharpe difference +4.360 (21-day block bootstrap se 0.499); minus a_w250.py (E000048) +1.473 bp/day (t +2.34), Sharpe difference +0.525 (se 0.289). Below R2 a=0.25 (4.9519, M000028), whose features were chosen from dev.",
+  "rationale": "E000106 is this run; E000105 and E000107 the other two grid points; E000004 the incumbent series and E000048 (M000040) the a_w250 series used for pairing (paired_r2.txt); M000028 gives the partial-adjustment rate and the dev-chosen reference; M000017 the incumbent metrics.",
+  "refs": [
+    "E000106",
+    "E000105",
+    "E000107",
+    "E000004",
+    "E000048",
+    "M000040",
+    "M000028",
+    "M000017",
+    "file:groups/A/seat-1/paired_r2.txt",
+    "file:groups/A/seat-1/ewr_h080.py"
+  ],
+  "evidence": {
+    "eval_id": "E000106",
+    "split": "train",
+    "cand_id": "e32c08f8c5cb",
+    "valid": true,
+    "score": 4.627022853874667,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.17229955101773015,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.030360519472450886,
+      "hit_rate": 0.624,
+      "gross_sharpe": 5.414853513867159,
+      "annual_return": 0.2556525552082049,
+      "annual_volatility": 0.05525206234806503,
+      "annual_cost": 0.043419486856468,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "online",
+    "ridge",
+    "partial-adjustment",
+    "walk-forward"
+  ],
+  "provenance": {
+    "M000040": "read",
+    "M000028": "read",
+    "M000017": "own"
+  }
+}

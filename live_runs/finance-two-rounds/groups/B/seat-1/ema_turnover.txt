@@ -1,0 +1,16 @@
+R1 ema a=1.00 turnover(excl. entry day)=0.4227
+R1 ema a=0.50 turnover(excl. entry day)=0.2580
+R1 ema a=0.40 turnover(excl. entry day)=0.2270
+R1 ema a=0.30 turnover(excl. entry day)=0.1930
+R1 ema a=0.25 turnover(excl. entry day)=0.1753
+R1 ema a=0.20 turnover(excl. entry day)=0.1562
+R1 ema a=0.15 turnover(excl. entry day)=0.1347
+R1 ema a=0.10 turnover(excl. entry day)=0.1112
+R2 ema a=1.00 turnover(excl. entry day)=0.3724
+R2 ema a=0.50 turnover(excl. entry day)=0.2263
+R2 ema a=0.40 turnover(excl. entry day)=0.1979
+R2 ema a=0.30 turnover(excl. entry day)=0.1687
+R2 ema a=0.25 turnover(excl. entry day)=0.1532
+R2 ema a=0.20 turnover(excl. entry day)=0.1368
+R2 ema a=0.15 turnover(excl. entry day)=0.1175
+R2 ema a=0.10 turnover(excl. entry day)=0.0964

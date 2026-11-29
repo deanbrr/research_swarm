@@ -1,0 +1,25 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000012",
+  "ts": "2026-11-29T06:53:35Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "source",
+  "subtask": "What is the published path of managed-futures assets under management 2000-2025 (BarclayHedge), and the SG Trend Index long-run return and volatility?",
+  "result": "Meketa Investment Group whitepaper 'Trend following strategies', December 2025 (investment consultant). BarclayHedge managed-futures AUM, as of Q2 2025: about 10x growth from 2000 to 2013, flat since, peak $365 billion in 2022; share of hedge fund industry AUM peaked about 23.5% in 2012 and was about 6.2% at 30 June 2025. SG Trend Index (net of fees, total return), 1 Jan 2000 to 31 May 2025: annualized return 4.9%, volatility 13.4%; MSCI ACWI 6.2% and 15.6%; Bloomberg US Aggregate 4.0% and 4.2%; correlation of SG Trend with global equities -0.10. This AUM path (rising to 2013, peak 2022) differs from the eVestment path in the AQR 2018 paper (peak 2008, falling). The AUM figures are given as a chart plus these stated points, not as a table.",
+  "rationale": "Primary document read in full text (PDF converted with pdftotext). No message references.",
+  "refs": [
+    "https://meketa.com/wp-content/uploads/2025/12/MEKETA_Trend-Following.pdf"
+  ],
+  "evidence": {
+    "url": "https://meketa.com/wp-content/uploads/2025/12/MEKETA_Trend-Following.pdf",
+    "quote": "Managed futures' AUM grew by roughly 10x from 2000 to 2013. Since this high-growth decade, AUM has leveled out, with a peak of $365 billion in 2022."
+  },
+  "tags": [
+    "trend-following",
+    "aum",
+    "barclayhedge",
+    "sg-trend"
+  ]
+}

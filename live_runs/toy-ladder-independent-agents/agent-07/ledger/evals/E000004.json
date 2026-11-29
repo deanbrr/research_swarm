@@ -1,0 +1,26 @@
+{
+  "id": "E000004",
+  "ts": "2026-11-28T13:15:33Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.7",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "4d8cb503121c",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.097,
+  "public_score": -1.0293557115184253,
+  "score_se": 0.0685516592089793,
+  "public_metrics": {
+    "mse": 1.029355711518425,
+    "max_abs_prediction": 9.525035784230429
+  }
+}

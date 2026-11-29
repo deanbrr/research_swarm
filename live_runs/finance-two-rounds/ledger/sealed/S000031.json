@@ -1,0 +1,12 @@
+{
+  "id": "S000031",
+  "ts": "2026-11-29T05:52:56Z",
+  "event": "eval_request",
+  "split": "confirm_2",
+  "role": "confirm",
+  "seat": "gatekeeper",
+  "purpose": "gate",
+  "round": 2,
+  "granted": true,
+  "candidate": "e52cd0ec8099"
+}

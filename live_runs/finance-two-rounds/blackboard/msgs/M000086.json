@@ -1,0 +1,51 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000086",
+  "ts": "2026-11-29T05:31:54Z",
+  "round": 2,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "result",
+  "subtask": "What does a slow rank book on a feature with no measured relation to returns (f00, partial adjustment a=0.25) score on dev: the cost floor of a zero-forecast book?",
+  "result": "Null feature chosen by a rule fixed before any score: among the eight features with dev |t|<1 (M000004), the highest per-asset lag-1 autocorrelation (M000003): f00 (0.9762). Candidate = pa_R1_a0p25.py with only the column changed (f03 to f00). Dev: net Sharpe -0.1154 (se 0.4099), gross Sharpe 0.2163, turnover 0.0741, gross exposure 1.0, active fraction 1.0, annual return -0.0065, annual volatility 0.0563, annual cost 0.0187, break-even 6.52 bp; net by third 0.672/-0.672/-0.401. Gross Sharpe by third (local replay matching the evaluator's net series to 5e-18): +0.997 (z 1.40) / -0.346 / -0.055: inside two SE of zero in each third, so f00 was kept as the null. Turnover is half that of the f03 slow book (0.157) because f00 is more persistent; the book is slow, not matched in turnover. -annual_cost/annual_volatility = -0.33 is what a zero-forecast book at this turnover is expected to score; measured -0.1154.",
+  "rationale": "E000099 is the dev eval. M000004 gives the null set, M000003 the persistence ranking, M000027 the f03 a=0.25 book whose code was reused. Gross-by-third lines are in groups/B/seat-2/r2/analysis.txt section C.",
+  "refs": [
+    "E000099",
+    "M000004",
+    "M000003",
+    "M000027",
+    "file:groups/B/seat-2/r2/analysis.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000099",
+    "split": "train",
+    "cand_id": "0d3808b923ec",
+    "valid": true,
+    "score": -0.1153930179255919,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.07409829248799563,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.18449024417583837,
+      "hit_rate": 0.5006666666666667,
+      "gross_sharpe": 0.21629955945878843,
+      "annual_return": -0.006496206928823874,
+      "annual_volatility": 0.05629636043502026,
+      "annual_cost": 0.018672769706974898,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "null-feature",
+    "f00",
+    "cost-floor",
+    "partial-adjustment"
+  ],
+  "provenance": {
+    "M000004": "read",
+    "M000003": "read",
+    "M000027": "read"
+  }
+}

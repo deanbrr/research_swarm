@@ -1,0 +1,22 @@
+{
+ "kind": "result",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "Selection-split look for the unclipped six-term surface 1,a,b,a^2,a*b,tanh(a) versus the five-term and clipped-tanh finalists",
+ "result": "Finalist: the same candidate as E000010 (cand 9f88318e8af7), one selection look in stage r1e2. Health ok, 400 units. The coarse score falls in the same bucket as the five-term finalist E000008 and A.2's clipped-tanh finalist E000007 (bucket step 0.6718), so the selection split does not separate the three; run_best_before was already at this bucket. One of two selection looks for the stage used; no change was made in response to it.",
+ "rationale": "Scored as E000011 on selection; E000010 is the same candidate on dev; E000008 and E000007 are the earlier finalists in the same bucket.",
+ "refs": [
+  "E000011",
+  "E000010",
+  "E000008",
+  "E000007"
+ ],
+ "evidence": {
+  "eval_id": "E000011"
+ },
+ "tags": [
+  "finalist",
+  "selection",
+  "six-term"
+ ]
+}

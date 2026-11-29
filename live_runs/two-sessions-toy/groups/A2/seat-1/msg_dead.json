@@ -1,0 +1,11 @@
+{"kind": "dead_end", "author": "A2.1", "round": 1,
+ "subtask": "Is there structure in y beyond a quadratic in a, b, c that a form-free predictor (kNN, kernel, tree) could capture?",
+ "result": "No gap found; the stop rule of the A2 charter fired and no form-free predictor was built or evaluated. The nearest-neighbour noise floor is not below the quadratic-OLS 5-fold CV MSE of 1.0813: in standardised (a,b,c) it is 1.1720 (se 0.0732), above it; in (a,b) alone it is 1.0285 (se 0.0696), 0.9997 (se 0.0592) and 1.0054 (se 0.0608) for the 1st, 2nd and 3rd neighbour, each within about 1.4 se of 1.0813. Limits: the floor estimator is biased upward by the neighbour distance (mean distance 0.316 in 3 inputs, 0.109 in 2), and one se of about 0.06-0.07 is the smallest gap this test can see, so remaining structure worth less than roughly 0.1 MSE is not excluded. Steps 2-5 of the brief (residual tabulation, smoothers, candidate, red-team half-splits, selection look) were not run. No dev evaluation and no selection look were used.",
+ "rationale": "Tests conjecture M000002 with the first test it names; numbers are from first_test.txt, the same artifact as the accompanying noise-floor fact. M000001 is the parametric line whose quadratic comparator this uses.",
+ "refs": ["M000002", "M000001"],
+ "evidence": {"artifact": "groups/A2/seat-1/first_test.txt", "command": "uv run --with numpy python groups/A2/seat-1/first_test.py",
+  "quotes": ["noise floor abc neighbour 1: 1.1720 (se 0.0732) mean dist 0.316",
+             "noise floor ab neighbour 1: 1.0285 (se 0.0696) mean dist 0.109",
+             "noise floor ab neighbour 3: 1.0054 (se 0.0608) mean dist 0.199",
+             "5-fold CV MSE quadratic OLS: 1.0813 (sd over 5 shuffles 0.0112)"]},
+ "tags": ["noise-floor", "nonparametric", "long-shot", "stop-rule"]}

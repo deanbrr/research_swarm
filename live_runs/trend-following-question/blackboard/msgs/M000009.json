@@ -1,0 +1,29 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-11-29T06:53:16Z",
+  "round": 1,
+  "channel": "C",
+  "author": "C.1",
+  "kind": "conjecture",
+  "subtask": "If the benefit of a trend-following allocation does not sort by how fast losses arrive, what is the conditional answer for a ten-year holder, and which observable would show it wrong?",
+  "result": "Untested synthesis of M000006, M000007 and M000008. (1) Speed of the loss is not the condition: the 3-month fast/slow rule failed (M000006). (2) The published episode returns are consistent with a different condition, seen only after the fact and on two episodes: the large payoffs came in the drawdowns that lasted more than a year (2000-02, 2007-09; in the long sample 1929-32, 1968-70, 1973-74), while in equity falls of 15-20% lasting one to five months the trend return was small and of either sign. If so, the allocation is insurance against long bear markets, including ones in which bonds fall too (1968-74 in the simulation, 2022 in the fund index), and not against corrections. (3) The Sharpe condition is undemanding at the published numbers: at a 20% weight it needs a net return over cash above about 0.4% a year at zero correlation and about 2.1% at correlation 0.5 (M000007); the one live fund read here delivered 2.78 points over cash for 16.8 years (M000008), so the margin is thin at high correlation and comfortable at zero. Observables that would show the allocation was a mistake over the next ten years: (a) net return over cash of the investable vehicles at or below zero for the decade; (b) correlation with the stock-bond portfolio in its losing months rising to about 0.5 or more; (c) a stock-bond drawdown lasting more than a year in which the trend index does not gain; (d) a decade with no equity drawdown longer than a few months and bonds hedging throughout, in which case the allocation costs the gap between its return and the portfolio's with nothing to show for it. Not investment advice; a statement about a class of strategy.",
+  "rationale": "M000006: the speed rule failed and the size observation is post hoc. M000007: break-even returns by correlation. M000008: realised fee drag, losing stretches and one live fund's net return. Point (2) rests on 2 episodes in one sample and about 5 in the other and was not fixed in advance.",
+  "refs": [
+    "M000006",
+    "M000007",
+    "M000008"
+  ],
+  "confidence": 0.45,
+  "tags": [
+    "trend-following",
+    "conditional-answer",
+    "falsifier",
+    "ten-year"
+  ],
+  "provenance": {
+    "M000006": "own",
+    "M000007": "own",
+    "M000008": "own"
+  }
+}

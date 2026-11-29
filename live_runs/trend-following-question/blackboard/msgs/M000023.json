@@ -1,0 +1,24 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000023",
+  "ts": "2026-11-29T06:54:54Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "source",
+  "subtask": "Is there a published sceptical test of the statistical evidence for time-series momentum?",
+  "result": "Huang, Li, Wang and Zhou, 'Time series momentum: Is it there?', Journal of Financial Economics 135(3), 2020, pages 774-794. The abstract page (read 2026-11-29) reports that asset-by-asset regressions of next-month return on the past 12-month return show little evidence of predictability, that the large pooled-regression t-statistic does not exceed bootstrap critical values, and that the TSM strategy is profitable but performs about the same as a strategy based on the historical sample mean that needs no predictability. Only the abstract was read; the paper's sample and tables were not checked. The paper is about predictability, not about the portfolio combination.",
+  "rationale": "Confirms the charter lead exists and what its abstract says; not used for any number in the table.",
+  "refs": [
+    "https://ideas.repec.org/a/eee/jfinec/v135y2020i3p774-794.html"
+  ],
+  "evidence": {
+    "url": "https://ideas.repec.org/a/eee/jfinec/v135y2020i3p774-794.html",
+    "quote": "asset-by-asset time series regressions reveal little evidence of TSM, both in- and out-of-sample"
+  },
+  "tags": [
+    "time-series momentum",
+    "statistical test",
+    "sceptic"
+  ]
+}

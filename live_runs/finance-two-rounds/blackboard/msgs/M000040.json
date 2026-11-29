@@ -1,0 +1,53 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000040",
+  "ts": "2026-11-28T16:55:43Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Can a rule that learns feature signs and weights from a trailing window (no sign fixed from dev) keep most of the fixed f01 rank book's dev score?",
+  "result": "Yes on dev, at a measured price. Rule (a_w250.py): each day, for each of the 12 single-feature rank books, take its last 250 completed days of gross return and its own turnover; sign = sign of trailing gross mean; t = t-statistic of (signed gross - 10 bp x turnover); weight = max(0, t - 1) x sign; book = weighted sum of today's rank books, gross 1; flat until 60 days of history; if no book passes, hold yesterday's book. No fit(); window and t floor were fixed before any score. Dev: net Sharpe 4.1016 (se 0.4181), gross 5.4856, turnover 0.29457, active fraction 0.96 (flat for the first 60 days), break-even cost 39.44 bp, thirds 4.004 / 3.674 / 4.604, net Sharpe at 2x cost 2.7112. Paired daily net against the fixed f01 book (E000009): -0.639 bp/day (se 0.234, t -2.73), of which -1.809 bp in the first third (includes the 60 flat days) and -0.086 / -0.021 bp in the other two. Paired against the incumbent (E000006): +8.100 bp/day (se 1.213, t 6.68), thirds +7.710 / +5.310 / +11.281. Window 120 instead of 250 (E000049): 3.6225, turnover 0.31100; paired 250 minus 120 = +0.946 bp/day (t 3.99).",
+  "rationale": "E000048 is the W=250 run, E000049 the W=120 run; E000009 the fixed f01 book and E000006 the incumbent they are paired against (summary2.txt). Motivated by M000025 (A.1: plain f01 book lands in the incumbent's selection bucket) and M000024 (my fixed f01+burst candidate failed selection): both fixed their sign from dev. M000018 is A.1's dev result for the same f01 book.",
+  "refs": [
+    "E000048",
+    "E000049",
+    "E000009",
+    "E000006",
+    "M000025",
+    "M000024",
+    "M000018"
+  ],
+  "evidence": {
+    "eval_id": "E000048",
+    "split": "train",
+    "cand_id": "ae84f95d4166",
+    "valid": true,
+    "score": 4.101573350688462,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.29456703596205386,
+      "gross_exposure": 0.96,
+      "active_fraction": 0.96,
+      "max_drawdown": 0.027133658813334183,
+      "hit_rate": 0.6111111111111112,
+      "gross_sharpe": 5.485588963262902,
+      "annual_return": 0.21854231493816947,
+      "annual_volatility": 0.05328255677823887,
+      "annual_cost": 0.07423089306243756,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "adaptive",
+    "trailing-window",
+    "f01",
+    "sign-learning"
+  ],
+  "provenance": {
+    "M000025": "read",
+    "M000024": "own",
+    "M000018": "shown"
+  }
+}

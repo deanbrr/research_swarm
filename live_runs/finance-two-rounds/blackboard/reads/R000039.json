@@ -1,0 +1,19 @@
+{
+  "id": "R000039",
+  "ts": "2026-11-29T05:36:36Z",
+  "seat": "A.2",
+  "stage": "r2e2",
+  "mode": "shown",
+  "ids": [
+    "M000103",
+    "M000104",
+    "M000087",
+    "M000091",
+    "M000090",
+    "M000086",
+    "M000099",
+    "M000102",
+    "M000100"
+  ],
+  "query": "f03 partial adjustment base selection look"
+}

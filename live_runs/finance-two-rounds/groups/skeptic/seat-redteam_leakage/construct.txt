@@ -1,0 +1,8 @@
+H. burst days n 84: label std 190.87 bp (se 3.11) ; std of the part explained by f05 49.42 bp ; residual std 182.66 bp (se 3.05)
+H. non-burst days: label std 183.37 bp (se 0.81) ; neighbouring non-burst days of each burst: 180.62 bp
+H. paired with neighbours: burst label std minus neighbour std +10.25 bp (se 3.61, t +2.84) ; burst residual std minus neighbour std +2.05 bp (se 3.55, t +0.58)
+H. reading: a noisy copy of an ordinary label predicts label std = neighbour std and residual std BELOW it; an extra next-day return component shown by f05 predicts label std ABOVE neighbour std and residual std = neighbour std
+H. variance ratio burst label / neighbours - 1 = +0.1346 ; implied corr if f05 showed that extra component exactly = 0.344 ; observed mean pearson 0.2520
+I. control, burst-day f05 against the label with assets permuted: mean pearson +0.0078 (se 0.0159)
+J. burst days, mean demeaned label by f05 quintile (bp): -63.3 -25.1 -7.2 +24.4 +71.1 ; mean f05 by quintile: -13.61 -5.27 +0.20 +5.55 +13.97
+J. mean excess kurtosis of a cross-section: f05 on burst days -0.243 ; label on burst days +0.761 ; f05 on other days -0.177

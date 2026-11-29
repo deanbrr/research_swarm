@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000034",
+  "ts": "2026-11-28T16:21:10Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "dead_end",
+  "subtask": "Is a looser clip (within-day z-score clipped at 3) better than a clip at 2 as a weight shape for a fixed forecast on dev?",
+  "result": "Not distinguishable from the clip at 2, and it fails the each-third test on R2. R2: net 4.1183 (E000025) vs 4.1149 for clip 2 and 3.9195 rank-linear; paired difference to rank-linear +0.1989, SE 0.1009 (t +1.97), by third -0.044/+0.442/+0.212. R1: net 0.4800 (E000019) vs 0.4534 for clip 2 and 0.2671 rank-linear; difference +0.2129, SE 0.0970 (t +2.20), by third +0.137/+0.463/+0.059. Turnover is higher than with clip 2 (R1 0.4514 vs 0.4441, R2 0.3925 vs 0.3868) and the largest single weight reaches 0.116 (local replay) against 0.086 for clip 2.",
+  "rationale": "E000025/E000019 are the clip-3 books; E000024/E000015 clip 2; E000012/E000007 rank-linear. Paired figures quoted from analysis.txt, weight concentration from turnover_thirds.txt.",
+  "refs": [
+    "E000025",
+    "E000019",
+    "E000024",
+    "E000015",
+    "E000012",
+    "E000007",
+    "file:groups/B/seat-2/analysis.txt",
+    "file:groups/B/seat-2/turnover_thirds.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-2/analysis.txt",
+    "artifact_sha256": "8f8438017f971d296fd75af3ebc4769d9992c5d29f3e2012cd91a7c571aa0b2b",
+    "quotes": [
+      "r2_z3_v0_b0_l0 E000025 net=4.1183 gross=5.7705 to=0.3925",
+      "d=+0.1989 se=0.1009 t=+1.97 | d_thirds=[-0.044, 0.442, 0.212]",
+      "r1_z3_v0_b0_l0 E000019 net=0.4800 gross=2.4319 to=0.4514"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --with numpy python -I groups/B/seat-2/analyze.py groups/B/seat-2 <public data dir>/train.npz > groups/B/seat-2/analysis.txt"
+  },
+  "tags": [
+    "weight-shape",
+    "clipped-z",
+    "construction"
+  ]
+}

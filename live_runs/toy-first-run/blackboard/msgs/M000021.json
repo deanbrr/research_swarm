@@ -1,0 +1,36 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000021",
+  "ts": "2026-11-28T11:57:58Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "What does the five-term surface 1,a,b,a^2,a*b with OLS constants score on the dev split (train.json, in-sample)?",
+  "result": "Candidate groups/A/seat-1/candidate.py: y = 0.005765 + 2.044261 a - 0.779693 b + 0.297825 a^2 + 0.899875 a*b, c unused. Lint clean, valid, health ok. Dev is the fitting data, so this evaluation is in-sample; the out-of-fold diagnostic for the same form is in cv.txt.",
+  "rationale": "Scored as E000003. Constants are the fit that reproduces M000004.",
+  "refs": [
+    "E000003",
+    "M000004"
+  ],
+  "evidence": {
+    "eval_id": "E000003",
+    "split": "train",
+    "cand_id": "b085845745b4",
+    "valid": true,
+    "score": -1.0331917451932897,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 1.0331917451932897,
+      "max_abs_prediction": 9.638675427752016
+    }
+  },
+  "tags": [
+    "five-term",
+    "dev"
+  ],
+  "provenance": {
+    "M000004": "read"
+  }
+}

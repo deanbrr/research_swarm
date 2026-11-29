@@ -1,0 +1,176 @@
+== A STORAGE PRECISION ==
+features identical after float16 round trip: True
+fwd_returns identical after float16 round trip: False
+n_unique fwd_returns = 59982 of 60000
+
+== B LEAD/LAG: mean daily cross-sectional Spearman of features[t] with returns at offset h ==
+offset h: fwd_returns[t+h]. h=0 is the tradable label; h=-1 is the return realised on day t (known); h>=1 is beyond the label
+feat    h= -5(t)        h= -3(t)        h= -2(t)        h= -1(t)        h= +0(t)        h= +1(t)        h= +2(t)        h= +5(t)        h=+10(t)    
+f00  +0.0001(  +0.0) +0.0018(  +0.4) +0.0021(  +0.5) +0.0016(  +0.4) +0.0007(  +0.2) +0.0025(  +0.6) +0.0021(  +0.5) +0.0001(  +0.0) +0.0006(  +0.1)
+f01  +0.0504( +12.3) +0.0537( +13.0) +0.0538( +13.0) +0.0551( +13.4) +0.0583( +14.3) +0.0536( +13.3) +0.0506( +12.6) +0.0460( +11.3) +0.0332(  +8.1)
+f02  -0.0040(  -1.0) -0.0032(  -0.8) -0.0042(  -1.0) -0.0015(  -0.4) +0.0031(  +0.8) +0.0040(  +1.0) +0.0010(  +0.2) -0.0029(  -0.7) +0.0075(  +1.8)
+f03  +0.0144(  +3.5) +0.0178(  +4.3) +0.0202(  +4.8) +0.0219(  +5.2) +0.0246(  +5.9) +0.0249(  +6.0) +0.0239(  +5.8) +0.0135(  +3.3) +0.0102(  +2.5)
+f04  +0.0007(  +0.2) +0.0075(  +1.8) -0.0069(  -1.7) -0.0023(  -0.5) -0.0007(  -0.2) -0.0071(  -1.7) -0.0009(  -0.2) +0.0003(  +0.1) -0.0026(  -0.6)
+f05  +0.0027(  +0.7) +0.0015(  +0.4) +0.0022(  +0.5) +0.0061(  +1.5) +0.0370(  +8.5) +0.0078(  +1.9) -0.0068(  -1.6) +0.0001(  +0.0) +0.0066(  +1.6)
+f06  +0.0094(  +2.3) +0.0129(  +3.1) +0.0134(  +3.2) +0.0127(  +3.1) +0.0120(  +2.9) +0.0146(  +3.5) +0.0126(  +3.1) +0.0076(  +1.8) +0.0051(  +1.2)
+f07  -0.0011(  -0.3) -0.0036(  -0.9) -0.0047(  -1.1) -0.0025(  -0.6) -0.0025(  -0.6) -0.0018(  -0.4) -0.0005(  -0.1) -0.0017(  -0.4) +0.0013(  +0.3)
+f08  +0.0035(  +0.8) +0.0077(  +1.9) +0.0089(  +2.1) +0.0040(  +1.0) +0.0023(  +0.6) -0.0065(  -1.6) -0.0011(  -0.3) +0.0008(  +0.2) -0.0003(  -0.1)
+f09  +0.0095(  +2.3) -0.0020(  -0.5) -0.0027(  -0.6) -0.0092(  -2.2) +0.0001(  +0.0) -0.0009(  -0.2) +0.0027(  +0.6) +0.0019(  +0.5) +0.0055(  +1.4)
+f10  -0.0017(  -0.4) +0.0005(  +0.1) +0.0010(  +0.2) -0.0004(  -0.1) -0.0010(  -0.2) -0.0010(  -0.2) -0.0031(  -0.7) -0.0024(  -0.6) -0.0034(  -0.8)
+f11  +0.0014(  +0.3) -0.0027(  -0.7) -0.0025(  -0.6) -0.0006(  -0.2) -0.0020(  -0.5) -0.0030(  -0.7) -0.0017(  -0.4) +0.0003(  +0.1) -0.0014(  -0.3)
+
+== C LABEL IC (h=0) BY SUB-PERIOD: mean daily Spearman(features[t], fwd_returns[t]) ==
+feat    full(t)        days0-499(t)   days500-999(t) days1000-1499(t) | six 250-day blocks (mean IC)
+f00 +0.0007( +0.2) +0.0060( +0.8) -0.0031( -0.4) -0.0009( -0.1) | -0.0058 +0.0177 -0.0006 -0.0056 +0.0055 -0.0072
+f01 +0.0583(+14.3) +0.0587( +8.1) +0.0543( +7.9) +0.0620( +8.7) | +0.0668 +0.0506 +0.0594 +0.0491 +0.0677 +0.0563
+f02 +0.0031( +0.8) +0.0078( +1.0) +0.0068( +1.0) -0.0051( -0.7) | +0.0277 -0.0122 +0.0257 -0.0121 -0.0053 -0.0049
+f03 +0.0246( +5.9) +0.0279( +3.8) +0.0321( +4.5) +0.0137( +2.0) | +0.0223 +0.0336 +0.0315 +0.0328 +0.0206 +0.0069
+f04 -0.0007( -0.2) -0.0035( -0.5) +0.0006( +0.1) +0.0008( +0.1) | -0.0053 -0.0018 -0.0031 +0.0043 +0.0017 -0.0001
+f05 +0.0370( +8.5) +0.0415( +5.7) +0.0385( +4.9) +0.0311( +4.1) | +0.0449 +0.0381 +0.0427 +0.0343 +0.0258 +0.0364
+f06 +0.0120( +2.9) +0.0114( +1.6) +0.0196( +2.7) +0.0051( +0.7) | -0.0046 +0.0273 +0.0228 +0.0164 +0.0075 +0.0026
+f07 -0.0025( -0.6) -0.0004( -0.1) -0.0116( -1.6) +0.0044( +0.6) | +0.0076 -0.0084 -0.0001 -0.0232 +0.0028 +0.0059
+f08 +0.0023( +0.6) -0.0056( -0.8) +0.0091( +1.3) +0.0033( +0.5) | -0.0078 -0.0033 +0.0145 +0.0038 +0.0034 +0.0031
+f09 +0.0001( +0.0) -0.0003( -0.0) +0.0028( +0.4) -0.0022( -0.3) | +0.0003 -0.0010 +0.0029 +0.0027 -0.0199 +0.0154
+f10 -0.0010( -0.2) -0.0119( -1.6) +0.0074( +1.0) +0.0015( +0.2) | +0.0034 -0.0273 +0.0044 +0.0104 +0.0020 +0.0011
+f11 -0.0020( -0.5) +0.0031( +0.4) +0.0000( +0.0) -0.0093( -1.3) | -0.0020 +0.0082 +0.0087 -0.0086 -0.0010 -0.0176
+standard error of a mean daily IC over 1500 days ~ 0.0041; over 500 days ~ 0.0072; over 250 days ~ 0.0101
+
+== D LABEL IC OF EACH FEATURE CONDITIONAL ON THE SIGN OF THE DAY'S CROSS-SECTIONAL MEAN OF f09 ==
+f09 cross-sectional mean series: mean=+0.1210 std=0.8313 min=-2.748 max=+2.802 acf1=0.9348 acf5=0.7270 acf21=0.2931 acf63=0.2125
+share of days with f09 xs-mean > 0: 0.5693; number of sign changes: 158; mean run length (days): 9.4
+share of days with f09 xs-mean > 0 in six 250-day blocks: 0.668 0.420 0.428 0.384 0.724 0.792
+within-day demeaned f09: pooled std=0.4296
+corr(f09 xs-mean[t], market fwd return[t]) = +0.0056; corr with market return realised on t (fwd[t-1]) = -0.0004; corr(f09 xs-mean[t], |market fwd return[t]|) = -0.0734; corr(f09 xs-mean[t], xs dispersion of fwd returns[t]) = -0.0090
+days f09mean>0: 854; days f09mean<=0: 646
+feat   IC|f09mean>0 (t)   IC|f09mean<=0 (t)   difference_t
+f00   -0.0064( -1.2)   +0.0100( +1.6)   -1.95
+f01   +0.0656(+12.1)   +0.0486( +7.8)   +2.07
+f02   -0.0005( -0.1)   +0.0080( +1.2)   -1.00
+f03   +0.0204( +3.8)   +0.0302( +4.7)   -1.16
+f04   -0.0027( -0.5)   +0.0020( +0.3)   -0.56
+f05   +0.0373( +6.5)   +0.0367( +5.4)   +0.07
+f06   +0.0056( +1.0)   +0.0205( +3.2)   -1.80
+f07   -0.0083( -1.5)   +0.0051( +0.8)   -1.61
+f08   +0.0034( +0.6)   +0.0008( +0.1)   +0.32
+f09   +0.0017( +0.3)   -0.0021( -0.3)   +0.47
+f10   -0.0005( -0.1)   -0.0017( -0.3)   +0.15
+f11   -0.0031( -0.6)   -0.0006( -0.1)   -0.29
+same split for terciles of f09 xs-mean (low / mid / high), mean IC:
+f00   low +0.0070   mid -0.0041   high -0.0009
+f01   low +0.0534   mid +0.0542   high +0.0674
+f02   low +0.0043   mid +0.0052   high -0.0001
+f03   low +0.0287   mid +0.0360   high +0.0092
+f04   low -0.0000   mid +0.0064   high -0.0085
+f05   low +0.0335   mid +0.0419   high +0.0356
+f06   low +0.0197   mid +0.0178   high -0.0015
+f07   low +0.0063   mid -0.0092   high -0.0048
+f08   low +0.0045   mid +0.0024   high -0.0001
+f09   low -0.0041   mid +0.0039   high +0.0004
+f10   low -0.0003   mid -0.0011   high -0.0016
+f11   low -0.0052   mid +0.0087   high -0.0097
+
+== E MONOTONICITY: mean next-day return (bp, cross-sectionally demeaned) by within-day quintile of each feature ==
+f00  Q1  +0.26 Q2  -2.30 Q3  +1.25 Q4  +0.78 Q5  +0.00
+f01  Q1 -14.83 Q2  -7.70 Q3  +2.59 Q4  +4.70 Q5 +15.25
+f02  Q1  -2.20 Q2  -1.11 Q3  +1.64 Q4  +0.86 Q5  +0.81
+f03  Q1  -4.68 Q2  -1.40 Q3  -1.86 Q4  -0.36 Q5  +8.32
+f04  Q1  +1.69 Q2  -0.52 Q3  -3.64 Q4  -0.02 Q5  +2.49
+f05  Q1  -7.85 Q2  -3.84 Q3  -0.97 Q4  +3.28 Q5  +9.38
+f06  Q1  -3.27 Q2  -0.19 Q3  -1.35 Q4  +2.00 Q5  +2.81
+f07  Q1  -0.37 Q2  +3.23 Q3  -1.00 Q4  +0.73 Q5  -2.59
+f08  Q1  +0.65 Q2  +0.51 Q3  -3.53 Q4  -0.21 Q5  +2.58
+f09  Q1  -0.18 Q2  +0.36 Q3  -0.61 Q4  +1.13 Q5  -0.71
+f10  Q1  -2.57 Q2  +2.95 Q3  +0.59 Q4  -0.15 Q5  -0.82
+f11  Q1  -0.20 Q2  +1.53 Q3  +0.43 Q4  +0.17 Q5  -1.93
+
+== F OUTLIERS IN f05 AND f08 ==
+f05: robust scale (MAD*1.4826)=1.0663 vs std=2.5743
+f05: share beyond 4 robust sd = 0.03852 (count 2311); days containing one = 89; assets containing one = 40; max count on one day = 34; max count for one asset = 70
+f05: share beyond 6 robust sd = 0.02972 (count 1783); days containing one = 84; assets containing one = 40; max count on one day = 28; max count for one asset = 57
+f05: share beyond 10 robust sd = 0.01670 (count 1002); days containing one = 84; assets containing one = 40; max count on one day = 18; max count for one asset = 35
+f05: count beyond 4 robust sd per 250-day block: [341, 454, 386, 341, 252, 537]
+f05: P(outlier at t+1 | outlier at t, same asset) = 0.0359
+f05: mean |demeaned fwd return| on outlier cells = 0.01512; on other cells = 0.01382
+f05: mean sign(feature)*demeaned fwd return on outlier cells (bp) = +52.69 +/- 4.13
+f05: Pearson pooled corr with demeaned fwd return = +0.06446; Spearman = +0.04293; Pearson on non-outlier cells = +0.02129
+f05: excess kurtosis of the non-outlier core = 0.443; std of core = 1.0476; std of outliers = 12.0248
+f08: robust scale (MAD*1.4826)=0.8618 vs std=0.9892
+f08: share beyond 4 robust sd = 0.00567 (count 340); days containing one = 316; assets containing one = 40; max count on one day = 2; max count for one asset = 16
+f08: share beyond 6 robust sd = 0.00093 (count 56); days containing one = 56; assets containing one = 25; max count on one day = 1; max count for one asset = 7
+f08: share beyond 10 robust sd = 0.00010 (count 6); days containing one = 6; assets containing one = 5; max count on one day = 1; max count for one asset = 2
+f08: count beyond 4 robust sd per 250-day block: [45, 60, 62, 57, 53, 63]
+f08: P(outlier at t+1 | outlier at t, same asset) = 0.2059
+f08: mean |demeaned fwd return| on outlier cells = 0.01495; on other cells = 0.01386
+f08: mean sign(feature)*demeaned fwd return on outlier cells (bp) = -21.26 +/- 11.42
+f08: Pearson pooled corr with demeaned fwd return = -0.00094; Spearman = +0.00241; Pearson on non-outlier cells = +0.00165
+f08: excess kurtosis of the non-outlier core = 0.656; std of core = 0.9287; std of outliers = 4.5976
+
+== G REGIMES IN RETURNS: six 250-day blocks ==
+block      mkt_mean_bp  mkt_daily_std  mean_xs_dispersion  mean_pairwise_corr  pooled_asset_std
+   0- 249       -0.23        0.00980             0.01856              0.2042           0.02125
+ 250- 499       -8.65        0.00972             0.01823              0.2071           0.02090
+ 500- 749        1.25        0.00988             0.01827              0.2139           0.02095
+ 750- 999        3.24        0.00979             0.01820              0.2084           0.02087
+1000-1249       -3.98        0.00876             0.01864              0.1667           0.02084
+1250-1499        4.19        0.00906             0.01838              0.1827           0.02069
+60-day rolling pooled std of returns: min=0.01977 max=0.02209 ratio=1.12
+Levene test equal variance, first half vs second half pooled returns: p=0.0439
+per-asset vol, Spearman first half vs second half = +0.9557
+per-asset mean return, Spearman first half vs second half = +0.1263 (p=0.438)
+per-asset market beta: min=0.663 max=1.276 (first half); Spearman first vs second half = +0.8263
+
+== H FEATURE LEVEL / SCALE DRIFT: pooled mean and std by third ==
+feat   mean(0-499) mean(500-999) mean(1000-1499) | std(0-499) std(500-999) std(1000-1499)
+f00      +0.0038      -0.1305      +0.0861 |     0.9721     0.9970     0.9561
+f01      -0.0383      -0.0513      +0.0079 |     1.0179     1.0217     0.9944
+f02      +0.0026      -0.0227      -0.0390 |     0.9873     0.9899     0.9972
+f03      -0.0045      +0.0178      -0.0384 |     0.9740     0.9877     1.0145
+f04      +0.0002      -0.0028      -0.0010 |     0.9913     0.9944     1.0071
+f05      +0.0216      +0.0351      -0.0037 |     2.6043     2.5000     2.6168
+f06      -0.0073      +0.0054      -0.0051 |     1.0016     1.0009     1.0158
+f07      +0.0064      -0.0686      -0.0255 |     0.9943     0.9979     0.9967
+f08      +0.0054      +0.0142      +0.0012 |     0.9756     0.9961     0.9956
+f09      -0.0331      -0.1962      +0.5922 |     0.8760     0.8302     0.9075
+f10      +0.1363      -0.0240      +0.0219 |     1.0057     0.9772     1.0101
+f11      -0.0234      +0.0272      +0.0162 |     1.0093     0.9781     1.0116
+first 20 days vs rest, pooled std of each feature (start-up transient check):
+f00 0.863/0.981 f01 1.085/1.011 f02 0.959/0.992 f03 0.987/0.993 f04 0.972/0.998 f05 1.007/2.589 f06 1.022/1.006 f07 0.942/0.997 f08 0.918/0.990 f09 0.798/0.936 f10 0.973/1.000 f11 1.050/0.999
+
+== I DO FEATURES ECHO KNOWN RETURNS OR EACH OTHER'S PAST? ==
+feat  IC_vs_past5d_return(t)  IC_vs_past21d_return(t)  IC_vs_past21d_vol(t)  IC_of_|feature|_vs_|demeaned fwd return|(t)
+f00   +0.0035( +0.8)        +0.0116( +2.6)         +0.0116( +2.9)        -0.0112( -2.7)
+f01   +0.1133(+27.7)        +0.1552(+39.5)         +0.0011( +0.3)        +0.0091( +2.1)
+f02   -0.0020( -0.5)        +0.0079( +1.8)         -0.0143( -3.5)        -0.0029( -0.7)
+f03   +0.0363( +9.3)        +0.0257( +6.8)         -0.0041( -1.0)        +0.0026( +0.6)
+f04   +0.0004( +0.1)        +0.0018( +0.4)         -0.0045( -1.1)        +0.0008( +0.2)
+f05   +0.0035( +0.9)        +0.0025( +0.6)         +0.0003( +0.1)        +0.0086( +2.1)
+f06   +0.0270( +6.8)        +0.0211( +5.1)         -0.0094( -2.3)        -0.0008( -0.2)
+f07   -0.0087( -2.1)        -0.0160( -3.7)         -0.0222( -5.0)        +0.0017( +0.4)
+f08   +0.0088( +2.1)        +0.0031( +0.7)         +0.0058( +1.4)        -0.0043( -1.1)
+f09   -0.0023( -0.5)        +0.0043( +1.0)         +0.0005( +0.1)        -0.0000( -0.0)
+f10   +0.0023( +0.5)        +0.0131( +3.0)         +0.0199( +4.7)        +0.0083( +2.0)
+f11   -0.0033( -0.8)        +0.0071( +1.5)         -0.0194( -5.2)        -0.0037( -0.9)
+f03 vs f06 lead/lag (mean daily Spearman): f03[t]~f06[t-5]=+0.391 f03[t]~f06[t-1]=+0.607 f03[t]~f06[t+0]=+0.677 f03[t]~f06[t+1]=+0.608 f03[t]~f06[t+5]=+0.395
+daily IC series of f03 and f06: correlation = +0.6827
+IC of f06 residualised on f03 = -0.0066 (t=-1.6); IC of f03 residualised on f06 = +0.0190 (t=+4.5)
+
+== J DAILY CHANGE OF RANK-PROPORTIONAL WEIGHTS PER FEATURE (own computation, gross 1; a property of feature persistence, not an evaluator metric) ==
+f00: mean sum|w[t]-w[t-1]| = 0.2018 (median 0.1975, p95 0.2700)
+f01: mean sum|w[t]-w[t-1]| = 0.3012 (median 0.2950, p95 0.4050)
+f02: mean sum|w[t]-w[t-1]| = 0.5902 (median 0.5850, p95 0.7550)
+f03: mean sum|w[t]-w[t-1]| = 0.4227 (median 0.4150, p95 0.5600)
+f04: mean sum|w[t]-w[t-1]| = 1.3244 (median 1.3300, p95 1.5350)
+f05: mean sum|w[t]-w[t-1]| = 1.3304 (median 1.3350, p95 1.5400)
+f06: mean sum|w[t]-w[t-1]| = 0.4191 (median 0.4150, p95 0.5500)
+f07: mean sum|w[t]-w[t-1]| = 0.2447 (median 0.2400, p95 0.3300)
+f08: mean sum|w[t]-w[t-1]| = 0.7889 (median 0.7850, p95 0.9955)
+f09: mean sum|w[t]-w[t-1]| = 1.3269 (median 1.3300, p95 1.5500)
+f10: mean sum|w[t]-w[t-1]| = 0.2393 (median 0.2350, p95 0.3200)
+f11: mean sum|w[t]-w[t-1]| = 0.3573 (median 0.3500, p95 0.4750)
+
+== K PERIODICITY: label IC of f03 and market return by t mod 5 ==
+t mod 5 = 0: market mean bp +4.63 (se 5.49); f03 IC +0.0415; xs dispersion 0.01832
+t mod 5 = 1: market mean bp +0.44 (se 5.73); f03 IC +0.0113; xs dispersion 0.01814
+t mod 5 = 2: market mean bp +4.31 (se 5.51); f03 IC +0.0158; xs dispersion 0.01857
+t mod 5 = 3: market mean bp -6.74 (se 5.40); f03 IC +0.0170; xs dispersion 0.01869
+t mod 5 = 4: market mean bp -6.12 (se 5.32); f03 IC +0.0374; xs dispersion 0.01818

@@ -1,0 +1,28 @@
+{
+ "kind": "dead_end",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "Does adding c, b^2 or the remaining quadratic terms (c^2, a*c, b*c) to the five-term model 1,a,b,a^2,a*b lower out-of-fold error?",
+ "result": "No. In repeated 10-fold CV (20 repeats, train.json, offline diagnostic) out-of-fold MSE is 1.0597 for five-term, 1.0617 with c added (+0.0020), 1.0640 with b^2 added (+0.0043), 1.0765 for the full 10-parameter quadratic in a,b,c (+0.0169, worse in every repeat: min +0.0089). No added term was built into a candidate.",
+ "rationale": "Rows of cv.txt produced by cv.py. Out-of-fold counterpart of the in-sample null for c in M000005 and for b^2, c^2, a*c, b*c in M000004.",
+ "refs": [
+  "M000004",
+  "M000005",
+  "file:groups/A/seat-1/cv.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/A/seat-1/cv.txt",
+  "command": "uv run groups/A/seat-1/cv.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/A/seat-1/cv.txt",
+  "quotes": [
+   "form=five-term + c                    k= 6 oof_mse=1.0617 sd_over_repeats=0.0050 diff_vs_five=+0.0020 (min -0.0002 max +0.0046 over repeats)",
+   "form=five-term + b^2                  k= 6 oof_mse=1.0640 sd_over_repeats=0.0058 diff_vs_five=+0.0043 (min +0.0002 max +0.0103 over repeats)",
+   "form=full quadratic a,b,c (10)        k=10 oof_mse=1.0765 sd_over_repeats=0.0081 diff_vs_five=+0.0169 (min +0.0089 max +0.0298 over repeats)"
+  ]
+ },
+ "tags": [
+  "noise-feature",
+  "c",
+  "b^2",
+  "overfit"
+ ]
+}

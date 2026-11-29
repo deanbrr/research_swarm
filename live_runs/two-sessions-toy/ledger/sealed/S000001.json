@@ -1,0 +1,11 @@
+{
+  "id": "S000001",
+  "ts": "2026-11-29T06:17:36Z",
+  "event": "host_command",
+  "command": "wing join",
+  "role": "host",
+  "seat": "host",
+  "granted": true,
+  "auth": "host_key",
+  "round": 1
+}

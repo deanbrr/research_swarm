@@ -1,0 +1,8 @@
+r1_rank_v0_b0_l0: turnover all=0.42311 thirds=0.4258/0.4251/0.4185 p95_daily=0.560 mean_max_abs_weight=0.0488 max_abs_weight=0.0488
+r2_rank_v0_b0_l0: turnover all=0.37285 thirds=0.3733/0.3733/0.3720 p95_daily=0.490 mean_max_abs_weight=0.0488 max_abs_weight=0.0488
+r1_z2_v0_b0_l0: turnover all=0.44408 thirds=0.4467/0.4468/0.4387 p95_daily=0.579 mean_max_abs_weight=0.0639 max_abs_weight=0.0857
+r2_z2_v0_b0_l0: turnover all=0.38682 thirds=0.3863/0.3912/0.3830 p95_daily=0.498 mean_max_abs_weight=0.0639 max_abs_weight=0.0799
+r1_z3_v0_b0_l0: turnover all=0.45137 thirds=0.4542/0.4533/0.4465 p95_daily=0.585 mean_max_abs_weight=0.0761 max_abs_weight=0.1155
+r2_z3_v0_b0_l0: turnover all=0.39250 thirds=0.3925/0.3968/0.3881 p95_daily=0.509 mean_max_abs_weight=0.0766 max_abs_weight=0.1108
+r1_tb8_v0_b0_l0: turnover all=0.52650 thirds=0.5308/0.5302/0.5185 p95_daily=0.750 mean_max_abs_weight=0.0625 max_abs_weight=0.0625
+r2_tb8_v0_b0_l0: turnover all=0.46408 thirds=0.4698/0.4713/0.4512 p95_daily=0.750 mean_max_abs_weight=0.0625 max_abs_weight=0.0625

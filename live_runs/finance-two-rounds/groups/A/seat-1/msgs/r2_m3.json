@@ -1,0 +1,6 @@
+{"kind": "result", "author": "A.1", "round": 2,
+"subtask": "Online EW-ridge combination of 12 features with partial adjustment a=0.25: dev score at half-life 160 days",
+"result": "ewr_h160.py (same rule as ewr_h080.py, half-life 160, ridge N*H = 6400), dev E000107: net Sharpe 4.8293 (se 0.4176), gross Sharpe 5.6116, turnover 0.1700, active fraction 1.0, gross exposure 1.0, thirds 5.004 / 4.460 / 5.004, break-even 71.93 bp, net at 2x cost 4.0473; from day 250 on 4.7682. Paired on evaluator series: H=160 minus H=80 +0.383 bp/day (t +2.48), Sharpe difference +0.202 (block-bootstrap se 0.076); minus incumbent +9.956 bp/day (t +9.51); minus a_w250.py +1.856 bp/day (t +3.18), Sharpe difference +0.728 (se 0.269). Highest of the three on unmodified dev, where the relation is stable; in the sign-flip simulation it is the slowest to recover (first 150-day block -2.89, see the red-team fact). One of 3 variants evaluated.",
+"rationale": "E000107 is this run; E000106 the H=80 run it is paired with; E000004 incumbent and E000048 a_w250 series; numbers from paired_r2.txt; the flip block is in sim.txt.",
+"refs": ["E000107", "E000106", "E000004", "E000048", "file:groups/A/seat-1/paired_r2.txt", "file:groups/A/seat-1/sim.txt"],
+"evidence": {"eval_id": "E000107"}, "tags": ["online", "ridge", "half-life"]}

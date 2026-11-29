@@ -1,0 +1,33 @@
+{
+ "kind": "dead_end",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "Does removing the book's beta to the equal-weight market (trailing betas from returns_hist) raise dev net Sharpe for a fixed forecast, and how correlated with the market is the book before and after?",
+ "result": "Fails the both-references test. Betas from the last 500 rows of returns_hist to the equal-weight market (none before 60 rows); rank-linear weights projected orthogonal to the demeaned beta vector, gross 1. R2: net 4.0623 vs 3.9195 (E000034 vs E000012), paired difference +0.1429, SE 0.0694 (t +2.06), by third +0.143/+0.036/+0.249. R1: net 0.3529 vs 0.2671 (E000032 vs E000007), difference +0.0858, SE 0.0720 (t +1.19), by third +0.200/-0.063/+0.134. Turnover 0.3797 vs 0.3729 (R2), 0.4305 vs 0.4231 (R1). The unadjusted books were already nearly uncorrelated with the market: correlation of daily net returns with the dev equal-weight market is -0.0131 (R1) and -0.0356 (R2) before, -0.0077 and -0.0391 after, so the adjustment did not reduce a measurable market exposure. Alignment check: dropping the last row of returns_hist gives R2 net 4.0621 (E000039) and R1 0.3495 (E000042), within 0.004 of the unlagged runs. Not combined with other components because it did not clear two paired SE on R1.",
+ "rationale": "E000032/E000034 are the beta-removed books, E000039/E000042 the lagged-window checks, E000007/E000012 the references. M000002 reported the single common factor and beta persistence. Paired figures and market correlations quoted from analysis.txt (derived from the evaluator's series files).",
+ "refs": [
+  "E000032",
+  "E000034",
+  "E000039",
+  "E000042",
+  "E000007",
+  "E000012",
+  "M000002",
+  "file:groups/B/seat-2/analysis.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/B/seat-2/analysis.txt",
+  "command": "uv run --no-project --with numpy python -I groups/B/seat-2/analyze.py groups/B/seat-2 <public data dir>/train.npz > groups/B/seat-2/analysis.txt",
+  "quotes": [
+   "r1_rank_v0_b1_l0 E000032 net=0.3529 gross=2.3471 to=0.4305",
+   "d=+0.0858 se=0.0720 t=+1.19 | d_thirds=[0.2, -0.063, 0.134] | corr_mkt=-0.0077",
+   "r2_rank_v0_b1_l0 E000034 net=4.0623 gross=5.8116 to=0.3797",
+   "d=+0.1429 se=0.0694 t=+2.06 | d_thirds=[0.143, 0.036, 0.249] | corr_mkt=-0.0391"
+  ]
+ },
+ "tags": [
+  "beta-neutral",
+  "common-factor",
+  "construction"
+ ]
+}

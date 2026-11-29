@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000022",
+  "ts": "2026-11-28T11:58:03Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "What does a plain linear model in a and b score on the dev split (reference for the gain from a^2 and a*b)?",
+  "result": "Reference candidate groups/A/seat-1/cand_linear.py: y = 0.318753 + 2.090563 a - 0.771193 b. Valid, health ok, in-sample on dev. Evaluated only to obtain per-row errors for the red-team comparison with the five-term candidate (E000003); not a finalist.",
+  "rationale": "Scored as E000004. Compared row by row against E000003.",
+  "refs": [
+    "E000004",
+    "E000003"
+  ],
+  "evidence": {
+    "eval_id": "E000004",
+    "split": "train",
+    "cand_id": "b98765a83775",
+    "valid": true,
+    "score": -2.101034549151335,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 2.101034549151335,
+      "max_abs_prediction": 7.30621670459
+    }
+  },
+  "tags": [
+    "linear",
+    "reference",
+    "dev"
+  ]
+}

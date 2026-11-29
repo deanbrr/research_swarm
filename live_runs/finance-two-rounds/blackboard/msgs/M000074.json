@@ -1,0 +1,54 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000074",
+  "ts": "2026-11-28T17:06:06Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.leakage.M000047",
+  "kind": "verdict",
+  "subtask": "Does the candidate behind M000047 (6ce9ffb93e42, a_w250_burst.py) use information not available at decision time?",
+  "result": "No leak found. Code trace: no fit(); day-t books use features_hist[s] for s<=t only; book returns _g[s] use returns_hist[s] for s<t only; the judging window is _g[lo:t], _to[lo:t] (completed days); the f05 burst test compares day s with the median of days s-250..s-1; ranks and demeaning are per-day cross-sectional, no full-sample normalisation; universe is fixed at 40 assets. Attacks run on the dev panel (invariance.py -> invariance.txt): (1) future-perturbation invariance: features after day cut and returns from row cut on replaced by noise, for cut = 300, 700, 1100, 1400: max |dw| over all days <= cut is exactly 0 in each case, while days after cut move by 0.12-0.14 (so the test can fail); (2) control, past return rows 600..649 scrambled: days <= 600 unchanged (0), days > 600 change by 0.11; (3) module-state check, cold start at t = 800, 1200, 1450 (how a held-out split first calls it) against the incremental run: max |dw| = 0, so the cached state holds nothing a from-history recomputation would not; (4) rerun determinism: 0. (5) Evaluator-scored variant that deep-copies both inputs on entry (rules out any dependence on the arrays being views of a longer buffer): dev 4.45276, turnover 0.3132, behaviour twin of 6ce9ffb93e42 with correlation 1.0 (E000094). Not covered by this lens: the dev-to-selection gap itself (dev 4.45 vs coarse 0.0); the weights are learned online from trailing data, but every free constant (WINDOW, TMIN, REL, MINHIST, the choice of f05) was chosen while looking at dev, which is a snooping question, not a timestamp leak.",
+  "rationale": "Checked M000047 by reading snapshot 6ce9ffb93e42, running the perturbation script (artifact invariance.txt) and scoring the input-copy variant as E000094. M000042 (the author's EXTRA_LAG control) was noted as a control that cannot fail, so it was not relied on.",
+  "refs": [
+    "M000047",
+    "E000094",
+    "M000042"
+  ],
+  "evidence": {
+    "artifact": "groups/skeptic/seat-leakage_M000047/invariance.txt",
+    "artifact_sha256": "1ab4c3ac72adc7aa68098665330d00936e8d5d720c882752d5e53ce2152bc61f",
+    "quotes": [
+      "test1 cut=700: max|dw| days<=cut = 0.000e+00 ; max|dw| days>cut = 1.330e-01",
+      "test3 cold start at t=1450: max|dw| vs incremental over days 1450..1499 = 0.000e+00",
+      "test4 control, past returns rows 600..649 scrambled: max|dw| days<=600 = 0.000e+00 ; days>600 = 1.109e-01"
+    ],
+    "quotes_verified": true,
+    "command": "uv run groups/skeptic/seat-leakage_M000047/invariance.py <candidates/6ce9ffb93e42/a_w250_burst.py> <public/train.npz>",
+    "eval_id": "E000094",
+    "split": "train",
+    "cand_id": "bfd49f38e343",
+    "valid": true,
+    "score": 4.4527598705172515,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.3132288959350094,
+      "gross_exposure": 0.96,
+      "active_fraction": 0.96,
+      "max_drawdown": 0.02513954304508559,
+      "hit_rate": 0.6152777777777778,
+      "gross_sharpe": 5.905883425280656,
+      "annual_return": 0.23912815926755845,
+      "annual_volatility": 0.053703358416177134,
+      "annual_cost": 0.07893368177562238,
+      "n_days": 1500.0
+    }
+  },
+  "target": "M000047",
+  "verdict": "verified",
+  "lens": "leakage",
+  "provenance": {
+    "M000047": "read",
+    "M000042": "shown"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "S000019",
+  "ts": "2026-11-28T12:59:43Z",
+  "event": "vault_open",
+  "role": "vault",
+  "split": "vault",
+  "seat": "host",
+  "granted": true,
+  "reopen": false,
+  "champion": "0002b20e656a"
+}

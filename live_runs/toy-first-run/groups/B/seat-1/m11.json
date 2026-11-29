@@ -1,0 +1,6 @@
+{"kind": "result", "author": "B.1", "round": 1,
+ "subtask": "Finalist: does the 6-parameter spline-in-a + b + a*b candidate beat the mean baseline 58928fec40af on the selection split?",
+ "result": "Finalist cand_spline4.py (cand a0d0323e6b45, the candidate of E000014), one selection look, E000016. Evaluator reply: health ok, beats_incumbent_by_one_paired_se true, run_best_before equal to the returned bucketed score. Selection scores are bucketed with step 0.6718, so this look returns the same bucket as my kernel ridge look (M000039) and the five-term look of group A (M000024) and cannot rank the three.",
+ "rationale": "E000016 is the selection evaluation of the candidate scored on dev as E000014 (M000043 gives its out-of-fold basis). M000039 and M000024 are the earlier looks in the same bucket.",
+ "refs": ["E000016", "E000014", "M000043", "M000039", "M000024"],
+ "evidence": {"eval_id": "E000016"}, "tags": ["finalist", "selection", "spline"]}

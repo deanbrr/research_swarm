@@ -1,0 +1,5 @@
+[heldout] E000044 fit rows 0-249: mean unit score on the 250 rows NOT fitted = -1.0229 (se 0.0935); full-fit candidate E000006 on the same rows = -0.9885; paired difference = -0.0343 (se 0.0143)
+[heldout] E000045 fit rows 250-499: mean unit score on the 250 rows NOT fitted = -1.0596 (se 0.0964); full-fit candidate E000006 on the same rows = -0.9969; paired difference = -0.0626 (se 0.0222)
+[heldout] E000046 fit even rows: mean unit score on the 250 rows NOT fitted = -1.0947 (se 0.0969); full-fit candidate E000006 on the same rows = -1.0568; paired difference = -0.0379 (se 0.0152)
+[heldout] E000047 fit odd rows: mean unit score on the 250 rows NOT fitted = -0.9569 (se 0.0955); full-fit candidate E000006 on the same rows = -0.9286; paired difference = -0.0283 (se 0.0119)
+[heldout] mean of the four held-out-half means = -1.0335; full-fit in-sample dev score E000006 = -0.9927

@@ -1,0 +1,24 @@
+[fold] nest fold 0 E000060: mean unit score on its 100 held-out rows = -0.9191; on its 400 fitting rows = -1.0133
+[fold] nest fold 1 E000061: mean unit score on its 100 held-out rows = -0.9543; on its 400 fitting rows = -1.0080
+[fold] nest fold 2 E000062: mean unit score on its 100 held-out rows = -1.0615; on its 400 fitting rows = -0.9799
+[fold] nest fold 3 E000063: mean unit score on its 100 held-out rows = -1.1000; on its 400 fitting rows = -0.9744
+[fold] nest fold 4 E000064: mean unit score on its 100 held-out rows = -1.1209; on its 400 fitting rows = -0.9667
+[oof] nest: mean of out-of-fold unit scores over all 500 rows = -1.0312 (se 0.0682) evals E000060,E000061,E000062,E000063,E000064
+[fold] tanh fold 0 E000065: mean unit score on its 100 held-out rows = -0.9191; on its 400 fitting rows = -1.0133
+[fold] tanh fold 1 E000066: mean unit score on its 100 held-out rows = -0.9543; on its 400 fitting rows = -1.0080
+[fold] tanh fold 2 E000067: mean unit score on its 100 held-out rows = -1.0615; on its 400 fitting rows = -0.9799
+[fold] tanh fold 3 E000068: mean unit score on its 100 held-out rows = -1.1000; on its 400 fitting rows = -0.9744
+[fold] tanh fold 4 E000069: mean unit score on its 100 held-out rows = -1.1072; on its 400 fitting rows = -0.9691
+[oof] tanh: mean of out-of-fold unit scores over all 500 rows = -1.0284 (se 0.0680) evals E000065,E000066,E000067,E000068,E000069
+[fold] five fold 0 E000070: mean unit score on its 100 held-out rows = -0.9186; on its 400 fitting rows = -1.0633
+[fold] five fold 1 E000071: mean unit score on its 100 held-out rows = -0.9143; on its 400 fitting rows = -1.0647
+[fold] five fold 2 E000072: mean unit score on its 100 held-out rows = -1.0571; on its 400 fitting rows = -1.0304
+[fold] five fold 3 E000073: mean unit score on its 100 held-out rows = -1.2038; on its 400 fitting rows = -0.9984
+[fold] five fold 4 E000074: mean unit score on its 100 held-out rows = -1.2019; on its 400 fitting rows = -0.9953
+[oof] five: mean of out-of-fold unit scores over all 500 rows = -1.0592 (se 0.0703) evals E000070,E000071,E000072,E000073,E000074
+[oof] full-fit champion E000006 in-sample mean unit score = -0.9927 (se 0.0655)
+[paired] nested-selection out-of-fold minus champion in-sample: mean = -0.0384 (se over rows 0.0087, z -4.44)
+[paired] fixed-tanh out-of-fold minus champion in-sample: mean = -0.0357 (se over rows 0.0077, z -4.67)
+[paired] nested-selection minus fixed-tanh, both out-of-fold: mean = -0.0027 (se over rows 0.0025, z -1.10)
+[paired] nested-selection minus five-term, both out-of-fold: mean = +0.0280 (se over rows 0.0188, z +1.49)
+[paired] fixed-tanh minus five-term, both out-of-fold: mean = +0.0307 (se over rows 0.0197, z +1.56)

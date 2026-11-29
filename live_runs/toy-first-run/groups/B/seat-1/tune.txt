@@ -1,0 +1,28 @@
+fit set n=400 var(y)=7.9303; 5-fold CV, holdout of 100 not touched
+REF mean: cv_mse=7.9675 se=0.7044
+REF linear OLS(a,b): cv_mse=2.1551 se=0.1763
+REF linear OLS(a,b,c): cv_mse=2.1914 se=0.1812
+REF full quadratic OLS(a,b), 6 params: cv_mse=1.0384 se=0.0786
+KRR inputs=ab: cv_mse=1.0071 se=0.0752 ls=4.0 lam=0.03 lin=1.0
+KRR inputs=ab: cv_mse=1.0078 se=0.0753 ls=4.0 lam=0.1 lin=1.0
+KRR inputs=ab: cv_mse=1.0086 se=0.0757 ls=3.0 lam=0.1 lin=1.0
+KRR inputs=ab: cv_mse=1.0093 se=0.0747 ls=6.0 lam=0.01 lin=1.0
+KRR inputs=ab: cv_mse=1.0145 se=0.0761 ls=3.0 lam=0.3 lin=1.0
+KRR inputs=ab best with lin=0.0: cv_mse=1.0169 se=0.0762 ls=4.0 lam=0.01
+KRR inputs=ab best with lin=1.0: cv_mse=1.0071 se=0.0752 ls=4.0 lam=0.03
+KRR inputs=abc: cv_mse=1.0314 se=0.0754 ls=6.0 lam=0.01 lin=1.0
+KRR inputs=abc: cv_mse=1.0362 se=0.0763 ls=4.0 lam=0.03 lin=1.0
+KRR inputs=abc: cv_mse=1.0366 se=0.0763 ls=4.0 lam=0.1 lin=1.0
+KRR inputs=abc: cv_mse=1.0432 se=0.0762 ls=6.0 lam=0.03 lin=1.0
+KRR inputs=abc: cv_mse=1.0444 se=0.0766 ls=6.0 lam=0.003 lin=1.0
+KRR inputs=abc best with lin=0.0: cv_mse=1.0479 se=0.0771 ls=6.0 lam=0.003
+KRR inputs=abc best with lin=1.0: cv_mse=1.0314 se=0.0754 ls=6.0 lam=0.01
+KRR inputs=a: cv_mse=2.4490 se=0.2349 ls=0.75 lam=1.0 lin=0.0
+KRR inputs=a: cv_mse=2.4536 se=0.2369 ls=1.0 lam=1.0 lin=0.0
+KRR inputs=a: cv_mse=2.4561 se=0.2353 ls=0.5 lam=1.0 lin=0.0
+KRR inputs=a: cv_mse=2.4664 se=0.2377 ls=0.5 lam=0.3 lin=0.0
+KRR inputs=a: cv_mse=2.4673 se=0.2391 ls=1.5 lam=1.0 lin=0.0
+KRR inputs=a best with lin=0.0: cv_mse=2.4490 se=0.2349 ls=0.75 lam=1.0
+KRR inputs=a best with lin=1.0: cv_mse=2.4933 se=0.2452 ls=6.0 lam=0.03
+PAIRED KRR(abc) - KRR(ab): mean diff in sq err=+0.0243 se=0.0099
+PAIRED KRR(ab) - quadratic OLS(a,b): mean diff in sq err=-0.0313 se=0.0305

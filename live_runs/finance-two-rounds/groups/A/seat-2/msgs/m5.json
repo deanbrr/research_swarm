@@ -1,0 +1,11 @@
+{"kind":"fact","author":"A.2","round":1,
+"subtask":"Does the f05 burst-day tilt on the f01 book survive its red-team tests (thirds, best-five-days share, relative threshold, lagged f05 control)?",
+"result":"Tests on dev for the k=0.5 burst tilt (E000014) paired against the f01 book (E000009), daily net returns from the evaluator's series files. (a) Paired gain by third: +1.449 +- 0.451, +1.657 +- 0.448, +1.479 +- 0.422 bp/day (mean +- se); whole sample +1.528 bp, se 0.254, t 6.01. (b) The best five days supply 18.4% of the total paired gain (36.4% for k=1.0, 14.6% for k=0.25). (c) Replacing the fixed threshold by spread > 4x the trailing-250-day median spread of past days (E000020) gives an identical daily series: 0 days differ, same score 4.8910. (d) Using yesterday's f05 row for both the flag and the ranks (E000023): net Sharpe 4.0112, paired difference vs f01 -0.512 bp/day, se 0.167, t -3.07, so the gain does not survive a one-day lag and the lagged tilt only pays costs. Not tested: any held-out period; whether burst frequency (84/1500) and the empty spread gap persist.",
+"rationale":"Computed by summ.py from the series files of E000014, E000009, E000020, E000023, E000011, E000016; output in summary.txt. M000014 is the result being red-teamed; M000013 is the detector fact; M000007 is the scout's statement that f05 relates to returns at the label offset only, which test (d) reproduces through the evaluator.",
+"refs":["M000014","M000013","M000007","E000014","E000009","E000020","E000023"],
+"evidence":{"artifact":"groups/A/seat-2/summary.txt","command":"uv run --with numpy python groups/A/seat-2/summ.py (run inside groups/A/seat-2)",
+"quotes":["c_burst_k050 minus c_f01 daily net: mean 1.5281 bp se 0.2542 bp t 6.01 ; thirds (bp, mean +- se) ['1.449 +- 0.451', '1.657 +- 0.448', '1.479 +- 0.422'] ; days differing 164 ; share of total gain from best 5 days 0.184",
+"c_burst_k050_rel minus c_burst_k050 daily net: mean 0.0000 bp se 0.0000 bp t nan",
+"c_burst_k050_lag1 minus c_f01 daily net: mean -0.5116 bp se 0.1668 bp t -3.07",
+"c_burst_k050_lag1 E000023 cand 23da03d53bd1 valid True health_ok True: net_sharpe 4.0112"]},
+"tags":["f05","burst","red-team","lag-control"]}

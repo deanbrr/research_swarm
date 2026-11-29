@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000028",
+  "ts": "2026-11-29T06:55:55Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "How large is the gap between the gross time-series momentum backtest and investable managed-futures funds over the same years, and how did the backtest do after its publication sample ended?",
+  "result": "Overlap Sep 2010-May 2026 (189 months). Live net fund basket (17 US managed-futures mutual funds/ETFs, survivors only, net of fund expenses): excess return 2.47%/yr, vol 8.46%, Sharpe 0.292. Gross AQR TSMOM backtest (no fees, no costs): excess return 5.13%/yr, vol 13.06%, Sharpe 0.393. Monthly correlation between the two 0.73. Sharpe gap 0.100, equal to 1.00%/yr at 10% volatility; regression of live on backtest excess returns: beta 0.475, alpha 0.04%/yr. The gap is not stable: Sep 2010-2019 live Sharpe 0.126 against backtest 0.444; 2020-May 2026 live 0.511 against backtest 0.318. The larger difference is inside the backtest itself: Sharpe 1.411 (excess 16.84%/yr) over 1985-2009, the sample of the 2012 paper, against 0.402 (excess 5.25%/yr) over 2010-May 2026. So over the overlap the fund basket and the backtest agree that standalone trend-following Sharpe has been roughly 0.3 to 0.4 since 2010; the 1985-2009 backtest level is about three and a half times that. The gap estimate is a lower bound on fees and costs because the basket excludes dead funds and the funds do not run the same rule as the backtest.",
+  "rationale": "Computed by combine.py, section C of results.txt, from the series in M000019 and the fund basket defined in section B0.",
+  "refs": [
+    "M000019",
+    "file:groups/A/seat-1/combine.py"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/results.txt",
+    "artifact_sha256": "522f59ba2e6b90d0465b9d790b451c177855c830ecd6ecf15a6270ffada49748",
+    "quotes": [
+      "GAP live basket: n=189 exret=2.47% vol=8.46% sharpe=0.292 cagr=3.61% maxdd=-16.6%",
+      "GAP gross backtest: n=189 exret=5.13% vol=13.06% sharpe=0.393 cagr=5.87% maxdd=-24.8%",
+      "GAP Sharpe: backtest 0.393 minus live 0.292 = 0.100; at 10% volatility that is 1.00% per year",
+      "GAP regression of live excess on backtest excess: beta=0.475 annual alpha=0.04%",
+      "GAP 2010-2019: live sharpe=0.126 exret=1.02% vol=8.12% | backtest sharpe=0.444 exret=5.75% vol=12.96%",
+      "GAP 2020-2026: live sharpe=0.511 exret=4.58% vol=8.96% | backtest sharpe=0.318 exret=4.22% vol=13.28%",
+      "BACKTEST SPLIT 1985-2009 (in-sample of the 2012 paper): n=300 exret=16.84% vol=11.93% sharpe=1.411 cagr=22.51% maxdd=-15.1%",
+      "BACKTEST SPLIT 2010-2026 (after the paper's sample): n=197 exret=5.25% vol=13.06% sharpe=0.402 cagr=5.94% maxdd=-24.8%"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/A/seat-1 && uv run --with openpyxl --with numpy python -I combine.py > results.txt (inputs in dl/: AQR TSMOM xlsx, Ken French factors csv, FRED DGS10 csv, Yahoo monthly adjusted prices)"
+  },
+  "tags": [
+    "implementation gap",
+    "fees",
+    "post-publication",
+    "trend-following"
+  ],
+  "provenance": {
+    "M000019": "own"
+  }
+}

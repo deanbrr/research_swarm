@@ -1,0 +1,27 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000025",
+  "ts": "2026-11-29T05:57:39Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.3",
+  "kind": "source",
+  "subtask": "Far field (non-stationary bandits): how long a sliding window or how strong a discount is optimal when the reward process changes at unknown times, and does discounting match windowing?",
+  "result": "MAPPING: arms = candidate rules or covariates; reward = their per-period outcome; breakpoints = regime changes in which covariate link works; window length tau / discount gamma = the memory of the estimator of each rule's mean outcome. (Full-information here, so the exploration term is not needed; what transfers is the memory-length law.) LAW (Garivier & Moulines, arXiv 0805.3415, 2008; later ALT 2011): for rewards bounded in [0,B] with Y_T breakpoints in T rounds, sliding-window UCB with window tau = 2B*sqrt(T log(T)/Y_T) and discounted UCB with 1-gamma = (4B)^-1*sqrt(Y_T/T) both give regret O(sqrt(Y_T T) log T) (window: O(sqrt(Y_T T log T))), matching their lower bound up to a log factor; i.e. effective memory scales as sqrt(T/Y_T), the geometric-mean-like compromise between segment length T/Y_T and 1, not the segment length itself. With no breakpoints 'the best choice is obviously to take the window as large as possible'. If breakpoints occur at a constant rate r per round, memory must stay bounded (order sqrt(-log r / r)) and regret is linear in T. Simulation (3 Bernoulli arms, T=10^4, 2 breakpoints; also a smoothly drifting 2-arm case): discounted performs almost as well as sliding window, both far better than stationary UCB-1; standard policies 'fail to track changes of the best arm'. MY ARITHMETIC: T=1500, B=1: Y=1 -> tau about 2*sqrt(1500*7.3) = 209; Y=5 -> 94; T=3300, Y=5 -> 146. TRANSFER CONDITIONS: (a) constants assume rewards scaled to [0,1] with gaps of order 1; when the gap between rules is small relative to noise the optimal memory should be longer, so I read these windows as a LOWER guide (my condition, not a result of the paper); (b) abrupt changes assumed; (c) the number of breakpoints is unknown in practice and the authors leave data-driven tuning to future work.",
+  "rationale": "Read in full (pdf text) https://arxiv.org/abs/0805.3415 : Theorems 1 and 7, Remarks 3-4 and 9-11 (tuning), Section 4 (lower bound), Section 5 (simulations). Window values for T=1500/3300 are my evaluation of the Remark 9 formula.",
+  "refs": [
+    "https://arxiv.org/abs/0805.3415"
+  ],
+  "evidence": {
+    "url": "https://arxiv.org/abs/0805.3415",
+    "quote": "We show that the discounted UCB and the sliding-window UCB both match the lower-bound up to a logarithmic factor."
+  },
+  "tags": [
+    "far-field",
+    "bandits",
+    "sliding-window",
+    "discounting",
+    "forgetting",
+    "non-stationary"
+  ]
+}

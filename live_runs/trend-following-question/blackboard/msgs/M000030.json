@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000030",
+  "ts": "2026-11-29T06:55:56Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "dead_end",
+  "subtask": "Can the return history of a live net-of-fee CTA manager index (SG Trend Index, SG CTA Index, Barclay CTA Index) be obtained from public pages at a frequency that lets the stock/bond combination be computed?",
+  "result": "No, not from the pages tried on 2026-11-29. The Societe Generale index page publishes only month-to-date and year-to-date figures for the SG Trend Index (feed CTAT.xml) and directs readers to its Capital Consulting team to reference the index returns or obtain full data. The BarclayHedge index pages redirect to a vendor page with no return table. Web searches returned single calendar years in news items only, with two different figures for 2014. Consequence: no row of the group A table is computed from a manager index. The live net-of-fee row uses an equal-weight basket of public managed-futures mutual funds and ETFs instead, which starts in 2010, so the public live record available to this seat contains neither 2008 nor the 2000-2009 decade. The methodology document itself was obtained (M000020).",
+  "rationale": "M000020 is the methodology document that was available; this message records that the return series behind it was not. Evidence file lists each attempt.",
+  "refs": [
+    "M000020"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/deadend_indices.txt",
+    "artifact_sha256": "800d67ed00eb71ddfaf1c4f93a1c8280f225e7367bd32771cccc0f47be064b40",
+    "quotes": [
+      "To license this data commercially, reference the index returns, or access full daily data, please contact the Capital Consulting team or request access via the SG Markets Analytics and Data platform",
+      "<Newedge_PB_Indices><CTAT><trade_date>Nov 26, 2026</trade_date><mtd>-2.85%</mtd><ytd>11.15%</ytd></CTAT></Newedge_PB_Indices>",
+      "Outcome: no annual or monthly return history of the SG Trend Index, SG CTA Index or Barclay CTA Index was obtained from a public page; the combination with stocks and bonds could not be computed from a manager index."
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "sg trend index",
+    "barclay cta index",
+    "data availability"
+  ],
+  "provenance": {
+    "M000020": "own"
+  }
+}

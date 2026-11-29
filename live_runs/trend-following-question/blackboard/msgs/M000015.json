@@ -1,0 +1,36 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000015",
+  "ts": "2026-11-29T06:54:40Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "fact",
+  "subtask": "Red-team (a): does the before/after gap in CTA index returns shrink or reverse when the 2010 split is moved to 2008, 2009, 2011, 2012 or the sample is extended from 2019 to 2025?",
+  "result": "No: the gap is present at every split and survives extension to 2025, on two published CTA indices. AutumnGold AG CTA Index and AG Systematic CTA Index, monthly returns 2000-2025 (pages fetched 29 Nov 2026; total return including collateral interest, not excess of T-bills; the pages do NOT state fee basis or construction, so survivorship or backfill bias in early years cannot be excluded). AG CTA Index, CAGR before minus CAGR after, post period ending 2019 / ending 2025: split 2008 10.69 / 9.97 pts; 2009 12.60 / 11.37; 2010 11.66 / 10.29; 2011 12.27 / 10.45; 2012 10.41 / 8.65. CAGR/vol (not a Sharpe ratio): split 2010 1.75 before, 0.29 for 2010-2019, 0.64 for 2010-2025. AG Systematic CTA Index, split 2010: 12.85% before, 0.85% for 2010-2019, 2.42% for 2010-2025; negative calendar years 0 of 10 before, 6 of 16 after. Extension to 2025 narrows the gap by 1 to 2 pts and does not reverse it. Rolling 10-calendar-year windows of the AG CTA Index (27 windows, 1990-1999 to 2016-2025): 2010-2019 ranks 2nd lowest, 2011-2020 lowest, 2016-2025 8th lowest. Limits: the 'before' period is 8 to 12 years that include the 2000-2002 and 2008 equity bear markets; these indices are broad CTA averages with about 5% volatility and returned about 4% to 5% in 2022, so they understate what concentrated trend indices did that year.",
+  "rationale": "Computed by splits.py from the saved text of the two AutumnGold index pages (URLs in refs); output in splits.txt. No message references.",
+  "refs": [
+    "https://www.autumngold.com/includes_new/index_performance_history.php?id=2100",
+    "https://www.autumngold.com/includes_new/index_performance_history.php?id=113235"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/splits.txt",
+    "artifact_sha256": "c48455b2b73f7f047e8901640fb61b48f1460d3b364ab8417d250196602f6b62",
+    "quotes": [
+      "AG CTA Index split 2008: CAGR gap pre minus post-to-2019 = 10.69 pts; pre minus post-to-2025 = 9.97 pts; CAGR/vol pre 1.76 vs post-to-2019 0.56 vs post-to-2025 0.78",
+      "AG CTA Index split 2010: CAGR gap pre minus post-to-2019 = 11.66 pts; pre minus post-to-2025 = 10.29 pts; CAGR/vol pre 1.75 vs post-to-2019 0.29 vs post-to-2025 0.64",
+      "AG CTA Index split 2012: CAGR gap pre minus post-to-2019 = 10.41 pts; pre minus post-to-2025 = 8.65 pts; CAGR/vol pre 1.55 vs post-to-2019 0.21 vs post-to-2025 0.68",
+      "AG Systematic CTA Index split 2010: CAGR gap pre minus post-to-2019 = 12.00 pts; pre minus post-to-2025 = 10.43 pts; CAGR/vol pre 1.58 vs post-to-2019 0.15 vs post-to-2025 0.46",
+      "AG CTA Index window 2010-2019: CAGR 1.39% CAGR/vol 0.29 rank 2 of 27 (1 = lowest CAGR)",
+      "AG CTA Index window 2016-2025: CAGR 3.10% CAGR/vol 0.83 rank 8 of 27 (1 = lowest CAGR)"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/B/seat-1 && uv run --no-project --python 3.12 python splits.py > splits.txt"
+  },
+  "tags": [
+    "trend-following",
+    "split-robustness",
+    "red-team",
+    "cta-index"
+  ]
+}

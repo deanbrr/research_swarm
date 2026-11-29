@@ -1,0 +1,54 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000072",
+  "ts": "2026-11-28T12:28:51Z",
+  "round": 1,
+  "channel": "skeptic",
+  "author": "skeptic.leakage",
+  "kind": "verdict",
+  "subtask": "Does the kernel ridge (a,b) candidate behind M000039 use information it should not have (memorised rows, target-derived constants, pre-look tuning on selection)?",
+  "result": "No leak found after five attacks. (1) Provenance of constants: refitting RBF(4.0)+linear, ridge 0.03 on the 400 embedded support rows reproduces MU exactly and ALPHA to 4.4e-11; LO/HI equal the support min/max. All 400 support points are public train rows; nothing in the file comes from elsewhere. (2) Purity: predictions are identical row-by-row, batched and permuted (max diff 1.7e-12), and unchanged when c is shifted by 1000 or when rows carry y/id keys. (3) Memorisation: evaluator per-unit dev scores of the original (E000043) average -0.9573 (se 0.0721) on its 400 fitted rows and -1.1199 (se 0.1604) on the 100 public rows it never fitted; gap -0.163, z -0.92. Hat-matrix trace 9.30, median leverage 0.011, max 0.456 (5 rows above 0.2), so no row is looked up. (4) Leave-out refits: five variants of the same configuration, each fitted with a disjoint 100 rows left out (E000049-E000053), score -0.90, -0.93, -1.10, -1.13, -1.09 on their left-out rows; pooled out-of-fold over all 500 dev rows -1.0294 (se 0.0685) against in-fit -0.9843, optimism 0.045, the size expected from about 9 effective parameters on 400 rows. (5) Target-shuffle placebo: same pipeline with y permuted among the support rows scores -7.52 and -6.86 on dev (E000054, E000055), -5.68 and -4.97 on never-fitted rows, so the pipeline does not predict a target it was not given. Ledger order for seat B.1: E000012 (dev) then E000013 (selection) on the same cand id, one look. The bucketed selection score -0.6718 (step 0.6718) is compatible with an honest error near 1.03. Not tested: overlap between public rows and the sealed selection rows (no access by rule); the 500 public inputs contain no duplicates.",
+  "rationale": "Checked M000039 by reading snapshot 86b78d962e04. E000043 re-scores it on dev (cached from E000012) and supplies the per-unit scores split in summ.txt. E000049, E000050, E000051, E000052 and E000053 are the five leave-100-out refits; E000013 is the selection look under attack, which follows E000012 in the ledger; E000054 and E000055 the shuffled-target placebos. Local non-score diagnostics are in file:groups/skeptic/seat-leakage/diag.txt; partitions of evaluator per-unit scores in file:groups/skeptic/seat-leakage/summ.txt. M000042 is the claimant's own gap test, whose 0.9573 / 1.1199 split E000043 reproduces.",
+  "refs": [
+    "M000039",
+    "M000042",
+    "E000043",
+    "E000049",
+    "E000050",
+    "E000051",
+    "E000052",
+    "E000053",
+    "E000054",
+    "E000055",
+    "E000012",
+    "E000013",
+    "file:groups/skeptic/seat-leakage/diag.txt",
+    "file:groups/skeptic/seat-leakage/summ.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000043",
+    "split": "train",
+    "cand_id": "86b78d962e04",
+    "valid": true,
+    "score": -0.9898262406008154,
+    "n_units": 500,
+    "health_ok": true,
+    "metrics": {
+      "mse": 0.9898262406008154,
+      "max_abs_prediction": 9.915254624284719
+    }
+  },
+  "target": "M000039",
+  "verdict": "verified",
+  "lens": "leakage",
+  "tags": [
+    "leakage",
+    "kernel-ridge",
+    "target-shuffle",
+    "out-of-fold"
+  ],
+  "provenance": {
+    "M000039": "read",
+    "M000042": "shown"
+  }
+}

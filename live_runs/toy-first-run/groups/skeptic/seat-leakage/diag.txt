@@ -1,0 +1,13 @@
+distinct (a,b) pairs in train: 500 of 500
+distinct full (a,b,c) rows: 500
+support points matched to train rows: 400 of 400 distinct: 400
+non-support train rows: 100
+refit MU 0.2056543700 vs embedded 0.2056543700
+max |refit alpha - embedded ALPHA| = 4.421e-11 (max |ALPHA| 101.75)
+embedded LO/HI equal support min/max: True True
+hat matrix: trace 9.296, max leverage 0.4559, median leverage 0.0108, rows with leverage>0.2: 5
+max |batch - one-row-at-a-time prediction| = 1.705e-12
+max |batch - permuted-batch prediction| = 0.000e+00
+max |prediction change when c is shifted by 1000| = 0.000e+00
+max |prediction change when rows carry extra y/id keys| = 0.000e+00
+wrote fold0..4.py, shuf0..1.py

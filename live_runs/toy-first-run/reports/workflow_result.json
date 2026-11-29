@@ -1,0 +1,146 @@
+{
+ "ok": true,
+ "run": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1",
+ "problem": {
+  "name": "e2e-toy-regression",
+  "domain": "predictive",
+  "regime": "statistical"
+ },
+ "scale": {
+  "preset": "smoke",
+  "groups": 2,
+  "seats": 2,
+  "stages": 2,
+  "rounds_planned": 1
+ },
+ "rounds_run": 1,
+ "stop_reason": "completed the planned 1 round(s)",
+ "champion": {
+  "cand_id": "0002b20e656a",
+  "is_baseline": false,
+  "snapshot": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/candidates/0002b20e656a"
+ },
+ "releases": 1,
+ "rounds": [
+  {
+   "round": 1,
+   "groups": [
+    {
+     "group": "A",
+     "title": "Low-order parametric surface in (a, b)",
+     "seats": 2,
+     "forecast": 0.9
+    },
+    {
+     "group": "B",
+     "title": "Form-free check and the error floor",
+     "seats": 2,
+     "forecast": 0.55
+    }
+   ],
+   "messages_posted": 45,
+   "seat_verdicts": {
+    "viable": 3,
+    "partial": 1,
+    "empty": 0
+   },
+   "mechanical": {
+    "checked": 53,
+    "verified": 15,
+    "refuted": 0
+   },
+   "skeptic_verdicts": [
+    {
+     "target": "M000018",
+     "lens": "leakage",
+     "verdict": "verified"
+    },
+    {
+     "target": "M000039",
+     "lens": "leakage",
+     "verdict": "verified"
+    }
+   ],
+   "digest": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/context/digest-r1.md",
+   "digest_summary": "1. Nothing has been chosen to build yet: the incumbent is still the training-mean baseline 58928fec40af, no gate has been run, and 2 of 2 confirmation slices remain. Five candidates took one selection look each and all landed in the same coarse bucket (-0.6718, step 0.6718; baseline -6.7183), so the selection split does not rank them.\n2. Eight candidates are host-reproduced and health ok. In-sample dev scores: linear -2.1010; five-term 1,a,b,a^2,a*b -1.0332; spline-in-a + b + a*b -0.9959; six-term with tanh(a) -0.9927 (clipped and unclipped); kernel ridge on (a,b) -0.9898 (400-row fit) and -0.9885 (500-row fit); 50/50 blend -0.9860.\n3. An odd curved term in a lowers out-of-fold MSE by about 0.04 against five-term (replicated by four seats in separate code); its form is not identified, and the tanh six-term, spline and kernel ridge models sit at 1.02-1.03 out-of-fold against a model-free noise floor of 0.96 [0.83, 1.09].\n4. Dead ends: c in any role, b^2 and the full quadratic, any seventh term after tanh(a), b*tanh(a) replacing a*b, a^3 or sin(a) as tail extrapolators, a varying-coefficient interaction, tuning the tanh scale.\n5. Challenger ranking of the two attacked finalists: M000018 (group A, clipped tanh, cand 0002b20e656a) and M000039 (group B, kernel ridge, cand 86b78d962e04) are TIED at coarse selection -0.6718; both passed the mechanical check, placebo and health gates and were verified under the leakage lens (M000071, M000072); nothing was refuted (all 23 verdicts are verified). Deviations to report: the digest is 1,778 words by wc (above the ~1,500 target, ids and table included); the digest post was accepted with a provenance warning because I read the round through `bb dump` rather than `bb read`; no `method`, `conjecture`, `question` or `gate` messages exist, so sections 5 and 7 list re-run scripts and items the messages themselves state as unmeasured; verified facts checked only by a source-check re-run are labelled B+, not promoted to tier A.",
+   "conflicts": [
+    "M000044 vs M000029/M000036 (noted in verdict M000076): whether the curvature gain over five-term is concentrated in the 28 rows with |a|>2 or spread over the core. Deciding experiment: one out-of-fold table on the same folds of each model's gain over five-term by |a| band, with paired standard errors.",
+    "M000052 (20 neighbours, P 0.016) vs M000052 (40 neighbours, P 0.130) / M000031 / M000050: whether structure remains after the six-term tanh model. Deciding experiment: the lack-of-fit test with the neighbourhood size fixed in advance by simulated power, or run on rows not used for fitting."
+   ],
+   "gate": {
+    "round": 1,
+    "decision": "released",
+    "challenger": "0002b20e656a",
+    "delta": 5.938131754458125,
+    "se": 0.5990948668005692,
+    "z": 9.911838814727902,
+    "note": ""
+   },
+   "champion": "0002b20e656a"
+  }
+ ],
+ "certificate": {
+  "ok": true,
+  "tier": "certified",
+  "headline": "Certified: the champion beats the baseline on untouched data, reproduces, and survived every check that was run.",
+  "certificate_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/reports/certificate.json",
+  "vault_opened": true,
+  "beats_baseline": true,
+  "champion_vault_score": -0.8610542169428242,
+  "baseline_vault_score": -6.23955640998395,
+  "paired_gain": 5.378502193041125,
+  "paired_se": 0.5097725054644257,
+  "paired_z": 10.550789097856638,
+  "selection_trials": 6,
+  "reasons": [],
+  "report_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/reports/REPORT.md"
+ },
+ "replication": {
+  "verdict": "verified",
+  "verdict_id": "M000081",
+  "own_dev_score": -0.9927113299048823,
+  "stated_dev_score": -0.9927113299048823,
+  "open_decisions": [
+   "None that affect predictions: the card fixes the formula, term order, all eight literals, clip order and edge-case behaviour.",
+   "Cosmetic only: constant names and loop structure (no numeric effect).",
+   "Provenance of the constants (joint OLS fit; clip bounds equal to the training range of a) is not verifiable from the card. I used the literals as printed and did not refit, so this was not needed for the rebuild and was not checked."
+  ],
+  "note": "Clean-room rebuild from the method card alone reproduces the champion exactly. What is being built (the champion, candidate 0002b20e656a): a fixed closed-form predictor of y from a and b only (c unused): k0 + k1*a + k2*b + k3*a*a + k4*a*b + k5*tanh(a clipped to [-3.2591, 2.7343]), with all constants hard-coded.\n\nMy rebuild is candidate 01d15d50a7f1; lint was clean. Dev evaluation E000059 on split train: score -0.9927113299048823, standard error 0.0655234830320528, 500 units, health ok. That is identical to the stated score (difference 0, against a tolerance of about 0.0199). The champion 0002b20e656a appears among my behaviour twins at correlation 1.0 (via E000058); the other twins are 9f88318e8af7 (1.0) and 1de60990d14b (0.99603). Verdict M000081 posted against M000018, citing E000059.\n\nCaveats: the dev score is in-sample, since the card says the constants were fitted on the same train.json. I ran one dev evaluation only, with no selection looks, no sensitivity tests and no tuning. I did not open the candidates directory, other seats' directories or any blackboard messages. The round number was not given in the task; I used round 1, taken from the run state (one round completed).\n\nFiles: C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/groups/_roles/replicator/candidate.py, C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/groups/_roles/replicator/NOTEBOOK.md and C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/groups/_roles/replicator/verdict.json"
+ },
+ "redteam": [
+  {
+   "lens": "redteam-leakage",
+   "verdict": "verified",
+   "reason": "No leak demonstrated for champion 0002b20e656a after three attacks that the earlier leakage verdict M000071 had not run. The first post attempt was rejected because the rationale did not name every reference; the corrected message posted as M000082.\n\n1. Nested form selection. The tanh term was originally chosen on all 500 dev rows, so earlier out-of-fold numbers were post-selection. I re-chose the term inside each of 5 folds by inner 10-fold CV on the 400 fitting rows only, from 9 options, with clip bounds taken from those rows. tanh(a) was chosen in 4 folds and tanh(2a) in 1. Held-out means of evaluator per-unit scores (derived from the series files, not headline scores):\n   - nested selection: -1.0312 (se 0.0682)\n   - fixed tanh: -1.0284\n   - five-term: -1.0592\n   - champion in-sample: -0.9927\n   Selecting the form costs about 0.003 (paired se 0.0025) and fitting about 0.036. The dev score is therefore optimistic by about 0.04, against a gap to the mean baseline of about 6.4.\n\n2. Selection feedback. The ledger shows the champion scored on dev (E000006) before its one selection look (E000007), with the same candidate id in every later evaluation. All selection looks on record returned the identical bucket -0.6718285301, so that feedback could not have ranked finalists.\n\n3. Snapshot. The candidate.py hash prefix equals the candidate id, the file has 0 non-ASCII bytes, and the cached .pyc holds the same 9 numeric constants as the source with no extra names.\n\nTwo caveats:\n- The champion's margin over the plain five-term model is not separated from zero at row level on this partition: +0.0307 out-of-fold, se 0.0197, z +1.56. This does not affect the claim against the baseline.\n- Row overlap between train and the selection, confirm or vault rows was not checked, because that needs sealed data.\n\nWorking files are in C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/groups/skeptic/seat-leakage (rt_build.py, rt_build.txt, rt_summ.py, rt_summ.txt, rt_ledger_head.txt, rt_verdict.json)."
+  }
+ ],
+ "digest": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/context/digest-r1.md",
+ "files": {
+  "report": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/reports/REPORT.md",
+  "certificate": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/reports/certificate.json",
+  "method_card": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/reports/method_card.md",
+  "blackboard": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/blackboard/msgs",
+  "ledger": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/ledger"
+ },
+ "output_tokens": {
+  "by_kind": {
+   "host": 10610,
+   "scout": 188875,
+   "direct": 121408,
+   "explore": 1087880,
+   "verify": 583943,
+   "consolidate": 101792,
+   "gate": 32234,
+   "certify": 286818
+  },
+  "exploration_share": 0.53,
+  "note": "exploration_share = share of output tokens spent exploring (scouts + seats); the rest is direction, verification, consolidation, gating"
+ },
+ "warnings": [],
+ "usage": {
+  "subagent_tokens": 1642869,
+  "agent_count": 21,
+  "duration_ms": 4582768,
+  "tool_uses": 308
+ }
+}

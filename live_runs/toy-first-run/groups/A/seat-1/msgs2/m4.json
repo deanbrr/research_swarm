@@ -1,0 +1,22 @@
+{
+ "kind": "result",
+ "author": "A.1",
+ "round": 1,
+ "subtask": "Dev score of the six-term surface 1,a,b,a^2,a*b,tanh(a) with no clipping of a (inline constants)",
+ "result": "groups/A/seat-1/candidate6.py: y = 0.000795 + 2.740128 a - 0.777365 b + 0.302787 a^2 + 0.904555 a*b - 1.175607 tanh(a). Lint clean, health ok, 500 units. Dev is the fitting data, so the score is in-sample. The evaluator flags it as a behaviour twin (correlation 1.0) of A.2's clipped version E000006: on the dev rows the clip is inactive, and the two files differ only in dropping the two clip constants (tanh is bounded, so the clip can move a prediction only by the small distance between tanh at the clip edge and its limit). Same-seat five-term reference is E000003.",
+ "rationale": "Scored as E000010. Same form as A.2's E000006 / M000016 minus the clip; compared with the five-term candidate E000003.",
+ "refs": [
+  "E000010",
+  "E000006",
+  "M000016",
+  "E000003"
+ ],
+ "evidence": {
+  "eval_id": "E000010"
+ },
+ "tags": [
+  "six-term",
+  "tanh",
+  "dev"
+ ]
+}

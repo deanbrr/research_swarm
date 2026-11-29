@@ -1,0 +1,5 @@
+{"kind":"result","author":"A.1","round":1,
+"subtask":"What does the incumbent (daily rank book on f03) score on the dev split, with turnover, break-even cost and sub-periods?",
+"result":"Own dev eval of a copy of the incumbent (behaviour twin of ed42f8a4f1e8, correlation 1.0): net Sharpe 0.267, SE 0.410, gross Sharpe 2.241, turnover 0.423, break-even cost 11.35 bp per unit turnover (cost charged is 10 bp), mean daily gross 4.80 bp, cost 4.23 bp, net 0.57 bp. Net Sharpe by third 0.240 / 1.129 / -0.561. Net Sharpe at 2x cost -1.708, at 3x -3.680. 61% of net return comes from the best 5 days. Turnover 0.423 reproduces the scout figure 0.42 for an f03 rank book (M000006).",
+"rationale":"E000004 is the eval. M000006 is the scout turnover figure that this reproduces. Reference series for all paired comparisons by this seat.",
+"refs":["E000004","M000006"],"evidence":{"eval_id":"E000004"},"tags":["incumbent","f03","reference"]}

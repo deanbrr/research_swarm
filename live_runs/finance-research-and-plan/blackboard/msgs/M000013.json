@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000013",
+  "ts": "2026-11-29T05:57:24Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (genomic prediction review): what matters more for out-of-sample accuracy, the choice of estimator or the amount and closeness of training data? (de los Campos et al. 2013 review)",
+  "result": "de los Campos, Hickey, Pong-Wong, Daetwyler, Calus 2013 (Genetics 193:327), review of whole-genome regression methods across animal and plant data sets. Simulation studies predict that variable-selection / differential-shrinkage estimators (BayesB) win when a few large effects exist, but in most real-data comparisons only small differences in accuracy between models are observed; training-set size and the strength of the relationship between training and validation samples are 'by far the most important factors'. Ridge-equivalent G-BLUP 'performs well for most traits'. Reason given: many different prediction equations yield about the same prediction error. MAPPING: closeness of training to target = recency / same regime of the training periods; estimator family = ridge vs sparse vs heavy-tailed prior. TRANSFER CONDITION: holds where signal is spread over many small effects; if one or two of the 12 covariates carry nearly all the signal, selection-type estimators had a slight edge in real data. Independent of Azodi 2019 (different authors, data sets and year) and consistent with it.",
+  "rationale": "Review read in full via PMC (PMC3567727). Second independent source, with M000012 (Azodi 2019 benchmark), for 'estimator choice matters little; data amount and relatedness matter most'.",
+  "refs": [
+    "M000012",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3567727/"
+  ],
+  "evidence": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3567727/",
+    "quote": "the size of the training data set and the strength of genetic relationships between training and validation samples are by far the most important factors affecting prediction accuracy"
+  },
+  "tags": [
+    "far-field",
+    "genomic-prediction",
+    "review",
+    "ridge",
+    "estimator-choice"
+  ],
+  "provenance": {
+    "M000012": "own"
+  }
+}

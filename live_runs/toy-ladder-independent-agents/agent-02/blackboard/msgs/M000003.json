@@ -1,0 +1,31 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000003",
+  "ts": "2026-11-28T13:18:42Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.2",
+  "kind": "fact",
+  "subtask": "What is the shape of the dependence of y on a beyond linear and quadratic terms?",
+  "result": "After fitting 1,a,b,ab,a^2 the residual has an odd-in-a pattern (decile-bin means from -0.197 at the lowest a, +0.273 near a=-0.75, -0.262 near a=0.7, +0.209 at the highest a). Adding one odd term lowers train MSE from 1.0332 to: a^3 0.9995, sin a 0.9968, a|a| 0.9942, tanh a 0.9927. These alternatives differ by under 0.007 in-sample and were not distinguished; only a^3 was scored by the evaluator (E000008). a^4, cos a, a^2*b, b^2, sin c add 0.003 or less.",
+  "rationale": "Computed offline by explore2.py on train.json; output in explore2_out.txt. In-sample OLS fit numbers, not evaluator scores.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/I/seat-2/explore2_out.txt",
+    "artifact_sha256": "4ea78c825139c4ef4be68352750a5e9f804d2e8086172be9bae6d91917a57c8b",
+    "command": "uv run --with numpy python groups/I/seat-2/explore2.py <public>/train.json",
+    "quotes": [
+      "aa mse 1.0332",
+      "aa,aaa mse 0.9995",
+      "aa,tanh a mse 0.9927",
+      "aa,a|a| mse 0.9942",
+      "aa,sin a mse 0.9968",
+      "a bin 0.54..0.83 resid mean -0.262 se 0.139 var 0.967"
+    ],
+    "quotes_verified": true
+  },
+  "tags": [
+    "a",
+    "nonlinearity"
+  ]
+}

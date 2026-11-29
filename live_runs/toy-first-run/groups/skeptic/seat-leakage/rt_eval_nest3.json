@@ -1,0 +1,31 @@
+{
+  "id": "E000063",
+  "ts": "2026-11-28T12:53:29Z",
+  "round": 1,
+  "stage": "redteam",
+  "seat": "skeptic.leakage",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "efb746019d5e",
+  "valid": true,
+  "error": null,
+  "n_units": 500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.477,
+  "public_score": -0.99950002392837,
+  "score_se": 0.06686002676822578,
+  "public_metrics": {
+    "mse": 0.9995000239283699,
+    "max_abs_prediction": 9.69757525875804
+  },
+  "diagnostics": {
+    "rmse": 0.999749980709362,
+    "mean_prediction": 0.20034887894802295
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-toy-1/ledger/series/E000063.json"
+}

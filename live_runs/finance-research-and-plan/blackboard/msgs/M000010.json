@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000010",
+  "ts": "2026-11-29T05:57:15Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.3.2",
+  "kind": "source",
+  "subtask": "Far-field (quantitative genetics): when does a sparse/variable-selection estimator beat ridge-type shrinkage, and how big is the in-sample versus out-of-sample accuracy gap? (Daetwyler et al. 2010)",
+  "result": "Daetwyler, Pong-Wong, Villanueva, Woolliams 2010 (Genetics 185:1021), stochastic simulation, 50 replicates, 3 effective population sizes, training sizes 200-2000, h2 0.1-0.5. Ridge-equivalent GBLUP accuracy was constant for given h2 and N regardless of how many true effects existed; the sparse selector BayesB beat it only when true effects were few relative to the number of independent segments M_e and lost its edge (slightly worse) when they were many. Table 4 (h2=0.3): GBLUP accuracy on training individuals vs fresh validation individuals 0.656 vs 0.444 (N=200), 0.771 vs 0.622 (N=1000, Ne=200), 0.625 vs 0.407 (N=500), 0.682 vs 0.507 (N=1000), 0.747 vs 0.612 (N=2000): the in-sample figure overstates by 0.13-0.22 correlation points and the gap shrinks with N. The deterministic formula r=sqrt(N h2/(N h2+M_e)) predicted GBLUP accuracy 'generally' well but depends strongly on M_e, and empirical M_e (e.g. 822-1014 for Ne=1000) was about half the theoretical 1887. MAPPING: M_e = effective number of independent covariate directions; number of true effects = number of covariates that really matter. TRANSFER CONDITIONS: with 12 covariates of which an unknown subset matters, a sparse selector gains only if the true subset is a small share of the effective dimension AND N*h2 is large enough to identify it; otherwise uniform shrinkage is no worse. Simulated data only.",
+  "rationale": "Primary paper read via PMC (PMC2907189): abstract, Table 4, Table 5, prediction-accuracy section. Extends M000001 (the least-squares formula) to ridge-type and sparse estimators.",
+  "refs": [
+    "M000001",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2907189/"
+  ],
+  "evidence": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2907189/",
+    "quote": "GBLUP had a constant accuracy, for a given heritability and sample size, regardless of"
+  },
+  "tags": [
+    "far-field",
+    "quantitative-genetics",
+    "ridge",
+    "sparsity",
+    "in-sample-gap"
+  ],
+  "provenance": {
+    "M000001": "own"
+  }
+}

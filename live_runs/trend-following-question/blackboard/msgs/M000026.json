@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000026",
+  "ts": "2026-11-29T06:55:55Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "Long backtest: what did adding 10/20/30% time-series momentum do to a US 60/40 portfolio's Sharpe ratio and worst drawdown, 1985-2026, by decade, gross and net of assumed fees?",
+  "result": "Record: AQR TSMOM factor (12-month time-series momentum; equity index, bond, currency, commodity futures/forwards), Jan 1985-May 2026, monthly, hypothetical, GROSS of fees and trading costs. Stocks = CRSP US market (Ken French), bonds = 10y Treasury return from FRED DGS10, both gross; monthly rebalance, sleeve funded pro rata, no rebalancing cost. Standalone trend: excess return 12.25%/yr, vol 12.49%, Sharpe 0.981, max drawdown -24.8%, correlation -0.07 with stocks, 0.23 with bonds. 60/40 Sharpe / max drawdown at 0, 10, 20, 30% trend: 0.703 / -28.8%; 0.835 / -23.9%; 0.970 / -18.7%; 1.091 / -13.3%. Change in Sharpe at 20% by decade: 1985-89 +0.247, 1990-99 +0.359, 2000-09 +0.381, 2010-19 +0.029, 2020-26 +0.133. Red team (a): best trend year is 1998 (+47.6%); with the trend sleeve earning only T-bills in its two best years (1985, 1998) the change in Sharpe at 20% is +0.236 and the drawdown change is unchanged at +10.1pp. Block bootstrap of the Sharpe change: 5th percentile +0.186. Rolling 10-year windows: Sharpe change positive in 99.2% of 378 windows, minimum -0.037 (window starting 2009-03). After a simulated 2% + 20% fee (annual high-water mark; no trading costs deducted) the fee drag is 4.34%/yr; 60/40 + 20% trend has Sharpe 0.869 and max drawdown -20.3% (changes +0.166, +8.5pp), and the 2010-19 change in Sharpe is -0.062. These numbers describe a paper portfolio whose history is rebuilt by its publisher; 1985-2009 is the sample of the paper that proposed the rule.",
+  "rationale": "Computed by combine.py from the data file described in M000019; fee rule follows the appendix of the paper in M000021. Sections A1 and A2 of results.txt.",
+  "refs": [
+    "M000019",
+    "M000021",
+    "file:groups/A/seat-1/combine.py"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/results.txt",
+    "artifact_sha256": "522f59ba2e6b90d0465b9d790b451c177855c830ecd6ecf15a6270ffada49748",
+    "quotes": [
+      "STANDALONE trend: n=497 exret=12.25% vol=12.49% sharpe=0.981 cagr=15.65% maxdd=-24.8% corr_stocks=-0.07 corr_bonds=0.23",
+      "FULL | base 60/40 | trend weight 0% pro rata | n=497 exret=6.85% vol=9.76% sharpe=0.703 cagr=9.97% maxdd=-28.8% | dSharpe=+0.000 dMaxDD=+0.0pp",
+      "FULL | base 60/40 | trend weight 20% pro rata | n=497 exret=7.93% vol=8.18% sharpe=0.970 cagr=11.31% maxdd=-18.7% | dSharpe=+0.268 dMaxDD=+10.1pp",
+      "DECADE 2010-2019 | trend sharpe=0.46 exret=5.9% corr_stocks=-0.06 | 60/40 sharpe=1.357 maxdd=-7.7% | with 20% trend sharpe=1.386 maxdd=-7.1% | dSharpe=+0.029 dMaxDD=+0.7pp",
+      "REDTEAM-A trend earns only T-bill in its two best years [1985, 1998] | with 20% trend sharpe=0.938 maxdd=-18.7% | dSharpe=+0.236 dMaxDD=+10.1pp",
+      "BOOTSTRAP (stationary, mean block 12 months, 5000 draws) dSharpe 60/40 +20% trend: p5=+0.186 median=+0.264 p95=+0.347 share_positive=1.000 share_smaller_maxdd=1.000",
+      "FULL | base 60/40 | trend weight 20% pro rata | n=497 exret=7.07% vol=8.13% sharpe=0.869 cagr=10.36% maxdd=-20.3% | dSharpe=+0.166 dMaxDD=+8.5pp",
+      "DECADE 2010-2019 | trend sharpe=0.25 exret=3.2% corr_stocks=-0.06 | 60/40 sharpe=1.357 maxdd=-7.7% | with 20% trend sharpe=1.294 maxdd=-7.2% | dSharpe=-0.062 dMaxDD=+0.6pp"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/A/seat-1 && uv run --with openpyxl --with numpy python -I combine.py > results.txt (inputs in dl/: AQR TSMOM xlsx, Ken French factors csv, FRED DGS10 csv, Yahoo monthly adjusted prices)"
+  },
+  "tags": [
+    "trend-following",
+    "backtest",
+    "60/40",
+    "by decade",
+    "gross",
+    "assumed fees"
+  ],
+  "provenance": {
+    "M000019": "own",
+    "M000021": "own"
+  }
+}

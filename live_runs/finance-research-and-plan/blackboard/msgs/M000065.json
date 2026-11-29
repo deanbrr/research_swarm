@@ -1,0 +1,26 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000065",
+  "ts": "2026-11-29T05:58:21Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.2.2",
+  "kind": "source",
+  "subtask": "Net of spread costs, at what turnover do equity anomalies stop earning anything, and how much do buy/hold bands, slower rebalancing and cheap-stock filters help (Novy-Marx and Velikov)?",
+  "result": "Novy-Marx and Velikov (NBER WP 20721, 2014; RFS 2016). 23 US equity anomalies, value-weighted decile long/short, July 1963 - Dec 2013; cost = Hasbrouck (2009) effective bid-ask spread per stock (proportional, no impact). Costs lower realised spreads by more than 1% of monthly one-sided turnover (round-trip cost above 50 bp for typical value-weighted strategies). Low-turnover group (annual rebalance): cost often under 10 bp/month. Mid-turnover group (one-sided 14-35%/month): cost 20-57 bp/month, often more than half the gross spread. High-turnover group (short-run reversal, industry momentum, seasonality and similar; one-sided turnover about 90%/month as I read the garbled Table 3): cost always above 1%/month; costs exceed the gross spread for all but two. Only two strategies with more than 50% one-sided monthly turnover keep a significant net spread, even after mitigation. Mitigation: (1) buy/hold spread (enter at the extreme 10%, exit only beyond 20%; 10%/50% for the high-turnover group) cuts turnover 41% and costs 42% on average for slightly lower gross returns, so net returns rise; it is the most effective single technique for most anomalies; (2) staggered, slower rebalancing: a two-thirds cut in trading frequency gives only about a one-third cut in turnover and cost, and for fast signals the gross spread deteriorates more; (3) restricting to cheap-to-trade stocks: little turnover reduction but lower cost per trade. All three together: turnover -60%, cost -59% on average. The authors note that after costs far fewer strategies clear t > 3, which raises data-snooping concerns. Full-period in-sample averages; thresholds are percentile rules, not optimised bands.",
+  "rationale": "Read in full (NBER working-paper version): introduction, Sections 2, 4 and 5, Tables 3 and 8. Reference: https://www.nber.org/papers/w20721.pdf",
+  "refs": [
+    "https://www.nber.org/papers/w20721.pdf"
+  ],
+  "evidence": {
+    "url": "https://www.nber.org/papers/w20721.pdf",
+    "quote": "of the strategies that have more than 50% one-sided monthly turnover have significant"
+  },
+  "tags": [
+    "net-of-costs",
+    "turnover",
+    "buy-hold-spread",
+    "banding",
+    "anomalies"
+  ]
+}

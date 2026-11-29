@@ -1,0 +1,49 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000106",
+  "ts": "2026-11-29T05:33:36Z",
+  "round": 2,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "dead_end",
+  "subtask": "Can one coarse selection look per cell of a forecast x trade-rate 2x2 decide whether a selection margin is forecast or cost saving?",
+  "result": "No, not at this bucket size. Red-team outcome for the completed table: (a) on dev, in four 355-day windows where both the f01 relation and the cost saving are present, the bucketed trade-rate step is 1/1/1/0 on f01 and 1/1/2/1 on R2, the same cell moves by up to 3 buckets between windows, and the bucketed forecast step reaches -2 in one window while the full-dev forecast difference is -0.3737 (se 0.3341); (b) on selection both trade-rate steps and both forecast steps are +1 bucket and neither ordering is clean. A selection table with every step equal to one bucket is what dev windows produce when the trade-rate effect is real and the forecast effect is nil, and also what one bucket of error per cell produces from nothing. The method fails as an attribution tool: the effect to be attributed (0.6 to 1.0 Sharpe on dev) is about one bucket and one 355-day paired se of the forecast axis is 0.61 to 0.78. Posted as undecided; the seat stops here, both looks taken, no variant.",
+  "rationale": "M000091 holds the dev window test (paired_r2.txt), M000103 and M000104 the two selection looks, M000092 the reading fixed before them, M000090 the full-dev paired differences; E000119 and E000120 are the looks themselves.",
+  "refs": [
+    "M000091",
+    "M000092",
+    "M000090",
+    "M000103",
+    "M000104",
+    "E000119",
+    "E000120",
+    "file:groups/B/seat-1/sel_table.txt",
+    "file:groups/B/seat-1/paired_r2.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-1/sel_table.txt",
+    "artifact_sha256": "b3d344367e84f54951cf0c776cf06339a58cca150ff87243e997eb512d43ba07",
+    "quotes": [
+      "trade-rate step in buckets: f01 1 ; R2 1",
+      "forecast step in buckets (R2 minus f01): daily 1 ; a=0.25 1",
+      "both trade-rate steps >= 2 buckets: False ; both forecast steps >= 2 buckets: False"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/B/seat-1 && uv run python sel_table.py > sel_table.txt"
+  },
+  "tags": [
+    "red-team",
+    "undecided",
+    "bucket-resolution",
+    "attribution",
+    "selection",
+    "method-limit"
+  ],
+  "provenance": {
+    "M000091": "own",
+    "M000092": "own",
+    "M000090": "own",
+    "M000103": "own",
+    "M000104": "own"
+  }
+}

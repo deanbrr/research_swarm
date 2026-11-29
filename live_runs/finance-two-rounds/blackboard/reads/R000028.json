@@ -1,0 +1,11 @@
+{
+  "id": "R000028",
+  "ts": "2026-11-29T05:25:38Z",
+  "seat": "director",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000083"
+  ],
+  "query": "gate release confirm"
+}

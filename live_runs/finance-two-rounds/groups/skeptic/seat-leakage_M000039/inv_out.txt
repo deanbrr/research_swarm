@@ -1,0 +1,10 @@
+future-perturbation: max |w_perturbed - w_original| over outputs up to t0, 10 cut days: 0.000e+00
+returns scrambled: max |dw| = 0.000e+00
+history older than K=49 days perturbed: max |dw| = 0.000e+00
+K=49 window vs full-history recursion: max |dw| = 4.437e-07
+reverse call order: max |dw| = 0.000e+00
+IC R2score vs fwd_returns[t+h]: h=-5 0.0446  h=-2 0.0538  h=-1 0.0564  h=+0 0.0591  h=+1 0.0564  h=+2 0.0543  h=+5 0.0424
+IC f01 vs fwd_returns[t+h]: h=-5 0.0504  h=-2 0.0538  h=-1 0.0551  h=+0 0.0583  h=+1 0.0536  h=+2 0.0506  h=+5 0.0460
+IC f03 vs fwd_returns[t+h]: h=-5 0.0144  h=-2 0.0202  h=-1 0.0219  h=+0 0.0246  h=+1 0.0249  h=+2 0.0239  h=+5 0.0135
+f01 daily change vs realised return (known): mean corr -0.0100 t=-2.5 ; vs label (unknown): mean corr 0.0095 t=2.4
+f03 daily change vs realised return (known): mean corr -0.0033 t=-0.8 ; vs label (unknown): mean corr -0.0017 t=-0.4

@@ -1,0 +1,71 @@
+{
+  "id": "E000094",
+  "ts": "2026-11-28T17:05:48Z",
+  "round": 1,
+  "stage": "r1verify",
+  "seat": "skeptic.leakage.M000047",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "bfd49f38e343",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 6.077,
+  "public_score": 4.4527598705172515,
+  "score_se": 0.41769157713776356,
+  "public_metrics": {
+    "turnover": 0.3132288959350094,
+    "gross_exposure": 0.96,
+    "active_fraction": 0.96,
+    "max_drawdown": 0.02513954304508559,
+    "hit_rate": 0.6152777777777778,
+    "gross_sharpe": 5.905883425280656,
+    "annual_return": 0.23912815926755845,
+    "annual_volatility": 0.053703358416177134,
+    "annual_cost": 0.07893368177562238,
+    "n_days": 1500.0
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "6ce9ffb93e42",
+      "eval_id": "E000085",
+      "correlation": 1.0,
+      "seat": "host"
+    }
+  ],
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.03148,
+    "max_abs_unit_difference": 0.017701756834701095
+  },
+  "diagnostics": {
+    "net_sharpe": 4.4527598705172515,
+    "gross_sharpe": 5.905883425280656,
+    "mean_daily_gross_bp": 12.621501628697652,
+    "mean_daily_cost_bp": 3.1322889593500944,
+    "mean_daily_net_bp": 9.489212669347557,
+    "breakeven_cost_bp": 40.2948188768524,
+    "net_sharpe_at_cost_multiple": {
+      "0": 5.905883425280656,
+      "1": 4.4527598705172515,
+      "2": 2.988407222631027,
+      "3": 1.517157460838428
+    },
+    "net_sharpe_by_third": [
+      4.283399992200186,
+      4.14176891687128,
+      4.912320369386126
+    ],
+    "share_of_net_return_from_best_5_days": 0.04239080430902025,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 5.41
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-1/ledger/series/E000094.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

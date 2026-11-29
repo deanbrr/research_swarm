@@ -1,0 +1,28 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "After fitting y ~ 1 + a + b + a^2 + a*b on the dev data, what does the residual look like: size, tails, outliers, heteroscedasticity, leftover structure?",
+ "result": "Residual sd is 1.022 (R2 0.861), so about 14% of the variance of y is unexplained by this form. The residual is close to normal: skew -0.11 (se 0.11), excess kurtosis +0.20 (se 0.22), range -3.11..+3.15, 2 points beyond 3 sd (1.35 expected under a normal), none beyond 4 sd; no gross outliers or data errors (largest five |residuals| are 2.88..3.15). The heavy tails of raw y (excess kurtosis +1.18) and the unequal spread of the linear residual are absent here: residual sd by quintile is 0.96..1.10 over a, 0.96..1.15 over b, 0.89..1.10 over c, and corr(|resid|,|a|) = -0.018, corr(|resid|,|b|) = +0.039. A leave-one-out 15-nearest-neighbour smoother of the residual on (a,b) has R2 -0.023; with the residual permuted the same statistic has mean -0.070, 95th percentile -0.032 and maximum -0.003 over 200 draws, so the observed value sits above the 95th percentile but inside the permutation range: weak evidence of a small leftover (a,b) effect. On (a,b,c) the same smoother gives R2 -0.096.",
+ "rationale": "All numbers from recon2.py; output in recon2.txt (RESIDUAL OF REDUCED MODEL and NEAREST-NEIGHBOUR sections).",
+ "refs": [
+  "file:groups/scout/seat-1/recon2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/recon2.txt",
+  "command": "uv run groups/scout/seat-1/recon2.py C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/toy/data/public/train.json > groups/scout/seat-1/recon2.txt",
+  "quotes": [
+   "reduced resid: sd=1.0216 skew=-0.108 exkurt=+0.198 min=-3.110",
+   "n|z|>3=2 n|z|>4=0",
+   "reduced resid by quintile of a: means=-0.037,+0.229,-0.001,-0.216,+0.025  sds=1.030,0.961,1.104,0.989,0.967",
+   "leave-one-out 15-NN R2 of reduced resid on (a,b): -0.0227",
+   "same statistic on (a,b) with resid permuted, 200 draws (seed 0): mean=-0.0696 p95=-0.0323 max=-0.0034"
+  ]
+ },
+ "tags": [
+  "residual",
+  "noise-floor",
+  "outliers",
+  "heteroscedasticity"
+ ]
+}

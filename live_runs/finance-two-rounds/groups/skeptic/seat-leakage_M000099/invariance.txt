@@ -1,0 +1,24 @@
+candidate pa_R1_a0p25.py days 1500
+future-perturb cut=0: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 5.620e-02
+future-perturb cut=1: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 4.913e-02
+future-perturb cut=10: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 6.930e-02
+future-perturb cut=48: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 6.463e-02
+future-perturb cut=49: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 6.881e-02
+future-perturb cut=50: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 6.604e-02
+future-perturb cut=200: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 6.646e-02
+future-perturb cut=749: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 8.699e-02
+future-perturb cut=1200: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 4.861e-02
+future-perturb cut=1498: max|dw| on days<=cut = 0.000e+00 ; max|dw| on next 5 days = 2.142e-02
+future-perturbation worst max|dw| up to cut = 0.000e+00
+returns_hist replaced by noise: max|dw| = 0.000e+00
+all features except f03 replaced by noise: max|dw| = 0.000e+00
+days called in reverse order: max|dw| = 0.000e+00
+vs explicit causal recursion from day 0: max|dw| = 1.077e-06
+f03[t] vs fwd_returns[t+-5]: mean IC = +0.0144 (t = +3.5)
+f03[t] vs fwd_returns[t+-2]: mean IC = +0.0209 (t = +5.1)
+f03[t] vs fwd_returns[t+-1]: mean IC = +0.0236 (t = +5.7)
+f03[t] vs fwd_returns[t+0]: mean IC = +0.0248 (t = +6.1)
+f03[t] vs fwd_returns[t+1]: mean IC = +0.0257 (t = +6.2)
+f03[t] vs fwd_returns[t+2]: mean IC = +0.0258 (t = +6.3)
+f03[t] vs fwd_returns[t+5]: mean IC = +0.0165 (t = +4.0)
+f03[t+1]-f03[t] vs fwd_returns[t] (return realised over that day): mean IC = -0.0033

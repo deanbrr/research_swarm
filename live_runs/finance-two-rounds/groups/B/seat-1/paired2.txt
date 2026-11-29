@@ -1,0 +1,8 @@
+s2_pa_z2_R1 minus pa_R1_a0p25 (E000061, E000033): sharpe_diff=0.1427 block_bootstrap_se=0.0527 sharpe_diff_by_third=[0.214, 0.202, 0.017] corr=0.992
+s2_pa_z2_R1 minus pa_R1_a1p0 (E000061, E000041): sharpe_diff=1.4648 block_bootstrap_se=0.1980 sharpe_diff_by_third=[1.434, 1.174, 1.775] corr=0.862
+s2_band_R1 minus pa_R1_a0p25 (E000063, E000033): sharpe_diff=0.0005 block_bootstrap_se=0.1147 sharpe_diff_by_third=[-0.120, -0.111, 0.251] corr=0.957
+s2_band_R1 minus pa_R1_a1p0 (E000063, E000041): sharpe_diff=1.3225 block_bootstrap_se=0.2113 sharpe_diff_by_third=[1.100, 0.861, 2.009] corr=0.848
+s2_pa_z2_R2 minus pa_R2_a0p25 (E000062, E000035): sharpe_diff=0.1124 block_bootstrap_se=0.0589 sharpe_diff_by_third=[0.111, 0.181, 0.056] corr=0.990
+s2_pa_z2_R2 minus pa_R2_a1p0 (E000062, E000027): sharpe_diff=1.1448 block_bootstrap_se=0.1725 sharpe_diff_by_third=[1.104, 1.049, 1.297] corr=0.891
+s2_band_R2 minus pa_R2_a0p25 (E000064, E000035): sharpe_diff=-0.0827 block_bootstrap_se=0.1065 sharpe_diff_by_third=[-0.100, -0.011, -0.123] corr=0.969
+s2_band_R2 minus pa_R2_a1p0 (E000064, E000027): sharpe_diff=0.9497 block_bootstrap_se=0.1873 sharpe_diff_by_third=[0.892, 0.857, 1.118] corr=0.891
