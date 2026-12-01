@@ -65,8 +65,12 @@ Rules of thumb:
 - More rounds are only useful while release attempts remain. A statistical-regime contract with
   three confirmation slices supports three release attempts, whatever `rounds` says, and a
   candidate that was tested and not released is not offered again.
-- Two or three seats per group is the tested default. More seats per group mostly add repeated
-  work; add groups (different lines) before seats.
+- The presets use one seat per group (`wide`), two (`smoke`, `standard`) or three (`deep`); no
+  sizes have been compared with each other on this kit. Add groups (different lines) before
+  seats, and check afterwards that the lines were different ("How different the lines were").
+  One study with a weaker model in twelve-hour sessions found a team's advantage growing up to
+  ten members, and found a pair no better than two separate attempts on the one task where it
+  separated the two (Wang et al., see `principles.md`).
 - A stronger model for skeptics, consolidator and director than for explorers is a sound way to
   cut cost: `models: {explorer: "sonnet"}`. A weaker reviewer than the workers is not.
 
@@ -124,8 +128,8 @@ with your permissions.
 
 A *seat* is one agent's identity in a run (`A.1`, `scout.1`, `director`,
 `skeptic.leakage.M000012`). The *host* is the part of the kit that scores held-out data, runs the
-gate, opens the vault and writes the certificate. The host commands are `verify`, `gate`,
-`vault`, `certify`, `ladder`, `probe`, `key`, `token` and `round save`.
+gate, opens the vault and writes the certificate. The host commands are `verify`, `diversity`,
+`gate`, `vault`, `certify`, `ladder`, `probe`, `key`, `token` and `round save`.
 
 - `init` creates a run with seat keys unless you pass `--no-seat-keys`. Such a run holds one
   secret, `<run>/.host/seat_secret`. A seat's key is an HMAC-SHA256 of its seat id under that
@@ -222,6 +226,66 @@ ladder placed it at level 0.
 If a token target was set for the turn, the loop does not start a round with fewer than 150,000
 tokens left and a group skips its remaining stages below 75,000; `stop_reason` and `warnings` in
 the result say when that happened.
+
+## How different the lines were
+
+A round keeps the best of its lines, so it gains nothing from lines that turn out to be the same
+line. Whether they did is measured, not assumed from the charters:
+
+    uv run "<kit>/scripts/swarm.py" --run "<run>" diversity --round 1 --token <host token>
+
+**What is compared.** For each exploring seat, the candidate it put forward: the one it last
+brought to the selection split, or its best valid candidate on the dev split if it brought none
+(a finalist that scores below the incumbent on dev is taken for a control and passed over). Only
+the candidate's identity comes from the selection split; every number is computed from its
+per-unit scores on the dev split, which every seat can see. There are two views of a round: the
+**first drafts** (the blind stage, in which the host withholds the other seats' messages of the
+round) and the **end of the round** (everything a seat did in it).
+
+**How.** The incumbent's per-unit scores are regressed out of each candidate's, and what is left
+is correlated between seats. Regressing out, and not subtracting, matters: when the incumbent is
+weak, every repair of it gains on the same units, and plain differences against the incumbent
+make unrelated candidates look alike. Seats joined by pairs that are 0.8 or more alike are
+counted as one line. `distinct_lines` is how many different things the round had to choose
+from; `closest_lines_alike` says how far apart the nearest two lines are, so that the count does
+not hide a 0.79; and each line carries its least alike pair, because a chain of pairs can join
+seats that are not alike (a line whose least alike pair is below 0.5 is reported as a chain, not
+as one idea). `--pairs` lists every pair, `--threshold` moves the 0.8.
+
+**In the loop.** The host's verify step runs it with `--save` after each round's verification.
+The next round's director is given the one-line summary and told that seats measured as one line
+were working variants of one thing; the loop's result carries it as `rounds[i].lines`; a warning
+is raised when three or more seats' first drafts were all one line; and the report has a table
+for every round in which nobody is drafting any more. `--save` needs `--round` and writes
+`<run>/context/diversity-r<N>.json` once: not while a wing session is still working on the round
+(the output then says `not_saved`), and not over an earlier measurement that differs unless
+`--replace` is given. Without `--round` the command measures the latest closed round.
+
+**What it showed on the recorded runs.** Round 1 of the smoke run on the trading example: one
+scout had ranked a feature first on the dev split, the director wrote it into all four briefs
+(the reference of one seat, the fixed base of another, the frozen forecast of the other two),
+every first draft was built on it, and the four candidates were 0.79 to 0.96 alike: one line. It
+was the feature planted to work in the development period only, and the round released nothing.
+Round 2, after the gate's refusal and the director's redirect: three distinct lines among the
+first drafts, the closest two 0.73 alike, and the round released a candidate from one of them.
+The toy run: two lines among the first drafts and one at the end of the round, after the
+exchange. The rules for the director that follow from the first of them are on its role card
+under "Different starts". A fresh smoke run of round 1 with those rules in place: the director
+gave the feature to one group and named it in the other's `does_without`; three distinct lines
+among the first drafts (-0.02 to 0.90 alike, mean 0.18) and three at the end of the round (0.04
+to 0.83, mean 0.26); the gate released the finalist of the group that did without the feature on
+the first fresh slice. These rounds are not evidence that more different lines find more in
+general: the example was built with a trap that rewards a second line.
+
+**Limits.** It describes behaviour on the open dev split and says nothing about which line is
+right; two candidates can be alike there and differ on fresh data. 0.8 is a convention, not a
+test. Candidates that gain mostly from the same change, for example trading more slowly than the
+incumbent, are alike by this measure whatever signal they use. It needs per-unit scores: with an
+evaluator that returns one headline number the command says "not measured" (the exact-regime
+example is such a case). It is a host command, because during a blind stage it would tell a seat
+about its peers. And it cannot tell whether a group kept to what its charter said it does
+without: that is an instruction to the seats, and the measurement shows only how alike the lines
+turned out.
 
 ## Starting the workflows
 

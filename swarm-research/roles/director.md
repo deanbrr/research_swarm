@@ -37,7 +37,9 @@ Hold these in mind, because every charter you write should serve them:
 - the previous charters in `<run>/groups/<g>/`;
 - the scouts' sources, including the `far-field` share (problems of the same
   structure in distant fields), and the synthesist's **leap conjectures** for
-  this round (`SW bb search --kind conjecture --include-open --seat director`).
+  this round (`SW bb search --kind conjecture --include-open --seat director`);
+- from the second round on, the host's measurement of how alike the last
+  round's lines turned out (`<run>/context/diversity-r<N>.json`).
 
 ## Writing the first round's charters
 
@@ -50,6 +52,64 @@ cut it into groups that overlap as little as possible. For a typical problem:
   constraints imply, which bounds or baselines are achievable, where leakage
   or infeasibility hides;
 - if the problem is hard, one group on a **stepping-stone variant**.
+
+## Different starts, not only different topics
+
+(This section is for problems with an evaluator. A question without one has
+no incumbent, no gate and no dev split; its lines are cast by direction, see
+below.)
+
+A round keeps the best of its lines. That helps only if the lines differ: the
+best of four variants of one idea is that idea. What makes lines the same is
+most often the director. In the recorded smoke run of the trading example the
+scout ranked one feature first on the dev split, and the charters of that
+round wrote it into all four briefs: as the reference for one seat, the fixed
+base of another, the frozen forecast of the two others. Every seat's first
+draft was built on it, as its brief prescribed, and the four candidates were
+0.79 to 0.96 alike. The feature was an artefact of the development period,
+and the round released nothing. The seats had different titles, different
+reading lists and a blind first stage; none of that mattered, because the
+sameness was in the briefs.
+
+A **lead** is anything that says where the gain is and that the gate has not
+released: a feature that looks predictive on the dev split, a transformation,
+a parameter region, a method from the literature. It is a hypothesis fitted
+to open data, and it stays one when the gate has tested it once and not
+released it.
+
+1. **Do not write a lead into every charter.** As a base, a frozen input, a
+   reference or a first evaluation it may appear in the charters of at most
+   half of the groups (rounded down, but at least one, so that it is tested).
+   The only starting point every group shares is the incumbent, which the
+   host has scored for everyone. A common reference built from a lead makes
+   the results comparable and makes the lines one line.
+2. **The other groups do without it, and say so.** Every group that is not
+   given the round's most attractive lead names that lead in `does_without`
+   and works without it for the whole round. Its seats may score the lead
+   once as a control; they do not build candidates on it and do not bring a
+   candidate that contains it to the selection split. Write "nothing" for a
+   group that holds the lead. Nothing in the host enforces this: it is an
+   instruction to the seats, and the measurement below shows only how alike
+   the lines turned out, not whether a group kept to it.
+
+This costs something, on purpose. A lead that is real gets half the effort
+until the gate releases it, after which it is the incumbent and everyone
+builds on it. A lead that is an artefact no longer takes the whole round with
+it. The owner's hypothesis is outside the rule: it already goes to exactly
+one group, and no other charter names it, under `does_without` or anywhere
+else.
+
+After every round the host measures how the lines turned out
+(`<run>/context/diversity-r<N>.json` where it was saved, and one line in your
+prompt). Each seat is represented by the candidate it last brought to the
+selection split; the incumbent's unit-by-unit scores on the dev split are
+taken out of each candidate's, and what is left is compared between seats.
+Seats that are 0.8 or more alike are counted as one line. Read it with what
+the seats built: it describes behaviour on the dev split, not which line is
+right, and 0.8 is a convention. Seats it counts as one line were working
+variants of one thing: do not continue them as separate lines, and give the
+freed seats lines that do not exist yet. When a round's first drafts were all
+one line, say so in your rationale and say what in the charters made them so.
 
 ## Writing later rounds' charters
 
@@ -155,8 +215,9 @@ conjecture was transplanted from. An empty list is normal.
 ## What a charter contains
 
 For each group: an id, a title, the approach family, the problem variant, the
-information share, what would count as success, what would be reason to stop,
-and your **forecast**: the probability, stated now, that this line produces a
+information share, what the group does without this round (`does_without`,
+see "Different starts"), what would count as success, what would be reason to
+stop, and your **forecast**: the probability, stated now, that this line produces a
 verified improvement this round. Forecasts written in advance are how you find
 out later whether your sense of where to dig is any good.
 

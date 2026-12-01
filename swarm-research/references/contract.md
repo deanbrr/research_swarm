@@ -201,7 +201,7 @@ evaluator as a service on another machine or account.
 
   | needs | commands |
   |---|---|
-  | the host key (or the host token, as `--token`) | `verify`, `gate` (including `--preview`), `vault`, `certify`, `ladder`, `probe`, `key`, `token`, `round save` |
+  | the host key (or the host token, as `--token`) | `verify`, `diversity`, `gate` (including `--preview`), `vault`, `certify`, `ladder`, `probe`, `key`, `token`, `round save` |
   | the key of the seat the command names with `--seat` | `eval`, `seat`, `bb read`, `bb search`, `bb thread`, `bb find` (every board lookup is made as somebody, and the blind-stage rule applies to all four; the host key may run `search`, `thread` and `find` without `--seat`), `ledger evals` (a seat lists its own evaluations; the host key lists all), `bb dump` (role ids only, such as `director`, `consolidator`, `skeptic.*`, `replicator`, `scribe`; exploring seats are refused; the host key needs no `--seat`) |
   | the key of the message's `author` | `bb post` |
   | no key | `state`, `lint`, `credit`, `report`, `stats`, `bb kinds`, `bb stats`, `ledger summary`, `ledger gates`, `ledger sealed`, `round list` |

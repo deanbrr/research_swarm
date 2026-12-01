@@ -81,6 +81,15 @@ round. Independent first attempts are what make the later exchange worth
 having; if every seat reads the first confident post, the group collapses onto
 it and the diversity is gone.
 
+**What your group does without.** A charter may name something your group
+does not build on this round: a feature, a method, a lead that has not been
+confirmed on held-out data. It applies in every stage. You may score it once
+as a control. Do not build your candidates on it, and do not bring a
+candidate that contains it to the selection split: your line is the one that
+still stands if the lead turns out to be an artefact of the dev data. If you
+find you cannot do without it, post that as a fact with the evidence; do not
+quietly use it.
+
 **Stage 2, exchange and build.** Now read what your group produced this
 round: `SW bb search --channel <group> --round <r> --not-mine --seat <you>`,
 then spend your reading budget on the headers that matter. Then:

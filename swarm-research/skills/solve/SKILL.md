@@ -253,6 +253,15 @@ Read the result before you report:
   host command, run as described under "Host commands after the workflow has returned".
 - `certificate.tier` is `no_improvement`: nothing was released, the baseline is still the
   incumbent and the vault was left sealed. The run is not closed.
+- `rounds[i].lines` is the host's measurement of how alike the candidates were that the seats
+  put forward in that round (`swarm diversity`), and `summary` says it in one sentence. When
+  `measured` is true, `first_drafts_lines` and `end_lines` count the distinct lines among
+  `first_drafts_seats` and `end_seats` seats, and `first_drafts_one_idea` is true when all of the
+  first drafts were variants of one thing. When `measured` is false there is no count: the
+  numbers are 0, the alike values are -2, and `summary` gives the reason (for example an
+  evaluator that returns no per-unit scores, as in the exact regime, or fewer than two seats
+  with a comparable candidate). A wing's result has no `lines`; the lead's has. The report's
+  section "How different the lines were" has the table.
 
 ## How to report a result (not optional)
 
@@ -268,16 +277,22 @@ Read the result before you report:
   reports that nothing beat the baseline has done its job. Do not soften it and do not hunt for a
   more flattering number.
 - **Do not claim the swarm was necessary** unless the ladder was run and reached level 2 or 3.
-  Nobody has shown that coordinated agents beat the same compute spent independently on problems
-  like this one; a single run that found something is not that evidence. The one ladder graded
-  on this kit so far (a smoke run on a toy regression problem) came out at level 0.
+  The published evidence is mixed and none of it is for models of this class on problems like
+  this one (`references/principles.md`, "What the evidence does and does not show"); a single run
+  that found something is not that evidence. The one ladder graded on this kit so far (a smoke
+  run on a toy regression problem) came out at level 0.
+- **Say how different the lines were**, where it was measured. Give the number of distinct lines
+  among the seats' first drafts from `rounds[i].lines` and the range of how alike they were. If
+  `first_drafts_one_idea` is true for three or more seats, say that the round chose among
+  variants of one thing, whatever the charters were called. It describes how the candidates
+  behaved on the dev split, not which of them is right; do not present it as more.
 - Point to the champion's code (`<run>/candidates/<id>/`), the method card, and the dead ends
   section: what did not work is often the most reusable part.
 
 ## Host commands after the workflow has returned
 
 You are the session the user talks to, and you own the run. The host commands (`verify`, `gate`,
-`vault`, `certify`, `ladder`, `probe`, `key`, `token`, `round save`) need host authority. In a
+`vault`, `certify`, `ladder`, `diversity`, `probe`, `key`, `token`, `round save`) need host authority. In a
 run with seat keys you do not have the host key: the workflow's preflight agent saw the seat
 secret once, and the result contains no key. When the user asks for something that needs a host
 command (the ladder's second grading in step 6, `certify --allow-unreviewed`, a seat key for a
@@ -407,7 +422,11 @@ on held-out data, and scored runs end in the gate and the certificate as before.
    mechanism, an honest low probability and a cheap first test. Then a director writes charters.
    Each group gets a different approach family, problem variant and share of the information,
    and one line each round is a long shot taken from the conjectures. Conjectures are
-   hypotheses: they are judged by the evaluator and the gate like everything else.
+   hypotheses: they are judged by the evaluator and the gate like everything else. On a scored
+   problem the director keeps a lead the gate has not released out of at least half of the
+   charters, and each of those charters names it as something its group does without
+   (`does_without`), so that a round is not lost to one unconfirmed idea. That is an instruction
+   to the seats; nothing in the host enforces it.
 4. **Explore**: every seat drafts blind (its key is issued for that stage, so the host, not the
    seat, says which stage it is in); with more than one stage, seats then exchange evidence
    inside their group and build (`wide` has one stage, so no exchange). Scores come only from the
@@ -419,7 +438,9 @@ on held-out data, and scored runs end in the gate and the certificate as before.
 5. **Verify**: the host re-executes every result on the split the gate ranks on (the selection
    split) and, where the contract has placebo data, runs the placebo control on it; results on
    other open splits are re-executed on a sample (the most cited first, up to 12 per call) and
-   the rest get integrity checks only.
+   the rest get integrity checks only. In the same step the host measures how alike the
+   candidates were that the seats put forward (`swarm diversity`: the first drafts and the end
+   of the round), for the next round's director and for the report.
    Skeptics, each in its own seat and with a different lens, then try to break the finalists
    (every group's best, or the best `attack` of them). A refutation has to cite an evaluation
    the skeptic itself requested, or a quoted output file.

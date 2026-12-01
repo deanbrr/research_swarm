@@ -19,7 +19,7 @@ prose.
     uv run swarm.py --run <run_dir> --key <host key> certify
 
 Who may run what.  ``init`` creates a run with seat keys unless told otherwise: every seat's commands
-need that seat's key, and the host commands (verify, gate, vault, certify, ladder, probe, key,
+need that seat's key, and the host commands (verify, diversity, gate, vault, certify, ladder, probe, key,
 token, round save, wing, panel) need the host key, or the host token with ``--token``.  See ``swarmlab/auth.py``.
 """
 
@@ -766,6 +766,17 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("credit", parents=[common], help="who contributed what: Shapley-style credit over the evidence graph")
     s.add_argument("--round", type=int)
     s.set_defaults(fn=_lazy("credit", "cli"))
+
+    s = sub.add_parser("diversity", parents=[common, hostc],
+                       help="HOST: how alike the seats' candidates were in a round (dev split; reads the ledger, evaluates nothing)")
+    s.add_argument("--round", type=int, help="the round to measure (default: the latest closed round)")
+    s.add_argument("--threshold", type=float, help="candidates at least this much alike count as one line (default 0.8)")
+    s.add_argument("--pairs", action="store_true", help="list every pair of seats, not only the most and least alike")
+    s.add_argument("--save", action="store_true",
+                   help="also write context/diversity-r<N>.json for the next round's director; needs --round, and is not "
+                        "written while seats of that round may still be drafting")
+    s.add_argument("--replace", action="store_true", help="with --save: overwrite an earlier, different measurement of the round")
+    s.set_defaults(fn=_lazy("diversity", "cli"))
 
     s = sub.add_parser("certify", parents=[common, hostc], help="HOST: the final verification battery and certificate")
     s.add_argument("--allow-reopen", action="store_true")

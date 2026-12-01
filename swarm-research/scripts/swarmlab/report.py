@@ -233,6 +233,52 @@ def build_report(paths: RunPaths) -> str:
             "The vault test above is the single pre-registered comparison and does not carry that inflation.")
         add("")
 
+    # ------------------------------------------------------- how different the lines were
+    # Only rounds in which nobody is drafting any more: earlier, this would tell a seat about its peers.
+    if rounds and contract.get("regime") != "judgment":
+        from .diversity import exploration_over, measure
+
+        def cell(v: dict | None) -> list[str]:
+            if not v or not v.get("alike") or v["seats_compared"] < 2:
+                return ["n/a", "n/a", "n/a"]
+            a = v["alike"]
+            return [str(v["seats_compared"]), f"{a['min']:.2f} to {a['max']:.2f} (mean {a['mean']:.2f})",
+                    f"{v['distinct_lines']}: " + "; ".join(" ".join(d["seats"]) for d in v["lines_detail"])]
+
+        div_rows, readings = [], []
+        for r in rounds:
+            try:
+                rn = int(r.get("round"))
+                if not exploration_over(paths, rn)[0]:
+                    continue
+                d = measure(paths, rn)
+            except Exception:  # an old or unusual run must not cost the report
+                continue
+            if not d.get("available"):
+                continue
+            first, end = d.get("first_drafts"), d.get("end_of_round") or d.get("first_drafts")
+            div_rows.append([d["round"], *cell(first), *cell(end)])
+            for label, v in (("first drafts", first), ("end of round", d.get("end_of_round"))):
+                if v and v.get("alike") and v["seats_compared"] >= 2:
+                    readings.append(f"Round {d['round']}, {label}: {v['reading']}")
+        if div_rows:
+            add("## How different the lines were")
+            add("")
+            L.extend(_table(["round", "first drafts: seats", "how alike", "distinct lines",
+                             "end of round: seats", "how alike", "distinct lines"], div_rows))
+            add("")
+            add("A round keeps the best of its lines, which helps only if the lines differ. Each seat is represented by the "
+                "candidate it last brought to the selection split (its best on the dev split if it brought none). *Alike* is how "
+                "closely two such candidates move together, unit by unit on the dev split, once what each shares with the "
+                "incumbent has been regressed out; seats joined by pairs at 0.8 or more are counted as one line. First drafts "
+                "are the blind stage, in which the host withholds the other seats' messages of the round. This describes "
+                "behaviour on open data: it does not say which line is right, and 0.8 is a convention, not a test.")
+            add("")
+            for line in readings:
+                add(f"- {line}")
+            if readings:
+                add("")
+
     # --------------------------------------------------------------- provenance
     champ = (ledger.champion() or {}).get("cand_id")
     champ_msgs = [m for m in msgs if m.get("kind") == "result" and (m.get("evidence") or {}).get("cand_id") == champ]

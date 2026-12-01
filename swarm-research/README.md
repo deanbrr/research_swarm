@@ -30,7 +30,7 @@ research on when agent groups actually help:
 | `workflows/swarm-ladder.js` | the equal-budget comparison against independent agents |
 | `agents/` | the roles as subagents: explorer, scout, synthesist, skeptic, consolidator, director, judge, host, replicator, scribe |
 | `roles/` | the role cards those agents follow (source of `agents/`) |
-| `scripts/swarm.py`, `scripts/swarmlab/` | the host: seat keys and the host key, evidence blackboard, trial ledger, evaluator runner, candidate lint, release gate, vault, mechanical verification, credit, ladder, certificate, report, statistics |
+| `scripts/swarm.py`, `scripts/swarmlab/` | the host: seat keys and the host key, evidence blackboard, trial ledger, evaluator runner, candidate lint, release gate, vault, mechanical verification, credit, how different the lines were, ladder, certificate, report, statistics |
 | `examples/` | three complete problems with planted answers: a trading signal, a demand forecast, a facility-location problem with exact bound certificates. `examples/README.md` is the index. In each, `problem/` is what a swarm is pointed at; the files beside it are the maintainer's |
 | `references/` | principles and sources, the contract reference, the operating guide, coordinator mode, domain verification guides |
 | `tests/` | the test suite and a no-cost dry run of the workflow scripts |
@@ -102,6 +102,35 @@ What this is: a way of putting unlike knowledge on the board on purpose and forc
 combine it. What it is not: evidence that breakthroughs follow. `stop_after: "direct"` runs the
 research, the conjectures and the plan and stops, so you can read them before paying for
 exploration.
+
+## Different lines, measured
+
+A round keeps the best of its lines, which helps only if the lines differ. In round 1 of the
+recorded run on the trading example they did not. One scout had ranked a feature first on the dev
+split, and the director wrote that feature into all four briefs: as a reference, a fixed base or
+a frozen forecast. Every seat's first draft was built on it, the four candidates were 0.79 to
+0.96 alike, and the feature was the one planted to fail out of sample. The round released
+nothing. Round 2, redirected after the gate's refusal, had three distinct lines among its first
+drafts and produced the release. Two things follow in the current build.
+
+- **Different starts.** The director writes an unconfirmed lead into at most half of the groups'
+  charters, and every other charter names it as something that group does without. The only
+  starting point all groups share is the incumbent. These are instructions to the director and
+  the seats; the host does not enforce them. They halve the effort on a lead that is real until
+  the gate releases it. That is the price of not losing a whole round to one that is not.
+- **A measurement.** After each round the host compares the candidates the seats put forward:
+  each seat's last finalist, unit by unit on the dev split, with the incumbent's scores regressed
+  out. Seats that are 0.8 or more alike count as one line (`swarm diversity`). The next round's
+  director is told, a round whose first drafts were all one line raises a warning, and the report
+  has the table.
+
+A fresh run of that first round with both in place had three distinct lines among its first
+drafts, and the gate released the finalist of the group that did without the feature on the
+first fresh slice (listed below with the other live runs).
+
+What this is: a check that the swarm searched several ideas and not one idea several times. What
+it is not: evidence that different lines find more (that is still the ladder's question), or a
+verdict on which line is right.
 
 ## Questions with no scorer
 
@@ -196,8 +225,10 @@ with an earlier build, before seat keys and the stricter gate and certification 
 ladder on your own problem says otherwise, assume that independent attempts plus the evaluator
 would do as well.
 
-The current build has been run live in five ways, none of them with a ladder. What each shows is
-stated with it; none of them shows that a swarm beats independent agents.
+The build has been run live in six ways, none of them with a ladder. The first five were made
+before the different-starts rule and the line measurement described above were added; the sixth
+is the only one with them. What each shows is stated with it; none of them shows that a swarm
+beats independent agents.
 
 - **Round 1 on `examples/finance-signal`** (`smoke`; 19 agent sessions, plus 12 that a spending limit
   cut off before the run was resumed; about 1.8 million tokens). The explorers reached a development
@@ -214,6 +245,18 @@ stated with it; none of them shows that a swarm beats independent agents.
   and not for certification. Certified afterwards on request (6 more sessions): the vault, opened
   once, gave the champion a Sharpe of 2.01 against the baseline's 0.94, a paired gain of 1.08 with a
   standard error of 0.43 (z 2.48), and every check the certificate lists passed. Tier: `certified`.
+- **Round 1 again, with different starts** (a fresh run of the same problem, `smoke`; 20 agent
+  sessions, about 6.0 million tokens, 287 minutes over two launches, the first stopped by a network
+  error after the scout). The scout again ranked the planted feature first. The director gave it to
+  one group and named it in the other group's `does_without`. The host measured three distinct
+  lines among the four first drafts (how alike: -0.02 to 0.90, mean 0.18), against one in the first
+  round above (0.79 to 0.96). Neither first draft built on the feature beat the incumbent on the
+  selection split, and one of those two seats moved off it in the second stage. The gate released
+  the other group's finalist on the first fresh slice: paired gain 3.72, standard error 0.74, z
+  4.99, where the first round above had found a gain of 0.095. The vault was left sealed, because
+  certification was not requested. One run, on an example built with a trap that rewards a second
+  line: it shows that the rule changes what a round puts forward, not how often that pays on other
+  problems.
 - **Deep research, leap conjectures and the plan** on a fresh run of the same problem (`wide`,
   stopped after the charters; 14 sessions, about 2.0 million tokens, 54 minutes). Six researchers
   posted 72 sourced notes. The distant-fields share found that inventory theory, online algorithms,
@@ -236,7 +279,8 @@ stated with it; none of them shows that a swarm beats independent agents.
 
 Not yet run live: a `wide` run past its plan (its six lines, gate and certificate), the `standard`
 and `deep` presets, the exact regime, the ladder on the current build, the research the director
-can request in later rounds, and the scout that maps an existing codebase.
+can request in later rounds, the scout that maps an existing codebase, a later round's director
+reading the line measurement, and the different-starts rule across wing sessions.
 
 ## Development
 

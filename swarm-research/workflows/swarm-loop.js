@@ -192,7 +192,7 @@ const head = (who, card, seat, stage) => [
   (seat && stage && SEAT_SECRET) ? `YOUR STAGE ID: ${stage}` : null,
   (seat && stage && SEAT_SECRET) ? `Your key is issued for this stage: the prefix carries --stage ${stage} with it and the host accepts the key with no other stage. Do not add a --stage of your own to any command.` : null,
   (seat && SEAT_SECRET && seat !== 'host') ? `The --key in your command prefix is your seat key. It proves that you are ${seat}: the host refuses your seat id without it, and refuses any other seat id with it. Use the prefix exactly as written, in every command, and never copy the key into a message, a file or your summary.` : null,
-  (seat === 'host' && SEAT_SECRET) ? `The --key in your command prefix is the HOST key: it authorises the host commands of this task (verify, gate, certify, round save). Use the prefix exactly as written. Never copy the key into a message, a file or your report, and run only the commands this task names.` : null,
+  (seat === 'host' && SEAT_SECRET) ? `The --key in your command prefix is the HOST key: it authorises the host commands of this task (verify, diversity, gate, certify, round save). Use the prefix exactly as written. Never copy the key into a message, a file or your report, and run only the commands this task names.` : null,
   ``,
   `Before anything else read these files; they are binding:`,
   `  ${KIT}/roles/CONSTITUTION.md`,
@@ -202,7 +202,7 @@ const head = (who, card, seat, stage) => [
 ].filter((x) => x !== null).join('\n')
 
 const LAW = [
-  `NON-NEGOTIABLE (the constitution in brief): scores come only from "SW eval"; never read ${RUN}/.host or sealed data, and never call the host commands (token, key, verify, gate, vault, certify, probe, round save, ladder, wing): they need the host key, and every attempt is recorded; post evidence, not arguments; post dead ends; search before you start and cite instead of repeating; iterate on the dev split, not on selection; work only inside your own seat directory; report exactly what happened, failures included.`,
+  `NON-NEGOTIABLE (the constitution in brief): scores come only from "SW eval"; never read ${RUN}/.host or sealed data, and never call the host commands (token, key, verify, gate, vault, certify, probe, round save, ladder, wing, diversity): they need the host key, and every attempt is recorded; post evidence, not arguments; post dead ends; search before you start and cite instead of repeating; iterate on the dev split, not on selection; work only inside your own seat directory; report exactly what happened, failures included.`,
 ].join('\n')
 
 const DOMAIN_NOTES = {
@@ -246,7 +246,7 @@ const PREFLIGHT = S({
 
 const CHARTERS = S({
   charters: arr(S({
-    group: str, title: str, approach_family: str, variant: str, information_share: str,
+    group: str, title: str, approach_family: str, variant: str, information_share: str, does_without: str,
     seats: arr(S({ seat: str, angle: str, read_first: str, steps: str, red_team: str }, ['seat', 'angle'])),
     success: str, stop_when: str, charter_file: str, forecast: num, long_shot: bool, from_conjecture: str, owner_hypothesis: bool,
     status: { type: 'string', enum: ['new', 'continue', 'boost', 'redirect'] },
@@ -291,6 +291,9 @@ const VERIFY = S({
   refutations: arr(S({ id: str, problem: str }, ['id'])),
   finalists: arr(S({ message_id: str, cand_id: str, channel: str, round: int, rank: int, selection_public_score: num, status: str, subtask: str },
     ['message_id', 'cand_id', 'channel'])),
+  // how alike the seats' candidates were (the "brief" object of `swarm diversity`); an alike value of -2 means "not measured"
+  lines: S({ summary: str, measured: bool, first_drafts_seats: int, first_drafts_lines: int, first_drafts_alike: num, first_drafts_one_idea: bool,
+    end_seats: int, end_lines: int, end_alike: num, end_one_idea: bool }, ['summary']),
 }, ['ok'])
 
 const SKEPTIC = S({
@@ -652,6 +655,10 @@ const direct = async (r, prevCharters, lastGate, scoutNotes, leaps) => {
     `For each group: write the charter to ${RUN}/groups/<GROUP>/charter-r${r}.md (create the directory), post it as a "charter" message (author ${DIR}, round ${r}, channel = the group id), and include it in your structured output.`,
     WING ? null : `Group ids are single capital letters (A, B, C, ...). Keep a group's id when you continue it. Seat ids are <GROUP>.<n>.`,
     `Seats in one group must start from DIFFERENT angles so that their first drafts are independent.`,
+    SCORED ? `DIFFERENT STARTS, NOT ONLY DIFFERENT TOPICS (your role card, "Different starts"). A round keeps the best of its lines, so lines that end up alike are one line. A LEAD is anything that says where the gain is and that the gate has not released: a feature that looks predictive on the dev split, a transformation, a parameter region, a published method. It is a hypothesis fitted to open data, also when the gate tested it once and did not release it. (1) Do not write a lead into every charter. As a base, a frozen input, a reference or a first evaluation it may appear in the charters of at most half of the groups (rounded down, but at least one)${WING ? ', counting the lead session\'s groups as well as yours' : ''}. The only starting point every group shares is the incumbent, which the host has already scored for everyone. (2) Every group that is not given the round's most attractive lead names that lead in does_without and works without it for the whole round: its seats may score it once as a control, and they do not build candidates on it or bring one that contains it to the selection split. Set does_without on every charter; write "nothing" for a group that holds the lead. This halves the effort on a lead that is real, on purpose: if it is an artefact of the dev data, the round still has a line standing.${FOCUS ? ' The owner\'s hypothesis is outside this rule: it already goes to exactly one group, and no other charter names it, under does_without or anywhere else.' : ''}` : null,
+    (first || !SCORED) ? null : (lastLines
+      ? `HOW ALIKE LAST ROUND'S LINES TURNED OUT, measured by the host: ${String(lastLines.summary).slice(0, 900)}  (Per seat: ${RUN}/context/diversity-r${r - 1}.json, where the host saved it.) Read it with what the seats built: it describes how their candidates behaved on the dev split, not which of them is right, and each seat is represented by the candidate it last brought to the selection split. Seats it counts as one line were working variants of one thing: do not continue them as separate lines, and give the freed seats lines that do not exist yet.`
+      : `If ${RUN}/context/diversity-r${r - 1}.json exists, read it: the host's measurement of how alike last round's lines turned out (each seat represented by the candidate it last brought to the selection split; behaviour on the dev split, not a verdict on which is right). Seats it counts as one line were working variants of one thing: do not continue them as separate lines, and give the freed seats lines that do not exist yet.`),
     `Each seat gets a BRIEF as your role card describes: angle (the idea, 2-3 sentences), read_first (specific message ids and files, each with the one fact it carries), steps (3-6 numbered steps), red_team (the specific way the idea could be empty, and the test that would show it). A seat sees only its brief and the files it names.`,
     `Each group gets a forecast: your probability, stated now, that the line yields a verified improvement this round.`,
     first ? null : `Answer the open questions seats posted (${SW} bb search --seat ${DIR} --kind question --include-open -k 30) in the brief of the seat that asked.`,
@@ -665,6 +672,13 @@ const direct = async (r, prevCharters, lastGate, scoutNotes, leaps) => {
 // =====================================================================================
 // Explore: blind draft, then exchange-and-build inside the group
 // =====================================================================================
+
+// What a group does without this round ('' when its charter names nothing: "nothing", "none", "n/a", "no restriction",
+// a dash, each with or without a reason after it).
+const withoutOf = (c) => {
+  const t = String((c && c.does_without) || '').trim()
+  return /^(nothing|none|nil|n\/a|not applicable|no restriction|-|–|—)/i.test(t) ? '' : t
+}
 
 const seatPrompt = (r, stage, c, seat, prior) => {
   const stageId = `r${r}e${stage}`
@@ -682,6 +696,9 @@ const seatPrompt = (r, stage, c, seat, prior) => {
     `  approach family: ${c.approach_family}`,
     `  problem variant: ${c.variant}`,
     `  information share (what your group looks at that others do not): ${c.information_share}`,
+    (SCORED && withoutOf(c))
+      ? `  YOUR GROUP DOES WITHOUT (the whole round, every stage): ${withoutOf(c)}. It is a lead that has not been confirmed on held-out data, and your line is the one that still stands if it turns out to be an artefact of the dev data. You may score it once as a control. Do not build your candidates on it, and do not bring a candidate that contains it to the selection split. If you find that you cannot do without it, post that as a fact with the evidence.`
+      : null,
     c.success ? `  success looks like: ${c.success}` : null,
     c.stop_when ? `  stop when: ${c.stop_when}` : null,
     ``,
@@ -795,8 +812,11 @@ const verifyRound = async (r) => {
       `   and note its "joined" (a number) and "unfinished" (a list) for your report.`,
       `Then run:  ${SW} verify --round ${r}${TOK}`,
       `   This re-executes the round's evaluator-backed evidence and can take several minutes. Let it finish.`,
+      `Then run:  ${SW} diversity --round ${r} --save${TOK}`,
+      `   It measures, from the ledger, how alike the seats' candidates were; it evaluates nothing and answers at once. (It keeps its file for the next director only when no wing is still working on the round; "not_saved" in its output is not an error.)`,
       `Report, copied exactly from the JSON of verify: ok=true, checked, verified, refuted, refutations (id and the first problem text of each), wings_joined and wings_unfinished (from wing close; 0 and an empty list when no session joined), and the finalists list (message_id, cand_id, channel, round, rank, selection_public_score, status, subtask).`,
-      `If the command prints an error, report ok=false and the error text.`,
+      `Also report lines = the "brief" object of the diversity command, copied exactly (summary, measured, first_drafts_seats, first_drafts_lines, first_drafts_alike, first_drafts_one_idea, end_seats, end_lines, end_alike, end_one_idea). If the diversity command prints an error, report lines = {"summary": "not measured: <its error text>", "measured": false}; that does not make ok false.`,
+      `If the verify command prints an error, report ok=false and the error text.`,
     ].filter((x) => x !== null).join('\n'), { label: `host:verify r${r}`, phase: 'Verify', schema: VERIFY, ...opt('host') })
     if (!mech || !mech.ok) warn(`mechanical verification of round ${r} did not complete: ${mech ? mech.error : 'agent failure'}`)
   }
@@ -1075,6 +1095,7 @@ let panelResult = null
 const ownerGroups = []
 const leapLog = []
 let lastGate = null
+let lastLines = null   // the host's measurement of how alike the last round's lines were (swarm diversity)
 let stopReason = ''
 
 // =====================================================================================
@@ -1178,12 +1199,17 @@ for (let r = startRound; r <= lastRound; r++) {
     charters = normaliseCharters(plan.charters)
     for (const k of (plan.killed || [])) log(`round ${r}: line ${k.group} killed - ${String(k.reason).slice(0, 160)}`)
   }
-  log(`round ${r} charters: ${charters.map((c) => `${c.group}[${c.seats.length}] ${String(c.title).slice(0, 48)}`).join(' | ')}`)
+  log(`round ${r} charters: ${charters.map((c) => `${c.group}[${c.seats.length}] ${String(c.title).slice(0, 48)}${withoutOf(c) ? ` (without: ${withoutOf(c).slice(0, 40)})` : ''}`).join(' | ')}`)
+  // The director is asked to keep at least one line off the round's main unconfirmed lead.  Nothing can check what
+  // the charters build on, but a round in which no charter does without anything has no such line, and that is said.
+  if (SCORED && charters.length >= 2 && !charters.some((c) => withoutOf(c))) {
+    warn(`round ${r}: no charter names anything its group does without, so every line may be built on the same unconfirmed lead; the host's measurement after the round shows how alike they turned out`)
+  }
 
   if (STOP_AFTER === 'direct') {
     researchOnly = true
     stopReason = 'stopped after the charters were written, as asked (stop_after: "direct")'
-    planned = charters.map((c) => ({ group: c.group, title: c.title, family: c.approach_family, long_shot: !!c.long_shot, from_conjecture: c.from_conjecture || '', seats: c.seats.length, forecast: typeof c.forecast === 'number' ? c.forecast : null, charter_file: c.charter_file || '' }))
+    planned = charters.map((c) => ({ group: c.group, title: c.title, family: c.approach_family, long_shot: !!c.long_shot, from_conjecture: c.from_conjecture || '', seats: c.seats.length, does_without: withoutOf(c).slice(0, 160), forecast: typeof c.forecast === 'number' ? c.forecast : null, charter_file: c.charter_file || '' }))
     break
   }
 
@@ -1201,6 +1227,14 @@ for (let r = startRound; r <= lastRound; r++) {
   for (const c of charters) if (c.owner_hypothesis) ownerGroups.push({ round: r, group: c.group, title: String(c.title || '').slice(0, 120) })
   const ex = await exploreRound(r, charters)
   const ver = await verifyRound(r)
+  // How alike the lines turned out, measured by the host from the ledger.  The next round's director is told; a
+  // round whose first drafts were all variants of one thing had one idea to choose from, and that is said out loud.
+  const lines = (ver.mech && ver.mech.lines && ver.mech.lines.summary) ? ver.mech.lines : null
+  lastLines = (lines && lines.measured === true) ? lines : null
+  if (lines) log(`round ${r} lines: ${String(lines.summary).slice(0, 700)}`)
+  if (lastLines && lastLines.first_drafts_seats >= 3 && lastLines.first_drafts_lines === 1 && lastLines.first_drafts_one_idea === true) {
+    warn(`round ${r}: the ${lastLines.first_drafts_seats} seats' first drafts were one line (mean alikeness ${lastLines.first_drafts_alike}): the round chose among variants of one thing, whatever the charters were called`)
+  }
   const caveats = (ex.caveats || []).concat((ver.verdicts || []).filter((v) => v && v.biggest_assumption).map((v) => ({ group: `reviewer of ${v.target}`, kind: 'biggest assumption', text: String(v.biggest_assumption).slice(0, 220) })))
   const dig = await consolidate(r, ver, caveats)
   lastEx = ex
@@ -1228,12 +1262,15 @@ for (let r = startRound; r <= lastRound; r++) {
   }
   lastGate = g ? { round: r, decision: g.decision, challenger: g.challenger, delta: g.delta, se: g.se, z: g.z, note: g.note } : null
   rounds.push({
-    round: r, groups: charters.map((c) => ({ group: c.group, title: c.title, seats: c.seats.length, long_shot: !!c.long_shot, owner_hypothesis: !!c.owner_hypothesis, forecast: (typeof c.forecast === 'number' ? c.forecast : null) })),
+    round: r, groups: charters.map((c) => ({ group: c.group, title: c.title, seats: c.seats.length, long_shot: !!c.long_shot, owner_hypothesis: !!c.owner_hypothesis, does_without: withoutOf(c).slice(0, 160), forecast: (typeof c.forecast === 'number' ? c.forecast : null) })),
     messages_posted: ex.posted.length, seat_verdicts: ex.verdicts,
     mechanical: ver.mech ? { checked: ver.mech.checked, verified: ver.mech.verified, refuted: ver.mech.refuted } : null,
     skeptic_verdicts: ver.verdicts.map((v) => ({ target: v.target, lens: v.lens, verdict: v.verdict })),
     digest: dig ? dig.digest_file : null, digest_summary: dig ? dig.summary : null, conflicts: dig ? (dig.conflicts || []) : [],
     shared_gaps: dig ? (dig.shared_gaps || []) : [],
+    lines: lines ? { summary: String(lines.summary).slice(0, 900), measured: lines.measured === true,
+      first_drafts_seats: lines.first_drafts_seats, first_drafts_lines: lines.first_drafts_lines, first_drafts_alike: lines.first_drafts_alike, first_drafts_one_idea: lines.first_drafts_one_idea === true,
+      end_seats: lines.end_seats, end_lines: lines.end_lines, end_alike: lines.end_alike, end_one_idea: lines.end_one_idea === true } : null,
     gate: lastGate, champion: champion.cand_id,
   })
 

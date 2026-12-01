@@ -7,8 +7,9 @@ change it when better evidence appears.
 
 ## What the evidence does and does not show
 
-Three kinds of source shaped the design. They are not equally strong, and the kit leans on them
-in proportion.
+Four kinds of source shaped the design: two controlled studies, first-party accounts of large
+efforts, the literature on fooling yourself with data and, since its first runs, the kit's own
+run records. They are not equally strong, and the kit leans on them in proportion.
 
 **A controlled study of agent groups.** He et al., *Recursive Collective Intelligence: Emergence
 on an Equal-Budget Ladder in Multi-Agent LLM Systems* (arXiv:2611.32606, November 2026). It
@@ -35,6 +36,52 @@ constraints of this kit:
 Its experiments use small open models on hidden-profile, document, planning and card-game tasks.
 Whether the same holds for frontier models on quantitative research has not been measured. That
 is what this kit's ladder is for.
+
+**A second study, of teams against independent agents.** Wang et al., *Test-Time Compute Scales
+Better with Parallel Agent Teams* (arXiv:2611.09798, November 2026). On twelve long optimisation
+tasks where a verifier scores every attempt, it compares three ways of spending a budget of
+agents: independent agents with the best kept, one large team sharing a forum, and several small
+teams with a forum each and the best team kept. With a 27B open model in twelve-hour sessions,
+ten teams of ten beat the best of 100 independent agents on 10 of 12 tasks and beat one team of
+100 on all four tasks where that was run. Teams in which one agent assigned the work scored
+below flat teams on all four tasks tested and below independent agents on three.
+
+- What it adds to He et al.: when every attempt can be scored, agents create information as they
+  work (what was tried and what it scored), and sharing those results helped small groups even
+  though every agent saw the whole problem. That is the same condition, information no single
+  agent held, met by the search itself.
+- What limits it here: with a stronger model the teams' lead disappeared on five of eight tasks;
+  the frontier model in the study ran only as independent agents; team members used up to 2.2
+  times the tokens of an independent agent; and every score came from a verifier the agents could
+  query freely, with no held-out data to protect.
+- What it does not show: that its arrangement beats this kit's. Its one arm with assigned work
+  is a manager who hands out tasks during the work while the workers never hear from each other,
+  and that arm did worst. The kit's director writes charters once per round, and the seats then
+  work, and exchange inside their group, without it; the paper has no such arm, none with a
+  blind first stage and none with a gate on fresh data, and its smallest budget for comparing
+  team sizes is twenty agents. The kit's team sizes, its director and its blind stage were left
+  as they are.
+- What the kit took from it: the paper's account of why keeping the best of N attempts helps.
+  The expected best is the attempts' mean plus their spread times a factor that grows slowly
+  with N, so attempts that barely differ leave nothing to select. The paper's weak model varied
+  a great deal from run to run; its frontier model did not, and more runs of it added little.
+
+**This kit's own records.** The kit's measurement of how alike candidates are (`swarm
+diversity`, described in the operating guide) applied to the recorded rounds. In round 1 of the
+run on the trading example, one scout had ranked a feature first on the dev split and the
+director wrote it into all four briefs, as a reference, a fixed base or a frozen forecast; every
+seat's first draft was built on it, the four candidates were 0.79 to 0.96 alike, the feature was
+the one planted to fail out of sample, and the round released nothing. In round 2 the first
+drafts fell into three distinct lines, and that round released. On the toy problem, eight
+independent agents given one prompt ended 0.98 to 1.00 alike, six of the eight on the identical
+score (each agent has a run folder of its own, so this figure comes from the same arithmetic
+applied across the eight folders, not from the command). Two rounds and one pool at toy scale,
+not a study, and nothing here shows that more different lines find more. They are why the
+director is now told to keep an unconfirmed lead out of half of the charters, and why the lines
+are measured afterwards. A fresh smoke run of round 1 with that instruction in place had three
+distinct lines among its four first drafts (-0.02 to 0.90 alike, mean 0.18), and the gate
+released, on its first fresh slice, the finalist of the group that did without the feature. One
+run, on an example built with a trap that rewards a second line.
 
 **Accounts of large coordinated-agent research efforts.** In 2026 several laboratories reported
 mathematical results obtained with many coordinated agents, ending in machine-checked proofs.
@@ -67,7 +114,8 @@ situation that literature is about.
 | Scores come from the host, never from an agent | For a seat the only path to a score is `swarm eval`. A `result` message carries numbers the host copied from the ledger, and must cite an evaluation its own author requested. | Self-reported metrics are the most common source of fabricated or optimistic results in agent pipelines. |
 | Evidence, not arguments | Typed messages; a fact must point at an evaluation or quote its artifact. The host checks what can be checked mechanically: references exist, quotes are verbatim in the cited file, a score comes from the ledger, a result cites its author's own evaluation. It cannot check that a quoted file was produced by the stated command, or that a URL says what is quoted; reviewers do that, on a sample. | He et al.: fact forwarding reached the top of the ladder, argument exchange did not. |
 | Independent first drafts | Stage 1 of every round is blind: under the stage id `r<N>e1` the host keeps round N's messages by other exploring seats out of a seat's searches, reads, threads and finds. Exchange starts in stage 2. In a run with seat keys an exploring seat's key is issued for one stage and works with no other, so a seat cannot declare itself out of its blind stage; with a stage-free key, or in a run without seat keys, the stage is the caller's own statement. | Seeing peers' answers shrinks diversity and raises confidence without raising accuracy. |
-| Information is split on purpose | The director gives each group a different approach family, problem variant and share of the material; scouts each read a different share. | Agents that see the same thing are extra samples, bounded by the best of them. |
+| Information is split on purpose | The director gives each group a different approach family, problem variant and share of the material; scouts each read a different share. A lead the gate has not released is written into at most half of the groups' charters, and every other charter names it as something its group does without; the only starting point all groups share is the incumbent. These are instructions to the director and the seats: the host does not enforce them, and its measurement (next row) shows how alike the lines turned out, not whether a group kept to its restriction. | Agents that see the same thing are extra samples, bounded by the best of them. In the recorded run it was the director's own briefs that put one unconfirmed feature under all four seats. |
+| The lines are measured, not assumed | After each round the host compares the candidates the seats put forward (each seat's last finalist; unit-by-unit scores on the dev split with the incumbent's regressed out), counts the distinct lines among the first drafts and at the end of the round, tells the next round's director, and prints it in the report (`swarm diversity`). | Keeping the best of N attempts gains with how much the attempts differ (Wang et al.: the expected best is the mean plus the spread times a slowly growing factor). A charter's title is not evidence that they do. |
 | Organisation is designed, not negotiated | The loop is a deterministic script; roles and hand-offs are fixed; reading is budgeted. | Self-organisation cost about two thirds of tokens in He et al. |
 | The challenger is chosen by rule, on scores no seat has seen | Finalists are ranked by the host on their exact selection scores; seats see a coarse value and a rank. The gate takes the best one that the host itself re-executed (its own `verified` verdict from `verify`; a reviewer's does not replace it) and against which no refutation stands; with `--require-review`, as in the loop, at least one reviewer must also have marked it `verified`. Naming a challenger restricts the rule to it; it does not force it through. | A choice made by an agent, or on numbers agents can see, is one more thing the search adapts to. |
 | Identities are keyed | Runs have seat keys by default. A seat's key is an HMAC of its id under a secret the host holds, so one key does not give another; the host refuses a seat id without its key, and host commands without the host key. An exploring seat's key is bound to its stage as well, every board lookup is made under a seat id, and a role is the first dot-separated part of an id, matched exactly. This binds actions that go through the kit. It is not a sandbox: a process that reads the host's directory has every key. | Budgets, reading limits and reviewer independence are per seat, so a seat id has to mean something. The first version's keys could be computed from one another. |
@@ -91,7 +139,9 @@ situation that literature is about.
 - One agent is usually right already, or the work is a single tightly coupled derivation: use one
   strong agent and spend the budget on depth.
 - Every agent would see the same information and the check is cheap: run independent attempts
-  and keep the best by the evaluator. That is the level-2 baseline, and it is strong.
+  and keep the best by the evaluator. That is the level-2 baseline, and it is strong. (Give the
+  attempts different starting points: the same model given the same prompt eight times ended
+  0.98 to 1.00 alike on this kit's toy problem, six of the eight on the identical score.)
 - There is no executable check: a swarm then amplifies confident error as readily as insight.
 - The data cannot support fresh confirmation slices with useful power: more agents will not
   create evidence that is not there.

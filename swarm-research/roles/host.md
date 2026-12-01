@@ -6,8 +6,8 @@ These steps are deterministic programs. Your whole job is to run exactly the
 command you are given and report exactly what it printed.
 
 Read `CONSTITUTION.md` in this directory. As a host operator you are the one
-role allowed to run the host commands: `verify`, `gate`, `vault`, `certify`,
-`ladder`, `round save`, `key`, `probe`, `token` and `wing`.
+role allowed to run the host commands: `verify`, `diversity`, `gate`, `vault`,
+`certify`, `ladder`, `round save`, `key`, `probe`, `token` and `wing`.
 
 ## How you are authorised
 
@@ -54,6 +54,7 @@ Every host command, granted or refused, is written to the audit log.
 | create a run | `uv run "<kit>/scripts/swarm.py" init --contract <contract.json> --run <run_dir>` |
 | load a run | `SW state --rounds` |
 | mechanical verification | `SW verify --round <r>` |
+| how alike the seats' candidates were | `SW diversity --round <r> --save` |
 | release gate | `SW gate --auto --require-review --round <r>` |
 | close a round that ran no gate | `SW round save --round <r> --file <json>` |
 | credit table | `SW credit` |

@@ -44,10 +44,13 @@ function __fill(schema, label) {
     for (const k of Object.keys(schema.properties || {})) o[k] = __fill(schema.properties[k], label + '.' + k);
     return o;
   }
-  if (schema.type === 'array') return [__fill(schema.items, label)];
+  if (schema.type === 'array') {
+    // one element, except that a director can be made to return two charters (the second becomes group B)
+    return (globalThis.__two_groups && /\.charters$/.test(label)) ? [__fill(schema.items, label), __fill(schema.items, label)] : [__fill(schema.items, label)];
+  }
   if (schema.type === 'boolean') {
     if (/seat_keys$/.test(label)) return !globalThis.__no_keys;
-    return /(^|\.)(ok|created|evaluator_intact)$/.test(label) || (!!globalThis.__also_true && new RegExp(globalThis.__also_true).test(label));
+    return /(^|\.)(ok|created|evaluator_intact|measured)$/.test(label) || (!!globalThis.__also_true && new RegExp(globalThis.__also_true).test(label));
   }
   if (schema.type === 'integer' && /rounds_completed$/.test(label)) return globalThis.__rounds_done || 0;
   if (schema.type === 'integer') return /confirm_left|fresh_slices_left/.test(label) ? 2 : (/rounds_completed|flat_streak|refuted/.test(label) ? 0 : 1);
@@ -58,6 +61,7 @@ function __fill(schema, label) {
   if (/regime$/.test(label)) return globalThis.__regime || 'statistical';
   if (/domain$/.test(label)) return 'finance';
   if (/\.error$/.test(label)) return '';
+  if (/does_without$/.test(label) && globalThis.__does_without !== undefined) return globalThis.__does_without;
   if (/decision$/.test(label)) return globalThis.__decision || 'released';
   if (/\.group$/.test(label)) return 'A';
   if (/\.ballot\.id$/.test(label)) return 'F1';
@@ -234,6 +238,11 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                 need(["scout:data", "scout:field plan", "research:field 1", "scout:field gaps", "research:field gap 1", "scout:field synthesis",
                       "scout:far-field plan", "scout:far-field synthesis"], "deep research must plan, read, close gaps and synthesise each web share")
                 need(["synthesist:r1", "synthesist:r2", "research:request r2 1"], "every round needs leap conjectures, and later rounds the research the director asks for")
+                d2 = prompts.get("director:r2", "")
+                if "HOW ALIKE LAST ROUND'S LINES TURNED OUT" not in d2 or "context/diversity-r1.json" not in d2:
+                    problems.append(f"{path.name} [{label}]: the next round's director must be told how alike the last round's lines were")
+                if "HOW ALIKE LAST ROUND" in prompts.get("director:r1", ""):
+                    problems.append(f"{path.name} [{label}]: the first round has no earlier lines to report")
             elif label.startswith("quick research"):
                 need(["scout:field", "scout:far-field"], "quick research is one scout per web share")
                 never(["research:"], "quick research must not start researchers")
@@ -276,6 +285,9 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                     problems.append(f"{path.name} [{label}]: the ballot must be built without authors")
                 if any("GROUP A" in prompts[n] for n in prompts if n.startswith("judge:")):
                     problems.append(f"{path.name} [{label}]: a judge was shown which group wrote a finding")
+                scored_only = [n for n in prompts if "DIFFERENT STARTS" in prompts[n] or "YOUR GROUP DOES WITHOUT" in prompts[n] or "diversity --round" in prompts[n]]
+                if scored_only:
+                    problems.append(f"{path.name} [{label}]: a run without an evaluator has no incumbent, gate or dev split: the rules about leads and the measurement do not belong in it: {scored_only[:3]}")
             elif label == "constraints bind everyone":
                 working = [n for n in prompts if n.startswith(("scout:", "synthesist:", "director:")) or " blind" in n or " build" in n]
                 missing = [n for n in working if "daily data only" not in prompts[n]]
@@ -284,6 +296,8 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                 leaked = [n for n in prompts if "costs matter most" in prompts[n] and not n.startswith("director:")]
                 if leaked or "costs matter most" not in prompts.get("director:r1", "") or "exactly ONE group" not in prompts.get("director:r1", ""):
                     problems.append(f"{path.name} [{label}]: the owner's hypothesis goes to the director alone, to be given to one group: {leaked[:4]}")
+                if "The owner's hypothesis is outside this rule" not in prompts.get("director:r1", ""):
+                    problems.append(f"{path.name} [{label}]: the director must be told that no other charter names the owner's hypothesis, not even as something to do without")
             elif label == "smoke":
                 c = prompts.get("consolidator:r1", "")
                 if "CAVEATS POOLED FROM THIS ROUND" not in c or "section 9" not in c:
@@ -291,6 +305,44 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                 v = prompts.get("host:verify r1", "")
                 if "wing wait --round 1 --timeout 540" not in v or "wing close --round 1" not in v or "--expect" in v:
                     problems.append(f"{path.name} [{label}]: before it verifies, the lead settles whether other sessions joined (and expects none unless told)")
+                # how different the lines are: planned by the director, kept by the seats, measured by the host
+                if v.find("diversity --round 1 --save") < v.find(" verify --round 1") or "diversity --round 1 --save" not in v:
+                    problems.append(f"{path.name} [{label}]: after verifying, the host measures how alike the seats' candidates were and saves it")
+                d = prompts.get("director:r1", "")
+                if "DIFFERENT STARTS" not in d or "does_without" not in d or "at most half of the groups" not in d:
+                    problems.append(f"{path.name} [{label}]: the director must be told to give the lines different starts, not only different topics")
+                if "outside this rule" in d:
+                    problems.append(f"{path.name} [{label}]: the owner's hypothesis is mentioned to the director although there is none")
+                blind = prompts.get("A.1 r1 blind", "")
+                if "YOUR GROUP DOES WITHOUT (the whole round, every stage): x." not in blind or "do not bring a candidate that contains it" not in blind:
+                    problems.append(f"{path.name} [{label}]: a seat must be told what its group does without, as an instruction")
+                if "scout evidence (--channel scout)" not in blind:
+                    problems.append(f"{path.name} [{label}]: the blind stage leaves the scouts' evidence readable")
+                if "YOUR GROUP DOES WITHOUT" not in prompts.get("A.1 r1 build", ""):
+                    problems.append(f"{path.name} [{label}]: what a group does without applies in the exchange stage too")
+                lines = ((out.get("rounds") or [{}])[0] or {}).get("lines") or {}
+                if lines.get("summary") != "x" or lines.get("measured") is not True or "first_drafts_one_idea" not in lines:
+                    problems.append(f"{path.name} [{label}]: the result must carry the host's measurement of the round's lines: {str(lines)[:160]}")
+                if any("no charter names anything" in x for x in logs):
+                    problems.append(f"{path.name} [{label}]: warned that no charter does without anything although every charter named something")
+                groups = ((out.get("rounds") or [{}])[0] or {}).get("groups") or [{}]
+                if groups[0].get("does_without") != "x":
+                    problems.append(f"{path.name} [{label}]: the result must say what each group did without")
+            elif label == "a director who names nothing to do without":
+                shown = [n for n in prompts if "YOUR GROUP DOES WITHOUT" in prompts[n]]
+                if shown:
+                    problems.append(f"{path.name} [{label}]: 'nothing', with or without a reason after it, is not a restriction to show a seat: {shown[:3]}")
+                if not any("no charter names anything" in x for x in logs):
+                    problems.append(f"{path.name} [{label}]: a round in which no charter does without anything must be said out loud")
+                groups = ((out.get("rounds") or [{}])[0] or {}).get("groups") or [{}]
+                if groups[0].get("does_without") != "":
+                    problems.append(f"{path.name} [{label}]: 'nothing' must be recorded as no restriction")
+            elif label == "two groups, each doing without something":
+                need(["A.1 r1 blind", "B.1 r1 blind"], "two charters give two groups")
+                if any("no charter names anything" in x for x in logs):
+                    problems.append(f"{path.name} [{label}]: warned although both charters named something to do without")
+                if "YOUR GROUP DOES WITHOUT" not in prompts.get("B.1 r1 blind", ""):
+                    problems.append(f"{path.name} [{label}]: the second group must be told what it does without")
             elif label == "a wing session":
                 need(["host:wing next after r0 try 1", "host:wing join r1", "director:r1", "A2.1 r1 blind", "host:wing done r1"],
                      "a wing waits for a round, joins it, charters its own groups, explores and reports done")
@@ -299,6 +351,8 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                 d = prompts.get("director:r1", "")
                 if "YOUR SEAT ID: director.w2" not in d or "YOU DIRECT WING 2" not in d or "--seat director " in d:
                     problems.append(f"{path.name} [{label}]: the wing's director is director.w2, is told it directs a wing, and never acts as the lead's director")
+                if "counting the lead session's groups as well as yours" not in d:
+                    problems.append(f"{path.name} [{label}]: a wing's director shares an unconfirmed lead out over all sessions' groups, not only its own")
                 if out.get("wing") != "2" or out.get("rounds_run") != 1:
                     problems.append(f"{path.name} [{label}]: the wing's result must say which wing it was and how many rounds it worked: {str(out)[:200]}")
             elif label == "a lead that expects wings":
@@ -312,6 +366,8 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
             elif label == "continuing a run: the vault stays sealed":
                 need(["director:r2"], "a continued run goes on with the next round")
                 never(["host:certify", "scout:"], "a continued run neither scouts again nor opens the vault unasked")
+                if "context/diversity-r1.json exists" not in prompts.get("director:r2", ""):
+                    problems.append(f"{path.name} [{label}]: a continued run points its director at the saved measurement of the last round's lines")
                 if "sealed" not in str(out.get("vault")):
                     problems.append(f"{path.name} [{label}]: the result must say that the vault was left sealed")
             elif label == "continuing a run and certifying":
@@ -347,6 +403,9 @@ def main() -> int:
             ("continuing a run: the vault stays sealed", dict(kit=kit, run=run, scale="smoke"), {"__rounds_done": 1}),
             ("continuing a run and certifying", dict(kit=kit, run=run, scale="smoke", certify=True), {"__rounds_done": 1}),
             ("constraints bind everyone", dict(loop_args, scale="smoke", scope="daily data only", focus="costs matter most"), {}),
+            ("a director who names nothing to do without", dict(loop_args, scale="smoke"),
+             {"__does_without": "Nothing (this group holds the round's most attractive lead)", "__two_groups": True}),
+            ("two groups, each doing without something", dict(loop_args, scale="smoke"), {"__two_groups": True}),
             ("a wing session", dict(kit=kit, run=run, scale="smoke", wing=2, rounds=1), {"__also_true": "open$"}),
             ("a lead that expects wings", dict(loop_args, scale="smoke", wings=2), {"__also_true": "ready$"}),
             ("a wing id that is not one", dict(kit=kit, run=run, wing=12), {}),
