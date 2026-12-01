@@ -26,6 +26,7 @@ you can watch each verification layer catch something.
 | `problem/data/sealed/*.npz` | `selection`, `confirm_1..3`, `vault` (355 scored days each, 5 unscored days between slices) and `placebo` |
 | `candidates_for_testing/` | `good.py`, `best_known.py`, `smooth_only.py`, three traps and a cheat |
 | `tools/prove.py`, `tools/simulate.py` | the scripts that produced every number in this file |
+| `tools/score_runs.py` | what the candidates of finished runs of this example are worth against the planted truth (`ANSWER_KEY.md`) |
 | `tests/` | 69 tests of the evaluator, the data, the planted truth and the whole flow through the kit |
 | `ANSWER_KEY.md` | the data-generating process, feature by feature, and what is achievable |
 

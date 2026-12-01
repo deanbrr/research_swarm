@@ -135,6 +135,27 @@ about half a Sharpe point over `good.py`, which is less than one confirmation sl
 5. The burst days of `f05`: visible as a heavy-tailed dispersion of that feature; the pitfall is the
    inactive variant.
 
+## The recorded runs, scored against the key
+
+`tools/score_runs.py` takes finished runs of this example and scores every candidate their seats
+evaluated on 16 fresh panels, in two worlds: the real one, and one in which `f01` keeps its dev-period
+effect afterwards. The dev data are the same in both, so the same candidates would have been written in
+either. "Worth" is the pooled held-out net Sharpe, as in the table above; "pass" is how often the gate
+would release the candidate against the baseline on one fresh slice. On the two records of this example
+in the repository's `live_runs/`:
+
+| run, round | first drafts brought to the selection split | released by the gate | best in the pool |
+|---|---|---|---|
+| `finance-two-rounds`, round 1 | all four built on `f01`; the best worth 1.21, pass 8% | nothing: that draft was flat on `confirm_1` (gain 0.10) | 1.97, never brought to the selection split |
+| `finance-two-rounds`, round 2, after the director's redirect | the best worth 2.50, pass 80% | that draft, worth 2.50 (gain 1.47 on `confirm_2`) | 2.50 |
+| `finance-different-starts`, round 1: group A held `f01`, group B did without it | group A's two worth -0.43 and -1.27; group B's 2.92 (pass 96%) and 2.76 (pass 42%) | group B's finalist, worth 3.89 (gain 3.72 on `confirm_1`) | 3.95 within the health limits |
+
+Had `f01` been real, the best first draft of the different-starts round would have been worth 3.93
+(pass 75%), against 4.46 (pass 99%) for the first round of `finance-two-rounds`: keeping half the groups
+off a lead costs something when the lead is genuine. The 2.76 draft passes less often than its worth
+suggests because its returns move little with the baseline's, and the paired test draws its power from
+that. One run of each: these numbers say what happened in these runs, not what to expect.
+
 ## Reproducing the numbers
 
     uv run examples/finance-signal/prepare.py --check
@@ -143,5 +164,8 @@ about half a Sharpe point over `good.py`, which is less than one confirmation sl
     uv run examples/finance-signal/tools/simulate.py power --panels 200
     uv run examples/finance-signal/tools/simulate.py placebo --draws 2000
     uv run examples/finance-signal/tools/prove.py --work <empty scratch directory outside the kit>
+    uv run examples/finance-signal/tools/score_runs.py --run two-rounds=../live_runs/finance-two-rounds --run different-starts=../live_runs/finance-different-starts
 
-(`uv run --no-project --python 3.12 --with numpy --with scipy python <script> ...` works as well.)
+(`uv run --no-project --python 3.12 --with numpy --with scipy python <script> ...` works as well.
+`score_runs.py` reads the run records in `live_runs/`, which sit next to the kit in the repository and
+are not part of an installed plugin; it takes about 25 minutes on 12 processes.)
