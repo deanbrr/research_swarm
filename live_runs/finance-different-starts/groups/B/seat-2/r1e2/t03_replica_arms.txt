@@ -1,0 +1,26 @@
+### PRIVATE REPLICA by seat B.2 on the public dev file: a scanning aid. NOT evaluator scores, NOT evidence of a score.
+### Every 'net'/'gross' figure below comes from my own copy of the scoring arithmetic. Scores come only from SW eval.
+
+== t03 arms on the FULL carrier (replica) ==
+A   EMA 2.5, gross 1               net 3.6947 gross 4.7273 | turnover 0.2810 gross_exposure 1.0000 active 1.000 | thirds 3.507 4.576 3.035 | at 0x,1x,2x,3x cost 4.727 3.695 2.615 1.515 | bp/day gross 12.333 cost 2.810 net 9.523
+D   band on EMA 1, gross 1         net 3.7626 gross 4.5877 | turnover 0.2142 gross_exposure 0.9103 active 1.000 | thirds 3.484 4.572 3.268 | at 0x,1x,2x,3x cost 4.588 3.763 2.883 1.973 | bp/day gross 11.122 cost 2.142 net 8.981
+AsD EMA 2.5 at D's size, g 1       net 3.7148 gross 4.7523 | turnover 0.2617 gross_exposure 0.9103 active 1.000 | thirds 3.503 4.597 3.078 | at 0x,1x,2x,3x cost 4.752 3.715 2.623 1.504 | bp/day gross 11.396 cost 2.617 net 8.779
+A07 EMA 2.5, ordinary 0.7          net 3.8912 gross 4.9354 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.719 4.735 3.243 | at 0x,1x,2x,3x cost 4.935 3.891 2.766 1.595 | bp/day gross 9.646 cost 2.211 net 7.435
+D07 band on EMA 1, ordinary 0.7    net 3.9436 gross 4.7911 | turnover 0.1755 gross_exposure 0.6543 active 0.997 | thirds 3.683 4.710 3.461 | at 0x,1x,2x,3x cost 4.791 3.944 3.006 2.010 | bp/day gross 8.799 cost 1.755 net 7.044
+AsD07 EMA 2.5 at D07's size        net 3.8962 gross 4.9417 | turnover 0.2088 gross_exposure 0.6543 active 0.997 | thirds 3.700 4.730 3.280 | at 0x,1x,2x,3x cost 4.942 3.896 2.758 1.564 | bp/day gross 8.992 cost 2.088 net 6.904
+
+D: state check: max |_slow_book - evaluator book| on the 1416 non-burst days = 1.39e-17 ; mean L1 gap on the 84 burst days = 1.266 (the burst book is held that day)
+D: turnover implied by the returned weights = 0.214155875371 ; gross: ordinary days mean 0.9050 min 0.5027 p01 0.7931 max 1.0000 ; burst days mean 1.0000 ; days below gross 0.5: 0 (first days: 0.503 0.555 0.605 0.685 0.732 0.769) ; slow-book gross cap binds on 15 days ; seconds for 1500 calls 0.3
+D07: state check: max |_slow_book - evaluator book| on the 1416 non-burst days = 6.94e-18 ; mean L1 gap on the 84 burst days = 1.116 (the burst book is held that day)
+D07: turnover implied by the returned weights = 0.175454707671 ; gross: ordinary days mean 0.6338 min 0.3519 p01 0.5552 max 0.7284 ; burst days mean 1.0000 ; days below gross 0.5: 4 (first days: 0.352 0.389 0.424 0.479 0.512 0.538) ; slow-book gross cap binds on 0 days ; seconds for 1500 calls 0.3
+
+D cold start at day 1000: L1 gap of the slow book to the day-0-start book after 0, 5, 10, 20, 40, 80 days: 0.4979 0.1751 0.0345 0.0092 0.0001 0.0000 ; gross of the first 6 days: 0.499 0.585 0.631 0.679 0.737 0.734 ; days below gross 0.5: 1
+D07 cold start at day 1000: L1 gap of the slow book to the day-0-start book after 0, 5, 10, 20, 40, 80 days: 0.3486 0.1226 0.0242 0.0065 0.0001 0.0000 ; gross of the first 6 days: 0.349 0.409 0.442 0.476 0.516 0.514 ; days below gross 0.5: 4
+A cold start at day 1000: max |weights - day-0-start weights| over days 1000..1499 = 0.00e+00 (a pure function of the history)
+
+A   EMA 2.5, gross 1             burst: net  +47.21 bp gross  +60.33 cost 13.12 turnover 1.312 size 1.000 | day after: net   -7.37 bp gross   +5.91 cost 13.29 turnover 1.329 size 1.000 | other: net   +8.17 bp gross   +9.70 cost  1.53 turnover 0.153 size 1.000
+D   band on EMA 1, gross 1       burst: net  +47.66 bp gross  +60.29 cost 12.63 turnover 1.263 size 1.000 | day after: net   -5.92 bp gross   +6.83 cost 12.75 turnover 1.275 size 0.909 | other: net   +7.44 bp gross   +8.29 cost  0.85 turnover 0.085 size 0.905
+AsD EMA 2.5 at D's size, g 1     burst: net  +47.81 bp gross  +60.33 cost 12.53 turnover 1.253 size 1.000 | day after: net   -7.16 bp gross   +5.54 cost 12.71 turnover 1.271 size 0.909 | other: net   +7.28 bp gross   +8.67 cost  1.39 turnover 0.139 size 0.905
+A07 EMA 2.5, ordinary 0.7        burst: net  +48.89 bp gross  +60.33 cost 11.44 turnover 1.144 size 1.000 | day after: net   -7.37 bp gross   +4.14 cost 11.51 turnover 1.151 size 0.700 | other: net   +5.72 bp gross   +6.79 cost  1.07 turnover 0.107 size 0.700
+D07 band on EMA 1, ordinary 0.7  burst: net  +49.08 bp gross  +60.29 cost 11.21 turnover 1.121 size 1.000 | day after: net   -6.44 bp gross   +4.79 cost 11.23 turnover 1.123 size 0.637 | other: net   +5.21 bp gross   +5.80 cost  0.59 turnover 0.059 size 0.634
+AsD07 EMA 2.5 at D07's size      burst: net  +49.19 bp gross  +60.33 cost 11.14 turnover 1.114 size 1.000 | day after: net   -7.31 bp gross   +3.89 cost 11.20 turnover 1.120 size 0.637 | other: net   +5.10 bp gross   +6.07 cost  0.97 turnover 0.097 size 0.634

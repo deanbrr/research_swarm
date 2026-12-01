@@ -1,0 +1,75 @@
+### PRIVATE REPLICA by seat B.2 on the public dev file: a scanning aid. NOT evaluator scores, NOT evidence of a score.
+### Every 'net'/'gross' figure below comes from my own copy of the scoring arithmetic. Scores come only from SW eval.
+
+== 1. arm A, finer half-life grid ==
+A half-life 1.75                   net 2.9567 gross 3.9677 | turnover 0.3046 gross_exposure 1.0000 active 1.000 | thirds 2.880 3.659 2.404 | at 0x,1x,2x,3x cost 3.968 2.957 1.911 0.854 | bp/day gross 11.615 cost 3.046 net 8.569
+A half-life 2                      net 2.9705 gross 3.9510 | turnover 0.2952 gross_exposure 1.0000 active 1.000 | thirds 2.898 3.656 2.427 | at 0x,1x,2x,3x cost 3.951 2.970 1.955 0.928 | bp/day gross 11.541 cost 2.952 net 8.589
+A half-life 2.25                   net 2.9792 gross 3.9345 | turnover 0.2873 gross_exposure 1.0000 active 1.000 | thirds 2.904 3.651 2.447 | at 0x,1x,2x,3x cost 3.934 2.979 1.989 0.986 | bp/day gross 11.468 cost 2.873 net 8.595
+A half-life 2.5                    net 2.9838 gross 3.9178 | turnover 0.2806 gross_exposure 1.0000 active 1.000 | thirds 2.903 3.646 2.463 | at 0x,1x,2x,3x cost 3.918 2.984 2.015 1.032 | bp/day gross 11.396 cost 2.806 net 8.589
+A half-life 2.75                   net 2.9846 gross 3.9005 | turnover 0.2749 gross_exposure 1.0000 active 1.000 | thirds 2.896 3.641 2.475 | at 0x,1x,2x,3x cost 3.901 2.985 2.033 1.068 | bp/day gross 11.322 cost 2.749 net 8.573
+A half-life 3                      net 2.9825 gross 3.8827 | turnover 0.2699 gross_exposure 1.0000 active 1.000 | thirds 2.885 3.636 2.482 | at 0x,1x,2x,3x cost 3.883 2.983 2.047 1.097 | bp/day gross 11.248 cost 2.699 net 8.549
+A half-life 3.25                   net 2.9789 gross 3.8650 | turnover 0.2654 gross_exposure 1.0000 active 1.000 | thirds 2.871 3.634 2.485 | at 0x,1x,2x,3x cost 3.865 2.979 2.057 1.121 | bp/day gross 11.176 cost 2.654 net 8.522
+A half-life 3.5                    net 2.9737 gross 3.8474 | turnover 0.2614 gross_exposure 1.0000 active 1.000 | thirds 2.855 3.633 2.484 | at 0x,1x,2x,3x cost 3.847 2.974 2.064 1.141 | bp/day gross 11.106 cost 2.614 net 8.492
+best half-life of the finer grid: 2.75
+B band 0.50                        net 3.0307 gross 3.6870 | turnover 0.1802 gross_exposure 0.9386 active 1.000 | thirds 2.759 3.843 2.577 | at 0x,1x,2x,3x cost 3.687 3.031 2.364 1.691 | bp/day gross 9.910 cost 1.802 net 8.107
+B (0.50) against best A (half-life 2.75)       net  +1.54% | thirds  -4.74%  +5.55%  +4.13% | at 0x,1x,2x,3x cost   -5.47%   +1.54%  +16.27%  +58.26%
+
+== 2. the slow leg alone (burst slope 0): the scalar model's own setting ==
+slow-only EMA half-life 0          net 1.7548 gross 3.0855 | turnover 0.3800 gross_exposure 1.0000 active 1.000 | thirds 1.592 2.335 1.380 | at 0x,1x,2x,3x cost 3.085 1.755 0.425 -0.904 | bp/day gross 8.815 cost 3.800 net 5.014
+slow-only EMA half-life 1          net 2.3332 gross 3.1075 | turnover 0.2214 gross_exposure 1.0000 active 1.000 | thirds 2.278 2.954 1.845 | at 0x,1x,2x,3x cost 3.108 2.333 1.559 0.785 | bp/day gross 8.887 cost 2.214 net 6.673
+slow-only EMA half-life 1.5        net 2.4346 gross 3.0766 | turnover 0.1830 gross_exposure 1.0000 active 1.000 | thirds 2.416 3.033 1.933 | at 0x,1x,2x,3x cost 3.077 2.435 1.793 1.151 | bp/day gross 8.775 cost 1.830 net 6.945
+slow-only EMA half-life 2          net 2.4784 gross 3.0393 | turnover 0.1593 gross_exposure 1.0000 active 1.000 | thirds 2.477 3.056 1.977 | at 0x,1x,2x,3x cost 3.039 2.478 1.918 1.357 | bp/day gross 8.635 cost 1.593 net 7.042
+slow-only EMA half-life 2.5        net 2.4938 gross 2.9988 | turnover 0.1429 gross_exposure 1.0000 active 1.000 | thirds 2.489 3.059 2.002 | at 0x,1x,2x,3x cost 2.999 2.494 1.989 1.484 | bp/day gross 8.485 cost 1.429 net 7.056
+slow-only EMA half-life 3          net 2.4908 gross 2.9546 | turnover 0.1306 gross_exposure 1.0000 active 1.000 | thirds 2.473 3.057 2.006 | at 0x,1x,2x,3x cost 2.955 2.491 2.027 1.563 | bp/day gross 8.325 cost 1.306 net 7.019
+slow-only EMA half-life 3.5        net 2.4780 gross 2.9092 | turnover 0.1210 gross_exposure 1.0000 active 1.000 | thirds 2.442 3.059 1.994 | at 0x,1x,2x,3x cost 2.909 2.478 2.047 1.615 | bp/day gross 8.166 cost 1.210 net 6.956
+slow-only EMA half-life 4          net 2.4574 gross 2.8619 | turnover 0.1131 gross_exposure 1.0000 active 1.000 | thirds 2.399 3.065 1.967 | at 0x,1x,2x,3x cost 2.862 2.457 2.053 1.648 | bp/day gross 8.006 cost 1.131 net 6.875
+slow-only EMA half-life 5          net 2.4056 gross 2.7691 | turnover 0.1011 gross_exposure 1.0000 active 1.000 | thirds 2.292 3.094 1.888 | at 0x,1x,2x,3x cost 2.769 2.406 2.042 1.678 | bp/day gross 7.701 cost 1.011 net 6.690
+slow-only EMA half-life 6          net 2.3470 gross 2.6797 | turnover 0.0921 gross_exposure 1.0000 active 1.000 | thirds 2.178 3.138 1.785 | at 0x,1x,2x,3x cost 2.680 2.347 2.014 1.682 | bp/day gross 7.420 cost 0.921 net 6.499
+slow-only EMA half-life 8          net 2.2288 gross 2.5170 | turnover 0.0793 gross_exposure 1.0000 active 1.000 | thirds 1.938 3.255 1.560 | at 0x,1x,2x,3x cost 2.517 2.229 1.941 1.652 | bp/day gross 6.926 cost 0.793 net 6.134
+slow-only EMA half-life 12         net 2.0325 gross 2.2662 | turnover 0.0639 gross_exposure 1.0000 active 1.000 | thirds 1.552 3.495 1.141 | at 0x,1x,2x,3x cost 2.266 2.032 1.799 1.565 | bp/day gross 6.197 cost 0.639 net 5.558
+best half-life, slow leg alone: 2.5 ; untreated (half-life 0) keeps 0.5687 of its own gross Sharpe ; the best EMA keeps 0.8082 of the untreated gross Sharpe
+slow-only band H_REL 0.250         net 2.3645 gross 3.0417 | turnover 0.1889 gross_exposure 0.9730 active 1.000 | thirds 2.214 3.178 1.789 | at 0x,1x,2x,3x cost 3.042 2.365 1.687 1.009 | bp/day gross 8.479 cost 1.889 net 6.591
+   against the best slow-only EMA (half-life 2.5) net  -5.18% | thirds -11.05%  +3.88% -10.62% | at 0x,1x,2x,3x cost   +1.43%   -5.18%  -15.18%  -31.99%
+slow-only band H_REL 0.333         net 2.4448 gross 3.0316 | turnover 0.1623 gross_exposure 0.9693 active 1.000 | thirds 2.276 3.283 1.876 | at 0x,1x,2x,3x cost 3.032 2.445 1.858 1.270 | bp/day gross 8.383 cost 1.623 net 6.760
+   against the best slow-only EMA (half-life 2.5) net  -1.96% | thirds  -8.58%  +7.32%  -6.28% | at 0x,1x,2x,3x cost   +1.09%   -1.96%   -6.59%  -14.37%
+slow-only band H_REL 0.400         net 2.4997 gross 3.0310 | turnover 0.1459 gross_exposure 0.9671 active 1.000 | thirds 2.300 3.337 1.966 | at 0x,1x,2x,3x cost 3.031 2.500 1.968 1.436 | bp/day gross 8.317 cost 1.459 net 6.858
+   against the best slow-only EMA (half-life 2.5) net  +0.24% | thirds  -7.62%  +9.07%  -1.79% | at 0x,1x,2x,3x cost   +1.07%   +0.24%   -1.04%   -3.20%
+slow-only band H_REL 0.500         net 2.5612 gross 3.0249 | turnover 0.1259 gross_exposure 0.9639 active 1.000 | thirds 2.345 3.363 2.076 | at 0x,1x,2x,3x cost 3.025 2.561 2.097 1.632 | bp/day gross 8.208 cost 1.259 net 6.949
+   against the best slow-only EMA (half-life 2.5) net  +2.70% | thirds  -5.80%  +9.94%  +3.70% | at 0x,1x,2x,3x cost   +0.87%   +2.70%   +5.45%  +10.04%
+slow-only band H_REL 0.600         net 2.5896 gross 3.0012 | turnover 0.1103 gross_exposure 0.9604 active 1.000 | thirds 2.376 3.412 2.088 | at 0x,1x,2x,3x cost 3.001 2.590 2.178 1.765 | bp/day gross 8.035 cost 1.103 net 6.932
+   against the best slow-only EMA (half-life 2.5) net  +3.84% | thirds  -4.55% +11.53%  +4.30% | at 0x,1x,2x,3x cost   +0.08%   +3.84%   +9.50%  +18.99%
+slow-only band H_REL 0.750         net 2.6161 gross 2.9689 | turnover 0.0926 gross_exposure 0.9537 active 0.999 | thirds 2.400 3.604 1.980 | at 0x,1x,2x,3x cost 2.969 2.616 2.263 1.910 | bp/day gross 7.784 cost 0.926 net 6.858
+   against the best slow-only EMA (half-life 2.5) net  +4.91% | thirds  -3.58% +17.83%  -1.08% | at 0x,1x,2x,3x cost   -1.00%   +4.91%  +13.79%  +28.71%
+slow-only band H_REL 1.000         net 2.5100 gross 2.7904 | turnover 0.0717 gross_exposure 0.9449 active 0.998 | thirds 2.452 3.700 1.567 | at 0x,1x,2x,3x cost 2.790 2.510 2.229 1.948 | bp/day gross 7.124 cost 0.717 net 6.407
+   against the best slow-only EMA (half-life 2.5) net  +0.65% | thirds  -1.50% +20.97% -21.71% | at 0x,1x,2x,3x cost   -6.95%   +0.65%  +12.10%  +31.34%
+slow-only band 0.50 keeps 0.8301 of the untreated gross Sharpe (solver at phi 0.94, c 1.80: band 0.79-0.80, best EMA 0.74-0.76, untreated 0.50-0.56)
+
+== 3. the other arms on the full forecast ==
+C band on slow + one-day burst leg net 3.0662 gross 3.9628 | turnover 0.2616 gross_exposure 0.9663 active 1.000 | thirds 2.846 3.959 2.492 | at 0x,1x,2x,3x cost 3.963 3.066 2.131 1.179 | bp/day gross 11.120 cost 2.616 net 8.504
+C against best A: prediction (a)               net  +2.73% | thirds  -1.74%  +8.74%  +0.71% | at 0x,1x,2x,3x cost   +1.60%   +2.73%   +4.81%  +10.37%
+B against C: prediction (b), unifying          net  -1.16% | thirds  -3.05%  -2.93%  +3.40% | at 0x,1x,2x,3x cost   -6.96%   -1.16%  +10.94%  +43.39%
+B band H_REL 0.333                 net 2.9436 gross 3.7666 | turnover 0.2340 gross_exposure 0.9528 active 1.000 | thirds 2.738 3.813 2.370 | at 0x,1x,2x,3x cost 3.767 2.944 2.105 1.257 | bp/day gross 10.477 cost 2.340 net 8.138
+B (H_REL 0.333) against best A                 net  -1.37% | thirds  -5.45%  +4.72%  -4.24% | at 0x,1x,2x,3x cost   -3.43%   -1.37%   +3.52%  +17.65%
+B band H_REL 0.750                 net 3.0346 gross 3.5245 | turnover 0.1270 gross_exposure 0.9164 active 0.999 | thirds 2.713 3.877 2.604 | at 0x,1x,2x,3x cost 3.525 3.035 2.540 2.041 | bp/day gross 8.987 cost 1.270 net 7.717
+B (H_REL 0.750) against best A                 net  +1.68% | thirds  -6.33%  +6.48%  +5.20% | at 0x,1x,2x,3x cost   -9.64%   +1.68%  +24.90%  +91.04%
+A at B's daily size (red-team c)   net 2.8354 gross 3.7179 | turnover 0.2437 gross_exposure 0.9386 active 1.000 | thirds 2.730 3.505 2.334 | at 0x,1x,2x,3x cost 3.718 2.835 1.930 1.017 | bp/day gross 10.055 cost 2.437 net 7.618
+A at B's daily size against best A             net  -5.00% | thirds  -5.72%  -3.74%  -5.70% | at 0x,1x,2x,3x cost   -4.68%   -5.00%   -5.09%   -4.80%
+B against A at B's daily size                  net  +6.89% | thirds  +1.05%  +9.66% +10.43% | at 0x,1x,2x,3x cost   -0.83%   +6.89%  +22.51%  +66.25%
+check: max |gross of 'A at B's size' - gross of B| over days = 4.441e-16
+B's mean gross by day type: burst 0.7544, day after 0.8499, other 0.9555
+
+== 4. where the banded book's turnover comes from (arm B re-implemented with counters) ==
+full forecast, band as specified: max |weights - the candidate's| = 6.94e-17 ; turnover of the band moves alone 0.1624 a day, after the evaluator's demeaning and cap 0.1802 a day (+10.9%) ; cap binds on 229 days ; assets moved by the band per day 12.2 of 40
+  dollar-neutral band (diagnostic) net 3.0793 gross 3.6842 | turnover 0.1661 gross_exposure 0.9318 active 1.000 | thirds 2.877 3.880 2.573 | at 0x,1x,2x,3x cost 3.684 3.079 2.465 1.843 | bp/day gross 9.879 cost 1.661 net 8.218
+  dollar-neutral band: turnover of the band moves 0.1650, after the evaluator's steps 0.1661 (+0.7%) ; cap binds on 181 days ; assets moved per day 13.0
+  dollar-neutral band against the band as specified net  +1.60% | thirds  +4.28%  +0.95%  -0.18% | at 0x,1x,2x,3x cost   -0.08%   +1.60%   +4.24%   +8.99%
+  dollar-neutral band against the best EMA of that forecast net  +3.17% | thirds  -0.66%  +6.55%  +3.94% | at 0x,1x,2x,3x cost   -5.55%   +3.17%  +21.20%  +72.50%
+slow leg alone, band as specified: max |weights - the candidate's| = 5.55e-17 ; turnover of the band moves alone 0.1089 a day, after the evaluator's demeaning and cap 0.1259 a day (+15.6%) ; cap binds on 319 days ; assets moved by the band per day 10.9 of 40
+  dollar-neutral band (diagnostic) net 2.5978 gross 3.0138 | turnover 0.1128 gross_exposure 0.9571 active 1.000 | thirds 2.430 3.362 2.102 | at 0x,1x,2x,3x cost 3.014 2.598 2.181 1.765 | bp/day gross 8.163 cost 1.128 net 7.035
+  dollar-neutral band: turnover of the band moves 0.1111, after the evaluator's steps 0.1128 (+1.5%) ; cap binds on 270 days ; assets moved per day 11.7
+  dollar-neutral band against the band as specified net  +1.43% | thirds  +3.62%  -0.02%  +1.25% | at 0x,1x,2x,3x cost   -0.37%   +1.43%   +4.03%   +8.10%
+  dollar-neutral band against the best EMA of that forecast net  +4.17% | thirds  -2.39%  +9.92%  +5.00% | at 0x,1x,2x,3x cost   +0.50%   +4.17%   +9.69%  +18.95%
+
+== 5. each leg alone ==
+carrier alone: EMA 2.75 of f07*f10 net 2.4941 gross 2.9771 | turnover 0.1364 gross_exposure 1.0000 active 1.000 | thirds 2.484 3.058 2.006 | at 0x,1x,2x,3x cost 2.977 2.494 2.011 1.528 | bp/day gross 8.406 cost 1.364 net 7.042
+burst leg alone (flat on other days) net 2.4946 gross 3.3213 | turnover 0.1099 gross_exposure 0.0560 active 0.056 | thirds 2.547 2.566 2.365 | at 0x,1x,2x,3x cost 3.321 2.495 1.391 0.079 | bp/day gross 3.362 cost 1.099 net 2.263

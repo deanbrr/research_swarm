@@ -1,0 +1,55 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+in-sample slopes in vol units x1e4: [591.8 246.9 256.2 302.6]
+
+(1) lagged features: t of slope of residual label on feature observed L days earlier
+     L=0     L=1     L=2     L=3     L=4     L=5     L=6     L=7     L=8     L=9     L=10   
+f00   -0.58  -0.47  -0.20  -0.42  -0.34  -0.70  -0.24  -0.13  +0.04  -0.06  -0.33
+f01   -0.00  -0.04  -0.01  +0.37  +0.20  +0.53  +0.59  +0.35  +0.22  -0.04  -0.45
+f02   +1.12  +1.45  +0.71  -0.66  -1.01  -0.09  -0.34  +1.69  +1.37  +1.01  +1.51
+f03   +0.00  +0.72  +1.05  +0.95  +0.27  +0.54  +0.30  +0.20  +0.93  +1.17  +0.49
+f04   +0.41  -2.27  -0.95  -0.41  -1.12  +0.15  +2.03  +1.23  -0.27  -0.85  +0.09
+f05   +0.00  +0.92  -0.73  +2.44  -0.01  +0.65  +1.94  -0.38  -1.97  +2.11  +0.32
+f06   -0.52  +0.36  +0.43  +0.61  +0.25  +0.53  +0.35  +0.01  +0.42  +1.16  +0.34
+f07   -1.07  -0.75  -0.61  -0.36  -0.36  -0.52  -0.86  -0.89  -0.30  -0.50  +0.08
+f08   -0.09  -2.22  -1.09  -1.24  -0.15  -0.11  -0.65  -0.73  -0.39  -1.32  -0.20
+f09   +0.19  -0.27  +0.97  +1.02  +0.32  +0.52  -0.08  -0.13  -0.54  -0.95  +0.53
+f10   -0.22  -0.32  -0.70  -0.60  -0.65  -0.52  -0.97  -0.89  -0.77  -1.13  -1.18
+f11   -0.93  -0.73  -0.50  -0.59  -0.28  -0.11  +0.06  -0.38  -0.53  -0.18  -0.48
+f7f10 +0.00  +0.39  +0.66  +0.89  +0.72  +0.68  -0.00  +0.11  -0.08  +0.37  +0.07
+
+(2) triple products of within-day standardised features: |t|>3 among 220 triples + 12 cubes
+n tests 232 ; top 8: f01*f08*f11:+2.67 f02*f05*f08:+2.62 f02*f03*f07:+2.55 f00*f07*f11:+2.40 f02*f05*f07:-2.36 f07*f09*f10:-2.26 f04*f09*f11:-2.24 f02*f08*f10:-2.23
+count |t|>2: 11 (expected 10.6); |t|>3: 0 (expected 0.6)
+
+(3) time-series z-score of each feature vs the asset's own trailing 250-day mean/sd (days>=250)
+f00 ts-z t=+0.07 ; asset trailing mean (level) t=-0.72
+f01 ts-z t=-0.92 ; asset trailing mean (level) t=+1.32
+f02 ts-z t=-0.10 ; asset trailing mean (level) t=+0.41
+f03 ts-z t=-0.19 ; asset trailing mean (level) t=-0.12
+f04 ts-z t=+0.24 ; asset trailing mean (level) t=+0.72
+f05 ts-z t=-0.23 ; asset trailing mean (level) t=+0.38
+f06 ts-z t=-0.03 ; asset trailing mean (level) t=+0.16
+f07 ts-z t=-1.19 ; asset trailing mean (level) t=+0.27
+f08 ts-z t=+0.68 ; asset trailing mean (level) t=-1.70
+f09 ts-z t=+0.50 ; asset trailing mean (level) t=-0.18
+f10 ts-z t=+0.20 ; asset trailing mean (level) t=-0.33
+f11 ts-z t=-0.72 ; asset trailing mean (level) t=+0.43
+
+(4) day-level states x feature slopes: t of interaction (slope of E on z_k * state_t), states standardised
+n cells 388 ; |t|>2: 20 (exp 17.7); |t|>3: 2 (exp 1.0)
+   mean_f09       x f06    t=-3.29
+   mean_f07       x f11    t=+3.14
+   sd_f07         x f11    t=-2.76
+   sd_f01         x f05    t=-2.72
+   sd_f10         x f09    t=-2.65
+   mean_f09       x f03    t=-2.34
+   mean_f01       x f7f10  t=-2.34
+   mean_f06       x f10    t=-2.26
+   mkt_today      x f00    t=+2.24
+   sd_f01         x f7f10  t=+2.21
+   sd_f08         x f02    t=+2.19
+   mean_f09       x f01    t=+2.19
+   sd_f09         x f02    t=-2.18
+   sd_f01         x f11    t=-2.17

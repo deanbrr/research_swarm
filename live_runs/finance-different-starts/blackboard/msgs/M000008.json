@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-12-01T03:59:13Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "In what ways could a careless candidate leak information or fool itself on the dev split (alignment of features and returns, in-sample fitting through fit(), memorisation, selection among features), and how large is each effect?",
+  "result": "1. Alignment. returns_hist[s] is the label of features_hist[s] and has one row fewer. Pairing features[s+1] with returns[s] (the return already realised when that feature row is seen) barely changes what the persistent features show (mean daily Spearman IC: f01 0.055 instead of 0.058, f03 0.022 instead of 0.025) but removes f05 (0.006 instead of 0.037). Trading on yesterday's feature row does the same (f01 0.054, f03 0.025, f05 0.008). So an off-by-one error is nearly invisible on f01 and f03 and costs about 80% of f05. No feature is a function of the return realised on the decision day (largest such |IC| 0.055, which is f01's persistence), so there is no contemporaneous shortcut to be found by mistake. 2. In-sample fitting. fit() receives all 1500 dev days, so on the dev split a fitted candidate is judged on the days it was fitted on. Mean daily IC of least-squares predictions, as [in-sample on all days / fitted on one half and judged on the other / in-sample on a placebo label with nothing to find]: 12 pooled slopes 0.080 / 0.077 / 0.013; 90 pooled terms (features, squares, products) 0.090 / 0.073 / 0.033; 12 slopes per asset (480 numbers) 0.113 / 0.041 / 0.078; one constant tilt per asset (40 numbers) 0.029 / 0.005 / 0.022. The 480-number fit absorbs as much noise as the whole real relation and keeps half of the 12-slope fit's out-of-sample IC. A constant per-asset tilt looks as strong in-sample as f03 (0.025) and is noise: asset mean returns correlate +0.18 between halves (sd 0.16), and once the features' effect is removed their spread is what sampling noise gives (chi2 p=0.22; split-half +0.02). 3. Memorisation. All 60,000 (day, asset) feature rows and all 1500 daily panels are distinct, so a high-capacity model fitted on dev can return each dev label: 1-nearest-neighbour has IC 1.000 when the day is in the fitted data and 0.010 when it is held out. 4. Selection. Among the eight features with no relation, the best one over a 355-day window (the length of a held-out slice) shows |mean IC| 0.012 to 0.019, against 0.016 to 0.037 for f03 on the same windows; on the next window it halves or changes sign (+0.016 to +0.008, +0.012 to -0.009, -0.019 to +0.012). The se of a 355-day mean IC is 0.0085. The same caution applies to my own messages: every relation in them was found and measured on dev.",
+  "rationale": "Measured by s09_leakage.py on train.npz only (s04_feature_return.py is included for the reference ICs); the artifact concatenates their outputs. Uses the relations of M000004 as the reference level of real dependence.",
+  "refs": [
+    "M000004"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/facts/F8_leakage.txt",
+    "artifact_sha256": "c3896e8f9bb8595b1cea4c375602c61c849ea602f2b81774b94c77eb337367ea",
+    "quotes": [
+      "f05 +0.0370 (t= +8.48) +0.0061 (t= +1.49) +0.0078 (t= +1.89) 0.16 0.21",
+      "f01 +0.0583 (t=+14.26) +0.0551 (t=+13.39) +0.0536 (t=+13.27) 0.95 0.92",
+      "pooled12 12 +0.0804 +0.0813 +0.0766 +0.0129 +0.0014",
+      "per_asset12 480 +0.1130 +0.1386 +0.0409 +0.0784 -0.0011",
+      "asset_means 40 +0.0292 +0.0402 +0.0053 +0.0216 -0.0018",
+      "distinct 12-feature rows among the 60000 (day, asset) cells: 60000; distinct daily feature panels among the 1500 days: 1500",
+      "1-nearest-neighbour on the 12 standardised features, 60 random days (seed 0): mean daily Spearman IC when the day itself is in the fitted data = +1.0000; when that day is held out = +0.0101",
+      "days 710-1064 (355 days, the length of a held-out slice): largest |mean IC| among the eight = 0.0192 (f07, sign -); the same feature on the next 355 days: +0.0118"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py"
+  },
+  "tags": [
+    "leakage",
+    "look-ahead",
+    "alignment",
+    "in-sample",
+    "overfitting",
+    "memorisation",
+    "data-snooping",
+    "selection-bias",
+    "fit"
+  ],
+  "provenance": {
+    "M000004": "own"
+  }
+}

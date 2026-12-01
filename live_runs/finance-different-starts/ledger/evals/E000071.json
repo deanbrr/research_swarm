@@ -1,0 +1,29 @@
+{
+  "id": "E000071",
+  "ts": "2026-12-01T06:40:42Z",
+  "round": 1,
+  "stage": "r1e2",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "3643665e5ffa",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.286,
+  "note": "finalist A.1 r1e2 (f01-free): weights linear in causal EMA(f03), half-life 3 days, gross 1; fixed in the notebook before the look; passed lag, cost and thirds tests on dev (E000054, E000055)",
+  "public_score": 0.8417732501,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.8417732500909205,
+    "run_best_before": 1.6835465002,
+    "beats_incumbent_by_one_paired_se": true,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  }
+}

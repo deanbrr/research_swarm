@@ -1,0 +1,33 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "How are the daily returns (the labels) distributed in the dev split, and how do they depend on each other across the 40 assets and over time: factors, clusters, betas, autocorrelation, lead-lag, volatility clustering, momentum or reversal?",
+ "result": "Size and tails: pooled daily sd 2.09% (33% annualised), mean -0.7 bp per day. Per-asset daily sd runs from 1.52% to 2.79% (ratio 1.84); the ordering is a fixed property of the assets (Spearman +0.956 between days 0-749 and 750-1499) and each asset's sd is constant over 250-day blocks (largest/smallest block ratio: median 1.15, max 1.26). Tails are fat: 51 of 60,000 market-demeaned standardised returns lie beyond 5 sd; a Student-t fit gives 6.5 degrees of freedom; the equal-weight market itself is close to normal (excess kurtosis +0.06). Across assets: exactly one common factor. Mean pairwise correlation +0.197 (min +0.05, max +0.38); first eigenvalue 8.95 of 40 (22.4%), second 1.08, below the pure-noise edge 1.35; the equal-weight market is 20.7% of pooled variance. Betas run from 0.65 to 1.28 and are stable (+0.83 between halves). After the market is removed the 780 residual correlations have sd 0.027 against 0.026 for pure noise: no sectors or clusters. Over time: market lag-1 autocorrelation -0.012; mean lag-1 autocorrelation of market-demeaned asset returns +0.007 (95% band +/-0.008). No lead-lag between assets: across the 1600 ordered pairs the lag-1 cross-correlation in the first half and in the second half correlate +0.012 (sd 0.025); 6 exceed 3 sd (4.3 expected). No volatility clustering: lag-1 autocorrelation of |market-demeaned return| is -0.003 and of the daily cross-sectional dispersion 0.000. Past returns do rank the next return across assets, as continuation, not reversal: mean daily Spearman IC of the past 5-day return with the label +0.018 (t=+4.4), positive at every lookback from 1 to 252 days. That is the features' persistent effect seen through returns: against the label with the fitted effect of f01, f03, f05 and f07*f10 removed the same IC is +0.008 (t=+1.9), and the residual label has lag-1 autocorrelation +0.002. Past 63-day volatility ranks the size of the next move (IC with |demeaned return| +0.12, t=+30) only because assets differ in fixed volatility; it does not rank the signed return (-0.004).",
+ "rationale": "Measured by s02_distributions.py, s03_time_dependence.py, s08_cross_section.py, s13_misc.py and s12_late_and_residual.py on train.npz only; the artifact concatenates their outputs. No references.",
+ "refs": [],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/facts/F2_returns.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py",
+  "quotes": [
+   "per-asset daily vol: min=0.01517 median=0.02113 max=0.02792 ratio_max_min=1.84",
+   "largest eigenvalues of the correlation matrix: 8.951 1.080 1.057 1.040 1.023 0.994 0.975 0.955",
+   "pairwise correlations of market residuals: mean=-0.0248 sd=0.0272 min=-0.1109 max=+0.0524",
+   "market-demeaned asset returns, mean ACF: lag1=+0.0068 lag2=+0.0117 lag3=+0.0071 lag4=+0.0028 lag5=+0.0067 lag10=-0.0019 lag21=-0.0019",
+   "abs market-demeaned returns, mean ACF:   lag1=-0.0033 lag2=-0.0045 lag3=+0.0021 lag4=+0.0070 lag5=-0.0060 lag10=-0.0071 lag21=+0.0013",
+   "past   5-day return: mean_IC=+0.01834 se=0.00414 t=+4.43 n_days=1495",
+   "5   +0.01834(+4.43)       +0.11501(+27.53)         +0.00804",
+   "Student-t fitted to the market-demeaned standardised label: degrees of freedom=6.45 scale=0.831"
+  ]
+ },
+ "tags": [
+  "returns",
+  "volatility",
+  "fat-tails",
+  "market-factor",
+  "correlation",
+  "autocorrelation",
+  "momentum",
+  "heteroskedasticity"
+ ]
+}

@@ -1,0 +1,64 @@
+== sharpe_diff_test challenger=E000079 (two-level 0.6, merged carrier) incumbent=E000065 (two-level 0.7, merged carrier) period=full ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.06349447988264904,
+    "se": 0.017052426019903123,
+    "z": 3.7234866058671083,
+    "p_one_sided": 0.0002421569930063156,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.942023081465666,
+    "incumbent": 3.878528601583017
+  }
+}
+== sharpe_diff_test challenger=E000079 (two-level 0.6, merged carrier) incumbent=E000065 (two-level 0.7, merged carrier) period=third1 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.06902105767646181,
+    "se": 0.029747770389581433,
+    "z": 2.3202094399866375,
+    "p_one_sided": 0.01439139686588343,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.7474706882135638,
+    "incumbent": 3.678449630537102
+  }
+}
+== sharpe_diff_test challenger=E000079 (two-level 0.6, merged carrier) incumbent=E000065 (two-level 0.7, merged carrier) period=third2 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.034014059000934675,
+    "se": 0.027045886356885422,
+    "z": 1.2576426060547754,
+    "p_one_sided": 0.11007117612697884,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.804109401500644,
+    "incumbent": 4.770095342499709
+  }
+}
+== sharpe_diff_test challenger=E000079 (two-level 0.6, merged carrier) incumbent=E000065 (two-level 0.7, merged carrier) period=third3 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.07999333271753761,
+    "se": 0.030699010766475444,
+    "z": 2.605729980227687,
+    "p_one_sided": 0.007612449294587583,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.3007127011445005,
+    "incumbent": 3.220719368426963
+  }
+}

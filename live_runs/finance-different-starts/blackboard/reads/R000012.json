@@ -1,0 +1,13 @@
+{
+  "id": "R000012",
+  "ts": "2026-12-01T06:06:10Z",
+  "seat": "B.2",
+  "stage": "r1e1",
+  "mode": "shown",
+  "ids": [
+    "M000003",
+    "M000002",
+    "M000006"
+  ],
+  "query": "no-trade band EMA smoothing turnover transaction cost"
+}

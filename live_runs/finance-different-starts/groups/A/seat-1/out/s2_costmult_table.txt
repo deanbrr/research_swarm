@@ -1,0 +1,27 @@
+Seat A.1, round 1, stage r1e2. Paired tests at 0, 2 and 3 times the cost rate on REPLAYED daily series (dev split).
+The evaluator keeps the daily series at the stated cost only; each book below was replayed on the public dev data
+(reprice.py) and priced as gross - k x 10 bp x turnover. Part 1 checks the replay against the evaluator's own
+whole-period Sharpe at each cost multiple; part 2 holds the lines of swarm stats sharpe_diff_test (host calculator).
+
+[part 1: out/s2_reprice_check.txt]
+Replay of each candidate file on the public dev data, priced at k times the cost rate, next to the
+evaluator's own net_sharpe_at_cost_multiple (saved `swarm eval` replies in groups/A/seat-1/evals/).
+incumbent, rank of raw f03 (E000004): x0 replay=2.2414419051 evaluator=2.2414419051 | x1 replay=0.2671112890 evaluator=0.2671112890 | x2 replay=-1.7076424535 evaluator=-1.7076424535 | x3 replay=-3.6798243088 evaluator=-3.6798243088
+rank on EMA(f03) h=3 (E000032): x0 replay=2.1883841313 evaluator=2.1883841313 | x1 replay=1.4455874282 evaluator=1.4455874282 | x2 replay=0.7022831533 evaluator=0.7022831533 | x3 replay=-0.0412459416 evaluator=-0.0412459416
+linear on EMA(f03) h=2 (E000058): x0 replay=2.5364312905 evaluator=2.5364312905 | x1 replay=1.7080727101 evaluator=1.7080727101 | x2 replay=0.8790149377 evaluator=0.8790149377 | x3 replay=0.0495297750 evaluator=0.0495297750
+linear on EMA(f03) h=3 (E000054): x0 replay=2.4429134024 evaluator=2.4429134024 | x1 replay=1.7619077772 evaluator=1.7619077772 | x2 replay=1.0803262617 evaluator=1.0803262617 | x3 replay=0.3983459971 evaluator=0.3983459971
+linear on EMA(f03) h=4 (E000059): x0 replay=2.3304084945 evaluator=2.3304084945 | x1 replay=1.7376401140 evaluator=1.7376401140 | x2 replay=1.1444327636 evaluator=1.1444327636 | x3 replay=0.5509219725 evaluator=0.5509219725
+largest |replay - evaluator| over all files and cost multiples = 6.661e-16
+
+[part 2: out/s2_paired_costmult.txt]
+replay lin3 minus lin2 at cost x2 (f03 linear EMA: h=3 vs h=2): sharpe_challenger=1.0807 sharpe_incumbent=0.8793 delta=+0.2014 se=0.0581 z=+3.46 p_one_sided=0.0005378 n=1500 method=ledoit_wolf_ewc
+replay lin4 minus lin3 at cost x2 (f03 linear EMA: h=4 vs h=3): sharpe_challenger=1.1448 sharpe_incumbent=1.0807 delta=+0.0641 se=0.0475 z=+1.35 p_one_sided=0.09163 n=1500 method=ledoit_wolf_ewc
+replay lin4 minus lin2 at cost x2 (f03 linear EMA: h=4 vs h=2): sharpe_challenger=1.1448 sharpe_incumbent=0.8793 delta=+0.2655 se=0.1043 z=+2.54 p_one_sided=0.006968 n=1500 method=ledoit_wolf_ewc
+replay lin3 minus inc at cost x2 (f03 linear EMA h=3 vs incumbent): sharpe_challenger=1.0807 sharpe_incumbent=-1.7082 delta=+2.7889 se=0.2198 z=+12.69 p_one_sided=7.609e-18 n=1500 method=ledoit_wolf_ewc
+replay lin3 minus rank3 at cost x2 (f03 shape at h=3: linear vs rank): sharpe_challenger=1.0807 sharpe_incumbent=0.7025 delta=+0.3782 se=0.1116 z=+3.39 p_one_sided=0.0006734 n=1500 method=ledoit_wolf_ewc
+replay lin3 minus inc at cost x0 (f03 linear EMA h=3 vs incumbent, before costs): sharpe_challenger=2.4437 sharpe_incumbent=2.2422 delta=+0.2015 se=0.2035 z=+0.99 p_one_sided=0.1633 n=1500 method=ledoit_wolf_ewc
+replay lin3 minus rank3 at cost x0 (f03 shape at h=3: linear vs rank, before costs): sharpe_challenger=2.4437 sharpe_incumbent=2.1891 delta=+0.2546 se=0.1122 z=+2.27 p_one_sided=0.01371 n=1500 method=ledoit_wolf_ewc
+replay rank3 minus inc at cost x0 (f03 rank EMA h=3 vs incumbent, before costs): sharpe_challenger=2.1891 sharpe_incumbent=2.2422 delta=-0.0531 se=0.2114 z=-0.25 p_one_sided=0.5986 n=1500 method=ledoit_wolf_ewc
+replay lin4 minus lin3 at cost x3 (f03 linear EMA: h=4 vs h=3): sharpe_challenger=0.5511 sharpe_incumbent=0.3985 delta=+0.1526 se=0.0476 z=+3.21 p_one_sided=0.001149 n=1500 method=ledoit_wolf_ewc
+replay lin3 minus inc at cost x3 (f03 linear EMA h=3 vs incumbent): sharpe_challenger=0.3985 sharpe_incumbent=-3.6811 delta=+4.0795 se=0.2347 z=+17.38 p_one_sided=1.29e-23 n=1500 method=ledoit_wolf_ewc
+replay lin3 minus inc at cost x1 (f03 linear EMA h=3 vs incumbent (check: must equal the test on the evaluator's own series)): sharpe_challenger=1.7625 sharpe_incumbent=0.2672 delta=+1.4953 se=0.2093 z=+7.14 p_one_sided=1.456e-09 n=1500 method=ledoit_wolf_ewc

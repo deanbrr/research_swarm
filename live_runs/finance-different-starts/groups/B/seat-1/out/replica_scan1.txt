@@ -1,0 +1,26 @@
+### PRIVATE REPLICA SCAN on the public dev file. NOT evaluator scores. ###
+armA_norm            replica_sharpe=2.5164 gross_sharpe=3.7905 turnover=0.3175 mean_gross=1.0000 active=1.0000 | ordinary gross by third: 1.0000 1.0000 1.0000 | net_bp plain=+4.342 after=-9.031 burst=+46.450 | cost_bp plain=1.919 after=13.513 burst=13.310 | thirds 2.196 3.385 1.955
+armB_fixed_g010      replica_sharpe=2.8533 gross_sharpe=3.8033 turnover=0.1252 mean_gross=0.1502 active=0.0560 | ordinary gross by third: 0.0979 0.1014 0.1023 | net_bp plain=+0.430 after=-9.417 burst=+49.303 | cost_bp plain=0.192 after=9.848 burst=9.925 | thirds 2.822 3.133 2.581
+armB_fixed_g020      replica_sharpe=3.0440 gross_sharpe=4.1120 turnover=0.1442 mean_gross=0.2458 active=0.0560 | ordinary gross by third: 0.1959 0.2027 0.2046 | net_bp plain=+0.860 after=-9.162 burst=+49.650 | cost_bp plain=0.383 after=10.022 burst=10.111 | thirds 2.949 3.511 2.641
+armB_fixed_g050      replica_sharpe=2.9451 gross_sharpe=4.1903 turnover=0.2033 mean_gross=0.5305 active=0.5493 | ordinary gross by third: 0.4897 0.5068 0.5114 | net_bp plain=+2.150 after=-8.630 burst=+48.961 | cost_bp plain=0.958 after=10.781 burst=10.800 | thirds 2.760 3.726 2.330
+armB_fixed_g060      replica_sharpe=2.8425 gross_sharpe=4.1047 turnover=0.2249 mean_gross=0.6254 active=0.9220 | ordinary gross by third: 0.5877 0.6082 0.6137 | net_bp plain=+2.580 after=-8.628 burst=+48.564 | cost_bp plain=1.150 after=11.209 burst=11.197 | thirds 2.643 3.669 2.201
+armB_fixed_g070      replica_sharpe=2.7401 gross_sharpe=4.0101 turnover=0.2473 mean_gross=0.7203 active=0.9980 | ordinary gross by third: 0.6856 0.7095 0.7160 | net_bp plain=+3.010 after=-8.703 burst=+48.092 | cost_bp plain=1.342 after=11.715 burst=11.669 | thirds 2.530 3.597 2.084
+armB_fixed_g080      replica_sharpe=2.6442 gross_sharpe=3.9168 turnover=0.2705 mean_gross=0.8152 active=1.0000 | ordinary gross by third: 0.7836 0.8107 0.8183 | net_bp plain=+3.441 after=-8.848 burst=+47.557 | cost_bp plain=1.533 after=12.290 burst=12.204 | thirds 2.423 3.522 1.980
+armB_fixed_g090      replica_sharpe=2.5763 gross_sharpe=3.8495 turnover=0.2920 mean_gross=0.9018 active=1.0000 | ordinary gross by third: 0.8762 0.9049 0.9067 | net_bp plain=+3.854 after=-8.983 burst=+47.039 | cost_bp plain=1.709 after=12.854 burst=12.722 | thirds 2.342 3.459 1.913
+armB_fixed_g100      replica_sharpe=2.5510 gross_sharpe=3.8228 turnover=0.3065 mean_gross=0.9591 active=1.0000 | ordinary gross by third: 0.9462 0.9655 0.9584 | net_bp plain=+4.169 after=-9.019 burst=+46.698 | cost_bp plain=1.827 after=13.242 burst=13.063 | thirds 2.267 3.424 1.939
+ctl_const_g070       replica_sharpe=2.5164 gross_sharpe=3.7905 turnover=0.2223 mean_gross=0.7000 active=1.0000 | ordinary gross by third: 0.7000 0.7000 0.7000 | net_bp plain=+3.039 after=-6.322 burst=+32.515 | cost_bp plain=1.343 after=9.459 burst=9.317 | thirds 2.196 3.385 1.955
+ctl_twostate_g060    replica_sharpe=2.8774 gross_sharpe=4.1425 turnover=0.2247 mean_gross=0.6224 active=1.0000 | ordinary gross by third: 0.6000 0.6000 0.6000 | net_bp plain=+2.605 after=-8.491 burst=+48.604 | cost_bp plain=1.151 after=11.180 burst=11.157 | thirds 2.605 3.674 2.333
+ctl_twostate_g070    replica_sharpe=2.7771 gross_sharpe=4.0503 turnover=0.2470 mean_gross=0.7168 active=1.0000 | ordinary gross by third: 0.7000 0.7000 0.7000 | net_bp plain=+3.039 after=-8.535 burst=+48.145 | cost_bp plain=1.343 after=11.672 burst=11.616 | thirds 2.488 3.604 2.222
+
+relative to armA_norm (replica):
+armB_fixed_g010      gain=+13.39%  by third: +28.53% -7.44% +31.99%
+armB_fixed_g020      gain=+20.97%  by third: +34.30% +3.72% +35.05%
+armB_fixed_g050      gain=+17.04%  by third: +25.68% +10.09% +19.15%
+armB_fixed_g060      gain=+12.96%  by third: +20.38% +8.40% +12.55%
+armB_fixed_g070      gain=+8.89%  by third: +15.20% +6.27% +6.57%
+armB_fixed_g080      gain=+5.08%  by third: +10.35% +4.06% +1.28%
+armB_fixed_g090      gain=+2.38%  by third: +6.65% +2.21% -2.19%
+armB_fixed_g100      gain=+1.37%  by third: +3.23% +1.17% -0.85%
+ctl_const_g070       gain=+0.00%  by third: -0.00% +0.00% +0.00%
+ctl_twostate_g060    gain=+14.34%  by third: +18.61% +8.55% +19.31%
+ctl_twostate_g070    gain=+10.36%  by third: +13.31% +6.47% +13.62%

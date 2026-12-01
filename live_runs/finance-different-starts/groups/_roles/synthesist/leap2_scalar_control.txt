@@ -1,0 +1,17 @@
+scalar trading-control problem: fraction of the zero-cost figure of merit that each rule keeps
+columns: phi, c, untreated, best EMA (half-life), best constant band (centre k, half-width h), optimal policy, turnover/gross of the optimal policy
+phi=0.94 c=0.75 untreated=0.792 best_EMA=0.864 (half-life 1.5) best_band=0.883 (k=0.9, h=0.30) optimal=0.883 turnover_per_gross=0.138
+   optimal no-trade interval at forecast a=0: [-0.30, +0.30]  a=1: [+0.63, +1.23]  a=2: [+1.55, +2.18]
+   gain of the optimal policy over the best EMA: +2.2% ; over the best constant band: -0.0%
+phi=0.94 c=0.50 untreated=0.861 best_EMA=0.901 (half-life 1.0) best_band=0.913 (k=1.0, h=0.25) optimal=0.913 turnover_per_gross=0.161
+   optimal no-trade interval at forecast a=0: [-0.24, +0.24]  a=1: [+0.70, +1.18]  a=2: [+1.64, +2.15]
+   gain of the optimal policy over the best EMA: +1.4% ; over the best constant band: -0.0%
+phi=0.94 c=1.00 untreated=0.723 best_EMA=0.831 (half-life 2.0) best_band=0.857 (k=0.9, h=0.35) optimal=0.857 turnover_per_gross=0.124
+   optimal no-trade interval at forecast a=0: [-0.33, +0.33]  a=1: [+0.57, +1.26]  a=2: [+1.46, +2.18]
+   gain of the optimal policy over the best EMA: +3.2% ; over the best constant band: -0.0%
+phi=0.90 c=0.75 untreated=0.731 best_EMA=0.812 (half-life 1.5) best_band=0.839 (k=0.9, h=0.35) optimal=0.839 turnover_per_gross=0.192
+   optimal no-trade interval at forecast a=0: [-0.33, +0.33]  a=1: [+0.57, +1.24]  a=2: [+1.46, +2.15]
+   gain of the optimal policy over the best EMA: +3.3% ; over the best constant band: +0.0%
+phi=0.96 c=0.75 untreated=0.831 best_EMA=0.894 (half-life 1.5) best_band=0.910 (k=1.0, h=0.30) optimal=0.910 turnover_per_gross=0.106
+   optimal no-trade interval at forecast a=0: [-0.27, +0.27]  a=1: [+0.67, +1.21]  a=2: [+1.61, +2.18]
+   gain of the optimal policy over the best EMA: +1.7% ; over the best constant band: -0.0%

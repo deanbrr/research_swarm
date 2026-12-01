@@ -1,0 +1,45 @@
+### PRIVATE REPLICA of arm A (gross 1 daily) of forecast 'merged carrier: EMA2 f03 + EMA2.75 f07*f10, f05 on burst days' on the public dev file. NOT evaluator scores. ###
+days: total=1500 burst=84 (entered from an ordinary book: 80, after another burst day: 4) after_burst_ordinary=80 plain_ordinary=1336
+arm A replica: gross exposure min=1.0000 max=1.0000; replica net Sharpe of arm A = 3.6810 (ddof 1)
+burst                  n=  84 gross_ret_bp mean= +60.291 sd= 35.972 | cost_bp mean=13.103 turnover mean=1.3103 | net_bp mean= +47.187 sd= 35.812
+ordinary(all)          n=1416 gross_ret_bp mean=  +9.516 sd= 39.830 | cost_bp mean= 2.285 turnover mean=0.2285 | net_bp mean=  +7.231 sd= 39.996
+ordinary:plain         n=1336 gross_ret_bp mean=  +9.749 sd= 40.215 | cost_bp mean= 1.626 turnover mean=0.1626 | net_bp mean=  +8.122 sd= 40.215
+ordinary:after_burst   n=  80 gross_ret_bp mean=  +5.626 sd= 32.480 | cost_bp mean=13.281 turnover mean=1.3281 | net_bp mean=  -7.654 sd= 32.734
+
+formula inputs, net of costs, per unit of gross (bp, bp^2):
+m_ordinary=+7.2311 v_ordinary=1599.66 s2_ordinary=m^2/v=0.03269
+m_burst=+47.1874 v_burst=1282.53 s2_burst=m^2/v=1.73614
+m/(v+m^2): ordinary=0.004377 burst=0.013447
+F0 formula_ratio_burst_to_ordinary_gross=3.072  => with burst days at the cap (gross 1) F0 asks for ordinary gross g*=0.3255
+trip model of F1: arm A mean turnover on a burst day entered from an ordinary book=1.3158 => rho_in=0.1344; on the day after=1.3281 => rho_out=0.1181
+
+predicted net Sharpe and relative gain over arm A (gross 1 daily) by ordinary gross g, burst days at gross 1:
+g      F0_sharpe  F0_gain    F1_sharpe  F1_gain    F1_net_bp(plain/after/burst)
+1.00   3.6810      +0.00%    3.6810      +0.00%    +8.12/-7.65/+47.19
+0.90   3.7499      +1.87%    3.7436      +1.70%    +7.31/-7.58/+47.79
+0.80   3.8274      +3.98%    3.8097      +3.50%    +6.50/-7.54/+48.35
+0.70   3.9133      +6.31%    3.8769      +5.32%    +5.69/-7.57/+48.85
+0.60   4.0059      +8.83%    3.9399      +7.03%    +4.87/-7.66/+49.29
+0.55   4.0530     +10.11%    3.9666      +7.76%    +4.47/-7.73/+49.48
+0.50   4.0987     +11.35%    3.9872      +8.32%    +4.06/-7.83/+49.66
+0.45   4.1405     +12.48%    3.9985      +8.62%    +3.66/-7.94/+49.81
+0.40   4.1747     +13.41%    3.9957      +8.55%    +3.25/-8.07/+49.95
+0.35   4.1954     +13.97%    3.9729      +7.93%    +2.84/-8.23/+50.06
+0.30   4.1947     +13.95%    3.9216      +6.54%    +2.44/-8.41/+50.15
+0.25   4.1613     +13.05%    3.8317      +4.09%    +2.03/-8.61/+50.22
+0.20   4.0813     +10.88%    3.6917      +0.29%    +1.62/-8.84/+50.26
+0.15   3.9392      +7.01%    3.4903      -5.18%    +1.22/-9.09/+50.28
+0.10   3.7214      +1.10%    3.2194     -12.54%    +0.81/-9.37/+50.28
+0.05   3.4216      -7.05%    2.8782     -21.81%    +0.41/-9.67/+50.25
+F0 optimum: g*=0.33 gain=+14.05%   F1 optimum: g*=0.43 gain=+8.65%
+PREDICTION_F1_gain_two_level(0.7)_over_A = +5.32%   (F0: +6.31%)
+F1 by third of the period, g=0.7 against g=1: days0-499:+6.11% days500-999:+3.43% days1000-1499:+6.86%
+F1 by third of the period, g=0.6 against g=1: days0-499:+8.07% days500-999:+4.18% days1000-1499:+9.47%
+F1 predicted difference of Sharpe points, two-level(g) minus arm A: g=0.90:+0.0626 g=0.80:+0.1287 g=0.70:+0.1959 g=0.60:+0.2589 g=0.50:+0.3062 g=0.40:+0.3147 g=0.30:+0.2406 g=0.20:+0.0107
+
+carrier 'merged' (features only, no returns):
+cross-sectional sd of the slow forecast, mean over days: 6.746 bp; of its legs: f03 leg 4.371 bp, f07*f10 leg 4.976 bp
+dispersion sum|slow| on ordinary days: mean=205.742 bp cv=0.1461 min/mean=0.639 max/mean=1.548 p01/mean=0.687 p05/mean=0.773
+concentration 40*sum(w^2) of the unit-gross carrier book on ordinary days: mean=1.722 cv=0.1927
+fixed-K book: gross on an ordinary day = g * sum|slow| / mean; implied active_fraction over all days (burst days at the cap): g=0.90:1.0000 g=0.80:1.0000 g=0.70:0.9860 g=0.65:0.9547 g=0.60:0.8780 g=0.55:0.7227 g=0.50:0.5227
+if expected return per unit gross is proportional to dispersion, sizing by dispersion multiplies the ordinary-day Sharpe by sqrt(1+cv^2) = 1.0106

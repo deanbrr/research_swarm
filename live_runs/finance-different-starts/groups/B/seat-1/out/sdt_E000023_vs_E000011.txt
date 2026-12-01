@@ -1,0 +1,8 @@
+== sharpe_diff_test challenger=E000023 incumbent=E000011 (fixed K 0.6 against fixed K 0.7) period=full ==
+{ "function": "sharpe_diff_test", "result": { "statistic": "sharpe_diff", "delta": 0.10239558225281721, "se": 0.017848091737550448, "z": 5.7370605081207655, "p_one_sided": 2.496586418553144e-07, "df": 52.0, "n": 1500, "method": "ledoit_wolf_ewc", "challenger": 2.8434266762087548, "incumbent": 2.7410310939559377 }}
+== sharpe_diff_test challenger=E000023 incumbent=E000011 (fixed K 0.6 against fixed K 0.7) period=third1 ==
+{ "function": "sharpe_diff_test", "result": { "statistic": "sharpe_diff", "delta": 0.1139139146027437, "se": 0.027041070330114495, "z": 4.212625950529872, "p_one_sided": 0.00014325488375512534, "df": 25.0, "n": 500, "method": "ledoit_wolf_ewc", "challenger": 2.6460681371144585, "incumbent": 2.5321542225117146 }}
+== sharpe_diff_test challenger=E000023 incumbent=E000011 (fixed K 0.6 against fixed K 0.7) period=third2 ==
+{ "function": "sharpe_diff_test", "result": { "statistic": "sharpe_diff", "delta": 0.07216930669578024, "se": 0.0253345425746612, "z": 2.8486524468755037, "p_one_sided": 0.00432961619876929, "df": 25.0, "n": 500, "method": "ledoit_wolf_ewc", "challenger": 3.672850263932964, "incumbent": 3.600680957237184 }}
+== sharpe_diff_test challenger=E000023 incumbent=E000011 (fixed K 0.6 against fixed K 0.7) period=third3 ==
+{ "function": "sharpe_diff_test", "result": { "statistic": "sharpe_diff", "delta": 0.11715217807412982, "se": 0.03796759672684989, "z": 3.0855831860245777, "p_one_sided": 0.002455665774168481, "df": 25.0, "n": 500, "method": "ledoit_wolf_ewc", "challenger": 2.2031437529234066, "incumbent": 2.0859915748492766 }}

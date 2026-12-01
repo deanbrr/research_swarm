@@ -1,0 +1,32 @@
+{
+  "kind": "result",
+  "author": "A.2",
+  "round": 1,
+  "subtask": "Red team, leakage through the estimate: what does one more day of lag on every feature row cost the rule that learns the slopes of smoothed f01 and f03 from the last 250 days, inside the regression as well as in the day's forecast?",
+  "result": "It costs a little, not everything. c14_lag_learned_ema3_m250.py is the rule of M000080 fed (features_hist[:-1], returns_hist[1:]) by mk_lag.py: the decision of day t uses feature rows 0..t-1 only, and inside the regression the smoothed feature of day s is paired with the return from the close of day s+1 to the close of day s+2. Dev, E000084: net Sharpe 5.0291 (se 0.4156), gross 5.5490, turnover 0.12324, active_fraction 0.9993 (it holds nothing on day 0); net at 0x/1x/2x/3x the cost rate 5.5490 / 5.0291 / 4.5089 / 3.9885; by third 5.351 / 4.780 / 4.948. Unlagged (E000068): 5.3088, 5.8285, 0.12334. Paired sharpe_diff_test, unlagged minus lagged: +0.2798 (se 0.0480, z +5.83); by third +0.1259 / +0.4589 / +0.2712. The lagged rule scores 5.0291 where the incumbent scores 0.2671 (E000014). A rule that used a return row it is not entitled to would lose most of its score under this shift; this one loses 0.28 of 5.31, in line with the persistence of the two smoothed features. In the file the pairing is asserted: at decision day t the regression takes the smoothed features of days t-250..t-1 and returns_hist rows t-250..t-1, and today's row enters the forecast only. Private checks (not evidence): the slopes inside the file equal an independently written regression on those rows at five days, a deliberately wrong pairing gives different slopes, and a cold first call at t = 1505 on a 3300-day stand-in panel returns exactly what a call made in sequence returns.",
+  "rationale": "E000084 is the lagged rule and E000068 (M000080) the rule it is the red-team variant of; E000014 is the incumbent (M000014). M000058 is the generator mk_lag.py. M000008 is the scout's warning that a timing error is nearly invisible in the score on persistent features, the reason for testing by lagging. M000041 is the same test on my stage-1 books. Paired lines: file groups/A/seat-2/facts/A2_s2_learned_tests.txt; private checks: files groups/A/seat-2/out/check_s2.txt and groups/A/seat-2/out/check_lag_s2.txt.",
+  "refs": [
+    "E000084",
+    "E000068",
+    "E000014",
+    "M000080",
+    "M000014",
+    "M000058",
+    "M000008",
+    "M000041",
+    "file:groups/A/seat-2/facts/A2_s2_learned_tests.txt",
+    "file:groups/A/seat-2/out/check_s2.txt",
+    "file:groups/A/seat-2/out/check_lag_s2.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000084"
+  },
+  "tags": [
+    "red-team",
+    "lag",
+    "leakage",
+    "learned-slopes",
+    "alignment",
+    "cold-start"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "E000122",
+  "ts": "2026-12-01T07:09:52Z",
+  "round": 1,
+  "stage": "placebo",
+  "seat": "host",
+  "purpose": "replicate",
+  "split": "placebo",
+  "split_role": "placebo",
+  "cand_id": "de7557e115ab",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.367,
+  "score": -0.8756261234402721,
+  "reported_score": -0.8756261234402722,
+  "score_se": 0.8441847652766467,
+  "metrics": {
+    "turnover": 0.13529050343906293,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.12359129753438229,
+    "hit_rate": 0.5126760563380282,
+    "gross_sharpe": -0.23461252436177982,
+    "annual_return": -0.04658627016838351,
+    "annual_volatility": 0.05320338089657421,
+    "annual_cost": 0.034093206866643855,
+    "n_days": 355.0
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 1.367,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "Which of the 12 features rank the next-day return across assets in the dev split, how strongly, for how many days ahead, and is the relation linear and proportional to the asset's volatility?",
+ "result": "Mean daily cross-sectional Spearman IC with the label over 1500 days (se 0.0041): f01 +0.058 (t=+14.3), f05 +0.037 (t=+8.5), f03 +0.025 (t=+5.9), f06 +0.012 (t=+2.9); the other eight lie between -0.003 and +0.003 (|t|<0.8). f06 has nothing of its own: its cross-sectional correlation with f03 is +0.70, and in a joint regression its slope is -0.6 bp (t=-0.5) while f03 keeps +5.1 bp (t=+4.6). Every other pair of features is uncorrelated (|r|<0.05). Joint pooled regression of the market-demeaned label on all 12 features, in bp per unit of feature with day-clustered t: f01 +10.8 (t=+13.9), f03 +5.1 (t=+4.6), f05 +4.7 (t=+17.4), every other |t|<1.5; R2 0.83%, sd of the fitted part 17 bp against 186 bp for the label. By third of the period the slopes are f01 11.3, 9.5, 11.8; f03 5.4, 5.9, 3.8; f05 4.6, 5.3, 4.4. Shape: decile means of the label rise monotonically with f01 (-18.7 bp in the lowest decile, +20.1 bp in the highest) and with f03 (-7.7, +11.8). Horizon: the IC of a feature observed L days earlier decays like the feature's own autocorrelation. At L = 0, 1, 5, 10, 21: f01 0.058, 0.054, 0.046, 0.033, 0.021; f03 0.025, 0.025, 0.014, 0.010, 0.001; f05 0.037 then 0.008 at L=1, a one-day relation. With the sum of the next 21 labels f01 has IC 0.158. Scaling: the effect in bp is proportional to the asset's own volatility rather than equal for all assets. Regressing the label on the fitted part s and on s x (relative idiosyncratic volatility - 1) gives a ratio of 1.03 (se 0.27), where 1 means proportional and 0 means equal bp; t=+3.9 against 0. By half the ratio is 0.63 and 1.48. Idiosyncratic volatility runs from 1.37% to 2.51% a day across assets (1.83x) and is a stable property of the asset. A fifth relation exists only as an interaction (f07*f10) and f05's relation sits mostly on a few days; both have their own messages. These are measures of dependence in dev data, in-sample; no trading rule was scored.",
+ "rationale": "Measured by s04_feature_return.py (IC, horizons), s08_cross_section.py (feature correlations, joint regression), s10_shape.py (deciles, ageing) and s12_late_and_residual.py (volatility scaling) on train.npz only; the artifact concatenates their outputs. No references.",
+ "refs": [],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/facts/F4_feature_label_relation.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py",
+  "quotes": [
+   "f01  +0.05831  0.00409  +14.26   0.00391   +14.90       0.6613      0.1583      -0.0202",
+   "f05  +0.03703  0.00437   +8.48   0.00413    +8.96       0.5860      0.1692      -0.0321",
+   "f03  +0.02461  0.00415   +5.93   0.00411    +5.99       0.5480      0.1608      -0.0051",
+   "largest |mean cross-sectional correlation| pairs (t from 30 blocks of 50 days): f03-f06:+0.7013",
+   "f01           +10.831              0.781  +13.86          0.998           +10.81",
+   "f06            -0.578              1.079   -0.54          0.995            -0.58",
+   "f01 (all days, se about 2.4): -18.7 -11.0 -9.8 -5.6 +1.4 +3.8 +2.7 +6.7 +10.4 +20.1",
+   "label on fitted part s and s x (v_i - 1): slope=+0.994 (t=+24.03); extra per unit of v=+1.025 (t=+3.87); ratio=+1.03"
+  ]
+ },
+ "tags": [
+  "features",
+  "information-coefficient",
+  "f01",
+  "f03",
+  "f05",
+  "f06",
+  "horizon",
+  "linearity",
+  "volatility-scaling",
+  "collinearity"
+ ]
+}

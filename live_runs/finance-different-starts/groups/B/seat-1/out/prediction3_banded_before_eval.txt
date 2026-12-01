@@ -1,0 +1,49 @@
+### PRIVATE REPLICA of arm A (gross 1 daily) of forecast 'BANDED merged book (neutral band 0.50 around the 1-day-smoothed merged slow target, burst leg separate), control G_ORD=1' on the public dev file. NOT evaluator scores. ###
+days: total=1500 burst=84 (entered from an ordinary book: 80, after another burst day: 4) after_burst_ordinary=80 plain_ordinary=1336
+arm A replica: gross exposure min=0.5027 max=1.0000; replica net Sharpe of arm A = 3.7626 (ddof 1)
+burst                  n=  84 gross_ret_bp mean= +60.293 sd= 35.634 | cost_bp mean=12.628 turnover mean=1.2628 | net_bp mean= +47.665 sd= 35.459
+ordinary(all)          n=1416 gross_ret_bp mean=  +8.205 sd= 36.615 | cost_bp mean= 1.519 turnover mean=0.1519 | net_bp mean=  +6.686 sd= 36.758
+ordinary:plain         n=1336 gross_ret_bp mean=  +8.288 sd= 37.005 | cost_bp mean= 0.847 turnover mean=0.0847 | net_bp mean=  +7.441 sd= 37.012
+ordinary:after_burst   n=  80 gross_ret_bp mean=  +6.827 sd= 29.323 | cost_bp mean=12.749 turnover mean=1.2749 | net_bp mean=  -5.922 sd= 29.485
+
+formula inputs, net of costs, per unit of gross (bp, bp^2):
+m_ordinary=+6.6858 v_ordinary=1351.15 s2_ordinary=m^2/v=0.03308
+m_burst=+47.6649 v_burst=1257.34 s2_burst=m^2/v=1.80694
+m/(v+m^2): ordinary=0.004790 burst=0.013506
+F0 formula_ratio_burst_to_ordinary_gross=2.820  => with burst days at the cap (gross 1) F0 asks for ordinary gross g*=0.3547
+trip model of F1: arm A mean turnover on a burst day entered from an ordinary book=1.2658 => rho_in=0.1988; on the day after=1.2749 => rho_out=0.1873
+
+predicted net Sharpe and relative gain over arm A (gross 1 daily) by ordinary gross g, burst days at gross 1:
+g      F0_sharpe  F0_gain    F1_sharpe  F1_gain    F1_net_bp(plain/after/burst)
+1.00   3.7626      +0.00%    3.7626      +0.00%    +7.44/-5.92/+47.66
+0.90   3.8326      +1.86%    3.8255      +1.67%    +6.70/-5.99/+48.24
+0.80   3.9099      +3.91%    3.8902      +3.39%    +5.95/-6.12/+48.77
+0.70   3.9937      +6.14%    3.9532      +5.07%    +5.21/-6.30/+49.24
+0.60   4.0808      +8.46%    4.0079      +6.52%    +4.46/-6.56/+49.64
+0.55   4.1232      +9.58%    4.0283      +7.06%    +4.09/-6.72/+49.81
+0.50   4.1626     +10.63%    4.0409      +7.40%    +3.72/-6.90/+49.96
+0.45   4.1962     +11.52%    4.0422      +7.43%    +3.35/-7.10/+50.09
+0.40   4.2199     +12.15%    4.0277      +7.04%    +2.98/-7.32/+50.19
+0.35   4.2279     +12.37%    3.9912      +6.08%    +2.60/-7.57/+50.28
+0.30   4.2127     +11.96%    3.9254      +4.33%    +2.23/-7.84/+50.34
+0.25   4.1642     +10.67%    3.8213      +1.56%    +1.86/-8.14/+50.37
+0.20   4.0708      +8.19%    3.6697      -2.47%    +1.49/-8.46/+50.39
+0.15   3.9206      +4.20%    3.4622      -7.98%    +1.12/-8.81/+50.38
+0.10   3.7041      -1.55%    3.1936     -15.12%    +0.74/-9.18/+50.34
+0.05   3.4182      -9.15%    2.8648     -23.86%    +0.37/-9.58/+50.28
+F0 optimum: g*=0.35 gain=+12.37%   F1 optimum: g*=0.47 gain=+7.46%
+PREDICTION_F1_gain_two_level(0.7)_over_A = +5.07%   (F0: +6.14%)
+F1 by third of the period, g=0.7 against g=1: days0-499:+5.98% days500-999:+3.24% days1000-1499:+6.19%
+F1 by third of the period, g=0.6 against g=1: days0-499:+7.73% days500-999:+3.77% days1000-1499:+8.35%
+F1 predicted difference of Sharpe points, two-level(g) minus arm A: g=0.90:+0.0629 g=0.80:+0.1276 g=0.70:+0.1906 g=0.60:+0.2453 g=0.50:+0.2783 g=0.40:+0.2651 g=0.30:+0.1628 g=0.20:-0.0929
+
+carrier 'merged' (features only, no returns):
+cross-sectional sd of the slow forecast, mean over days: 6.746 bp; of its legs: f03 leg 4.371 bp, f07*f10 leg 4.976 bp
+dispersion sum|slow| on ordinary days: mean=205.742 bp cv=0.1461 min/mean=0.639 max/mean=1.548 p01/mean=0.687 p05/mean=0.773
+concentration 40*sum(w^2) of the unit-gross carrier book on ordinary days: mean=1.722 cv=0.1927
+fixed-K book: gross on an ordinary day = g * sum|slow| / mean; implied active_fraction over all days (burst days at the cap): g=0.90:1.0000 g=0.80:1.0000 g=0.70:0.9860 g=0.65:0.9547 g=0.60:0.8780 g=0.55:0.7227 g=0.50:0.5227
+if expected return per unit gross is proportional to dispersion, sizing by dispersion multiplies the ordinary-day Sharpe by sqrt(1+cv^2) = 1.0106
+PRIVATE REPLICA of the banded CONTROL only (not scores). slow-book gross on ordinary days: mean=0.9050 min=0.5027 p01=0.7931 p05=0.8354 p50=0.9068 max=1.0000
+first 8 days gross: [0.503 0.555 0.605 0.685 0.732 0.769 0.764 0.779]
+implied active_fraction of the banded book held at 0.7 on ordinary days: 0.9973; mean ordinary gross 0.6335; mean gross all days 0.6540
+implied active_fraction of the banded book held at 0.6 on ordinary days: 0.9560; mean ordinary gross 0.5430; mean gross all days 0.5686

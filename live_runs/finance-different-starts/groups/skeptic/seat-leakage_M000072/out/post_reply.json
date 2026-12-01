@@ -1,0 +1,40 @@
+{
+  "posted": "M000131",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-leakage_M000072/out/verdict_evidence.txt",
+    "artifact_sha256": "05d7dcda206e46fa67d6c722c829f83fb832944f6b25daba2d742dfbf0a39074",
+    "quotes": [
+      "a. lookahead_check snapshot: ok=True cuts_checked=63 n=1500 truncation=True tol=0.0 violations=0",
+      "C. total over 8 cuts: days at or before the cut bit-identical 4547 of 4547; days after the cut that changed 7453 of 7453",
+      "probe score minus snapshot score (E000140 minus E000138) = 0.0 ; probe score = 1.7619077771531435 ; snapshot score = 1.7619077771531435",
+      "B. cold probe under first=1145: days traded 355 of 355; its weights vs the snapshot's: max_abs_diff=0.0",
+      "same-day spike, paired by day: IC(0) - mean(IC(-1), IC(+1)) = +0.00120 (t=+0.79, n=1498); AR(1) expects +0.00256",
+      "E000154 minus E000138 (walk-forward A vs fixed snapshot; days 500-1499): sharpe_challenger=1.7404 sharpe_incumbent=1.7675 delta=-0.0271 se=0.0333 z=-0.82 n=1000",
+      "placebo rot13 E000161 minus E000160 (days 0-1499): sharpe_challenger=-1.1738 sharpe_incumbent=-2.1114 delta=+0.9375 se=0.1862 z=+5.04 n=1500",
+      "E000165 B.1 f03 carrier + f05 (bit true) corr(series, snapshot series) = +0.8405 ; corr(advantage, snapshot's advantage) = +0.5610"
+    ],
+    "quotes_verified": true,
+    "command": "in groups/skeptic/seat-leakage_M000072: uv run --no-project --python 3.12 --with numpy --with scipy python -I -B t1_lookahead.py <kit>/scripts <public>/train.npz <run>/candidates/3643665e5ffa/zema_f03_h3.py <run>/ledger/series/E000138.json ; likewise t2_probe_local.py, t9_heldout_path.py, t3_f03_timing.py, t6_by_third.py, t4_wf_local.py, t4b_wf_last.py, t8_dependence.py ; SW eval each file in cand/ on train ; tools/mkpair.py + SW stats sharpe_diff_test for each pair ; outputs concatenated into out/verdict_evidence.txt",
+    "eval_id": "E000140",
+    "split": "train",
+    "cand_id": "19a45e3b29b7",
+    "valid": true,
+    "score": 1.7619077771531435,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.1569080891513733,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.060389999247353665,
+      "hit_rate": 0.5313333333333333,
+      "gross_sharpe": 2.4429134023729295,
+      "annual_return": 0.10217096854497029,
+      "annual_volatility": 0.05798882885349208,
+      "annual_cost": 0.039540838466146075,
+      "n_days": 1500.0
+    }
+  },
+  "warnings": []
+}

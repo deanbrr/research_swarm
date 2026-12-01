@@ -1,0 +1,72 @@
+full-sample pooled slopes per unit of within-day z, bp: f01 +11.01  f03 +4.64  ratio f03/f01 0.421; mean within-day corr(z1, z3) -0.0113
+  days    0- 499: f01 +11.51 bp  f03 +4.64 bp  ratio 0.403
+  days  500- 999: f01 +10.07 bp  f03 +6.90 bp  ratio 0.686
+  days 1000-1499: f01 +11.60 bp  f03 +2.33 bp  ratio 0.201
+  days    0-1249: f01 +10.94 bp  f03 +5.38 bp  ratio 0.492
+  days 1250-1499: f01 +11.73 bp  f03 +0.90 bp  ratio 0.077
+S1 z(f01) alone                    net=+4.440 gross=+5.768 to=0.316 net2x=+3.112 net3x=+1.784 thirds=[+4.57 +3.94 +4.81] thirds2x=[+3.26 +2.59 +3.47] gross_bp=13.72 cost_bp=3.16 vol=0.0599 act=1.00
+fixed a=0.25                       net=+4.786 gross=+6.152 to=0.326 net2x=+3.419 net3x=+2.052 thirds=[+4.87 +4.64 +4.84] thirds2x=[+3.54 +3.23 +3.48] gross_bp=14.69 cost_bp=3.26 vol=0.0602 act=1.00
+fixed a=0.50                       net=+4.755 gross=+6.218 to=0.349 net2x=+3.293 net3x=+1.832 thirds=[+4.76 +4.94 +4.58] thirds2x=[+3.34 +3.42 +3.13] gross_bp=14.87 cost_bp=3.49 vol=0.0603 act=1.00
+fixed a=0.75                       net=+4.482 gross=+6.047 to=0.373 net2x=+2.918 net3x=+1.356 thirds=[+4.44 +4.92 +4.12] thirds2x=[+2.91 +3.28 +2.59] gross_bp=14.45 cost_bp=3.73 vol=0.0602 act=1.00
+fixed a=1.00                       net=+4.114 gross=+5.766 to=0.393 net2x=+2.462 net3x=+0.813 thirds=[+4.03 +4.73 +3.62] thirds2x=[+2.42 +2.99 +2.02] gross_bp=13.73 cost_bp=3.93 vol=0.0600 act=1.00
+oracle a=0.421 (in-sample)         net=+4.798 gross=+6.228 to=0.342 net2x=+3.369 net3x=+1.940 thirds=[+4.83 +4.89 +4.69] thirds2x=[+3.44 +3.41 +3.27] gross_bp=14.89 cost_bp=3.42 vol=0.0603 act=1.00
+learned expanding warm250          net=+4.722 gross=+6.145 to=0.341 net2x=+3.298 net3x=+1.875 thirds=[+4.67 +4.91 +4.60] thirds2x=[+3.35 +3.39 +3.17] gross_bp=14.74 cost_bp=3.41 vol=0.0605 act=1.00
+learned expanding warm60           net=+4.747 gross=+6.183 to=0.343 net2x=+3.310 net3x=+1.875 thirds=[+4.74 +4.91 +4.60] thirds2x=[+3.38 +3.39 +3.17] gross_bp=14.78 cost_bp=3.43 vol=0.0603 act=1.00
+learned 250d warm250               net=+4.682 gross=+6.117 to=0.344 net2x=+3.246 net3x=+1.812 thirds=[+4.59 +4.84 +4.63] thirds2x=[+3.25 +3.26 +3.24] gross_bp=14.66 cost_bp=3.44 vol=0.0604 act=1.00
+learned 125d warm250               net=+4.567 gross=+6.017 to=0.347 net2x=+3.117 net3x=+1.670 thirds=[+4.43 +4.67 +4.61] thirds2x=[+3.08 +3.09 +3.20] gross_bp=14.42 cost_bp=3.47 vol=0.0604 act=1.00
+learned 500d warm250               net=+4.721 gross=+6.153 to=0.343 net2x=+3.288 net3x=+1.857 thirds=[+4.67 +4.90 +4.61] thirds2x=[+3.35 +3.35 +3.18] gross_bp=14.75 cost_bp=3.43 vol=0.0604 act=1.00
+
+fixed a=0.25                   vs z(f01): 1x +0.345 (se 0.100, z +3.44) | 2x +0.307 (z +3.10) | by third 1x [+0.30 +0.70 +0.03] 2x [+0.28 +0.64 +0.00] | turnover 0.326 vs 0.316 | corr 0.971
+fixed a=0.50                   vs z(f01): 1x +0.315 (se 0.189, z +1.67) | 2x +0.181 (z +0.97) | by third 1x [+0.19 +1.01 -0.23] 2x [+0.07 +0.83 -0.34] | turnover 0.349 vs 0.316 | corr 0.898
+fixed a=0.75                   vs z(f01): 1x +0.042 (se 0.261, z +0.16) | 2x -0.194 (z -0.75) | by third 1x [-0.13 +0.99 -0.69] 2x [-0.35 +0.68 -0.88] | turnover 0.373 vs 0.316 | corr 0.804
+fixed a=1.00                   vs z(f01): 1x -0.327 (se 0.316, z -1.03) | 2x -0.650 (z -2.08) | by third 1x [-0.53 +0.79 -1.19] 2x [-0.84 +0.39 -1.45] | turnover 0.393 vs 0.316 | corr 0.711
+oracle a=0.421 (in-sample)     vs z(f01): 1x +0.358 (se 0.163, z +2.20) | 2x +0.257 (z +1.60) | by third 1x [+0.26 +0.96 -0.12] 2x [+0.17 +0.81 -0.20] | turnover 0.342 vs 0.316 | corr 0.924
+learned expanding warm250      vs z(f01): 1x +0.282 (se 0.162, z +1.74) | 2x +0.186 (z +1.16) | by third 1x [+0.11 +0.97 -0.21] 2x [+0.08 +0.80 -0.31] | turnover 0.341 vs 0.316 | corr 0.924
+learned expanding warm60       vs z(f01): 1x +0.306 (se 0.168, z +1.82) | 2x +0.198 (z +1.19) | by third 1x [+0.18 +0.97 -0.21] 2x [+0.12 +0.80 -0.31] | turnover 0.343 vs 0.316 | corr 0.918
+learned 250d warm250           vs z(f01): 1x +0.242 (se 0.173, z +1.40) | 2x +0.134 (z +0.79) | by third 1x [+0.02 +0.90 -0.18] 2x [-0.01 +0.66 -0.24] | turnover 0.344 vs 0.316 | corr 0.913
+learned 125d warm250           vs z(f01): 1x +0.127 (se 0.189, z +0.67) | 2x +0.006 (z +0.03) | by third 1x [-0.13 +0.74 -0.20] 2x [-0.18 +0.49 -0.28] | turnover 0.347 vs 0.316 | corr 0.898
+learned 500d warm250           vs z(f01): 1x +0.281 (se 0.170, z +1.65) | 2x +0.177 (z +1.05) | by third 1x [+0.11 +0.96 -0.20] 2x [+0.08 +0.76 -0.29] | turnover 0.343 vs 0.316 | corr 0.917
+
+learned weight of f03 relative to f01, a(t) = b3(t)/b1(t), and the slopes in bp per unit z
+learned expanding warm250
+  t= 250  b1=+12.95 bp  b3= +4.47 bp  a=+0.345
+  t= 300  b1=+12.28 bp  b3= +4.42 bp  a=+0.360
+  t= 400  b1=+11.41 bp  b3= +4.97 bp  a=+0.435
+  t= 500  b1=+11.51 bp  b3= +4.64 bp  a=+0.403
+  t= 625  b1=+11.65 bp  b3= +5.09 bp  a=+0.437
+  t= 750  b1=+11.23 bp  b3= +5.35 bp  a=+0.476
+  t= 875  b1=+10.90 bp  b3= +5.74 bp  a=+0.526
+  t=1000  b1=+10.78 bp  b3= +5.78 bp  a=+0.536
+  t=1125  b1=+11.16 bp  b3= +5.52 bp  a=+0.494
+  t=1250  b1=+10.94 bp  b3= +5.38 bp  a=+0.492
+  t=1375  b1=+10.94 bp  b3= +5.09 bp  a=+0.465
+  t=1499  b1=+11.04 bp  b3= +4.65 bp  a=+0.421
+  over t=250..1499: a min +0.314  p10 +0.387  median +0.477  p90 +0.526  max +0.555; share of days with b3<0: 0.000; share with b1<0: 0.000
+learned 250d warm250
+  t= 250  b1=+12.95 bp  b3= +4.47 bp  a=+0.345
+  t= 300  b1=+11.78 bp  b3= +3.73 bp  a=+0.316
+  t= 400  b1=+10.06 bp  b3= +4.96 bp  a=+0.494
+  t= 500  b1=+10.07 bp  b3= +4.89 bp  a=+0.486
+  t= 625  b1=+11.48 bp  b3= +5.70 bp  a=+0.496
+  t= 750  b1=+10.69 bp  b3= +6.74 bp  a=+0.631
+  t= 875  b1= +9.07 bp  b3= +7.29 bp  a=+0.804
+  t=1000  b1= +9.45 bp  b3= +7.07 bp  a=+0.748
+  t=1125  b1=+12.08 bp  b3= +4.73 bp  a=+0.392
+  t=1250  b1=+11.59 bp  b3= +3.75 bp  a=+0.324
+  t=1375  b1=+10.10 bp  b3= +3.23 bp  a=+0.320
+  t=1499  b1=+12.15 bp  b3= +0.92 bp  a=+0.076
+  over t=250..1499: a min +0.024  p10 +0.286  median +0.483  p90 +0.743  max +0.928; share of days with b3<0: 0.000; share with b1<0: 0.000
+
+expanding estimate in its first days (no warm-up): t, b1 bp, b3 bp
+  t=  1  b1=  -8.14  b3= +21.41
+  t=  2  b1= +38.27  b3= +23.47
+  t=  5  b1= +29.73  b3= +12.90
+  t= 10  b1= +21.18  b3= +17.73
+  t= 20  b1= +19.70  b3= +12.47
+  t= 40  b1= +19.39  b3=  +9.06
+  t= 60  b1= +14.85  b3=  +5.47
+  t=100  b1= +13.75  b3=  +5.71
+  t=150  b1= +13.67  b3=  +5.16
+  t=250  b1= +12.95  b3=  +4.47
+  days in 1..249 on which the expanding b1 is <= 0: 1 (last one: 1)
+  days in 1..1499 on which the expanding b3 is <= 0: 0 (last one: None)

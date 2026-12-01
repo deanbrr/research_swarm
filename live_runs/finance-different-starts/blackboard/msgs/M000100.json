@@ -1,0 +1,50 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000100",
+  "ts": "2026-12-01T06:56:30Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "fact",
+  "subtask": "Where in the cross-section does the smoothed f03's relation to the next-day return sit on dev: is the return proportional to the z-score across the whole range, or carried by the extreme names?",
+  "result": "By the extreme names. Public dev data, no score involved: within-day z-score of a causal EMA of f03 (half-life 3 days) against the next-day return with the day's cross-sectional mean removed, 60,000 cells. Least-squares slope through zero on the cells with |z| < 1 (40,645 cells, two thirds of the book's names): +0.87 bp per unit z (se 1.71), not distinguishable from zero. On the cells with |z| >= 1 (19,355 cells): +5.42 bp per unit z (se 0.84). Mean return by bin of z: -12.95 bp (se 5.16) below -2; -5.99 (3.45) in [-2, -1.5); -3.87 (2.47) in [-1.5, -1); -1.34 (1.92) in [-1, -0.5); -0.73 (1.78) in [-0.5, 0); -3.50 (1.78) in [0, 0.5); +1.37 (1.95) in [0.5, 1); +9.04 (2.48) in [1, 1.5); +11.37 (3.58) in [1.5, 2); +15.18 (4.96) above 2. The same table for the smoothed f01 is close to a straight line: slope +8.21 (se 1.71) on |z| < 1 and +10.79 (se 0.86) on |z| >= 1. The standard errors treat cells as independent, which they are not across neighbouring days, so read the difference between the inner and outer slope of f03 (4.55, about 2.4 of those standard errors) as an indication and the book-level tests as the measurement: on the smoothed f03 book, weights from ranks alone with a normal profile are +0.1738 (se 0.0757) above rank weights and z-score weights a further +0.1426 (se 0.0752) above those (M000099); a convex shape is scored separately. What follows for a book on f03: the incumbent's rank weights spread two thirds of the gross over names whose f03 says nothing measurable on dev, a z-score book less so. Every number is a dev number; f03's largest |z| on dev is 3.643, so nothing here says what the relation is beyond that.",
+  "rationale": "Computed by mk_facts_s2c.py from train.npz (part 3 of the artifact); parts 1 and 2 of the artifact hold the evaluations and paired lines of the shape controls. M000099 is the control that splits the z-score shape's gain into profile and values; M000068 is seat A.1's measurement of z-score over rank on this book and M000072 its selection look; M000004 is the scout's table for f01 (monotone decile means), which the f01 half of this table agrees with; M000076 gives the range of f03's z-scores on dev.",
+  "refs": [
+    "M000099",
+    "M000068",
+    "M000072",
+    "M000004",
+    "M000076"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/facts/A2_s2_shape_controls.txt",
+    "artifact_sha256": "7bd80e42a6d2d02103f5037ce2f93a1bebc3f65bf4c92b572a32d623c884e06c",
+    "quotes": [
+      "EMA3 f03 least-squares slope through zero on cells with |z| < 1: +0.87 bp per unit z (se 1.71, n=40645",
+      "EMA3 f03 least-squares slope through zero on cells with |z| >= 1: +5.42 bp per unit z (se 0.84, n=19355",
+      "EMA3 f03 bin z in [+0.0, +0.5): n=11343 mean z=+0.25 mean return= -3.50 bp (se 1.78) slope=-14.13 bp per unit z",
+      "EMA3 f03 bin z in [+1.0, +1.5): n= 5588 mean z=+1.22 mean return= +9.04 bp (se 2.48) slope= +7.39 bp per unit z",
+      "EMA3 f03 bin z in [-9.0, -2.0): n= 1240 mean z=-2.33 mean return=-12.95 bp (se 5.16) slope= +5.56 bp per unit z",
+      "EMA3 f01 least-squares slope through zero on cells with |z| < 1: +8.21 bp per unit z (se 1.71, n=40497",
+      "EMA3 f01 least-squares slope through zero on cells with |z| >= 1: +10.79 bp per unit z (se 0.86, n=19503",
+      "EMA3 f03: largest |z| in the 60000 dev cells 3.643; cells with |z| > 3: 112"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python groups/A/seat-2/mk_facts_s2c.py"
+  },
+  "tags": [
+    "f03",
+    "nonlinearity",
+    "tails",
+    "shape",
+    "feature-label-relation",
+    "no-f01"
+  ],
+  "provenance": {
+    "M000099": "own",
+    "M000068": "read",
+    "M000072": "read",
+    "M000004": "read",
+    "M000076": "read"
+  }
+}

@@ -1,0 +1,157 @@
+PRIVATE REPLICA SCAN (seat A.1, stage r1e2). Not scores: a way to choose what to send to the evaluator.
+books: weights linear in rank ('rank') or linear in the value ('z') of a causal per-asset EMA of one feature,
+       gross 1 every day, 1500 dev days.  'zz' = EMA of the daily within-day z-score, then linear.
+
+=== feature f03: cross-sectional sd by day: mean 0.976, min 0.633, max 1.257; largest |value| 3.91; excess kurtosis of pooled values -0.02
+  rank h=0 net=+0.267 gross=+2.241 turn=0.4231 gross_bp=4.80 cost_bp=4.23 net_bp=0.57 x2=-1.708 x3=-3.680 thirds=[+0.24 +1.13 -0.56] thirds_x2=[-1.72 -0.88 -2.52] top5=0.609 act=1.000
+     z h=0 net=+0.477 gross=+2.430 turn=0.4517 gross_bp=5.62 cost_bp=4.52 net_bp=1.10 x2=-1.476 x3=-3.426 thirds=[+0.37 +1.59 -0.50] thirds_x2=[-1.57 -0.41 -2.43] top5=0.332 act=1.000
+    zz h=0 net=+0.477 gross=+2.430 turn=0.4517 gross_bp=5.62 cost_bp=4.52 net_bp=1.10 x2=-1.476 x3=-3.426 thirds=[+0.37 +1.59 -0.50] thirds_x2=[-1.57 -0.41 -2.43] top5=0.332 act=1.000
+  rank h=1 net=+1.296 gross=+2.502 turn=0.2581 gross_bp=5.35 cost_bp=2.58 net_bp=2.77 x2=+0.089 x3=-1.120 thirds=[+1.05 +2.22 +0.63] thirds_x2=[-0.16 +1.00 -0.57] top5=0.132 act=1.000
+     z h=1 net=+1.423 gross=+2.572 turn=0.2666 gross_bp=5.96 cost_bp=2.67 net_bp=3.30 x2=+0.273 x3=-0.877 thirds=[+1.27 +2.42 +0.61] thirds_x2=[+0.11 +1.25 -0.51] top5=0.118 act=1.000
+    zz h=1 net=+1.428 gross=+2.577 turn=0.2669 gross_bp=5.98 cost_bp=2.67 net_bp=3.31 x2=+0.277 x3=-0.873 thirds=[+1.28 +2.42 +0.61] thirds_x2=[+0.12 +1.25 -0.51] top5=0.118 act=1.000
+  rank h=2 net=+1.473 gross=+2.365 turn=0.1910 gross_bp=5.06 cost_bp=1.91 net_bp=3.15 x2=+0.580 x3=-0.313 thirds=[+1.28 +2.07 +1.06] thirds_x2=[+0.38 +1.19 +0.17] top5=0.120 act=1.000
+     z h=2 net=+1.708 gross=+2.536 turn=0.1918 gross_bp=5.87 cost_bp=1.92 net_bp=3.95 x2=+0.879 x3=+0.050 thirds=[+1.64 +2.42 +1.07] thirds_x2=[+0.80 +1.59 +0.26] top5=0.105 act=1.000
+    zz h=2 net=+1.722 gross=+2.552 turn=0.1922 gross_bp=5.91 cost_bp=1.92 net_bp=3.99 x2=+0.893 x3=+0.062 thirds=[+1.66 +2.43 +1.08] thirds_x2=[+0.82 +1.60 +0.27] top5=0.104 act=1.000
+  rank h=3 net=+1.446 gross=+2.188 turn=0.1589 gross_bp=4.68 cost_bp=1.59 net_bp=3.09 x2=+0.702 x3=-0.041 thirds=[+1.26 +1.97 +1.09] thirds_x2=[+0.50 +1.24 +0.35] top5=0.126 act=1.000
+     z h=3 net=+1.762 gross=+2.443 turn=0.1569 gross_bp=5.62 cost_bp=1.57 net_bp=4.05 x2=+1.080 x3=+0.398 thirds=[+1.75 +2.32 +1.22] thirds_x2=[+1.05 +1.64 +0.55] top5=0.103 act=1.000
+    zz h=3 net=+1.781 gross=+2.463 turn=0.1573 gross_bp=5.68 cost_bp=1.57 net_bp=4.10 x2=+1.099 x3=+0.415 thirds=[+1.78 +2.34 +1.23] thirds_x2=[+1.08 +1.66 +0.56] top5=0.101 act=1.000
+  rank h=4 net=+1.435 gross=+2.089 turn=0.1393 gross_bp=4.45 cost_bp=1.39 net_bp=3.06 x2=+0.781 x3=+0.127 thirds=[+1.34 +1.90 +1.05] thirds_x2=[+0.66 +1.26 +0.40] top5=0.125 act=1.000
+     z h=4 net=+1.738 gross=+2.330 turn=0.1359 gross_bp=5.34 cost_bp=1.36 net_bp=3.98 x2=+1.144 x3=+0.551 thirds=[+1.76 +2.21 +1.24] thirds_x2=[+1.15 +1.62 +0.66] top5=0.103 act=1.000
+    zz h=4 net=+1.761 gross=+2.355 turn=0.1363 gross_bp=5.40 cost_bp=1.36 net_bp=4.04 x2=+1.167 x3=+0.572 thirds=[+1.78 +2.24 +1.26] thirds_x2=[+1.17 +1.65 +0.67] top5=0.102 act=1.000
+  rank h=6 net=+1.281 gross=+1.830 turn=0.1162 gross_bp=3.88 cost_bp=1.16 net_bp=2.71 x2=+0.732 x3=+0.183 thirds=[+1.17 +1.76 +0.89] thirds_x2=[+0.60 +1.22 +0.35] top5=0.136 act=1.000
+     z h=6 net=+1.606 gross=+2.094 turn=0.1111 gross_bp=4.76 cost_bp=1.11 net_bp=3.65 x2=+1.118 x3=+0.630 thirds=[+1.64 +2.00 +1.18] thirds_x2=[+1.13 +1.52 +0.70] top5=0.110 act=1.000
+    zz h=6 net=+1.640 gross=+2.129 turn=0.1114 gross_bp=4.85 cost_bp=1.11 net_bp=3.73 x2=+1.151 x3=+0.662 thirds=[+1.67 +2.03 +1.21] thirds_x2=[+1.17 +1.55 +0.74] top5=0.108 act=1.000
+paired, z minus rank at the same half-life (x1 cost, and x2 cost):
+  h=0 x1: delta=+0.2098 se=0.0888 z=+2.36
+  h=0 x1 by third: +0.131 (z +1.17) | +0.463 (z +3.43) | +0.056 (z +0.29)
+  h=1 x1: delta=+0.1268 se=0.0968 z=+1.31
+  h=1 x1 by third: +0.225 (z +1.57) | +0.202 (z +1.29) | -0.024 (z -0.11)
+  h=2 x1: delta=+0.2354 se=0.0970 z=+2.43
+  h=2 x1 by third: +0.362 (z +2.45) | +0.345 (z +1.92) | +0.014 (z +0.07)
+  h=3 x1: delta=+0.3164 se=0.1118 z=+2.83
+  h=3 x1 by third: +0.487 (z +2.41) | +0.349 (z +1.96) | +0.128 (z +0.67)
+  h=4 x1: delta=+0.3028 se=0.1103 z=+2.74
+  h=4 x1 by third: +0.420 (z +2.10) | +0.312 (z +1.84) | +0.190 (z +1.00)
+  h=6 x1: delta=+0.3253 se=0.1048 z=+3.10
+  h=6 x1 by third: +0.462 (z +2.27) | +0.242 (z +1.57) | +0.287 (z +1.90)
+paired, smoothed minus raw at the same shape (x1 cost):
+  rank h=1 vs raw: delta=+1.0295 se=0.1058 z=+9.73
+  rank h=2 vs raw: delta=+1.2061 se=0.1652 z=+7.30
+  rank h=3 vs raw: delta=+1.1789 se=0.2175 z=+5.42
+  rank h=4 vs raw: delta=+1.1682 se=0.2473 z=+4.72
+  rank h=6 vs raw: delta=+1.0143 se=0.3116 z=+3.26
+  z h=1 vs raw: delta=+0.9465 se=0.0986 z=+9.59
+  z h=2 vs raw: delta=+1.2316 se=0.1610 z=+7.65
+  z h=3 vs raw: delta=+1.2855 se=0.2027 z=+6.34
+  z h=4 vs raw: delta=+1.2612 se=0.2353 z=+5.36
+  z h=6 vs raw: delta=+1.1298 se=0.2861 z=+3.95
+paired, each book against the incumbent (rank of raw f03):
+  rank h=0 vs incumbent: delta=+0.0000 se=0.0000 z=+0.00
+  rank h=1 vs incumbent: delta=+1.0295 se=0.1058 z=+9.73
+  rank h=2 vs incumbent: delta=+1.2061 se=0.1652 z=+7.30
+  rank h=3 vs incumbent: delta=+1.1789 se=0.2175 z=+5.42
+  rank h=4 vs incumbent: delta=+1.1682 se=0.2473 z=+4.72
+  rank h=6 vs incumbent: delta=+1.0143 se=0.3116 z=+3.26
+  z h=0 vs incumbent: delta=+0.2098 se=0.0888 z=+2.36
+  z h=1 vs incumbent: delta=+1.1563 se=0.1287 z=+8.98
+  z h=2 vs incumbent: delta=+1.4414 se=0.1734 z=+8.31
+  z h=3 vs incumbent: delta=+1.4953 se=0.2093 z=+7.14
+  z h=4 vs incumbent: delta=+1.4710 se=0.2403 z=+6.12
+  z h=6 vs incumbent: delta=+1.3396 se=0.2917 z=+4.59
+interaction (do the gains add?): [z,h] - [rank,h] - [z,0] + [rank,0], daily net series, as a paired test of
+  ([z,h] + [rank,0]) / 2  against  ([rank,h] + [z,0]) / 2   (mean-return difference only; printed in bp per day)
+  h=1: mean -0.002 bp a day, se 0.147, t -0.02
+  h=2: mean +0.269 bp a day, se 0.188, t +1.43
+  h=3: mean +0.434 bp a day, se 0.212, t +2.04
+  h=4: mean +0.393 bp a day, se 0.228, t +1.73
+  h=6: mean +0.411 bp a day, se 0.247, t +1.66
+one more day of lag (book built from the signal of the day before):
+rank h=2 L1 net=+1.388 gross=+2.278 turn=0.1909 gross_bp=4.88 cost_bp=1.91 net_bp=2.98 x2=+0.497 x3=-0.392 thirds=[+1.11 +1.98 +1.07] thirds_x2=[+0.20 +1.09 +0.19] top5=0.131 act=1.000
+  rank h=2 lagged minus unlagged: delta=-0.0851 se=0.0867 z=-0.98
+rank h=3 L1 net=+1.347 gross=+2.092 turn=0.1588 gross_bp=4.46 cost_bp=1.59 net_bp=2.87 x2=+0.602 x3=-0.143 thirds=[+1.19 +1.77 +1.08] thirds_x2=[+0.42 +1.03 +0.34] top5=0.135 act=1.000
+  rank h=3 lagged minus unlagged: delta=-0.0982 se=0.0724 z=-1.36
+rank h=4 L1 net=+1.264 gross=+1.919 turn=0.1392 gross_bp=4.07 cost_bp=1.39 net_bp=2.68 x2=+0.608 x3=-0.048 thirds=[+1.19 +1.63 +0.95] thirds_x2=[+0.52 +0.99 +0.31] top5=0.141 act=1.000
+  rank h=4 lagged minus unlagged: delta=-0.1713 se=0.0725 z=-2.36
+  z h=2 L1 net=+1.609 gross=+2.438 turn=0.1917 gross_bp=5.63 cost_bp=1.92 net_bp=3.72 x2=+0.779 x3=-0.051 thirds=[+1.58 +2.08 +1.17] thirds_x2=[+0.73 +1.25 +0.36] top5=0.113 act=1.000
+  z h=2 lagged minus unlagged: delta=-0.0995 se=0.0719 z=-1.38
+  z h=3 L1 net=+1.626 gross=+2.309 turn=0.1568 gross_bp=5.30 cost_bp=1.57 net_bp=3.73 x2=+0.943 x3=+0.259 thirds=[+1.66 +1.98 +1.24] thirds_x2=[+0.95 +1.30 +0.57] top5=0.112 act=1.000
+  z h=3 lagged minus unlagged: delta=-0.1359 se=0.0615 z=-2.21
+  z h=4 L1 net=+1.584 gross=+2.179 turn=0.1358 gross_bp=4.97 cost_bp=1.36 net_bp=3.61 x2=+0.988 x3=+0.392 thirds=[+1.63 +1.89 +1.23] thirds_x2=[+1.02 +1.30 +0.64] top5=0.114 act=1.000
+  z h=4 lagged minus unlagged: delta=-0.1538 se=0.0551 z=-2.79
+
+=== feature f01: cross-sectional sd by day: mean 0.992, min 0.678, max 1.356; largest |value| 4.32; excess kurtosis of pooled values -0.00
+  rank h=0 net=+4.293 gross=+5.681 turn=0.3017 gross_bp=12.33 cost_bp=3.02 net_bp=9.31 x2=+2.903 x3=+1.512 thirds=[+4.50 +3.74 +4.61] thirds_x2=[+3.16 +2.29 +3.23] top5=0.043 act=1.000
+     z h=0 net=+4.439 gross=+5.766 turn=0.3157 gross_bp=13.72 cost_bp=3.16 net_bp=10.56 x2=+3.111 x3=+1.783 thirds=[+4.56 +3.93 +4.81] thirds_x2=[+3.26 +2.59 +3.47] top5=0.042 act=1.000
+    zz h=0 net=+4.439 gross=+5.766 turn=0.3157 gross_bp=13.72 cost_bp=3.16 net_bp=10.56 x2=+3.111 x3=+1.783 thirds=[+4.56 +3.93 +4.81] thirds_x2=[+3.26 +2.59 +3.47] top5=0.042 act=1.000
+  rank h=1 net=+4.645 gross=+5.494 turn=0.1841 gross_bp=11.92 cost_bp=1.84 net_bp=10.08 x2=+3.795 x3=+2.946 thirds=[+4.84 +4.12 +4.96] thirds_x2=[+4.02 +3.22 +4.11] top5=0.041 act=1.000
+     z h=1 net=+4.932 gross=+5.711 turn=0.1846 gross_bp=13.56 cost_bp=1.85 net_bp=11.71 x2=+4.154 x3=+3.375 thirds=[+5.06 +4.41 +5.31] thirds_x2=[+4.30 +3.61 +4.53] top5=0.039 act=1.000
+    zz h=1 net=+4.928 gross=+5.707 turn=0.1847 gross_bp=13.54 cost_bp=1.85 net_bp=11.70 x2=+4.149 x3=+3.370 thirds=[+5.06 +4.40 +5.30] thirds_x2=[+4.30 +3.61 +4.52] top5=0.039 act=1.000
+  rank h=2 net=+4.741 gross=+5.374 turn=0.1365 gross_bp=11.64 cost_bp=1.37 net_bp=10.27 x2=+4.108 x3=+3.475 thirds=[+4.87 +4.21 +5.11] thirds_x2=[+4.27 +3.54 +4.48] top5=0.040 act=1.000
+     z h=2 net=+5.000 gross=+5.562 turn=0.1331 gross_bp=13.21 cost_bp=1.33 net_bp=11.87 x2=+4.438 x3=+3.876 thirds=[+5.19 +4.41 +5.36] thirds_x2=[+4.65 +3.83 +4.80] top5=0.038 act=1.000
+    zz h=2 net=+4.990 gross=+5.552 turn=0.1333 gross_bp=13.18 cost_bp=1.33 net_bp=11.85 x2=+4.427 x3=+3.865 thirds=[+5.19 +4.41 +5.34] thirds_x2=[+4.65 +3.83 +4.78] top5=0.038 act=1.000
+  rank h=3 net=+4.733 gross=+5.263 turn=0.1145 gross_bp=11.40 cost_bp=1.14 net_bp=10.26 x2=+4.203 x3=+3.673 thirds=[+4.95 +4.18 +5.03] thirds_x2=[+4.44 +3.61 +4.52] top5=0.039 act=1.000
+     z h=3 net=+4.961 gross=+5.422 turn=0.1094 gross_bp=12.88 cost_bp=1.09 net_bp=11.79 x2=+4.499 x3=+4.038 thirds=[+5.25 +4.29 +5.30] thirds_x2=[+4.81 +3.81 +4.84] top5=0.038 act=1.000
+    zz h=3 net=+4.946 gross=+5.408 turn=0.1095 gross_bp=12.85 cost_bp=1.10 net_bp=11.75 x2=+4.483 x3=+4.021 thirds=[+5.24 +4.29 +5.27] thirds_x2=[+4.80 +3.81 +4.81] top5=0.038 act=1.000
+  rank h=4 net=+4.723 gross=+5.188 turn=0.1008 gross_bp=11.26 cost_bp=1.01 net_bp=10.26 x2=+4.258 x3=+3.793 thirds=[+5.01 +4.15 +4.98] thirds_x2=[+4.56 +3.65 +4.52] top5=0.040 act=1.000
+     z h=4 net=+4.898 gross=+5.299 turn=0.0951 gross_bp=12.59 cost_bp=0.95 net_bp=11.64 x2=+4.497 x3=+4.095 thirds=[+5.27 +4.15 +5.22] thirds_x2=[+4.89 +3.73 +4.82] top5=0.039 act=1.000
+    zz h=4 net=+4.880 gross=+5.282 turn=0.0953 gross_bp=12.55 cost_bp=0.95 net_bp=11.60 x2=+4.478 x3=+4.076 thirds=[+5.26 +4.16 +5.18] thirds_x2=[+4.87 +3.74 +4.79] top5=0.039 act=1.000
+  rank h=6 net=+4.566 gross=+4.953 turn=0.0843 gross_bp=10.80 cost_bp=0.84 net_bp=9.95 x2=+4.178 x3=+3.791 thirds=[+4.96 +3.77 +4.91] thirds_x2=[+4.59 +3.35 +4.53] top5=0.043 act=1.000
+     z h=6 net=+4.757 gross=+5.087 turn=0.0781 gross_bp=12.08 cost_bp=0.78 net_bp=11.30 x2=+4.427 x3=+4.097 thirds=[+5.22 +3.92 +5.07] thirds_x2=[+4.91 +3.57 +4.75] top5=0.041 act=1.000
+    zz h=6 net=+4.741 gross=+5.072 turn=0.0783 gross_bp=12.04 cost_bp=0.78 net_bp=11.26 x2=+4.411 x3=+4.080 thirds=[+5.20 +3.93 +5.04] thirds_x2=[+4.88 +3.59 +4.71] top5=0.041 act=1.000
+paired, z minus rank at the same half-life (x1 cost, and x2 cost):
+  h=0 x1: delta=+0.1455 se=0.1090 z=+1.33
+  h=0 x1 by third: +0.064 (z +0.29) | +0.190 (z +1.00) | +0.197 (z +1.04)
+  h=1 x1: delta=+0.2878 se=0.1125 z=+2.56
+  h=1 x1 by third: +0.222 (z +1.02) | +0.292 (z +1.63) | +0.356 (z +1.86)
+  h=2 x1: delta=+0.2592 se=0.1153 z=+2.25
+  h=2 x1 by third: +0.322 (z +1.63) | +0.206 (z +1.12) | +0.251 (z +1.47)
+  h=3 x1: delta=+0.2277 se=0.1216 z=+1.87
+  h=3 x1 by third: +0.302 (z +1.44) | +0.110 (z +0.55) | +0.271 (z +1.56)
+  h=4 x1: delta=+0.1744 se=0.1190 z=+1.47
+  h=4 x1 by third: +0.264 (z +1.28) | +0.008 (z +0.04) | +0.246 (z +1.50)
+  h=6 x1: delta=+0.1911 se=0.1290 z=+1.48
+  h=6 x1 by third: +0.267 (z +1.31) | +0.147 (z +0.59) | +0.162 (z +1.00)
+paired, smoothed minus raw at the same shape (x1 cost):
+  rank h=1 vs raw: delta=+0.3517 se=0.0976 z=+3.60
+  rank h=2 vs raw: delta=+0.4477 se=0.1484 z=+3.02
+  rank h=3 vs raw: delta=+0.4402 se=0.1778 z=+2.48
+  rank h=4 vs raw: delta=+0.4304 se=0.2027 z=+2.12
+  rank h=6 vs raw: delta=+0.2728 se=0.2356 z=+1.16
+  z h=1 vs raw: delta=+0.4940 se=0.0699 z=+7.06
+  z h=2 vs raw: delta=+0.5615 se=0.1189 z=+4.72
+  z h=3 vs raw: delta=+0.5224 se=0.1497 z=+3.49
+  z h=4 vs raw: delta=+0.4594 se=0.1703 z=+2.70
+  z h=6 vs raw: delta=+0.3184 se=0.1933 z=+1.65
+paired, each book against the incumbent (rank of raw f03):
+  rank h=0 vs incumbent: delta=+4.0274 se=0.5626 z=+7.16
+  rank h=1 vs incumbent: delta=+4.3791 se=0.5709 z=+7.67
+  rank h=2 vs incumbent: delta=+4.4751 se=0.5636 z=+7.94
+  rank h=3 vs incumbent: delta=+4.4676 se=0.5693 z=+7.85
+  rank h=4 vs incumbent: delta=+4.4578 se=0.5686 z=+7.84
+  rank h=6 vs incumbent: delta=+4.3002 se=0.5659 z=+7.60
+  z h=0 vs incumbent: delta=+4.1729 se=0.5643 z=+7.40
+  z h=1 vs incumbent: delta=+4.6669 se=0.5778 z=+8.08
+  z h=2 vs incumbent: delta=+4.7344 se=0.5772 z=+8.20
+  z h=3 vs incumbent: delta=+4.6953 se=0.5763 z=+8.15
+  z h=4 vs incumbent: delta=+4.6323 se=0.5760 z=+8.04
+  z h=6 vs incumbent: delta=+4.4913 se=0.5766 z=+7.79
+interaction (do the gains add?): [z,h] - [rank,h] - [z,0] + [rank,0], daily net series, as a paired test of
+  ([z,h] + [rank,0]) / 2  against  ([rank,h] + [z,0]) / 2   (mean-return difference only; printed in bp per day)
+  h=1: mean +0.379 bp a day, se 0.121, t +3.14
+  h=2: mean +0.355 bp a day, se 0.164, t +2.16
+  h=3: mean +0.283 bp a day, se 0.191, t +1.48
+  h=4: mean +0.137 bp a day, se 0.206, t +0.66
+  h=6: mean +0.097 bp a day, se 0.232, t +0.42
+one more day of lag (book built from the signal of the day before):
+rank h=2 L1 net=+4.474 gross=+5.107 turn=0.1365 gross_bp=11.03 cost_bp=1.36 net_bp=9.66 x2=+3.840 x3=+3.207 thirds=[+4.66 +3.92 +4.81] thirds_x2=[+4.05 +3.24 +4.19] top5=0.042 act=1.000
+  rank h=2 lagged minus unlagged: delta=-0.2673 se=0.0646 z=-4.14
+rank h=3 L1 net=+4.473 gross=+5.002 turn=0.1144 gross_bp=10.83 cost_bp=1.14 net_bp=9.69 x2=+3.943 x3=+3.414 thirds=[+4.77 +3.84 +4.77] thirds_x2=[+4.25 +3.28 +4.25] top5=0.042 act=1.000
+  rank h=3 lagged minus unlagged: delta=-0.2605 se=0.0635 z=-4.10
+rank h=4 L1 net=+4.443 gross=+4.908 turn=0.1007 gross_bp=10.67 cost_bp=1.01 net_bp=9.66 x2=+3.978 x3=+3.513 thirds=[+4.78 +3.79 +4.72] thirds_x2=[+4.33 +3.29 +4.26] top5=0.042 act=1.000
+  rank h=4 lagged minus unlagged: delta=-0.2803 se=0.0592 z=-4.73
+  z h=2 L1 net=+4.751 gross=+5.315 turn=0.1330 gross_bp=12.58 cost_bp=1.33 net_bp=11.25 x2=+4.187 x3=+3.624 thirds=[+5.02 +4.11 +5.09] thirds_x2=[+4.47 +3.52 +4.53] top5=0.040 act=1.000
+  z h=2 lagged minus unlagged: delta=-0.2491 se=0.0535 z=-4.66
+  z h=3 L1 net=+4.716 gross=+5.179 turn=0.1093 gross_bp=12.28 cost_bp=1.09 net_bp=11.19 x2=+4.254 x3=+3.791 thirds=[+5.10 +3.98 +5.03] thirds_x2=[+4.65 +3.49 +4.57] top5=0.041 act=1.000
+  z h=3 lagged minus unlagged: delta=-0.2449 se=0.0443 z=-5.53
+  z h=4 L1 net=+4.660 gross=+5.062 turn=0.0950 gross_bp=12.01 cost_bp=0.95 net_bp=11.06 x2=+4.258 x3=+3.857 thirds=[+5.12 +3.85 +4.96] thirds_x2=[+4.73 +3.43 +4.56] top5=0.041 act=1.000
+  z h=4 lagged minus unlagged: delta=-0.2375 se=0.0376 z=-6.31

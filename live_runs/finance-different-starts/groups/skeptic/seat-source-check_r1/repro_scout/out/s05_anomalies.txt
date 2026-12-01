@@ -1,0 +1,120 @@
+== s05 anatomy of f05, f08, f09 (public dev split) ==
+
+######## f05 ########
+-- pooled quantiles of f05 --
+p0.1=-21.469 p1=-9.062 p5=-1.925 p25=-0.712 p50=+0.016 p75=+0.726 p95=+1.937 p99=+9.656 p99.9=+20.953
+share of cells with |f05| > 3: 0.0457; > 5: 0.0350; > 10: 0.0185; > 20: 0.00260
+std of cells with |f05| <= 3: 1.0051; std of cells with |f05| > 3: 11.1280
+-- are the large values concentrated in particular days or particular assets? --
+cells with |f05| > 5: 2101; expected per day if spread evenly = 1.40
+days by number of such cells: 0:1416 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:1 17:0 18:2 19:4 20:2 21:7 22:1 23:10 24:10 25:8 26:9 27:8 28:8 29:7 30:4 31:1 32:0 33:2
+Poisson/binomial expectation for the same counts: 0:360.5 1:523.2 2:370.2 3:170.2 4:57.1 5:14.9 6:3.2 7:0.6 8:0.1 9:0.0 10:0.0 11:0.0 12:0.0 13:0.0 14:0.0 15:0.0 16:0.0 17:0.0 18:0.0 19:0.0 20:0.0 21:0.0 22:0.0 23:0.0 24:0.0 25:0.0 26:0.0 27:0.0 28:0.0 29:0.0 30:0.0 31:0.0 32:0.0 33:0.0
+per asset count of such cells: min=43 median=52 max=63 (binomial sd about 7.1 around 52.5)
+lag-1 autocorrelation of the indicator |f05|>5 within asset (mean over assets): -0.0007
+lag-1 autocorrelation of the daily count of such cells: -0.0064
+-- scale mixture test: lag-1 autocorrelation of |f05| within asset, and kurtosis by asset --
+mean over assets of lag-1 autocorr of |f05|: -0.0035
+cross-sectional sd of f05 per day: p05=0.803 p50=0.994 p95=8.427 max=13.458
+-- label (market-demeaned, bp) by signed bucket of f05: is the relation linear into the tails? --
+bucket              n     mean_f05   mean_label_bp   se_bp   label_bp_per_unit_f05
+(  -inf, -10.0]     536    -15.120        -69.89    8.42        +4.62
+( -10.0,  -5.0]     494     -7.243        -34.86    8.04        +4.81
+(  -5.0,  -3.0]     336     -3.886        -29.05    8.99        +7.48
+(  -3.0,  -2.0]    1362     -2.334        -13.77    5.21        +5.90
+(  -2.0,  -1.0]    7860     -1.377         -3.32    2.13        +2.41
+(  -1.0,  +0.0]   19052     -0.462         -1.42    1.35        +3.07
+(  +0.0,  +1.0]   19717     +0.461         +0.91    1.32        +1.98
+(  +1.0,  +2.0]    7882     +1.392         +4.65    2.07        +3.34
+(  +2.0,  +3.0]    1384     +2.342        +12.32    4.86        +5.26
+(  +3.0,  +5.0]     306     +3.890        +14.84   10.89        +3.81
+(  +5.0, +10.0]     496     +7.360        +29.38    9.08        +3.99
+( +10.0,  +inf]     575    +15.120        +79.02    7.86        +5.23
+-- pooled OLS slope of the market-demeaned label on f05 (bp per unit), by region of |f05| --
+|f05|<=3    : n= 57257 slope=+3.707 bp per unit, se=0.773, t=+4.80
+3<|f05|<=10 : n=  1633 slope=+4.501 bp per unit, se=0.729, t=+6.17
+|f05|>10    : n=  1110 slope=+4.904 bp per unit, se=0.363, t=+13.49
+all         : n= 60000 slope=+4.664 bp per unit, se=0.295, t=+15.82
+-- daily Spearman IC of f05 with the label, split by whether the day holds a large value --
+days with no |f05|>5 cell: n=1416 mean_IC=+0.02362 t=+5.53
+days with at least one:    n=84 mean_IC=+0.26315 t=+16.33
+-- daily Pearson IC of f05 with the label after clipping f05 at +/-c --
+clip at 1: mean Pearson IC=+0.03021 t=+7.07
+clip at 2: mean Pearson IC=+0.03274 t=+7.70
+clip at 3: mean Pearson IC=+0.03367 t=+7.92
+clip at 5: mean Pearson IC=+0.03419 t=+8.02
+clip at 10: mean Pearson IC=+0.03499 t=+8.17
+clip at inf: mean Pearson IC=+0.03553 t=+8.27
+-- daily cross-sectional regression slope of the label on f05 (bp per unit of f05), mean over days --
+mean daily slope=+4.172 bp per unit, t=+5.44
+days with xs sd of f05 <= 1.5: n=1416 mean xs covariance(f05, label)=+3.855 bp, t=+4.96; mean Spearman IC=+0.02362
+days with xs sd of f05 in (1.5, 3]: n=0 mean xs covariance(f05, label)=+nan bp, t=+nan; mean Spearman IC=+nan
+days with xs sd of f05 > 3: n=84 mean xs covariance(f05, label)=+487.013 bp, t=+15.25; mean Spearman IC=+0.26315
+
+######## f08 ########
+p0.1=-4.215 p1=-2.482 p5=-1.528 p25=-0.579 p50=+0.002 p75=+0.584 p95=+1.559 p99=+2.553 p99.9=+4.387
+share of cells with |f08| > 3: 0.0101 (normal with sd 1: 0.0027); > 5: 0.00103; > 8: 0.000133
+cells with |f08| > 4: 173
+days by number of such cells: 0:1334 1:159 2:7
+what happens around a large value (same asset): mean |f08| the day before, on the day, the day after:
+  day-1: 1.936   day0: 5.165   day+1: 3.113   (unconditional mean |f08| = 0.739)
+  share where the next day's value has the same sign: 1.000; mean of next/current ratio: +0.602
+  share where the previous day's value has the same sign: 0.757; mean of previous/current ratio: +0.339
+AR(1) innovation e[t] = f08[t] - 0.6*f08[t-1]: sd=0.7904 excess_kurtosis=+7.88 max_abs=11.87
+-- label (market-demeaned, bp) by signed bucket of f08 --
+( -inf, -4.0] n=    80 mean_f08= -5.045 mean_label_bp=  +1.81 se_bp=21.83
+( -4.0, -2.0] n=  1236 mean_f08= -2.530 mean_label_bp= +17.40 se_bp=5.29
+( -2.0, -1.0] n=  6359 mean_f08= -1.360 mean_label_bp=  +0.66 se_bp=2.29
+( -1.0, +0.0] n= 22270 mean_f08= -0.440 mean_label_bp=  -2.06 se_bp=1.26
+( +0.0, +1.0] n= 22185 mean_f08= +0.438 mean_label_bp=  -1.00 se_bp=1.24
+( +1.0, +2.0] n=  6446 mean_f08= +1.363 mean_label_bp=  +5.27 se_bp=2.31
+( +2.0, +4.0] n=  1331 mean_f08= +2.547 mean_label_bp=  +7.36 se_bp=5.20
+( +4.0, +inf] n=    93 mean_f08= +5.268 mean_label_bp= -17.23 se_bp=22.68
+
+######## f09 ########
+common component c[t] = cross-sectional mean of f09: mean=+0.1210 sd=0.8313 min=-2.748 max=+2.802
+idiosyncratic part f09 - c[t]: pooled sd=0.4296; per-asset lag-1 autocorr (mean over assets)=+0.0087
+c[t] mean by 100-day block: +0.27 +0.20 +0.17 -0.68 -0.12 -0.25 +0.20 -0.28 -0.54 -0.11 +1.39 +0.35 -0.15 +0.83 +0.53
+c[t] sd by 100-day block:   0.61 0.58 0.58 0.64 0.91 0.53 0.75 0.52 0.52 0.92 0.66 0.59 0.57 0.51 0.71
+c[t] autocorrelation: lag1=+0.933 lag2=+0.879 lag5=+0.721 lag10=+0.513 lag21=+0.288 lag42=+0.279 lag63=+0.206 lag126=-0.058 lag252=+0.028
+AR(1) with the lag-1 value would give: lag1=+0.933 lag2=+0.871 lag5=+0.708 lag10=+0.502 lag21=+0.235 lag42=+0.055 lag63=+0.013 lag126=+0.000 lag252=+0.000
+-- relation of c[t] to the market (equal-weight return) and to cross-sectional dispersion --
+corr(c[t], market return realised over day t = mean fwd_returns[t-1]) = -0.0004
+corr(c[t], next-day market return = mean fwd_returns[t])            = +0.0056  (se about 0.0258)
+corr(c[t], |next-day market return|)                                = -0.0734
+corr(c[t], next-day cross-sectional sd of returns)                  = -0.0090
+corr(c[t] - c[t-1], market return realised over day t)              = -0.0183
+corr(c[t], sum of the last 5 realised market returns)             = +0.0076
+corr(c[t], sd of the last 5 realised market returns)              = -0.1192
+corr(c[t], sum of the last 21 realised market returns)             = +0.0221
+corr(c[t], sd of the last 21 realised market returns)              = -0.1754
+corr(c[t], sum of the last 63 realised market returns)             = +0.1723
+corr(c[t], sd of the last 63 realised market returns)              = -0.1899
+-- does the level of c[t] change how the other features rank the label? mean Spearman IC by tercile of c[t] --
+terciles of c[t]: low <= -0.226 < mid <= +0.471 < high; n = 500, 500, 500
+feat   IC_low(t)        IC_mid(t)        IC_high(t)       t_of_(high - low)
+f00 +0.0070( +1.0) -0.0041( -0.6) -0.0009( -0.1)    -0.78
+f01 +0.0534( +7.6) +0.0542( +7.6) +0.0674( +9.5)    +1.40
+f02 +0.0043( +0.6) +0.0052( +0.7) -0.0001( -0.0)    -0.42
+f03 +0.0287( +3.9) +0.0360( +4.9) +0.0092( +1.3)    -1.93
+f04 -0.0000( -0.0) +0.0064( +0.9) -0.0085( -1.2)    -0.85
+f05 +0.0335( +4.3) +0.0419( +5.7) +0.0356( +4.8)    +0.19
+f06 +0.0197( +2.8) +0.0178( +2.5) -0.0015( -0.2)    -2.09
+f07 +0.0063( +0.9) -0.0092( -1.3) -0.0048( -0.7)    -1.08
+f08 +0.0045( +0.6) +0.0024( +0.3) -0.0001( -0.0)    -0.47
+f09 -0.0041( -0.6) +0.0039( +0.6) +0.0004( +0.1)    +0.46
+f10 -0.0003( -0.0) -0.0011( -0.2) -0.0016( -0.2)    -0.13
+f11 -0.0052( -0.7) +0.0087( +1.2) -0.0097( -1.3)    -0.43
+-- same, by sign of c[t] - median and by sign of the 21-day change of c --
+feat   corr(IC[t], c[t])   t
+f00 -0.0385 -1.49
+f01 +0.0652 +2.53
+f02 +0.0058 +0.23
+f03 -0.0467 -1.81
+f04 -0.0187 -0.72
+f05 +0.0014 +0.06
+f06 -0.0523 -2.03
+f07 -0.0182 -0.70
+f08 +0.0003 +0.01
+f09 +0.0162 +0.63
+f10 +0.0212 +0.82
+f11 -0.0292 -1.13

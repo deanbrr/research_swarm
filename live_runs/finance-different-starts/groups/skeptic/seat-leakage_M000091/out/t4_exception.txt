@@ -1,0 +1,1 @@
+T4x reversed-rows control: cuts at which the weights of day cut+1 did not change, with the number of rows after the cut: [(1498, 1)]

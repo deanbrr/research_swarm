@@ -1,0 +1,10 @@
+== t04 checks of the replayed series against the evaluator (this seat's own evaluations) ==
+A      E000082: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; replay turnover 0.280958085449 evaluator 0.280958085449 ; 0x replay 4.727327834 evaluator 4.727327834 | 1x replay 3.694711423 evaluator 3.694711423 | 2x replay 2.615434177 evaluator 2.615434177 | 3x replay 1.514773096 evaluator 1.514773096
+D      E000083: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; replay turnover 0.214155875371 evaluator 0.214155875371 ; 0x replay 4.587725164 evaluator 4.587725164 | 1x replay 3.762598335 evaluator 3.762598335 | 2x replay 2.883101957 evaluator 2.883101957 | 3x replay 1.973183061 evaluator 1.973183061
+AsD    E000085: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; replay turnover 0.261691623054 evaluator 0.261691623054 ; 0x replay 4.752252215 evaluator 4.752252215 | 1x replay 3.714758613 evaluator 3.714758613 | 2x replay 2.622971413 evaluator 2.622971413 | 3x replay 1.504494010 evaluator 1.504494010
+D07    E000088: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; replay turnover 0.175454707671 evaluator 0.175454707671 ; 0x replay 4.791083967 evaluator 4.791083967 | 1x replay 3.943575663 evaluator 3.943575663 | 2x replay 3.005591757 evaluator 3.005591757 | 3x replay 2.010134778 evaluator 2.010134778
+AsD07  E000089: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; replay turnover 0.208799646634 evaluator 0.208799646634 ; 0x replay 4.941650510 evaluator 4.941650510 | 1x replay 3.896222369 evaluator 3.896222369 | 2x replay 2.757528077 evaluator 2.757528077 | 3x replay 1.564107115 evaluator 1.564107115
+A150   E000086: evaluator series only (1x)
+A400   E000087: evaluator series only (1x)
+P      E000027: evaluator series only (1x)
+A07    E000092: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; replay turnover 0.221098685712 evaluator 0.221098685712 ; 0x replay 4.935418842 evaluator 4.935418842 | 1x replay 3.891214269 evaluator 3.891214269 | 2x replay 2.766019868 evaluator 2.766019868 | 3x replay 1.595099809 evaluator 1.595099809

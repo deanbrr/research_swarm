@@ -1,0 +1,470 @@
+{
+  "hits": [
+    {
+      "id": "M000022",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the smoothed f01 rank book (EMA half-life 3 days), which is +4.47 Sharpe ahead of the incumbent on dev, beat the incumbent on the selection split (days 1505-1859)?",
+      "result": "Not by one paired standard error. Selection look E000018 of candidate 802ee7ef802b (groups/A/seat-1/cand/ema_f01_h3.py, the book of M000016): coarse score 0.0 (bucket step 0.8418), beats_incumbent_by_one_paired_se = false, valid, health ok (so turnover at mos…",
+      "cited_by": 6,
+      "evidence": {
+        "eval_id": "E000018",
+        "split": "selection",
+        "score": 0.0,
+        "health_ok": true,
+        "cand_id": "802ee7ef802b"
+      },
+      "use_weight": 0.882
+    },
+    {
+      "id": "M000043",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does group B's f01-free book with fixed-scale sizing (2-day EMA of f03, f05 on burst days, ordinary-day gross 0.7, burst days at the cap) hold up on the selection split against the incumbent?",
+      "result": "Selection split, one look: coarse score 1.68 (bucket step 0.84; the incumbent's coarse score is -0.84), beats_incumbent_by_one_paired_se = true, health ok (turnover and active_fraction inside both hard limits on the selection days). This is arm B of the M0000…",
+      "cited_by": 4,
+      "evidence": {
+        "eval_id": "E000045",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "923eb638f682"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000060",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Selection-split look of an f01-free one-band book: f07*f10 slow target plus f05 burst days under a per-asset no-trade band (the leap arm of M000011, as pre-registered)",
+      "result": "Finalist of seat B.2 in stage r1e1: arm B exactly as pre-registered (armB_band.py, candidate b81d6817f22a; one band of half-width 0.50 x the slow target's cross-sectional sd around the whole gross-1 target), the arm the brief names when the kill rule (M000024…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000048",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000008",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "In what ways could a careless candidate leak information or fool itself on the dev split (alignment of features and returns, in-sample fitting through fit(), memorisation, selection among features), and how large is each effect?",
+      "result": "1. Alignment. returns_hist[s] is the label of features_hist[s] and has one row fewer. Pairing features[s+1] with returns[s] (the return already realised when that feature row is seen) barely changes what the persistent features show (mean daily Spearman IC: f…",
+      "cited_by": 10,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F8_leakage.txt"
+      },
+      "use_weight": 0.972
+    },
+    {
+      "id": "M000032",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is the gain from smoothing the signal before ranking specific to f01, or does the same EMA (half-life 3 days, not re-tuned) also lift the incumbent's own f03 book over the incumbent, without any use of f01?",
+      "result": "Candidate groups/A/seat-1/cand/ema_f03_h3.py: the incumbent's book with one change, a causal per-asset EMA of f03 before the within-day ranking, half-life 3 days (the value this seat had fixed on f01 before looking at f03); rank weights, gross 1, a pure funct…",
+      "cited_by": 6,
+      "evidence": {
+        "eval_id": "E000032",
+        "split": "train",
+        "score": 1.4455874282477152,
+        "health_ok": true,
+        "cand_id": "00be1caa8184"
+      },
+      "use_weight": 0.882
+    },
+    {
+      "id": "M000072",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the incumbent's own feature f03, smoothed (EMA half-life 3 days) and held with z-score weights, with no f01 and no f05, beat the incumbent on the selection split (days 1505-1859)?",
+      "result": "Yes, by the one bit the split returns. Selection look E000071 of candidate 3643665e5ffa (groups/A/seat-1/cand/zema_f03_h3.py, the book of M000068): coarse score +0.8418 (bucket step 0.8418), beats_incumbent_by_one_paired_se = true, valid, health ok (so turnov…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000071",
+        "split": "selection",
+        "score": 0.8417732501,
+        "health_ok": true,
+        "cand_id": "3643665e5ffa"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000066",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is the failure of an f01 book on the selection split (days 1505-1859) specific to one construction (z-score shape, daily rebuild, high turnover), or do a rank book and a smoothed low-turnover book on f01 fail there too?",
+      "result": "Both fail. Two seats, working blind, each took one f01 book to the selection split, and the two books differ on both axes of this group. (1) Seat A.1, E000018 (M000022): within-day RANK of a causal EMA of f01, half-life 3 days; dev net Sharpe 4.7332, dev turn…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000018",
+        "split": "selection",
+        "score": 0.0,
+        "health_ok": true,
+        "cand_id": "802ee7ef802b"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000014",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What does the unchanged incumbent (rank of today's f03, gross 1, rebuilt daily; candidate ed42f8a4f1e8) score on the dev split, with turnover, cost, thirds and cost multiples?",
+      "result": "Dev split, days 0-1499, E000004 (answered from the host cache of E000001). Net Sharpe 0.2671 (se 0.4097); gross Sharpe 2.2414. Turnover 0.42311 per day (hard limit 0.5); mean daily gross return 4.803 bp, cost 4.231 bp, net 0.572 bp; break-even cost 11.35 bp p…",
+      "cited_by": 15,
+      "evidence": {
+        "eval_id": "E000004",
+        "split": "train",
+        "score": 0.26711128900022457,
+        "health_ok": true,
+        "cand_id": "ed42f8a4f1e8"
+      },
+      "use_weight": 0.995
+    },
+    {
+      "id": "M000004",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Which of the 12 features rank the next-day return across assets in the dev split, how strongly, for how many days ahead, and is the relation linear and proportional to the asset's volatility?",
+      "result": "Mean daily cross-sectional Spearman IC with the label over 1500 days (se 0.0041): f01 +0.058 (t=+14.3), f05 +0.037 (t=+8.5), f03 +0.025 (t=+5.9), f06 +0.012 (t=+2.9); the other eight lie between -0.003 and +0.003 (|t|<0.8). f06 has nothing of its own: its cro…",
+      "cited_by": 25,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F4_feature_label_relation.txt"
+      },
+      "use_weight": 1.0
+    },
+    {
+      "id": "M000007",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Are the relations between the features and the next-day return stable across the dev period, and is there a regime variable or a structural change, especially in the last days of dev next to the held-out data?",
+      "result": "Stable throughout: f01 (mean daily IC +0.059 in days 0-1249, +0.056 in days 1250-1499; 125-day window means 0.040 to 0.078) and f05 (+0.037, +0.036). Weak at the end: f03 has IC +0.028 in days 0-1249 and +0.007 in days 1250-1499 (t of the difference -1.9; slo…",
+      "cited_by": 9,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F7_stability_regimes.txt"
+      },
+      "use_weight": 0.96
+    },
+    {
+      "id": "M000017",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Over which range of smoothing half-lives is the dev net Sharpe of the f01 rank book flat, and does the best half-life depend on the cost rate?",
+      "result": "Book: within-day rank of a causal per-asset EMA of f01, gross 1; dev split; evaluator runs only. Net Sharpe at the stated cost by half-life: raw 4.2932 (E000005), 1 day 4.6448 (E000012), 2 days 4.7408 (E000007), 3 days 4.7332 (E000006), 4 days 4.7234 (E000008…",
+      "cited_by": 8,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/plateau_table.txt"
+      },
+      "use_weight": 0.942
+    },
+    {
+      "id": "M000020",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does an f01-free book score on dev: a 2-day EMA of f03 as the slow carrier plus f05 on its burst days, renormalised to gross 1 every day (the control arm of the M000010 sizing test)?",
+      "result": "Dev net Sharpe 2.516 (se 0.406), gross Sharpe 3.791. turnover 0.318, gross_exposure 1.0, active_fraction 1.0, both hard limits kept. Mean daily gross 9.16 bp, cost 3.18 bp, net 5.99 bp; break-even cost 28.9 bp per unit of turnover; net Sharpe at 0, 1, 2, 3 ti…",
+      "cited_by": 7,
+      "evidence": {
+        "eval_id": "E000010",
+        "split": "train",
+        "score": 2.5164331116152745,
+        "health_ok": true,
+        "cand_id": "16429bb08d1d"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000002",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "How are the daily returns (the labels) distributed in the dev split, and how do they depend on each other across the 40 assets and over time: factors, clusters, betas, autocorrelation, lead-lag, volatility clustering, momentum or reversal?",
+      "result": "Size and tails: pooled daily sd 2.09% (33% annualised), mean -0.7 bp per day. Per-asset daily sd runs from 1.52% to 2.79% (ratio 1.84); the ordering is a fixed property of the assets (Spearman +0.956 between days 0-749 and 750-1499) and each asset's sd is con…",
+      "cited_by": 6,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F2_returns.txt"
+      },
+      "use_weight": 0.882
+    },
+    {
+      "id": "M000048",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What does it cost on dev to let the book learn from realised returns which of the two smoothed signals (f01, f03) is working, with a 125-day memory, instead of fixing the book on f01?",
+      "result": "Candidate groups/A/seat-1/cand/adaptive_f01_f03_m125.py: two books, the within-day rank of EMA(f01) and of EMA(f03) (half-life 3 days, gross 1 each); the day's weights are the two books, each multiplied by the mean gross return it realised over the last 125 d…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000049",
+        "split": "train",
+        "score": 4.800587662488369,
+        "health_ok": true,
+        "cand_id": "260a47844bd3"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000053",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much of a per-asset no-trade band's turnover is created by the evaluator subtracting the mean of the weights, and does a band whose moves sum to zero (one common shift, no new parameter) score higher on dev?",
+      "result": "The per-asset rule w <- w + sign(d) x max(|d| - h, 0) moves about 12 of the 40 weights a day, and the moves do not sum to zero; the evaluator then subtracts their mean from all 40 weights, so every net band move becomes a trade in every asset. Replay of arm B…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000044",
+        "split": "train",
+        "score": 3.0792636910273634,
+        "health_ok": true,
+        "cand_id": "390cf035132d"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000030",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Follow-up of the M000010 first test: over ordinary-day gross 0.6 to 0.9, is the optimum of the fixed-scale book interior (the conjecture's prediction (b): about 0.65 to 0.85) or at the lowest gross the active-fraction limit allows, on the f01-free forecast?",
+      "result": "Not interior: dev net Sharpe rises all the way down. Fixed-scale book (weights F / K, burst days at the cap) at mean ordinary gross 0.9, 0.7, 0.6: 2.576 (E000024), 2.740 (E000011), 2.842 (E000023), that is +2.4%, +8.9%, +13.0% over daily gross 1 (2.516, E0000…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000023",
+        "split": "train",
+        "score": 2.842478709295859,
+        "health_ok": true,
+        "cand_id": "6312bfc6f54d"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000018",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Red team, timing: what does one extra day of lag on every feature row cost the smoothed f01 rank book (EMA half-life 3 days) on dev, and does the book still beat the incumbent when lagged?",
+      "result": "Same book as E000006 (M000016) with every feature row one day older: the decision at the close of day t uses rows 0..t-1 of features_hist (day 0 has no older row and uses row 0). File groups/A/seat-1/cand/ema_f01_h3_lag1.py; it differs from the unlagged file…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000013",
+        "split": "train",
+        "score": 4.4727647552201,
+        "health_ok": true,
+        "cand_id": "2538258ccd1d"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000059",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In an f01-free gross-1 book (f07*f10 carrier plus a one-day f05 burst leg), how much of the dev net return and of its variance comes from burst days, from the day after a burst day, and from all other days, and is each part positive in every third?",
+      "result": "Split of the evaluator's own daily net series by type of day (84 burst days, 80 days that follow one, 1336 others). Arm A (EMA 2.75 of the f07*f10 forecast plus the f05 leg on burst days, gross 1; E000027, dev net Sharpe 2.9846): burst days +3915 bp in total…",
+      "cited_by": 3,
+      "evidence": {
+        "artifact": "groups/B/seat-2/s05_daytype.txt"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000026",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does gross proportional to the day's forecast (one fixed K, as M000010 proposes) add anything over a constant ordinary-day gross of the same average size, on the f03 carrier?",
+      "result": "No gain found. Arm B (weights F / K, mean ordinary gross 0.70, E000011, dev net Sharpe 2.740) against the two-level control with the same burst book and a constant ordinary gross of 0.7 (E000025, 2.777): paired sharpe_diff_test delta -0.037, se 0.040, z -0.93…",
+      "cited_by": 3,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/carrier_dispersion.txt"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000051",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does putting the f05 burst day inside the one no-trade band, instead of a separate one-day burst leg, add to the band's dev net Sharpe, as prediction (b) of M000011 says?",
+      "result": "No, on this forecast at the solver's half-width. Arm B (one band around the whole gross-1 target, burst day included; E000029) scores 3.0307. Arm C (the same band on the slow book, the f05 leg added for one day; E000039) scores 3.0662. B is 1.16% below C; pai…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000029",
+        "split": "train",
+        "score": 3.0306858986300695,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000040",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Did the dev record of the smoothed f01 book give any warning of its selection result: a decay towards the end of dev, or a weak sub-period?",
+      "result": "No. Sub-periods of the evaluator's daily net-return series of the EMA(f01) half-life 3 book on dev (E000006): net Sharpe by 250-day block +5.33 +4.54 +4.72 +3.60 +4.96 +5.09; by 100-day block +4.31 +7.06 +4.15 +4.57 +4.73 +5.21 +4.64 +4.66 +4.24 +2.14 +6.42 +…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/dev_blocks.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000073",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does group B's merged f01-free control book score on dev: a 2-day EMA of f03 plus a 2.75-day EMA of f07*f10 as the slow carrier, f05 on its burst days, renormalised to gross 1 every day?",
+      "result": "Dev net Sharpe 3.681 (se 0.414), gross Sharpe 4.748; turnover 0.289, gross_exposure 1.0, active_fraction 1.0: both hard limits kept. The two single-carrier control books of stage r1e1 scored 2.516 (f03 carrier alone, E000010) and 2.985 (f07*f10 carrier alone,…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000063",
+        "split": "train",
+        "score": 3.6810149714078517,
+        "health_ok": true,
+        "cand_id": "014324214b9f"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000076",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "How concentrated is a linear (z-score) book on f03 next to the incumbent's rank book on the dev days, and what would one out-of-range value of f03 do to a day's linear book?",
+      "result": "Weights only, no return used: each candidate's positions() called day by day on the public dev file, then the evaluator's normalisation (mean removed, gross capped at 1). Rank books (the incumbent, and rank on EMA(f03) half-life 3, E000032) hold the same 40 w…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_concentration.txt"
+      }
+    },
+    {
+      "id": "M000070",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "For the record, on the feature that failed two selection looks: do shape and smoothing add on f01 on dev (z-score weights on the EMA-smoothed f01 book, half-life 3 days)?",
+      "result": "Yes on dev, in the same way as on f03; none of it is evidence about held-out days. groups/A/seat-1/cand/zema_f01_h3.py: weight = causal EMA of f01 (half-life 3 days) minus its cross-sectional mean, gross 1. Dev, E000056: net Sharpe 4.9609 (se 0.4206), gross 5…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000056",
+        "split": "train",
+        "score": 4.960862653428071,
+        "health_ok": true,
+        "cand_id": "9987353a313b"
+      }
+    },
+    {
+      "id": "M000042",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In the f01-free book (2-day EMA of f03 plus f05 on burst days), how much of the dev net return comes from the carrier days and how much from the burst events, by third of the period, and what does each kind of day earn per unit of gross?",
+      "result": "From the evaluator's own daily net series of arm A (E000010, gross 1 every day), split by kind of day (burst day = cross-sectional sd of f05 above 3). Carrier days (1336 ordinary days that do not follow a burst): +4.34 bp a day (t +4.36); by third +3.72, +6.1…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/legs_by_third.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000052",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How does the dev net Sharpe of the one-band book (M000011, f01-free forecast) depend on the band half-width, at 2/3, 1 and 1.5 times the value the scalar solver gives?",
+      "result": "Arm B at half-widths 1/3, 0.50 and 0.75 x the cross-sectional sd of the gross-1 slow target (0.50 is the solver's value for this forecast, M000023): net Sharpe 2.9436 (E000040), 3.0307 (E000029), 3.0346 (E000041). Against arm A, the best EMA (2.9846, E000027)…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000041",
+        "split": "train",
+        "score": 3.034577015468297,
+        "health_ok": true,
+        "cand_id": "849fd8b557bc"
+      }
+    },
+    {
+      "id": "M000054",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Reusable code: a per-asset no-trade band for a dollar-neutral, gross-capped book, with the path-dependent book kept as module state that equals the evaluator's book (works from a cold start on a held-out split)",
+      "result": "groups/B/seat-2/armB_band_neutral.py is a complete candidate; two pieces can be copied into any book. (1) _band_step(book, target, h): moves each weight to the nearest edge of [target + delta - h, target + delta + h] and leaves it alone inside; delta is one c…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-2/armB_band_neutral.py"
+      }
+    },
+    {
+      "id": "M000039",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is there a reusable private replica of the evaluator's scoring arithmetic for scanning candidates on the dev split, and a wrapper for paired sharpe_diff_test on the evaluator's own daily series?",
+      "result": "groups/A/seat-1/replica.py runs any candidate file day by day on train.npz as PROBLEM.md describes (weights demeaned, divided by sum|w| if above 1, gross return w.fwd_returns[t], cost 0.0010 * sum|w_t - w_(t-1)| from an empty book, Sharpe = mean / sd(n-1) * s…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/A/seat-1/replica.py"
+      }
+    },
+    {
+      "id": "M000045",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Is there a private replica of the evaluator's scoring arithmetic that is known to reproduce its daily series (for scanning before spending evaluations), and a helper for paired sharpe_diff_test by third of the period?",
+      "result": "groups/B/seat-1/scratch/emulate.py calls a candidate file's positions() day by day on the public dev file as CANDIDATE.md describes (fit() once if present) and applies PROBLEM.md steps 1 to 4: subtract the mean, cap gross at 1, 10 bp per unit of turnover, emp…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-1/scratch/emulate.py"
+      }
+    }
+  ],
+  "count": 29,
+  "note": "headers only; `bb read --ids` costs reading budget"
+}

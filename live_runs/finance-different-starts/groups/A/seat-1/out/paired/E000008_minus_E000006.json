@@ -1,0 +1,15 @@
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": -0.00975868852706073,
+    "se": 0.0590298060327346,
+    "z": -0.16531798396303576,
+    "p_one_sided": 0.5653326299927195,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.725014009357323,
+    "incumbent": 4.734772697884384
+  }
+}

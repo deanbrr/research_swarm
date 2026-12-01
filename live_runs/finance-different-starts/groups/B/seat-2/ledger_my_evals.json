@@ -1,0 +1,229 @@
+{
+  "evals": [
+    {
+      "id": "E000027",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "d0acaf63ce7f",
+      "valid": true,
+      "public_score": 2.98457657721256,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000029",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "b81d6817f22a",
+      "valid": true,
+      "public_score": 3.0306858986300695,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000036",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "a872a7a632f4",
+      "valid": true,
+      "public_score": 2.936069176131695,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000037",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "26570bd7ecf3",
+      "valid": true,
+      "public_score": 2.917606844186332,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000038",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "52b0d21ab341",
+      "valid": true,
+      "public_score": 2.835366571089204,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000039",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "664ccb136fa3",
+      "valid": true,
+      "public_score": 3.06619393459475,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000040",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "d15beb450727",
+      "valid": true,
+      "public_score": 2.9435741518509446,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000041",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "849fd8b557bc",
+      "valid": true,
+      "public_score": 3.034577015468297,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000042",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "5eee992f0628",
+      "valid": true,
+      "public_score": 2.4937733881707516,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000043",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "714813ba957f",
+      "valid": true,
+      "public_score": 2.5611636301215523,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000044",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "390cf035132d",
+      "valid": true,
+      "public_score": 3.0792636910273634,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000047",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "ed42f8a4f1e8",
+      "valid": true,
+      "public_score": 0.26711128900022457,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000048",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "selection",
+      "cand_id": "b81d6817f22a",
+      "valid": true,
+      "public_score": 1.6835465002,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000052",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.2",
+      "split": "train",
+      "cand_id": "101e5ce39163",
+      "valid": true,
+      "public_score": 1.754829880591673,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    }
+  ],
+  "count": 14
+}

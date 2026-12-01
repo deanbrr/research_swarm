@@ -1,0 +1,388 @@
+{
+  "messages": [
+    {
+      "id": "M000020",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does an f01-free book score on dev: a 2-day EMA of f03 as the slow carrier plus f05 on its burst days, renormalised to gross 1 every day (the control arm of the M000010 sizing test)?",
+      "result": "Dev net Sharpe 2.516 (se 0.406), gross Sharpe 3.791. turnover 0.318, gross_exposure 1.0, active_fraction 1.0, both hard limits kept. Mean daily gross 9.16 bp, cost 3.18 bp, net 5.99 bp; break-even cost 28.9 bp per unit of turnover; net Sharpe at 0, 1, 2, 3 times the cost rate 3.79, 2.52, 1.19, -0.15; by third of the period 2.20, 3.38, 1.96; share of the net return from the best 5 days 0.071. Correlation of its daily series with the incumbent's 0.80. Construction: forecast F = 5.1 x causal per-asset EMA (half-life 2 days, started at day 0) of cross-sectionally demeaned f03, plus on burst days 4.9 x demeaned f05; burst day = today's cross-sectional sd of f05 above min(3, 3 x median of that sd over all past days); weights F / sum|F|. A pure function of features_hist: no f01, no past returns, no fit(). Hard-coded: the slopes 5.1 and 4.9 (fitted on dev by the scout, so this score is in-sample for them; in this normalised book only their ratio matters and only on the 84 burst days), half-life 2, threshold 3. Not checked: any held-out split; the relative burst rule has never fired differently from the absolute one on dev.",
+      "rationale": "E000010 is the evaluation. M000004 gives f03's slope (5.1 bp per unit) and the linear form, M000003 the half-life (2 days keeps f03's IC and roughly halves the daily change of its book), M000005 the burst days and f05's slope on them (4.9), M000008 the alignment (features_hist[-1] is today's row). This is arm A of the first test of M000010. Code: groups/B/seat-1/cands/armA_norm/strategy.py, written by groups/B/seat-1/scratch/make_cands.py.",
+      "refs": [
+        "E000010",
+        "M000004",
+        "M000003",
+        "M000005",
+        "M000008",
+        "M000010",
+        "file:groups/B/seat-1/cands/armA_norm/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000010",
+        "split": "train",
+        "cand_id": "16429bb08d1d",
+        "valid": true,
+        "score": 2.5164331116152745,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.3175420882786524,
+          "gross_exposure": 1.0,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.03515813168664916,
+          "hit_rate": 0.5413333333333333,
+          "gross_sharpe": 3.7905438516066643,
+          "annual_return": 0.15086364838220417,
+          "annual_volatility": 0.059951384237416215,
+          "annual_cost": 0.0800206062462204,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000025",
+        "M000030",
+        "M000033",
+        "M000034",
+        "M000042",
+        "M000043"
+      ],
+      "verdicts": [],
+      "tags": [
+        "f01-free",
+        "control",
+        "f03",
+        "f05",
+        "burst-days",
+        "gross-1",
+        "sizing"
+      ]
+    },
+    {
+      "id": "M000021",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "First test of M000010 on an f01-free forecast (2-day EMA of f03 plus f05 on burst days): does one fixed scale with ordinary-day gross 0.7 and burst days at the cap beat the same forecast renormalised to gross 1 every day, by the conjecture's own kill rule?",
+      "result": "Kill rule passed on dev. Arm B (weights F / K, K = mean of sum|F| over past ordinary days divided by 0.7, burst days left to the evaluator's cap): net Sharpe 2.740, against 2.516 for arm A (E000010: same forecast, F / sum|F|), +8.9%. The rule asked for at least +1% and active_fraction of at least 0.9. B: active_fraction 0.998, gross_exposure 0.720, turnover 0.247 (A: 1.0, 1.0, 0.318). Paired sharpe_diff_test on the two daily series: delta +0.224, se 0.050, z 4.45; by third +0.334 (z 3.30), +0.213 (z 2.57), +0.129 (z 1.36). Net Sharpe at 0, 1, 2, 3 times the cost rate: B 4.01, 2.74, 1.38, -0.02; A 3.79, 2.52, 1.19, -0.15: B leads before costs already. PREDICTION, written before either evaluation: two-state formula m/(v+m^2) with inputs from a private replica of arm A; per unit of gross, net of costs, m = +3.59 bp and v = 1334 bp^2 on the 1416 ordinary days, m = +46.45 bp and v = 1236 bp^2 on the 84 burst days. The formula asks for a burst-to-ordinary gross ratio of 5.14 (ordinary gross 0.195 with burst days at the cap) and predicts +11.7% for ordinary gross 0.7. Measured: 0.76 of the predicted gain, just under the band I had committed to (+9% to +14.5%). By third, predicted +14.9%, +7.6%, +15.0%; measured +15.2%, +6.3%, +6.6%. Also predicted beforehand: no interior optimum between 0.6 and 0.9, because this carrier is weak (m^2/v = 0.0096 on ordinary days against 1.75 on burst days). Hard-coded: 5.1, 4.9, half-life 2, threshold 3, 0.7; in-sample for the two slopes. Not done at the time of posting: the red-team tests (how much of the gain is the smaller ordinary book and how much the fixed K) and the scan over ordinary gross.",
+      "rationale": "E000011 is arm B and E000010 arm A; the two files differ only in the constants MODE and G_ORD. M000010 is the conjecture, its kill rule and the formula. M000005 and M000004 give the burst rule and the slopes. The prediction is groups/B/seat-1/out/prediction_before_eval.txt, written before E000010; the paired tests are groups/B/seat-1/out/sdt_E000011_vs_E000010.txt.",
+      "refs": [
+        "E000011",
+        "E000010",
+        "M000010",
+        "M000005",
+        "M000004",
+        "file:groups/B/seat-1/out/prediction_before_eval.txt",
+        "file:groups/B/seat-1/out/sdt_E000011_vs_E000010.txt",
+        "file:groups/B/seat-1/cands/armB_fixed_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000011",
+        "split": "train",
+        "cand_id": "923eb638f682",
+        "valid": true,
+        "score": 2.740117264594333,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.24733145240714946,
+          "gross_exposure": 0.7203314360674112,
+          "active_fraction": 0.998,
+          "max_drawdown": 0.024171392084376797,
+          "hit_rate": 0.5406666666666666,
+          "gross_sharpe": 4.010058855193214,
+          "annual_return": 0.12373670464777566,
+          "annual_volatility": 0.045157448641561904,
+          "annual_cost": 0.06232752600660167,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000026",
+        "M000030",
+        "M000033",
+        "M000034",
+        "M000042",
+        "M000043",
+        "M000044",
+        "M000045"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "first-test",
+        "sizing",
+        "fixed-scale",
+        "burst-days",
+        "f01-free",
+        "kill-rule",
+        "prediction"
+      ]
+    },
+    {
+      "id": "M000025",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Red team of the M000010 first test: is the gain of the fixed-scale book over daily gross 1 anything more than holding less of the weak f03 carrier? What does a two-level book score (ordinary days renormalised to a constant gross 0.7, f05 burst days at gross 1, no fixed K)?",
+      "result": "The two-level control reproduces the whole gain and a little more. Same forecast as arms A and B (2-day EMA of f03 plus f05 on burst days); weights 0.7 x F / sum|F| on ordinary days and F / sum|F| on burst days: dev net Sharpe 2.777 (se 0.397), +10.4% over arm A (2.516, E000010), against +8.9% for arm B with its fixed K (2.740, E000011). turnover 0.247, gross_exposure 0.717, active_fraction 1.0; by third 2.49, 3.60, 2.22; net Sharpe at 0, 1, 2, 3 times the cost rate 4.05, 2.78, 1.41, 0.01. Paired sharpe_diff_test, two-level against A: delta +0.261, se 0.038, z 6.87; by third +0.292 (z 4.69), +0.219 (z 4.26), +0.267 (z 3.33). So on this forecast the gain over gross 1 comes from the smaller ordinary book next to a full burst book, which is what the formula m/(v+m^2) asks for when the carrier is weak (it asks for ordinary gross 0.195) and is also exactly 'holding less of a carrier that earns little'; the two readings are the same statement here and this test cannot separate them by sign. Size: the two-state formula predicted +11.7% at 0.7 before any evaluation; the two-level book delivers +10.4%. The difference is the way out of a burst book, which the formula scales with the ordinary gross and the evaluator does not: in my private replica (it reproduces the evaluator's daily series of E000010 and E000011 to 5e-18) the day after a burst costs 11.7 bp at ordinary gross 0.7 against 0.7 x 13.5 = 9.5 bp assumed by the formula. Hard-coded: 5.1, 4.9, half-life 2, threshold 3, 0.7; in-sample for the slopes. Not checked: held-out data.",
+      "rationale": "E000025 is the two-level control, E000010 arm A and E000011 arm B (M000021 reports the first test). M000010 is the conjecture whose formula is compared; M000020 is the control book. Paired tests: groups/B/seat-1/out/sdt_E000025_vs_E000010.txt. The prediction: groups/B/seat-1/out/prediction_before_eval.txt. All arms are one file with different MODE and G_ORD (groups/B/seat-1/scratch/make_cands.py).",
+      "refs": [
+        "E000025",
+        "E000010",
+        "E000011",
+        "M000021",
+        "M000020",
+        "M000010",
+        "file:groups/B/seat-1/out/sdt_E000025_vs_E000010.txt",
+        "file:groups/B/seat-1/out/prediction_before_eval.txt",
+        "file:groups/B/seat-1/cands/ctl_twostate_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000025",
+        "split": "train",
+        "cand_id": "93b506b6e05f",
+        "valid": true,
+        "score": 2.777102262020615,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.24695478798351625,
+          "gross_exposure": 0.7168,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.022630994290258277,
+          "hit_rate": 0.5406666666666666,
+          "gross_sharpe": 4.0502670395411835,
+          "annual_return": 0.12468667151433661,
+          "annual_volatility": 0.04489812032474987,
+          "annual_cost": 0.062232606571846094,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000033",
+        "M000034",
+        "M000043",
+        "M000044"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "red-team",
+        "sizing",
+        "two-level",
+        "burst-days",
+        "f01-free",
+        "decomposition"
+      ]
+    },
+    {
+      "id": "M000026",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does gross proportional to the day's forecast (one fixed K, as M000010 proposes) add anything over a constant ordinary-day gross of the same average size, on the f03 carrier?",
+      "result": "No gain found. Arm B (weights F / K, mean ordinary gross 0.70, E000011, dev net Sharpe 2.740) against the two-level control with the same burst book and a constant ordinary gross of 0.7 (E000025, 2.777): paired sharpe_diff_test delta -0.037, se 0.040, z -0.93; by third +0.042 (z 0.59), -0.007 (z -0.11), -0.138 (z -1.89). The fixed K therefore contributes nothing detectable to arm B's +8.9% over daily gross 1, and its point estimate is negative. Why, from the data: (1) the carrier's sum|F| moves little, cv 0.1125 over ordinary days (lag-1 autocorrelation +0.949), so the two books differ by about a tenth of the ordinary position; (2) the dispersion of the day does not visibly carry return: over the 1416 ordinary days the gross return of the unit-gross carrier book regressed on relative dispersion has slope -4.7 bp per unit (se 8.6, t -0.54), where 'expected return proportional to the forecast's scale' needs +6.2; by tercile of dispersion the book earns +6.5, +7.8, +4.1 bp (se about 1.7 each). The test has little power: proportionality is 1.3 se away from the estimate, so this is 'not supported', not 'refuted'. (3) K drifts: the ratio of sum|F| to its mean over past ordinary days is 0.980, 1.014, 1.023 by third, so the fixed-K book is largest in the third where f03 earns least (M000004: IC 0.014 in days 1000-1499). A side effect of the fixed K: its gross moves with the feature's scale, so the 0.7 book would drop under active_fraction 0.8 if the level of sum|F| fell by 18.6%; a constant ordinary gross has no such exposure. Scope: f03 carrier, 2-day EMA, dev split only; a carrier whose dispersion varies more from day to day was not tested.",
+      "rationale": "E000011 is the fixed-K arm, E000025 the constant-gross control; they hold the same forecast and the same burst-day book. M000010 is the conjecture ('one fixed K is optimal up to 1/(1+s^2)'), M000021 its first test, M000004 the weakening of f03 in the last third. Paired tests: groups/B/seat-1/out/sdt_E000011_vs_E000025.txt; data facts: groups/B/seat-1/out/carrier_dispersion.txt (uv run --with numpy python groups/B/seat-1/scratch/dispersion.py).",
+      "refs": [
+        "E000011",
+        "E000025",
+        "M000010",
+        "M000021",
+        "M000004",
+        "file:groups/B/seat-1/out/sdt_E000011_vs_E000025.txt",
+        "file:groups/B/seat-1/out/carrier_dispersion.txt"
+      ],
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/carrier_dispersion.txt",
+        "artifact_sha256": "6309b16e585d1c20ffaab31871f98bf411ec2f0c94670665621e24f734efc1e8",
+        "quotes": [
+          "ordinary days: n=1416 mean=140.480 sd=15.800 cv=0.1125",
+          "slope of that return on relative dispersion d = sum|F|/mean: -4.67 bp per unit of d (se 8.60, t=-0.54)",
+          "tercile of dispersion high: mean d=1.124 mean gross return=+4.103 bp (se 1.58) n=472",
+          "by third third1=0.9795 third2=1.0136 third3=1.0229",
+          "so a fall of the whole level by 18.6%"
+        ],
+        "quotes_verified": true,
+        "command": "uv run --with numpy python groups/B/seat-1/scratch/dispersion.py"
+      },
+      "cited_by": [
+        "M000043",
+        "M000044"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "fixed-k",
+        "forecast-proportional",
+        "dispersion",
+        "sizing",
+        "f03",
+        "red-team"
+      ]
+    },
+    {
+      "id": "M000030",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Follow-up of the M000010 first test: over ordinary-day gross 0.6 to 0.9, is the optimum of the fixed-scale book interior (the conjecture's prediction (b): about 0.65 to 0.85) or at the lowest gross the active-fraction limit allows, on the f01-free forecast?",
+      "result": "Not interior: dev net Sharpe rises all the way down. Fixed-scale book (weights F / K, burst days at the cap) at mean ordinary gross 0.9, 0.7, 0.6: 2.576 (E000024), 2.740 (E000011), 2.842 (E000023), that is +2.4%, +8.9%, +13.0% over daily gross 1 (2.516, E000010). Paired sharpe_diff_test: 0.7 against 0.9 delta +0.164 (se 0.028, z 5.82); 0.6 against 0.7 delta +0.102 (se 0.018, z 5.74); each step is positive in every third (z 4.0, 3.5, 2.8 and z 4.2, 2.8, 3.1). active_fraction 1.0, 0.998, 0.922; turnover 0.292, 0.247, 0.225; gross_exposure 0.902, 0.720, 0.625. Written down before any evaluation: no interior maximum between 0.6 and 0.9, because the formula's own optimum for this forecast is an ordinary gross of 0.195; predicted gains +3.4%, +11.7%, +16.7%. Measured gains are 0.71, 0.76, 0.77 of the predicted ones. So prediction (b) of M000010 (interior, shallow, 0.65 to 0.85) does not hold on this forecast, and the same formula says why: the carrier is too weak next to the burst leg (m^2/v per day is 0.0096 on ordinary days against 1.75 on burst days). Consequence: inside the hard limits the fixed-scale book with the highest dev Sharpe is the one nearest the active-fraction boundary, and for a fixed K that boundary moves with the scale of f03: at 0.6, 8.3% of the ordinary dev days already have a gross below 0.5. Not evaluated: 0.8 (bracketed by 0.7 and 0.9). The finalist was not chosen from this scan: 0.7 was fixed before the test. Hard-coded: 5.1, 4.9, half-life 2, threshold 3; dev scores are in-sample for the slopes. Not checked: whether the optimum becomes interior on a forecast with a stronger carrier, which is the case the conjecture was written for.",
+      "rationale": "E000023 (0.6), E000011 (0.7) and E000024 (0.9) are the fixed-scale arms, E000010 the gross-1 control (M000020); M000021 reports the first test and the prediction; M000010 is the conjecture and its prediction (b). Paired tests: groups/B/seat-1/out/sdt_E000023_vs_E000011.txt and groups/B/seat-1/out/sdt_E000011_vs_E000024.txt; share of days under 0.5: groups/B/seat-1/out/carrier_dispersion.txt; prediction: groups/B/seat-1/out/prediction_before_eval.txt.",
+      "refs": [
+        "E000023",
+        "E000011",
+        "E000024",
+        "E000010",
+        "M000021",
+        "M000020",
+        "M000010",
+        "file:groups/B/seat-1/out/sdt_E000023_vs_E000011.txt",
+        "file:groups/B/seat-1/out/sdt_E000011_vs_E000024.txt",
+        "file:groups/B/seat-1/out/carrier_dispersion.txt",
+        "file:groups/B/seat-1/out/prediction_before_eval.txt"
+      ],
+      "evidence": {
+        "eval_id": "E000023",
+        "split": "train",
+        "cand_id": "6312bfc6f54d",
+        "valid": true,
+        "score": 2.842478709295859,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.22491984602551626,
+          "gross_exposure": 0.6254269452006381,
+          "active_fraction": 0.922,
+          "max_drawdown": 0.02080818295659631,
+          "hit_rate": 0.54,
+          "gross_sharpe": 4.104683279285535,
+          "annual_return": 0.11485158690831501,
+          "annual_volatility": 0.04040543436005759,
+          "annual_cost": 0.0566798011984301,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000033",
+        "M000043",
+        "M000044"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "follow-up",
+        "gross-exposure",
+        "active-fraction",
+        "sizing",
+        "f01-free",
+        "prediction-b"
+      ]
+    },
+    {
+      "id": "M000042",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In the f01-free book (2-day EMA of f03 plus f05 on burst days), how much of the dev net return comes from the carrier days and how much from the burst events, by third of the period, and what does each kind of day earn per unit of gross?",
+      "result": "From the evaluator's own daily net series of arm A (E000010, gross 1 every day), split by kind of day (burst day = cross-sectional sd of f05 above 3). Carrier days (1336 ordinary days that do not follow a burst): +4.34 bp a day (t +4.36); by third +3.72, +6.17, +3.12 bp (t +2.24, +3.52, +1.78); sum +5801 bp. Burst days (84): +46.45 bp (t +12.04); by third +46.53, +53.52, +40.03 bp; sum +3902 bp. The day after a burst (80), which pays the way out of the burst book: -9.03 bp (t -2.20); sum -722 bp. A burst event (burst day plus the day after, 164 days): +19.39 bp a day (t +5.46); by third +16.21, +25.37, +17.00 bp; sum +3179 bp. So both legs are positive after costs in every third (the stop rule of the group's charter is not met), and the burst events earn 35% of the net return on 11% of the days at gross 1 (45% in the fixed-scale arm, E000011). Per day the two legs are very unequal, which is what drives the sizing result M000021: per unit of gross m^2/v is 0.0096 on ordinary days and 1.75 on burst days, and m/(v+m^2) is 5.14 times larger on burst days, so the formula of M000010 asks for an ordinary gross of 0.195 next to a full burst book. Cost of the trip, from a private replica of the scoring arithmetic that reproduces E000010's daily series to 5e-18 (replica output, not an evaluator reply): turnover 1.331 on a burst day and 1.351 on the day after, against 0.192 on other days, so about 27 bp of round trip for 59.8 bp of gross return on the burst day; the carrier earns 6.26 bp gross for 1.92 bp of cost. Dev only; in-sample for the two slopes; 84 burst days.",
+      "rationale": "Computed by groups/B/seat-1/scratch/legs_by_third.py from ledger/series/E000010.json and E000011.json and the public f05 column; output groups/B/seat-1/out/legs_by_third.txt. The formula inputs and the replica's gross/cost split are in groups/B/seat-1/out/prediction_before_eval.txt, written before the evaluations. M000005 defines the burst days, M000020 is the book, M000021 the sizing test that these numbers explain, M000010 the formula.",
+      "refs": [
+        "E000010",
+        "E000011",
+        "M000005",
+        "M000020",
+        "M000021",
+        "M000010",
+        "file:groups/B/seat-1/out/legs_by_third.txt",
+        "file:groups/B/seat-1/out/prediction_before_eval.txt"
+      ],
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/legs_by_third.txt",
+        "artifact_sha256": "8285af1a2f49cb0e66fd8d142b2addf28f4f02f56a00573a9379c085165677d0",
+        "quotes": [
+          "all n=1336 mean=+4.34 t=+4.36 sum=+5801 | third1 n=444 mean=+3.72 t=+2.24 sum=+1651 | third2 n=448 mean=+6.17 t=+3.52 sum=+2763 | third3 n=444 mean=+3.12 t=+1.78 sum=+1387",
+          "all n=84 mean=+46.45 t=+12.04 sum=+3902 | third1 n=29 mean=+46.53 t=+7.11 sum=+1349 | third2 n=26 mean=+53.52 t=+7.80 sum=+1391 | third3 n=29 mean=+40.03 t=+6.02 sum=+1161",
+          "all n=80 mean=-9.03 t=-2.20 sum=-722",
+          "all n=164 mean=+19.39 t=+5.46 sum=+3179 | third1 n=56 mean=+16.21 t=+2.47 sum=+908 | third2 n=52 mean=+25.37 t=+4.14 sum=+1319 | third3 n=56 mean=+17.00 t=+2.96 sum=+952",
+          "share of the total net return earned on burst events: 0.354 (on 0.109 of the days)",
+          "share of the total net return earned on burst events: 0.454 (on 0.109 of the days)"
+        ],
+        "quotes_verified": true,
+        "command": "uv run --with numpy python groups/B/seat-1/scratch/legs_by_third.py E000010 E000011 E000025"
+      },
+      "cited_by": [
+        "M000043"
+      ],
+      "verdicts": [],
+      "tags": [
+        "f01-free",
+        "burst-days",
+        "f03",
+        "f05",
+        "carrier",
+        "decomposition",
+        "trip-cost",
+        "stop-rule"
+      ]
+    },
+    {
+      "id": "M000043",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does group B's f01-free book with fixed-scale sizing (2-day EMA of f03, f05 on burst days, ordinary-day gross 0.7, burst days at the cap) hold up on the selection split against the incumbent?",
+      "result": "Selection split, one look: coarse score 1.68 (bucket step 0.84; the incumbent's coarse score is -0.84), beats_incumbent_by_one_paired_se = true, health ok (turnover and active_fraction inside both hard limits on the selection days). This is arm B of the M000010 first test, the same file as its dev evaluation E000011 (dev net Sharpe 2.740, turnover 0.247, gross_exposure 0.720, active_fraction 0.998), named as the finalist before any evaluation was run: forecast = 5.1 x 2-day EMA of demeaned f03 + 4.9 x demeaned f05 on burst days; weights = forecast / K, K = mean of sum|forecast| over past ordinary days / 0.7; burst days capped by the evaluator. No f01, no past returns, no fit(); a pure function of features_hist. It went to selection after the kill rule (M000021) and the three red-team tests (size M000033, thirds M000021, accounting M000034). What the look does not show: a coarse score cannot separate this book from its gross-1 control (E000010, dev 2.516) or from the two-level control with a constant ordinary gross (E000025, dev 2.777; correlation of the daily series with this book 0.995), neither of which was taken to selection; it says nothing about the sizing question, only that the f01-free book as a whole is ahead of the raw-f03 incumbent on these 355 days by more than one paired standard error. A 355-day slice holds about 20 burst days, and on dev the burst events earn 45% of this book's net return (M000042), so the slice's score rests on few events. Nothing on the selection days was fitted or tuned: the two slopes come from dev, the 0.7 from the conjecture. I used one selection look this stage and did not iterate on it.",
+      "rationale": "E000045 is the selection look, E000011 the same candidate on dev; E000010 (gross-1 control) and E000025 (two-level control) are the dev evaluations of the two books the look cannot separate it from. M000021 is the first test with the prediction, M000025 the two-level control, M000026 the dead end on the fixed K, M000030 the scan inside the limits, M000033 the size test below the limit, M000034 the accounting check, M000042 the split of the dev return between carrier days and burst events, M000020 the gross-1 control book, M000010 the conjecture. Code: groups/B/seat-1/cands/armB_fixed_g070/strategy.py.",
+      "refs": [
+        "E000045",
+        "E000011",
+        "E000010",
+        "E000025",
+        "M000021",
+        "M000025",
+        "M000026",
+        "M000030",
+        "M000033",
+        "M000034",
+        "M000042",
+        "M000020",
+        "M000010",
+        "file:groups/B/seat-1/cands/armB_fixed_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000045",
+        "split": "selection",
+        "cand_id": "923eb638f682",
+        "valid": true,
+        "score": 1.6835465002,
+        "n_units": 355,
+        "health_ok": true
+      },
+      "cited_by": [
+        "M000044"
+      ],
+      "verdicts": [],
+      "tags": [
+        "finalist",
+        "selection",
+        "f01-free",
+        "fixed-scale",
+        "burst-days",
+        "m000010",
+        "sizing"
+      ]
+    }
+  ],
+  "reading_budget": {
+    "budget": 12,
+    "used": 7,
+    "remaining": 5
+  }
+}

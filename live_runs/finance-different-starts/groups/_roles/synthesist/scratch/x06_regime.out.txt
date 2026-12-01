@@ -1,0 +1,33 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+all days       : f01 +10.9(t=+14.2)  f03  +5.1(t= +4.7)  f06  -0.8(t= -0.7)  f7f10  +5.6(t= +7.2)  f05  +4.7(t=+17.6)
+joint slopes by quintile of c[t] (bp per unit, at average vol):
+c q1 (mean -1.05): f01 +10.2(t= +6.1)  f03  +3.9(t= +1.5)  f06  +3.4(t= +1.4)  f7f10  +8.3(t= +4.8)  f05  +4.3(t= +7.1)
+c q2 (mean -0.32): f01  +9.3(t= +5.4)  f03  +4.8(t= +2.1)  f06  +0.1(t= +0.0)  f7f10  +3.9(t= +2.1)  f05  +5.6(t=+10.3)
+c q3 (mean +0.13): f01  +8.7(t= +5.1)  f03  +5.7(t= +2.5)  f06  -0.0(t= -0.0)  f7f10  +4.5(t= +2.4)  f05  +4.6(t= +8.7)
+c q4 (mean +0.56): f01 +12.1(t= +7.3)  f03  +7.2(t= +3.1)  f06  -3.2(t= -1.3)  f7f10  +4.9(t= +3.1)  f05  +4.4(t= +7.1)
+c q5 (mean +1.27): f01 +14.3(t= +7.8)  f03  +3.7(t= +1.5)  f06  -4.3(t= -1.7)  f7f10  +5.8(t= +3.6)  f05  +4.5(t= +7.1)
+
+interactions with c, jointly (regressors: 5 signals + 5 signals*c):
+  main: f01 +10.93(t=+14.3)  f03 +5.14(t= +4.8)  f06 -0.81(t= -0.8)  f7f10 +5.59(t= +7.2)  f05 +4.70(t=+17.5)
+  x c : f01 +1.93(t= +2.2)  f03 +0.05(t= +0.0)  f06 -2.97(t= -2.3)  f7f10 -1.19(t= -1.3)  f05 -0.18(t= -0.6)
+hl= 10 slow: f01 +2.05(t= +1.7)  f03 -1.05(t= -0.6)  f06 -3.14(t= -1.9)  f7f10 -1.88(t= -1.6)  f05 -0.06(t= -0.1)
+       fast: f01 +1.84(t= +1.3)  f03 +1.63(t= +0.8)  f06 -2.83(t= -1.4)  f7f10 -0.10(t= -0.1)  f05 -0.35(t= -0.6)
+hl= 20 slow: f01 +1.82(t= +1.3)  f03 -0.78(t= -0.4)  f06 -3.90(t= -2.1)  f7f10 -2.26(t= -1.7)  f05 -0.07(t= -0.1)
+       fast: f01 +2.07(t= +1.8)  f03 +0.78(t= +0.4)  f06 -2.32(t= -1.3)  f7f10 -0.24(t= -0.2)  f05 -0.27(t= -0.6)
+hl= 40 slow: f01 +1.46(t= +0.9)  f03 -0.58(t= -0.3)  f06 -4.29(t= -2.0)  f7f10 -3.06(t= -1.9)  f05 -0.18(t= -0.3)
+       fast: f01 +2.18(t= +2.1)  f03 +0.38(t= +0.2)  f06 -2.45(t= -1.6)  f7f10 -0.35(t= -0.3)  f05 -0.18(t= -0.5)
+hl= 80 slow: f01 +0.67(t= +0.3)  f03 -1.62(t= -0.6)  f06 -3.11(t= -1.2)  f7f10 -4.37(t= -2.1)  f05 -0.33(t= -0.4)
+       fast: f01 +2.26(t= +2.4)  f03 +0.47(t= +0.3)  f06 -2.99(t= -2.1)  f7f10 -0.53(t= -0.5)  f05 -0.14(t= -0.4)
+
+threshold form: slopes when c > thr vs c <= thr
+thr -0.5 (n_hi=1153): hi f01 +11.3 f03  +5.7 f06  -2.1 f7f10  +4.7 f05  +4.8 | lo f01  +9.6 f03  +3.1 f06  +3.5 f7f10  +8.3 f05  +4.3
+thr +0.0 (n_hi= 854): hi f01 +12.0 f03  +5.7 f06  -2.9 f7f10  +5.0 f05  +4.5 | lo f01  +9.4 f03  +4.3 f06  +1.9 f7f10  +6.3 f05  +5.0
+thr +0.5 (n_hi= 487): hi f01 +13.1 f03  +3.8 f06  -3.8 f7f10  +5.3 f05  +4.5 | lo f01  +9.9 f03  +5.7 f06  +0.6 f7f10  +5.6 f05  +4.8
+thr +1.0 (n_hi= 218): hi f01 +15.1 f03  +4.8 f06  -5.6 f7f10  +5.3 f05  +4.3 | lo f01 +10.2 f03  +5.1 f06  +0.1 f7f10  +5.6 f05  +4.8
+thr +1.5 (n_hi=  62): hi f01 +16.4 f03  +2.4 f06  -5.9 f7f10  +3.1 f05  +4.2 | lo f01 +10.6 f03  +5.2 f06  -0.5 f7f10  +5.7 f05  +4.7
+
+c-interaction by half (5 signals + 5 x c):
+days    0- 750 x c: f01 +2.57(t= +1.7)  f03 +3.70(t= +1.6)  f06 -5.57(t= -2.6)  f7f10 +0.61(t= +0.4)  f05 -0.07(t= -0.1)
+days  750-1500 x c: f01 +1.95(t= +1.8)  f03 -1.94(t= -1.2)  f06 -1.47(t= -0.9)  f7f10 -1.92(t= -1.7)  f05 -0.03(t= -0.1)

@@ -1,0 +1,57 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000016",
+  "ts": "2026-12-01T06:01:50Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "What does a causal per-asset EMA of f01 before ranking (half-life 3 days; rank book, gross 1) earn on dev after costs, against the raw f01 book and against the incumbent?",
+  "result": "Candidate groups/A/seat-1/cand/ema_f01_h3.py: within-day rank of an exponential moving average of f01 (row weights 0.5^(age / 3 days) over the trailing 121 rows, divided by the sum of the weights used), weights linear in rank, gross 1. It is a pure function of features_hist and keeps no state: a cold call on days 0, 1, 2, 7, 50, 499, 500, 1000, 1498, 1499 returns the weights of a call made in sequence, max difference 0.0 (out/coldstart_h3.txt). returns_hist is not used. Dev, E000006: net Sharpe 4.7332 (se 0.4181); gross Sharpe 5.2630; turnover 0.11445; mean daily gross 11.400 bp, cost 1.145 bp, net 10.255 bp; break-even cost 99.60 bp per unit of turnover. Net Sharpe at 0 / 1 / 2 / 3 times the cost rate: 5.263 / 4.733 / 4.203 / 3.673. By third: 4.953 / 4.180 / 5.031 (incumbent, M000014: 0.240 / 1.129 / -0.561). Share of net return from the best 5 days 0.0394. active_fraction 1.0, max drawdown 0.0219. Paired sharpe_diff_test (ewc) on the evaluator's daily series: against the raw f01 control E000005 delta +0.4402, se 0.1778, z +2.48; against the incumbent E000004 delta +4.4676, se 0.5693, z +7.85. Against the control (M000015) the smoothing moves mean daily gross from 12.328 to 11.400 bp and mean daily cost from 3.017 to 1.145 bp. Hard-coded and in-sample on dev: the feature (f01, from M000004) and the half-life (3 days, picked by this seat on dev as the middle of the range 2-4 days over which the net Sharpe is flat). Nothing here says the relation holds after day 1499.",
+  "rationale": "E000006 is the evaluation. E000005 / M000015 are the raw f01 control and E000004 / M000014 the incumbent, the two paired references. M000004 is the scout's measurement of f01 and M000003 its prediction that an EMA cuts the rank vector's daily change (0.301 raw, 0.136 at half-life 2, 0.090 at 5), which the evaluator's turnover reproduces. The paired lines are in file groups/A/seat-1/out/plateau_table.txt.",
+  "refs": [
+    "E000006",
+    "E000005",
+    "E000004",
+    "M000015",
+    "M000014",
+    "M000004",
+    "M000003",
+    "file:groups/A/seat-1/out/plateau_table.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000006",
+    "split": "train",
+    "cand_id": "802ee7ef802b",
+    "valid": true,
+    "score": 4.733194177187777,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.11445333333333334,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.021884148352023458,
+      "hit_rate": 0.6293333333333333,
+      "gross_sharpe": 5.263043499049176,
+      "annual_return": 0.2584344544953668,
+      "annual_volatility": 0.05460043362280046,
+      "annual_cost": 0.028842240000000005,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f01",
+    "smoothing",
+    "ema",
+    "half-life",
+    "turnover",
+    "costs"
+  ],
+  "provenance": {
+    "M000015": "own",
+    "M000014": "own",
+    "M000004": "shown",
+    "M000003": "shown"
+  }
+}

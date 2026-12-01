@@ -1,0 +1,3 @@
+PRIVATE CHECK (not evidence). lag variant at day t = base rule on (features rows 0..t-1, returns rows 1..t-1): max|difference| over 8 days = 0.00e+00
+day 0 of the lag variant: all zeros = True
+c14 lag of c13 (replica)           net=+5.031 gross=+5.551 to=0.123 net2x=+4.510 net3x=+3.990 thirds=[+5.36 +4.78 +4.95] thirds2x=[+4.87 +4.19 +4.46] gross_bp=13.16 cost_bp=1.23 vol=0.0597 act=1.00

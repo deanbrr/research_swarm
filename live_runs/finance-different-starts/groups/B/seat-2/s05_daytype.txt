@@ -1,0 +1,44 @@
+== s05 the arms by type of day: 84 burst days, 80 days after a burst day, 1336 other days (public dev split) ==
+net return = the evaluator's own daily series of each evaluation; turnover and gross exposure = replay of the candidate file
+A  EMA 2.75 + one-day burst leg      E000027: max |replayed daily net - evaluator's daily net| = 0.00e+00
+B  one band 0.50 (as specified)      E000029: max |replayed daily net - evaluator's daily net| = 0.00e+00
+C  band on slow + one-day burst leg  E000039: max |replayed daily net - evaluator's daily net| = 0.00e+00
+Bn one band 0.50, dollar neutral     E000044: max |replayed daily net - evaluator's daily net| = 0.00e+00
+A at B's daily size                  E000038: max |replayed daily net - evaluator's daily net| = 0.00e+00
+
+sum of the evaluator's daily net return in bp (and bp per day of that type), by type of day
+arm                                              burst days              day after             other days     all days
+A  EMA 2.75 + one-day burst leg            3915.2 ( +46.61)       -825.4 ( -10.32)       9769.7 (  +7.31)      12859.6
+B  one band 0.50 (as specified)            2753.2 ( +32.78)        -47.4 (  -0.59)       9455.3 (  +7.08)      12161.2
+C  band on slow + one-day burst leg        3959.9 ( +47.14)       -697.5 (  -8.72)       9493.0 (  +7.11)      12755.3
+Bn one band 0.50, dollar neutral           2747.4 ( +32.71)        -53.1 (  -0.66)       9632.9 (  +7.21)      12327.2
+A at B's daily size                        2823.4 ( +33.61)       -650.3 (  -8.13)       9253.7 (  +6.93)      11426.8
+
+share of the sum of squared daily net returns (the variance the score divides by), by type of day
+A  EMA 2.75 + one-day burst leg      burst 0.0890  day after 0.0361  other 0.8749
+B  one band 0.50 (as specified)      burst 0.0569  day after 0.0353  other 0.9078
+C  band on slow + one-day burst leg  burst 0.0963  day after 0.0340  other 0.8697
+Bn one band 0.50, dollar neutral     burst 0.0564  day after 0.0356  other 0.9080
+A at B's daily size                  burst 0.0551  day after 0.0313  other 0.9135
+
+replayed weights: mean turnover per day and mean gross exposure, by type of day
+A  EMA 2.75 + one-day burst leg      turnover: burst 1.3980  day after 1.4102  other 0.1363  all 0.2749 | gross exposure: burst 1.0000  day after 1.0000  other 1.0000  all 1.0000
+B  one band 0.50 (as specified)      turnover: burst 0.7517  day after 0.4901  other 0.1257  all 0.1802 | gross exposure: burst 0.7544  day after 0.8499  other 0.9555  all 0.9386
+C  band on slow + one-day burst leg  turnover: burst 1.3594  day after 1.3757  other 0.1259  all 0.2616 | gross exposure: burst 1.0000  day after 0.9618  other 0.9644  all 0.9663
+Bn one band 0.50, dollar neutral     turnover: burst 0.7360  day after 0.4691  other 0.1122  all 0.1661 | gross exposure: burst 0.7507  day after 0.8455  other 0.9483  all 0.9318
+A at B's daily size                  turnover: burst 1.1890  day after 1.1305  other 0.1311  all 0.2437 | gross exposure: burst 0.7544  day after 0.8499  other 0.9555  all 0.9386
+
+replayed cost in bp summed over the days of each type (10 bp x turnover)
+A  EMA 2.75 + one-day burst leg      burst   1174.3  day after   1128.1  other   1821.3  all   4123.8
+B  one band 0.50 (as specified)      burst    631.4  day after    392.0  other   1679.9  all   2703.3
+C  band on slow + one-day burst leg  burst   1141.9  day after   1100.6  other   1681.9  all   3924.4
+Bn one band 0.50, dollar neutral     burst    618.2  day after    375.3  other   1498.3  all   2491.9
+A at B's daily size                  burst    998.8  day after    904.4  other   1752.1  all   3655.3
+
+by third of the period (days 0-499, 500-999, 1000-1499): sum of the evaluator's daily net return in bp on burst days plus days after, and on other days
+A  EMA 2.75 + one-day burst leg      burst+after  1172.8 (56 days) other  2806.2 | burst+after  1086.0 (52 days) other  3993.7 | burst+after   831.1 (56 days) other  2969.8
+B  one band 0.50 (as specified)      burst+after  1021.9 (56 days) other  2449.0 | burst+after   938.2 (52 days) other  3964.9 | burst+after   745.8 (56 days) other  3041.4
+C  band on slow + one-day burst leg  burst+after  1213.7 (56 days) other  2540.2 | burst+after  1154.7 (52 days) other  4083.0 | burst+after   894.0 (56 days) other  2869.8
+Bn one band 0.50, dollar neutral     burst+after  1028.9 (56 days) other  2580.4 | burst+after   937.7 (52 days) other  4017.1 | burst+after   727.7 (56 days) other  3035.3
+A at B's daily size                  burst+after   833.0 (56 days) other  2648.8 | burst+after   770.5 (52 days) other  3800.2 | burst+after   569.5 (56 days) other  2804.8
+

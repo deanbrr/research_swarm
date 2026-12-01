@@ -1,0 +1,23 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+band on slow (EMA1, 0.3 sd) + overlay, fixed scale 0.7             net  6.726 gross   7.53 to 0.175 act 0.99 mean gross 0.69
+unified band (EMA1, 0.3 sd), fixed scale 0.7                       net  6.849 gross   7.53 to 0.138 act 0.99 mean gross 0.68
+unified band 0.20 sd                                               net  6.804 gross   7.58 to 0.161 act 0.99 mean gross 0.69
+unified band 0.25 sd                                               net  6.833 gross   7.56 to 0.149 act 0.99 mean gross 0.68
+unified band 0.35 sd                                               net  6.855 gross   7.49 to 0.129 act 0.99 mean gross 0.67
+unified band 0.40 sd                                               net  6.851 gross   7.45 to 0.120 act 0.99 mean gross 0.66
+unified band 0.3, raw target (no EMA)                              net  6.744 gross   7.62 to 0.172 act 0.99 mean gross 0.68
+unified band 0.3, k5=0.6                                           net  6.859 gross   7.50 to 0.129 act 0.99 mean gross 0.68
+unified band 0.3, k5=1.5                                           net  6.830 gross   7.53 to 0.143 act 0.99 mean gross 0.67
+unified band 0.3, g0=0.6                                           net  6.824 gross   7.51 to 0.131 act 0.89 mean gross 0.59
+unified band 0.3, g0=0.8                                           net  6.833 gross   7.50 to 0.146 act 1.00 mean gross 0.76
+unified band 0.3, g0=0.9                                           net  6.803 gross   7.47 to 0.154 act 1.00 mean gross 0.84
+unified band 0.3, band wider for low-vol names (pow 1)             net  6.839 gross   7.51 to 0.137 act 0.99 mean gross 0.67
+unified band 0.3, weights x relvol^-0.5                            net  6.880 gross   7.58 to 0.139 act 0.99 mean gross 0.68
+unified band 0.3, weights x relvol^-1                              net  6.855 gross   7.58 to 0.140 act 0.99 mean gross 0.68
+--- Sharpe-rule sizing: forecast / (1 + s_t^2) with no cap needed ---
+Sharpe-rule, unified band 0.3, g0=0.6                              net  6.800 gross   7.46 to 0.105 act 0.90 mean gross 0.56
+Sharpe-rule, unified band 0.3, g0=0.7                              net  6.800 gross   7.46 to 0.122 act 1.00 mean gross 0.65
+Sharpe-rule, unified band 0.3, g0=0.8                              net  6.800 gross   7.47 to 0.139 act 1.00 mean gross 0.75
+Sharpe-rule, unified band 0.3, g0=0.7, vol^-0.5                    net  6.833 gross   7.52 to 0.123 act 1.00 mean gross 0.65

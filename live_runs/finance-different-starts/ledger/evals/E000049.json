@@ -1,0 +1,40 @@
+{
+  "id": "E000049",
+  "ts": "2026-12-01T06:17:07Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "260a47844bd3",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.009,
+  "note": "E5 smoothed f01 and f03 books weighted by their own trailing 125-day realised return (floored at 0); memory not fitted",
+  "public_score": 4.800587662488369,
+  "score_se": 0.417251373556335,
+  "public_metrics": {
+    "turnover": 0.14691481957212915,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.021462976146822133,
+    "hit_rate": 0.6213333333333333,
+    "gross_sharpe": 5.461550209594719,
+    "annual_return": 0.27005465290738284,
+    "annual_volatility": 0.05625449880179896,
+    "annual_cost": 0.03702253453217655,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.35159,
+    "max_abs_unit_difference": 0.018495135739006206
+  }
+}

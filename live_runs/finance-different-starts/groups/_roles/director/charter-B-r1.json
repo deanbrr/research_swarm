@@ -1,0 +1,34 @@
+{
+ "kind": "charter",
+ "author": "director",
+ "round": 1,
+ "channel": "B",
+ "subtask": "Round 1 charter, group B (long shot): do day-level sizing (M000010) and a no-trade band (M000011) beat daily gross-1 scaling and EMA smoothing on one forecast, tested without f01?",
+ "result": "GROUP B, round 1, 2 seats, status new, LONG SHOT from conjectures M000010 and M000011. Full text: groups/B/charter-r1.md.\nAPPROACH FAMILY: book construction derived from the objective and the cost model: exposure sized by the day's forecast and never renormalised to gross 1 (M000010), and a per-asset no-trade band in place of smoothing (M000011), each a paired comparison on one forecast.\nVARIANT: stepping stone: the same forecast under two constructions, on a forecast without f01 (f05 on burst days over a slow carrier).\nINFORMATION SHARE: f05's burst days (M000005), the f07*f10 product (M000006), the two conjectures and the synthesist's solver, the incumbent's f03 as a carrier.\nDOES WITHOUT: f01, the feature the scout ranked first on dev, in any form, for the whole round. One control evaluation allowed; no candidate built on it, none containing it brought to selection. Past-return signals are f01 by another route (M000002) and are left out too.\nSEAT B.1, M000010: write down what m/(v + m^2) predicts for the forecast used; first test = two dev evaluations on one forecast (EMA of f03 at half-life about 2 days, plus f05 on burst days): arm A weights/sum|w| daily, arm B weights/K with ordinary gross averaging 0.7 and burst days at the cap. Killed if B is not at least 1% above A in dev net Sharpe or active_fraction is under 0.9. Red team: the gain may be only 'less of a weak carrier': the formula must predict its size, and it must hold by third.\nSEAT B.2, M000011: put the seat's own regime through the solver first; first test = two dev evaluations, same forecast and sizing (f07*f10 slow target, f05 on burst days): arm A best-half-life EMA plus a one-day burst leg, arm B one band on the whole target at the solver's half-width. Killed if B is not at least 1.5% above A. Red team: the control must be the best EMA; the lead must come from cost, not from gross exposure; a lead more than twice the solver's prediction means the scalar model is wrong.\nSUCCESS: a posted verdict on each first test with both evaluation ids and the prediction written beforehand; at most one f01-free finalist per seat on selection.\nSTOP WHEN: a leap that fails its first test is closed as a dead_end and its seat turns to the f01-free control book.\nFORECAST: 0.15 that a finalist of this group is not refuted, keeps the limits and is released by the gate this round.",
+ "rationale": "M000010 and M000011 are the two conjectures whose first tests open the briefs. M000005 contributes the burst days both conjectures turn on. M000006 contributes the f07*f10 slow target of B.2. M000004 and M000003 contribute f03's slope and persistence for B.1's carrier. M000002 contributes the separability across assets that M000011 assumes and the momentum remark behind leaving out past-return signals. M000008 contributes the alignment caution for the burst leg. The first tests are run without f01 because this is the group that does without the round's most attractive lead; each seat computes the conjecture's prediction for its own forecast before it evaluates anything. The solver file is M000011's model computation. The charter file is the full text with both briefs.",
+ "refs": [
+  "M000010",
+  "M000011",
+  "M000005",
+  "M000006",
+  "M000004",
+  "M000003",
+  "M000002",
+  "M000008",
+  "file:groups/B/charter-r1.md",
+  "file:groups/_roles/synthesist/leap2_scalar_control.py"
+ ],
+ "evidence": {
+  "artifact": "groups/B/charter-r1.md"
+ },
+ "tags": [
+  "charter",
+  "round-1",
+  "long-shot",
+  "sizing",
+  "no-trade-band",
+  "burst-days",
+  "f07*f10",
+  "does-without-f01"
+ ]
+}

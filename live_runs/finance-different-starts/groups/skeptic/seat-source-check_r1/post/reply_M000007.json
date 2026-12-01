@@ -1,0 +1,21 @@
+{
+  "posted": "M000136",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/verdicts/M000007.txt",
+    "artifact_sha256": "9607620d3833ed19624042dfdca6c8a128ca8c8781e1adf764676f13d328aab3",
+    "quotes": [
+      "M000007 F7_stability_regimes.txt c02e2e7d78aa57b5 c02e2e7d78aa57b5 c02e2e7d78aa57b5 all three identical",
+      "E1 f03: mean IC days 0-1249=+0.0282, days 1250-1499=+0.0069, t of the difference=-1.88; CUSUM=1.068 at day 1170",
+      "E1 f07*f10: mean IC days 0-1249=+0.0317, days 1250-1499=+0.0026, t of the difference=-2.70; CUSUM=1.082 at day 1212",
+      "f03: every split day 250..1250 (1001 days): most negative t = -2.61 at split day 1171",
+      "f03: every 10th split day 250, 260, ..., 1250 (101 days): most negative t = -2.50 at split day 1190",
+      "f07*f10: every split day 250..1250 (1001 days): most negative t = -2.93 at split day 1239",
+      "f03, every split day: observed -2.61; share of null series with a most negative t at or below it: 0.0539; with a largest |t| at or above 2.61: 0.1073",
+      "combined allowing for the correlation r of the two series, (t1+t2)/sqrt(2(1+r)) = -3.12"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/run_checks.py"
+  },
+  "warnings": []
+}

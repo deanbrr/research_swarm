@@ -1,0 +1,18 @@
+{
+  "id": "R000016",
+  "ts": "2026-12-01T06:06:41Z",
+  "seat": "A.2",
+  "stage": "r1e1",
+  "mode": "shown",
+  "ids": [
+    "M000004",
+    "M000007",
+    "M000002",
+    "M000006",
+    "M000003",
+    "M000005",
+    "M000009",
+    "M000008"
+  ],
+  "query": "f03 learned weight regression two signals"
+}

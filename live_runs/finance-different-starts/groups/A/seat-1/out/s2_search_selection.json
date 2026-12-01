@@ -1,0 +1,461 @@
+{
+  "hits": [
+    {
+      "id": "M000050",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the unsmoothed z-score book on f01 keep on the selection split (days 1505-1859) the advantage over the incumbent that it shows on dev?",
+      "result": "No. Finalist c2_z_f01.py (weight = within-day z-score of today's f01, gross 1, no smoothing, nothing estimated; candidate c9aced00f5d3) scored on the selection split, one look, 355 days: valid, health ok (so turnover <= 0.5 and active_fraction >= 0.8 hold the…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000046",
+        "split": "selection",
+        "score": -0.8417732501,
+        "health_ok": true,
+        "cand_id": "c9aced00f5d3"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000008",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "In what ways could a careless candidate leak information or fool itself on the dev split (alignment of features and returns, in-sample fitting through fit(), memorisation, selection among features), and how large is each effect?",
+      "result": "1. Alignment. returns_hist[s] is the label of features_hist[s] and has one row fewer. Pairing features[s+1] with returns[s] (the return already realised when that feature row is seen) barely changes what the persistent features show (mean daily Spearman IC: f…",
+      "cited_by": 10,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F8_leakage.txt"
+      },
+      "use_weight": 0.972
+    },
+    {
+      "id": "M000060",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Selection-split look of an f01-free one-band book: f07*f10 slow target plus f05 burst days under a per-asset no-trade band (the leap arm of M000011, as pre-registered)",
+      "result": "Finalist of seat B.2 in stage r1e1: arm B exactly as pre-registered (armB_band.py, candidate b81d6817f22a; one band of half-width 0.50 x the slow target's cross-sectional sd around the whole gross-1 target), the arm the brief names when the kill rule (M000024…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000048",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000043",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does group B's f01-free book with fixed-scale sizing (2-day EMA of f03, f05 on burst days, ordinary-day gross 0.7, burst days at the cap) hold up on the selection split against the incumbent?",
+      "result": "Selection split, one look: coarse score 1.68 (bucket step 0.84; the incumbent's coarse score is -0.84), beats_incumbent_by_one_paired_se = true, health ok (turnover and active_fraction inside both hard limits on the selection days). This is arm B of the M0000…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000045",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "923eb638f682"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000010",
+      "kind": "conjecture",
+      "status": "open",
+      "round": 1,
+      "channel": "global",
+      "subtask": "Should the daily book be scaled to gross 1 at all? Would forecast-proportional weights at one fixed scale (ordinary-day gross near 0.7, the cap binding only on f05 burst days) beat the same forecast normalised to gross 1 every day, under a Sharpe ratio that counts every day?",
+      "result": "Inverted assumption: the incumbent, and any book built like it, divides each day's weights by sum|w|, so gross is 1 every day. Joined: M000005 (f05 has the same slope on burst and ordinary days, +4.9 and +3.9 bp per unit, so the SCALE of a forecast is the sca…",
+      "cited_by": 12,
+      "confidence": 0.15,
+      "use_weight": 0.986
+    },
+    {
+      "id": "M000011",
+      "kind": "conjecture",
+      "status": "open",
+      "round": 1,
+      "channel": "global",
+      "subtask": "Is the cost-optimal trading rule here a per-asset no-trade band (the solution of the proportional-cost control problem), applied to ONE target that includes the f05 burst days, and does it beat EMA smoothing of the slow signals plus a separate one-day burst overlay?",
+      "result": "Transplant from inventory and cash-balance theory (proportional adjustment costs: Eppen-Fama 1969; in trading form Martin-Schoeneborn 2011): when adjusting costs a fixed amount PER UNIT and being off target costs quadratically, the optimal policy is not parti…",
+      "cited_by": 12,
+      "evidence": {
+        "artifact": "groups/_roles/synthesist/leap2_scalar_control.txt"
+      },
+      "confidence": 0.12,
+      "use_weight": 0.986
+    },
+    {
+      "id": "M000004",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Which of the 12 features rank the next-day return across assets in the dev split, how strongly, for how many days ahead, and is the relation linear and proportional to the asset's volatility?",
+      "result": "Mean daily cross-sectional Spearman IC with the label over 1500 days (se 0.0041): f01 +0.058 (t=+14.3), f05 +0.037 (t=+8.5), f03 +0.025 (t=+5.9), f06 +0.012 (t=+2.9); the other eight lie between -0.003 and +0.003 (|t|<0.8). f06 has nothing of its own: its cro…",
+      "cited_by": 24,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F4_feature_label_relation.txt"
+      },
+      "use_weight": 1.0
+    },
+    {
+      "id": "M000003",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "How persistent is each of the 12 features over time, and how much does the cross-sectional ordering of each feature change from one day to the next, raw and after exponential smoothing?",
+      "result": "Per-asset lag-1 autocorrelation (mean over the 40 assets), with the implied AR(1) half-life in days: f00 0.976 (29), f10 0.967 (20), f07 0.966 (20), f01 0.948 (13), f11 0.926 (9), f06 0.898 (6.5), f03 0.896 (6.3), f02 0.797 (3.1), f08 0.600 (1.4); f04 and f05…",
+      "cited_by": 11,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F3_feature_persistence.txt"
+      },
+      "use_weight": 0.98
+    },
+    {
+      "id": "M000020",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does an f01-free book score on dev: a 2-day EMA of f03 as the slow carrier plus f05 on its burst days, renormalised to gross 1 every day (the control arm of the M000010 sizing test)?",
+      "result": "Dev net Sharpe 2.516 (se 0.406), gross Sharpe 3.791. turnover 0.318, gross_exposure 1.0, active_fraction 1.0, both hard limits kept. Mean daily gross 9.16 bp, cost 3.18 bp, net 5.99 bp; break-even cost 28.9 bp per unit of turnover; net Sharpe at 0, 1, 2, 3 ti…",
+      "cited_by": 6,
+      "evidence": {
+        "eval_id": "E000010",
+        "split": "train",
+        "score": 2.5164331116152745,
+        "health_ok": true,
+        "cand_id": "16429bb08d1d"
+      },
+      "use_weight": 0.882
+    },
+    {
+      "id": "M000007",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Are the relations between the features and the next-day return stable across the dev period, and is there a regime variable or a structural change, especially in the last days of dev next to the held-out data?",
+      "result": "Stable throughout: f01 (mean daily IC +0.059 in days 0-1249, +0.056 in days 1250-1499; 125-day window means 0.040 to 0.078) and f05 (+0.037, +0.036). Weak at the end: f03 has IC +0.028 in days 0-1249 and +0.007 in days 1250-1499 (t of the difference -1.9; slo…",
+      "cited_by": 8,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F7_stability_regimes.txt"
+      },
+      "use_weight": 0.942
+    },
+    {
+      "id": "M000002",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "How are the daily returns (the labels) distributed in the dev split, and how do they depend on each other across the 40 assets and over time: factors, clusters, betas, autocorrelation, lead-lag, volatility clustering, momentum or reversal?",
+      "result": "Size and tails: pooled daily sd 2.09% (33% annualised), mean -0.7 bp per day. Per-asset daily sd runs from 1.52% to 2.79% (ratio 1.84); the ordering is a fixed property of the assets (Spearman +0.956 between days 0-749 and 750-1499) and each asset's sd is con…",
+      "cited_by": 6,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F2_returns.txt"
+      },
+      "use_weight": 0.882
+    },
+    {
+      "id": "M000028",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "For an unsmoothed f01 book, what do weights proportional to the within-day z-score earn in place of weights linear in rank, at 0, 1, 2 and 3 times the cost rate, and what happens to turnover?",
+      "result": "c2_z_f01.py: weight = within-day z-score of today's f01 across the 40 assets, gross 1, rebuilt daily, nothing estimated, a function of today's feature row only. Dev: net Sharpe 4.4386 (se 0.4218), gross 5.7656, turnover 0.3157, active_fraction 1.0, mean daily…",
+      "cited_by": 4,
+      "evidence": {
+        "eval_id": "E000016",
+        "split": "train",
+        "score": 4.438627877518767,
+        "health_ok": true,
+        "cand_id": "c9aced00f5d3"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000036",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the incumbent's signal f03 earn a place beside f01 in an unsmoothed book when its weight is learned inside positions() by a pooled regression on all past days, and does the gain hold in each third of dev?",
+      "result": "c4_two_signal_expanding.py: forecast = b1 z(f01) + b3 z(f03); (b1, b3) are the pooled least-squares slopes of past next-day returns on the two within-day z-scores, recomputed every day from feature rows 0..t-1 and return rows 0..t-1 (asserted in the code); we…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000019",
+        "split": "train",
+        "score": 4.720329556277262,
+        "health_ok": true,
+        "cand_id": "401acfc380d0"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000030",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Follow-up of the M000010 first test: over ordinary-day gross 0.6 to 0.9, is the optimum of the fixed-scale book interior (the conjecture's prediction (b): about 0.65 to 0.85) or at the lowest gross the active-fraction limit allows, on the f01-free forecast?",
+      "result": "Not interior: dev net Sharpe rises all the way down. Fixed-scale book (weights F / K, burst days at the cap) at mean ordinary gross 0.9, 0.7, 0.6: 2.576 (E000024), 2.740 (E000011), 2.842 (E000023), that is +2.4%, +8.9%, +13.0% over daily gross 1 (2.516, E0000…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000023",
+        "split": "train",
+        "score": 2.842478709295859,
+        "health_ok": true,
+        "cand_id": "6312bfc6f54d"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000055",
+      "kind": "conjecture",
+      "status": "open",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Why does the unsmoothed f01 z-score book, net Sharpe 4.44 on dev, fall into the incumbent's bucket on the selection split: is f01's relation to the next-day return much weaker on days 1505-1859, whatever the shape of the book?",
+      "result": "Untested reading of the selection look E000046 (M000050). Claim: on days 1505-1859 the mean gross return of any gross-1 book on f01 is below a quarter of its dev value, i.e. the relation f01 -> next-day return did not carry past day 1499 at anything like its…",
+      "cited_by": 0,
+      "confidence": 0.8
+    },
+    {
+      "id": "M000056",
+      "kind": "question",
+      "status": "open",
+      "round": 1,
+      "channel": "A",
+      "subtask": "For the director: may group A's learned-slope rule (pooled regression inside positions() on the history handed over) take features other than f01 and f03 as regressors, now that the f01 book did not carry to the selection split?",
+      "result": "What I need decided. The rule built in this seat estimates its slopes inside positions() from past rows only (all past days: M000036; a 250-day memory: M000037), so on a held-out split it keeps learning from the days it is handed. Within f01 and f03 alone, a…",
+      "cited_by": 0,
+      "author": "A.2"
+    },
+    {
+      "id": "M000026",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does gross proportional to the day's forecast (one fixed K, as M000010 proposes) add anything over a constant ordinary-day gross of the same average size, on the f03 carrier?",
+      "result": "No gain found. Arm B (weights F / K, mean ordinary gross 0.70, E000011, dev net Sharpe 2.740) against the two-level control with the same burst book and a constant ordinary gross of 0.7 (E000025, 2.777): paired sharpe_diff_test delta -0.037, se 0.040, z -0.93…",
+      "cited_by": 2,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/carrier_dispersion.txt"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000051",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does putting the f05 burst day inside the one no-trade band, instead of a separate one-day burst leg, add to the band's dev net Sharpe, as prediction (b) of M000011 says?",
+      "result": "No, on this forecast at the solver's half-width. Arm B (one band around the whole gross-1 target, burst day included; E000029) scores 3.0307. Arm C (the same band on the slow book, the f05 leg added for one day; E000039) scores 3.0662. B is 1.16% below C; pai…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000029",
+        "split": "train",
+        "score": 3.0306858986300695,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000027",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What does the incumbent's rank book earn on the dev split when f01 replaces f03 and nothing else changes (no smoothing, gross 1), next to the incumbent, by third and at twice the cost rate?",
+      "result": "Control c1_control_rank_f01.py = the incumbent's file with FEATURE = 1 and nothing else. Dev: net Sharpe 4.2932 (se 0.4199), gross Sharpe 5.6809, turnover 0.3017, active_fraction 1.0, mean daily gross 12.33 bp, cost 3.02 bp. The incumbent on the same days (E0…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000015",
+        "split": "train",
+        "score": 4.293188330900694,
+        "health_ok": true,
+        "cand_id": "ae05c768933e"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000061",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the z-score shape gain found on f01 replicate on the incumbent's own feature: what does the incumbent earn on dev with z-score weights in place of rank weights (f03 only, no f01, no smoothing)?",
+      "result": "c9_z_f03.py = the incumbent with within-day z-score weights in place of weights linear in rank (c2 with FEATURE = 3; no f01, nothing estimated). Dev: net Sharpe 0.4769 (se 0.4094), gross 2.4301, turnover 0.4517, active_fraction 1.0, mean daily gross 5.620 bp,…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000051",
+        "split": "train",
+        "score": 0.476868435592295,
+        "health_ok": true,
+        "cand_id": "1b656d03a64d"
+      }
+    },
+    {
+      "id": "M000063",
+      "kind": "question",
+      "status": "open",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What should decide a trading-rule leap whose predicted gain is smaller than the paired standard error of the dev split (M000011: a 1.5% kill margin against a paired se of 4.1%)?",
+      "result": "The first test of M000011 has a kill margin of 1.5% of dev net Sharpe, 0.045 Sharpe points on this forecast. The paired standard error of the band-against-EMA difference over the 1500 dev days is 0.123 (4.1%). The observed difference, +0.046 (+1.54%), cleared…",
+      "cited_by": 0,
+      "author": "B.2"
+    },
+    {
+      "id": "M000053",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much of a per-asset no-trade band's turnover is created by the evaluator subtracting the mean of the weights, and does a band whose moves sum to zero (one common shift, no new parameter) score higher on dev?",
+      "result": "The per-asset rule w <- w + sign(d) x max(|d| - h, 0) moves about 12 of the 40 weights a day, and the moves do not sum to zero; the evaluator then subtracts their mean from all 40 weights, so every net band move becomes a trade in every asset. Replay of arm B…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000044",
+        "split": "train",
+        "score": 3.0792636910273634,
+        "health_ok": true,
+        "cand_id": "390cf035132d"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000031",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What is the shape of an unsmoothed f01 book worth on dev at nearly equal turnover: rank to z-score, and z-score to z-score over trailing volatility, by paired test, by third and by cost multiple?",
+      "result": "Three unsmoothed f01 books, gross 1, scored on dev: rank (E000015, turnover 0.3017), z-score (E000016, turnover 0.3157), z-score / trailing volatility (E000017, turnover 0.3164). Paired sharpe_diff_test on the evaluator's daily net series, annualised Sharpe d…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_shape_tests.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000059",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In an f01-free gross-1 book (f07*f10 carrier plus a one-day f05 burst leg), how much of the dev net return and of its variance comes from burst days, from the day after a burst day, and from all other days, and is each part positive in every third?",
+      "result": "Split of the evaluator's own daily net series by type of day (84 burst days, 80 days that follow one, 1336 others). Arm A (EMA 2.75 of the f07*f10 forecast plus the f05 leg on burst days, gross 1; E000027, dev net Sharpe 2.9846): burst days +3915 bp in total…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/B/seat-2/s05_daytype.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000042",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In the f01-free book (2-day EMA of f03 plus f05 on burst days), how much of the dev net return comes from the carrier days and how much from the burst events, by third of the period, and what does each kind of day earn per unit of gross?",
+      "result": "From the evaluator's own daily net series of arm A (E000010, gross 1 every day), split by kind of day (burst day = cross-sectional sd of f05 above 3). Carrier days (1336 ordinary days that do not follow a burst): +4.34 bp a day (t +4.36); by third +3.72, +6.1…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/legs_by_third.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000029",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does dividing the z-score weights of the unsmoothed f01 book by each asset's trailing volatility (weight = forecast over variance) add after costs, and how does the difference change with the cost rate?",
+      "result": "c3_z_f01_over_vol.py: weight = z(f01) / volatility, where volatility is the root mean square of all the asset's past returns in returns_hist (rows 0..t-1), shrunk to the pooled value with the weight of 20 days, so the book is the plain z book on day 0. Dev: n…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000017",
+        "split": "train",
+        "score": 4.51189135578949,
+        "health_ok": true,
+        "cand_id": "fbb9438149be"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000044",
+      "kind": "question",
+      "status": "open",
+      "round": 1,
+      "channel": "B",
+      "subtask": "For group B's sized book: should the exchange stage and the next round carry the conjecture's fixed-K construction or the two-level control with a constant ordinary gross, and is an ordinary gross below 0.7 in bounds, given that dev Sharpe rises all the way to the active-fraction limit?",
+      "result": "What I need decided. (1) Construction. The brief named arm B (weights F / K, ordinary gross 0.7) as the finalist if it survived, and I proceeded on the assumption that this rule is binding as written: arm B went to selection (M000043), not the two-level contr…",
+      "cited_by": 0,
+      "author": "B.1"
+    },
+    {
+      "id": "M000045",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Is there a private replica of the evaluator's scoring arithmetic that is known to reproduce its daily series (for scanning before spending evaluations), and a helper for paired sharpe_diff_test by third of the period?",
+      "result": "groups/B/seat-1/scratch/emulate.py calls a candidate file's positions() day by day on the public dev file as CANDIDATE.md describes (fit() once if present) and applies PROBLEM.md steps 1 to 4: subtract the mean, cap gross at 1, 10 bp per unit of turnover, emp…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-1/scratch/emulate.py"
+      }
+    },
+    {
+      "id": "M000052",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How does the dev net Sharpe of the one-band book (M000011, f01-free forecast) depend on the band half-width, at 2/3, 1 and 1.5 times the value the scalar solver gives?",
+      "result": "Arm B at half-widths 1/3, 0.50 and 0.75 x the cross-sectional sd of the gross-1 slow target (0.50 is the solver's value for this forecast, M000023): net Sharpe 2.9436 (E000040), 3.0307 (E000029), 3.0346 (E000041). Against arm A, the best EMA (2.9846, E000027)…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000041",
+        "split": "train",
+        "score": 3.034577015468297,
+        "health_ok": true,
+        "cand_id": "849fd8b557bc"
+      }
+    },
+    {
+      "id": "M000054",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Reusable code: a per-asset no-trade band for a dollar-neutral, gross-capped book, with the path-dependent book kept as module state that equals the evaluator's book (works from a cold start on a held-out split)",
+      "result": "groups/B/seat-2/armB_band_neutral.py is a complete candidate; two pieces can be copied into any book. (1) _band_step(book, target, h): moves each weight to the nearest edge of [target + delta - h, target + delta + h] and leaves it alone inside; delta is one c…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-2/armB_band_neutral.py"
+      }
+    }
+  ],
+  "count": 30,
+  "note": "headers only; `bb read --ids` costs reading budget"
+}

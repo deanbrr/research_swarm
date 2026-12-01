@@ -1,0 +1,9 @@
+{
+  "posted": "M000086",
+  "kind": "method",
+  "evidence": {
+    "artifact": "groups/A/seat-2/mk_break.py",
+    "artifact_sha256": "2df317515befe1bcdb64098a5618115fbac56dec714ce0735cd04b665ffa5de4"
+  },
+  "warnings": []
+}

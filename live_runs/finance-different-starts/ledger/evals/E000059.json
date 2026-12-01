@@ -1,0 +1,40 @@
+{
+  "id": "E000059",
+  "ts": "2026-12-01T06:35:55Z",
+  "round": 1,
+  "stage": "r1e2",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "77f0d3ae7126",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.324,
+  "note": "X1 neighbour: weights linear in causal EMA(f03), half-life 4 days (plateau under the linear shape; the finalist's half-life stays 3)",
+  "public_score": 1.7376401139574538,
+  "score_se": 0.4072518537750588,
+  "public_metrics": {
+    "turnover": 0.13591677142496952,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.05386397411593269,
+    "hit_rate": 0.524,
+    "gross_sharpe": 2.3304084945393315,
+    "annual_return": 0.10028649440022533,
+    "annual_volatility": 0.05771419156054363,
+    "annual_cost": 0.034251026399092326,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.81322,
+    "max_abs_unit_difference": 0.008638845244759356
+  }
+}

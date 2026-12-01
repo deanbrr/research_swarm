@@ -1,0 +1,74 @@
+== s01 structure of train.npz (public dev split) ==
+keys: asset_ids, day_index, feature_names, features, fwd_returns, scored_from
+array asset_ids: shape=(40,) dtype=<U3
+array day_index: shape=(1500,) dtype=int32
+array feature_names: shape=(12,) dtype=<U3
+array features: shape=(1500, 40, 12) dtype=float32
+array fwd_returns: shape=(1500, 40) dtype=float32
+array scored_from: shape=() dtype=int32
+
+T=1500 days, N=40 assets, F=12 features
+scored_from=0
+day_index: first=0 last=1499 strictly_consecutive=True
+feature_names: f00 f01 f02 f03 f04 f05 f06 f07 f08 f09 f10 f11
+asset_ids: A00 A01 A02 A03 A04 A05 A06 A07 A08 A09 A10 A11 A12 A13 A14 A15 A16 A17 A18 A19 A20 A21 A22 A23 A24 A25 A26 A27 A28 A29 A30 A31 A32 A33 A34 A35 A36 A37 A38 A39
+
+-- missingness / non-finite --
+features: nan=0 inf=0 of 720000 cells
+fwd_returns: nan=0 inf=0 of 60000 cells
+features exact zeros=0; fwd_returns exact zeros=0
+
+-- distinct values (quantisation check) --
+f00: distinct=12969 of 60000 cells (0.2162); integer_valued=False
+f01: distinct=12956 of 60000 cells (0.2159); integer_valued=False
+f02: distinct=12978 of 60000 cells (0.2163); integer_valued=False
+f03: distinct=12967 of 60000 cells (0.2161); integer_valued=False
+f04: distinct=12998 of 60000 cells (0.2166); integer_valued=False
+f05: distinct=14833 of 60000 cells (0.2472); integer_valued=False
+f06: distinct=12903 of 60000 cells (0.2150); integer_valued=False
+f07: distinct=13050 of 60000 cells (0.2175); integer_valued=False
+f08: distinct=13759 of 60000 cells (0.2293); integer_valued=False
+f09: distinct=13050 of 60000 cells (0.2175); integer_valued=False
+f10: distinct=12929 of 60000 cells (0.2155); integer_valued=False
+f11: distinct=13028 of 60000 cells (0.2171); integer_valued=False
+fwd_returns: distinct=59982 of 60000 cells (0.9997)
+
+-- stale values: share of (day, asset) cells equal to the previous day's value --
+f00: share_unchanged_from_previous_day=0.001101
+f01: share_unchanged_from_previous_day=0.000734
+f02: share_unchanged_from_previous_day=0.000417
+f03: share_unchanged_from_previous_day=0.000517
+f04: share_unchanged_from_previous_day=0.000167
+f05: share_unchanged_from_previous_day=0.000117
+f06: share_unchanged_from_previous_day=0.000650
+f07: share_unchanged_from_previous_day=0.000867
+f08: share_unchanged_from_previous_day=0.000200
+f09: share_unchanged_from_previous_day=0.000200
+f10: share_unchanged_from_previous_day=0.000951
+f11: share_unchanged_from_previous_day=0.000550
+fwd_returns: share_unchanged_from_previous_day=0.000000
+
+-- exact duplicates --
+duplicate feature days (identical [N,F] panel on two days): 0
+duplicate return days (identical [N] vector on two days): 0
+asset pairs with identical return series: 0
+feature pairs that are identical arrays: 0
+
+-- is any feature an exact or shifted copy of the return panel? (max |Pearson corr| pooled) --
+f00 pooled corr with label fwd_returns[t]: -0.0009; realised return fwd_returns[t-1]: -0.0013; future fwd_returns[t+1]: -0.0011
+f01 pooled corr with label fwd_returns[t]: +0.0508; realised return fwd_returns[t-1]: +0.0497; future fwd_returns[t+1]: +0.0480
+f02 pooled corr with label fwd_returns[t]: +0.0041; realised return fwd_returns[t-1]: +0.0012; future fwd_returns[t+1]: +0.0046
+f03 pooled corr with label fwd_returns[t]: +0.0178; realised return fwd_returns[t-1]: +0.0164; future fwd_returns[t+1]: +0.0182
+f04 pooled corr with label fwd_returns[t]: +0.0069; realised return fwd_returns[t-1]: -0.0042; future fwd_returns[t+1]: -0.0094
+f05 pooled corr with label fwd_returns[t]: +0.0595; realised return fwd_returns[t-1]: -0.0004; future fwd_returns[t+1]: +0.0056
+f06 pooled corr with label fwd_returns[t]: +0.0115; realised return fwd_returns[t-1]: +0.0116; future fwd_returns[t+1]: +0.0132
+f07 pooled corr with label fwd_returns[t]: -0.0048; realised return fwd_returns[t-1]: -0.0052; future fwd_returns[t+1]: -0.0038
+f08 pooled corr with label fwd_returns[t]: +0.0007; realised return fwd_returns[t-1]: +0.0025; future fwd_returns[t+1]: -0.0072
+f09 pooled corr with label fwd_returns[t]: +0.0025; realised return fwd_returns[t-1]: -0.0030; future fwd_returns[t+1]: +0.0035
+f10 pooled corr with label fwd_returns[t]: -0.0014; realised return fwd_returns[t-1]: -0.0016; future fwd_returns[t+1]: -0.0014
+f11 pooled corr with label fwd_returns[t]: -0.0051; realised return fwd_returns[t-1]: -0.0031; future fwd_returns[t+1]: -0.0046
+
+-- float32 precision --
+features: min_abs_nonzero=7.033e-06 max_abs=36.1562
+fwd_returns: min=-0.144210 max=+0.162903 min_abs_nonzero=4.872e-07
+fwd_returns <= -1 (impossible simple return): 0

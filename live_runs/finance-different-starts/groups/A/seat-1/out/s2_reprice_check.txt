@@ -1,0 +1,8 @@
+Replay of each candidate file on the public dev data, priced at k times the cost rate, next to the
+evaluator's own net_sharpe_at_cost_multiple (saved `swarm eval` replies in groups/A/seat-1/evals/).
+incumbent, rank of raw f03 (E000004): x0 replay=2.2414419051 evaluator=2.2414419051 | x1 replay=0.2671112890 evaluator=0.2671112890 | x2 replay=-1.7076424535 evaluator=-1.7076424535 | x3 replay=-3.6798243088 evaluator=-3.6798243088
+rank on EMA(f03) h=3 (E000032): x0 replay=2.1883841313 evaluator=2.1883841313 | x1 replay=1.4455874282 evaluator=1.4455874282 | x2 replay=0.7022831533 evaluator=0.7022831533 | x3 replay=-0.0412459416 evaluator=-0.0412459416
+linear on EMA(f03) h=2 (E000058): x0 replay=2.5364312905 evaluator=2.5364312905 | x1 replay=1.7080727101 evaluator=1.7080727101 | x2 replay=0.8790149377 evaluator=0.8790149377 | x3 replay=0.0495297750 evaluator=0.0495297750
+linear on EMA(f03) h=3 (E000054): x0 replay=2.4429134024 evaluator=2.4429134024 | x1 replay=1.7619077772 evaluator=1.7619077772 | x2 replay=1.0803262617 evaluator=1.0803262617 | x3 replay=0.3983459971 evaluator=0.3983459971
+linear on EMA(f03) h=4 (E000059): x0 replay=2.3304084945 evaluator=2.3304084945 | x1 replay=1.7376401140 evaluator=1.7376401140 | x2 replay=1.1444327636 evaluator=1.1444327636 | x3 replay=0.5509219725 evaluator=0.5509219725
+largest |replay - evaluator| over all files and cost multiples = 6.661e-16

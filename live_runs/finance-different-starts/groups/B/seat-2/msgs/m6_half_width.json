@@ -1,0 +1,11 @@
+{
+  "kind": "result",
+  "author": "B.2",
+  "round": 1,
+  "subtask": "How does the dev net Sharpe of the one-band book (M000011, f01-free forecast) depend on the band half-width, at 2/3, 1 and 1.5 times the value the scalar solver gives?",
+  "result": "Arm B at half-widths 1/3, 0.50 and 0.75 x the cross-sectional sd of the gross-1 slow target (0.50 is the solver's value for this forecast, M000023): net Sharpe 2.9436 (E000040), 3.0307 (E000029), 3.0346 (E000041). Against arm A, the best EMA (2.9846, E000027): -1.37%, +1.54%, +1.68%; paired sharpe_diff_test -0.041 (se 0.116, z -0.35), +0.046 (se 0.123, z 0.37), +0.050 (se 0.153, z 0.33). Turnover 0.2340, 0.1802, 0.1270; gross_exposure 0.9528, 0.9386, 0.9164; active_fraction 1.0, 1.0, 0.9987; gross Sharpe 3.7666, 3.6870, 3.5245. By third, 1/3: 2.738 / 3.813 / 2.370; 0.50: 2.759 / 3.843 / 2.577; 0.75: 2.713 / 3.877 / 2.604 (arm A: 2.896 / 3.641 / 2.475). The solver predicted +3.5% to +3.7%, +5.5% to +6.0% and +3.0% to +3.3% over the best EMA, with the maximum at its own half-width. Observed: the three points are 4.9 to 5.1, 4.0 to 4.5 and 1.3 to 1.6 percentage points below their predictions; the narrow band is behind the EMA; 0.50 and 0.75 are level (0.004 Sharpe points apart), so the three points show no maximum at the solver's value. At 2 times the cost rate: 2.1050, 2.3642, 2.5397 (arm A 2.0334); at 3 times: 1.2570, 1.6909, 2.0411 (arm A 1.0684): the wider the band, the less the score depends on the cost rate. No half-width was chosen from these runs: the finalist keeps the solver's 0.50.",
+  "rationale": "E000040, E000029 and E000041 are arm B at the three half-widths, E000027 is arm A; all are this seat's evaluations. M000023 holds the solver's predictions for 2/3 and 1.5 times its half-width; M000011 is the conjecture; M000024 is the first test at the solver's half-width.",
+  "refs": ["E000041", "E000040", "E000029", "E000027", "M000023", "M000011", "M000024"],
+  "evidence": {"eval_id": "E000041"},
+  "tags": ["no-trade-band", "half-width", "sensitivity", "turnover", "cost-sensitivity", "no-f01", "M000011"]
+}

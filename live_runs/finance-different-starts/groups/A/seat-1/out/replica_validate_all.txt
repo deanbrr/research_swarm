@@ -1,0 +1,44 @@
+PRIVATE REPLICA check of control_f01.py against E000005.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.398e-19
+replica: net_sharpe=4.2931883309 gross_sharpe=5.6808592954 turnover=0.30167
+evaluator series: sharpe=4.2931883309
+PRIVATE REPLICA check of ema_f01_h1.py against E000012.json
+days compared=1500 max_abs_diff_of_daily_net_return=5.204e-18 mean_abs_diff=5.556e-19
+replica: net_sharpe=4.6447962408 gross_sharpe=5.4939641801 turnover=0.18413
+evaluator series: sharpe=4.6447962408
+PRIVATE REPLICA check of ema_f01_h2.py against E000007.json
+days compared=1500 max_abs_diff_of_daily_net_return=5.204e-18 mean_abs_diff=5.577e-19
+replica: net_sharpe=4.7407610528 gross_sharpe=5.3741782076 turnover=0.13654
+evaluator series: sharpe=4.7407610528
+PRIVATE REPLICA check of ema_f01_h3.py against E000006.json
+days compared=1500 max_abs_diff_of_daily_net_return=6.939e-18 mean_abs_diff=5.377e-19
+replica: net_sharpe=4.7331941772 gross_sharpe=5.2630434990 turnover=0.11445
+evaluator series: sharpe=4.7331941772
+PRIVATE REPLICA check of ema_f01_h4.py against E000008.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.518e-19
+replica: net_sharpe=4.7234387421 gross_sharpe=5.1881366788 turnover=0.10078
+evaluator series: sharpe=4.7234387421
+PRIVATE REPLICA check of ema_f01_h6.py against E000009.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.395e-19
+replica: net_sharpe=4.5659198444 gross_sharpe=4.9532114275 turnover=0.08432
+evaluator series: sharpe=4.5659198444
+PRIVATE REPLICA check of ema_f01_h3_lag1.py against E000013.json
+days compared=1500 max_abs_diff_of_daily_net_return=5.204e-18 mean_abs_diff=5.553e-19
+replica: net_sharpe=4.4727647552 gross_sharpe=5.0020815242 turnover=0.11440
+evaluator series: sharpe=4.4727647552
+PRIVATE REPLICA check of ema_f03_h2.py against E000033.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.290e-19
+replica: net_sharpe=1.4727663952 gross_sharpe=2.3646293795 turnover=0.19101
+evaluator series: sharpe=1.4727663952
+PRIVATE REPLICA check of ema_f03_h3.py against E000032.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.281e-19
+replica: net_sharpe=1.4455874282 gross_sharpe=2.1883841313 turnover=0.15892
+evaluator series: sharpe=1.4455874282
+PRIVATE REPLICA check of ema_f03_h4.py against E000034.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.256e-19
+replica: net_sharpe=1.4349370115 gross_sharpe=2.0887689247 turnover=0.13927
+evaluator series: sharpe=1.4349370115
+PRIVATE REPLICA check of ema_f03_h3_lag1.py against E000035.json
+days compared=1500 max_abs_diff_of_daily_net_return=4.337e-18 mean_abs_diff=5.338e-19
+replica: net_sharpe=1.3474304988 gross_sharpe=2.0921567991 turnover=0.15883
+evaluator series: sharpe=1.3474304988

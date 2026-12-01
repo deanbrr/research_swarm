@@ -1,0 +1,68 @@
+### PRIVATE REPLICA by seat B.2 on the public dev file: a scanning aid. NOT evaluator scores, NOT evidence of a score.
+### Every 'net'/'gross' figure below comes from my own copy of the scoring arithmetic. Scores come only from SW eval.
+
+== arm A (EMA of the slow forecast + one-day burst leg, gross 1): half-life scan ==
+A half-life 0                      net 2.3865 gross 4.0360 | turnover 0.4910 gross_exposure 1.0000 active 1.000 | thirds 2.187 3.131 1.892 | at 0x,1x,2x,3x cost 4.036 2.386 0.705 -0.982 | bp/day gross 11.869 cost 4.910 net 6.960
+A half-life 0.5                    net 2.6513 gross 4.0407 | turnover 0.4160 gross_exposure 1.0000 active 1.000 | thirds 2.478 3.430 2.113 | at 0x,1x,2x,3x cost 4.041 2.651 1.230 -0.200 | bp/day gross 11.896 cost 4.160 net 7.736
+A half-life 1                      net 2.8571 gross 4.0197 | turnover 0.3500 gross_exposure 1.0000 active 1.000 | thirds 2.742 3.617 2.290 | at 0x,1x,2x,3x cost 4.020 2.857 1.661 0.455 | bp/day gross 11.826 cost 3.500 net 8.326
+A half-life 1.5                    net 2.9361 gross 3.9850 | turnover 0.3161 gross_exposure 1.0000 active 1.000 | thirds 2.851 3.657 2.376 | at 0x,1x,2x,3x cost 3.985 2.936 1.853 0.758 | bp/day gross 11.688 cost 3.161 net 8.527
+A half-life 2                      net 2.9705 gross 3.9510 | turnover 0.2952 gross_exposure 1.0000 active 1.000 | thirds 2.898 3.656 2.427 | at 0x,1x,2x,3x cost 3.951 2.970 1.955 0.928 | bp/day gross 11.541 cost 2.952 net 8.589
+A half-life 2.5                    net 2.9838 gross 3.9178 | turnover 0.2806 gross_exposure 1.0000 active 1.000 | thirds 2.903 3.646 2.463 | at 0x,1x,2x,3x cost 3.918 2.984 2.015 1.032 | bp/day gross 11.396 cost 2.806 net 8.589
+A half-life 3                      net 2.9825 gross 3.8827 | turnover 0.2699 gross_exposure 1.0000 active 1.000 | thirds 2.885 3.636 2.482 | at 0x,1x,2x,3x cost 3.883 2.983 2.047 1.097 | bp/day gross 11.248 cost 2.699 net 8.549
+A half-life 3.5                    net 2.9737 gross 3.8474 | turnover 0.2614 gross_exposure 1.0000 active 1.000 | thirds 2.855 3.633 2.484 | at 0x,1x,2x,3x cost 3.847 2.974 2.064 1.141 | bp/day gross 11.106 cost 2.614 net 8.492
+A half-life 4                      net 2.9580 gross 3.8100 | turnover 0.2545 gross_exposure 1.0000 active 1.000 | thirds 2.814 3.636 2.471 | at 0x,1x,2x,3x cost 3.810 2.958 2.070 1.167 | bp/day gross 10.964 cost 2.545 net 8.419
+A half-life 5                      net 2.9176 gross 3.7363 | turnover 0.2438 gross_exposure 1.0000 active 1.000 | thirds 2.719 3.661 2.416 | at 0x,1x,2x,3x cost 3.736 2.918 2.063 1.193 | bp/day gross 10.698 cost 2.438 net 8.260
+A half-life 6                      net 2.8697 gross 3.6632 | turnover 0.2358 gross_exposure 1.0000 active 1.000 | thirds 2.617 3.702 2.334 | at 0x,1x,2x,3x cost 3.663 2.870 2.040 1.195 | bp/day gross 10.452 cost 2.358 net 8.094
+A half-life 8                      net 2.7668 gross 3.5246 | turnover 0.2246 gross_exposure 1.0000 active 1.000 | thirds 2.403 3.809 2.138 | at 0x,1x,2x,3x cost 3.525 2.767 1.973 1.164 | bp/day gross 10.013 cost 2.246 net 7.767
+A half-life 10                     net 2.6707 gross 3.4041 | turnover 0.2169 gross_exposure 1.0000 active 1.000 | thirds 2.210 3.924 1.938 | at 0x,1x,2x,3x cost 3.404 2.671 1.902 1.118 | bp/day gross 9.646 cost 2.169 net 7.477
+A half-life 12                     net 2.5846 gross 3.2996 | turnover 0.2111 gross_exposure 1.0000 active 1.000 | thirds 2.051 4.024 1.751 | at 0x,1x,2x,3x cost 3.300 2.585 1.835 1.070 | bp/day gross 9.332 cost 2.111 net 7.221
+A half-life 16                     net 2.4565 gross 3.1452 | turnover 0.2027 gross_exposure 1.0000 active 1.000 | thirds 1.813 4.183 1.465 | at 0x,1x,2x,3x cost 3.145 2.457 1.734 0.997 | bp/day gross 8.861 cost 2.027 net 6.834
+A half-life 24                     net 2.2839 gross 2.9422 | turnover 0.1924 gross_exposure 1.0000 active 1.000 | thirds 1.483 4.402 1.099 | at 0x,1x,2x,3x cost 2.942 2.284 1.593 0.888 | bp/day gross 8.229 cost 1.924 net 6.305
+best half-life of the scan: 2.5 (ends of the grid: 0 and 24)
+  third 1: best half-life 2.5
+  third 2: best half-life 24
+  third 3: best half-life 3.5
+
+== arm B (one band on the whole gross-1 target, H_REL = 0.50, state = the evaluator's book) ==
+B band 0.50                        net 3.0307 gross 3.6870 | turnover 0.1802 gross_exposure 0.9386 active 1.000 | thirds 2.759 3.843 2.577 | at 0x,1x,2x,3x cost 3.687 3.031 2.364 1.691 | bp/day gross 9.910 cost 1.802 net 8.107
+state check: max over days and assets of |candidate's _book - evaluator-normalised weights| = 4.163e-17
+state check: turnover implied by the candidate's own state = 0.180222652877 ; turnover of the replica's arithmetic = 0.180222652877
+band half-width h at the last day = 0.018668 (H_REL x mean xs sd of the gross-1 slow target)
+days with gross above 0.999 (the cap binds or the book is full): 240 of 1500 ; smallest gross after day 0: 0.5530
+
+== first test in the replica: B against the best A (half-life 2.5) ==
+relative difference in net Sharpe (B / A - 1): +1.57%
+by third: -4.97% +5.40% +4.61%
+at 0x, 1x, 2x, 3x the cost rate: -5.89% +1.57% +17.34% +63.81%
+  B against A half-life 0   : +26.99%
+  B against A half-life 0.5 : +14.31%
+  B against A half-life 1   : +6.08%
+  B against A half-life 1.5 : +3.22%
+  B against A half-life 2   : +2.03%
+  B against A half-life 2.5 : +1.57%
+  B against A half-life 3   : +1.61%
+  B against A half-life 3.5 : +1.91%
+  B against A half-life 4   : +2.46%
+  B against A half-life 5   : +3.88%
+  B against A half-life 6   : +5.61%
+  B against A half-life 8   : +9.54%
+  B against A half-life 10  : +13.48%
+  B against A half-life 12  : +17.26%
+  B against A half-life 16  : +23.37%
+  B against A half-life 24  : +32.70%
+block bootstrap of the paired difference (blocks of 5 days, 3000 draws): difference +0.0469, se 0.1273, z 0.37 ; correlation of the two daily series 0.9563
+
+== where the two arms differ (sums over the 1500 days, in bp) ==
+day type      days   A gross   A cost    A net  | B gross   B cost    B net  | A turnover/day B turnover/day | A gross expo  B gross expo
+burst day       84    5090.2   1173.8   3916.4 |   3384.6    631.4   2753.2 |         1.3974         0.7517 |       1.0000       0.7544
+day after       80     306.9   1127.7   -820.7 |    344.7    392.0    -47.4 |         1.4096         0.4901 |       1.0000       0.8499
+other days    1336   11696.6   1908.1   9788.5 |  11135.2   1679.9   9455.3 |         0.1428         0.1257 |       1.0000       0.9555
+all days      1500   17093.7   4209.5  12884.1 |  14864.5   2703.3  12161.2 |         0.2806         0.1802 |       1.0000       0.9386
+variance of the daily net return by day type (share of the total sum of squares): A burst 0.089 after 0.036 other 0.875 | B burst 0.057 after 0.035 other 0.908
+
+== cold start as on a held-out split: first call at day 1000 with the whole history, empty book ==
+arm A: max |weights from a start at day 1000 - weights from a start at day 0| over days 1000-1499 = 0.000e+00 (a pure function of the history gives 0)
+arm B: L1 distance between the book started empty at day 1000 and the book started at day 0, after k days: k=0:0.4854 k=1:0.4101 k=2:0.3496 k=5:0.1719 k=10:0.0692 k=20:0.0138 k=40:0.0002 k=80:0.0000 k=160:0.0000 k=320:0.0000 k=499:0.0000
+arm B from day 1000: net 2.5610 gross 3.1681 | turnover 0.1816 gross_exposure 0.9406 active 1.000 | thirds 2.407 2.881 2.378 | at 0x,1x,2x,3x cost 3.168 2.561 1.947 1.328 | bp/day gross 9.334 cost 1.816 net 7.517
+arm B from day 0, days 1000-1499 only: net 2.5772 turnover 0.1807
+arm A from day 1000: net 2.4580 gross 3.3487 | turnover 0.2827 gross_exposure 1.0000 active 1.000 | thirds 2.684 2.419 2.243 | at 0x,1x,2x,3x cost 3.349 2.458 1.543 0.621 | bp/day gross 10.403 cost 2.827 net 7.576

@@ -1,0 +1,287 @@
+{
+  "messages": [
+    {
+      "id": "M000089",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much does the dev sizing gain of group B's two-level book (ordinary days at gross 0.7, f05 burst days at gross 1) depend on the carrier and the burst leg keeping their dev returns out of sample, and when does it turn into a loss?",
+      "result": "What-if arithmetic on the evaluator's daily net series of the merged forecast at gross 1 (E000063) and as a two-level 0.7 book (E000065). No new evaluation: the Sharpe ratios of shifted series are hypothetical, not scores. The mean of each kind of day is shifted as if the carrier earned kc times and the burst leg kb times its dev gross return (carrier 9.52 bp per unit of gross on the 1416 ordinary days, burst leg 60.3 bp on the 84 burst days); each day's deviation from its mean, the costs and the trips stay as measured. Gain of the two-level book over gross 1: dev itself +5.33%; carrier at 1.5, 0.75, 0.5, 0.25 of its dev return with the burst leg unchanged: +2.1%, +8.6%, +14.9%, +31.9%; burst leg at 0.75, 0.5, 0.25, 0 of its dev return with the carrier unchanged: +4.2%, +1.8%, -2.2%, -8.2%; both at 0.5: +8.0%. Break-even: with the carrier at dev strength the two-level book stops beating gross 1 when the burst leg earns less than 0.375 of its dev gross return (22.6 bp of 60.3). The sizing is therefore a bet on the burst leg against the carrier: it gains more if the carrier fades, and it loses only if f05's burst relation loses more than about five eighths of its size while the carrier keeps all of its own. The same dose-response is visible inside dev: by third, the days that are neither burst days nor days after one earned +7.10, +10.30, +6.95 bp net at gross 1, and the two-level book's gain was +6.2%, +3.4%, +6.9%: smallest where the carrier earned most. In the last 250 dev days, the block next to the held-out data, those days earned +3.46 bp, against +6.95 to +12.54 bp in the five blocks before, while the 20 burst days earned +38.6 bp: the carrier was at about 0.43 of its dev average (+8.12 bp) there. Not checked: any held-out data. A shift of the means is the only change considered: no change in volatility, in the number of burst days (84 on dev, 5.6% of days) or in the cost of the trips.",
+      "rationale": "Computed by groups/B/seat-1/scratch/whatif.py from the daily series the evaluator returned for E000063 (M000073) and E000065 (M000074), both this seat's evaluations. M000010 is the conjecture whose sizing this is; M000077 gives the measured optimum. M000007 and M000006 are the scout's reports that f03 and f07*f10 weaken in the last 250 dev days, which the last quote shows in this book's own returns.",
+      "refs": [
+        "E000063",
+        "E000065",
+        "M000073",
+        "M000074",
+        "M000077",
+        "M000010",
+        "M000007",
+        "M000006"
+      ],
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/sizing_whatif.txt",
+        "artifact_sha256": "068a72f99befbdb2ad43a588d194f10e3a99b4223e92dd4aa5d05a36ecf48c8f",
+        "quotes": [
+          "unshifted: Sharpe of E000063 series = 3.6810, of E000065 series = 3.8772, gain = +5.33%",
+          "0.50 1.00 1.9227 2.2098 +14.93% (difference +0.2871)",
+          "1.50 1.00 5.4582 5.5708 +2.06% (difference +0.1127)",
+          "1.00 0.50 3.0994 3.1547 +1.78% (difference +0.0553)",
+          "1.00 0.25 2.7663 2.7046 -2.23% (difference -0.0617)",
+          "break-even at kc = 1: the two-level book stops beating the gross-1 book when the burst leg earns less than 0.375 of its dev gross return (22.6 bp of 60.3)",
+          "third2: other-days mean net of the gross-1 book +10.298 bp; burst-days mean net +54.049 bp (n=26); Sharpe of the series: gross-1 4.6093, two-level 4.7653, gain +3.39%",
+          "block6 (days 1250-1499): other-days mean net of the gross-1 book +3.455 bp; burst days n=20 mean net +38.633 bp; mean net all days: gross-1 +5.443 bp, two-level +4.708 bp"
+        ],
+        "quotes_verified": true,
+        "command": "from the run directory, after E000063 and E000065 exist: uv run --no-project --with numpy python groups/B/seat-1/scratch/whatif.py"
+      },
+      "cited_by": [
+        "M000091",
+        "M000096",
+        "M000101"
+      ],
+      "verdicts": [],
+      "tags": [
+        "sizing",
+        "two-level",
+        "sensitivity",
+        "burst-days",
+        "carrier-decay",
+        "red-team",
+        "m000010",
+        "f01-free"
+      ]
+    },
+    {
+      "id": "M000091",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does group B's merged f01-free book with two-level sizing (2-day EMA of f03 plus 2.75-day EMA of f07*f10, f05 on burst days; ordinary days at gross 0.7, burst days at gross 1) hold up on the selection split against the incumbent?",
+      "result": "Selection split, one look: coarse score 2.53 (bucket step 0.84; the incumbent's coarse score is -0.84; the reply gives the run's best selection score before this look as 1.68), beats_incumbent_by_one_paired_se = true, health ok (turnover and active_fraction inside both hard limits on the 355 selection days). The candidate is this stage's pre-registered finalist, cands/m_twostate_g070 (candidate 67efb38bd4ae), chosen by a rule written down before any evaluation of the merged forecast: the two-level book at 0.7 if it passed the conjecture's kill rule on dev, landed inside the predicted band and gained in every third (it did: +5.33% over gross 1 against a predicted +5.3%; z 3.69, 3.05, 3.20 by third; M000074), the fixed-K book replacing it only if 2 paired se ahead (it was 0.45 se ahead, M000075). Dev: 3.877 (E000065), turnover 0.227, gross_exposure 0.717, active_fraction 1.0. It is a pure function of features_hist: no state, no f01, nothing from past returns, no fit(). What the look says: the merged f01-free book carries over to held-out days at least coarsely; it lands one bucket above this seat's f03-only book of stage r1e1 (1.68, M000043) and above seat B.2's f07*f10 band book (1.68, M000060). What it does not say: anything about the sizing. The gross-1 book of the same forecast (E000063), the 0.6 level, the fixed-K book and the banded books were not taken to selection, and a bucket of 0.84 cannot separate arms that differ by 0.2 on dev. A bucket edge can sit anywhere inside the step, so 'one bucket above' is not a measured difference of 0.84. One look used of the two the stage allows; the second is not used (charter ground rule 7), and nothing was or will be tuned on this reply. Hard-coded and in-sample on dev: slopes 5.1, 5.8, 4.9 and half-life 2.75; 0.7 is the conjecture's level, not tuned.",
+      "rationale": "E000093 is the selection look; E000065 is the same candidate on dev (M000074) and E000063 the gross-1 book of the same forecast (M000073). M000075 is the fixed-K arm the finalist rule was checked against, M000077 the scan that shows 0.6 would score higher on dev and was not chosen, M000089 the what-if on how the sizing behaves if the legs' returns change. M000043 and M000060 are the two stage-r1e1 selection looks of group B it is compared with. M000010 is the conjecture. Code: groups/B/seat-1/cands/m_twostate_g070/strategy.py; reply: groups/B/seat-1/out/eval_selection_m_twostate_g070.json.",
+      "refs": [
+        "E000093",
+        "E000065",
+        "E000063",
+        "M000073",
+        "M000074",
+        "M000075",
+        "M000077",
+        "M000089",
+        "M000043",
+        "M000060",
+        "M000010",
+        "file:groups/B/seat-1/cands/m_twostate_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000093",
+        "split": "selection",
+        "cand_id": "67efb38bd4ae",
+        "valid": true,
+        "score": 2.5253197503,
+        "n_units": 355,
+        "health_ok": true
+      },
+      "cited_by": [
+        "M000096",
+        "M000101",
+        "M000103"
+      ],
+      "verdicts": [],
+      "tags": [
+        "finalist",
+        "selection",
+        "f01-free",
+        "merged-carrier",
+        "two-level",
+        "sizing",
+        "m000010"
+      ]
+    },
+    {
+      "id": "M000095",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Reusable code: predict the dev net Sharpe of a two-level sizing (ordinary days at gross g, f05 burst days at gross 1) of any book from a replay of its unsized arm alone, with the cost of the trips in and out of the burst book included",
+      "result": "groups/B/seat-1/scratch/predict2.py reads the daily gross return, cost, turnover and gross exposure of the unsized book (the .npz that scratch/emulate.py writes for any candidate file) and prints, for a grid of ordinary gross g: the predicted Sharpe and gain of the two-level book, the optimum, the gain by third, and the mean and variance per unit of gross of each kind of day. Formula F1: plain ordinary days are scaled by g (exact); a burst day entered from an ordinary book pays c x T x phi(g, rho_in), the day after pays c x T x phi(g, rho_out), with phi(g, rho) = sqrt(1 + g^2 - 2 g rho) / sqrt(2 - 2 rho) and rho pinned by the unsized book's own mean turnover on those days (mean T = sqrt(2 - 2 rho)). Nothing is fitted to a sized arm. Checked against the evaluator on three books, the prediction written first for the last two. f03 carrier at g = 0.7: +10.35% predicted, +10.36% measured (E000025 against E000010; this check was made after the fact). Merged carrier at 0.7, 0.6, 0.4, 0.2: +5.32%, +7.03%, +8.55%, +0.29% predicted; +5.33%, +7.05%, +8.63%, +0.38% measured (E000065, E000079, E000080, E000081 against E000063). Banded merged book at 0.7 of its scale: +5.07% predicted, +4.86% measured (E000091 against E000090). The conjecture's plain two-state formula (F0, also printed) scales the trip cost with g and over-predicts: +11.7% and +6.3% at 0.7 where +10.4% and +5.3% were measured, with the optimum at 0.19 and 0.33 where the evaluator's scans have it near 0.3 and 0.4. Limits: it predicts a constant ordinary gross only, not the fixed-K book; burst days are taken as the days with a cross-sectional sd of f05 above 3; for a book whose own gross varies (the banded one) g is relative to that book's scale; its inputs are in-sample means, so it says what a sizing is worth on dev, not whether those means persist.",
+      "rationale": "The artifact is the script. E000025/E000010 (f03 carrier, M000025), E000065, E000079, E000080, E000081 against E000063 (merged carrier, M000074 and M000077) and E000091/E000090 (banded book, M000083) are the evaluations it was compared with, all this seat's. M000010 is the conjecture whose formula it corrects; M000033 is the stage-r1e1 measurement that showed the trip cost does not scale with the ordinary gross. Its outputs for the three books are groups/B/seat-1/out/prediction2_calibration_f03.txt, prediction2_before_eval.txt and prediction3_banded_before_eval.txt.",
+      "refs": [
+        "E000025",
+        "E000010",
+        "E000065",
+        "E000079",
+        "E000080",
+        "E000081",
+        "E000063",
+        "E000091",
+        "E000090",
+        "M000025",
+        "M000074",
+        "M000077",
+        "M000083",
+        "M000010",
+        "M000033",
+        "file:groups/B/seat-1/scratch/predict2.py",
+        "file:groups/B/seat-1/scratch/emulate.py"
+      ],
+      "evidence": {
+        "artifact": "groups/B/seat-1/scratch/predict2.py",
+        "artifact_sha256": "68132da66d62b12ebc7c2f6867dc32305cdf812931fa4aa3a27c3bbad3281b32"
+      },
+      "cited_by": [
+        "M000098"
+      ],
+      "verdicts": [],
+      "tags": [
+        "method",
+        "sizing",
+        "two-level",
+        "trip-cost",
+        "formula",
+        "prediction",
+        "m000010"
+      ]
+    },
+    {
+      "id": "M000096",
+      "kind": "question",
+      "status": "open",
+      "round": 1,
+      "channel": "B",
+      "subtask": "For group B's next round: may a book set scalar levels (its ordinary-day gross, the weights of its two carrier legs) from its own realised returns by kind of day, or does 'no signal built from past returns' exclude that too? And which level and form of the sized book is carried forward?",
+      "result": "What I need decided. (1) Scope. The charter excludes signals built from past returns because such a signal would bring f01 back (M000002). A scalar that sizes the book, estimated from the trailing realised returns of the book's own legs, ranks no assets and cannot stand in for f01, but it is built from past returns. I have assumed it is excluded and have not built it. It matters because the sizing gain is in-sample for the mean return of each kind of day; both carriers faded in the last 250 dev days (the days that are neither burst days nor days after one earned +3.46 bp there against a dev average of +8.12, M000089; the scout saw the same in M000007 and M000006); and f01 itself stopped on the selection days (M000066). A level that follows the carrier's realised return is the direct answer to that risk, and group A is testing the same idea for slopes (M000080). (2) Level. On the merged carrier the two-level book at 0.6 is +0.063 above 0.7 on dev (se 0.017, z 3.72) with active_fraction 1.0, and the best measured level is 0.4, below the limit (M000077). I kept 0.7, the conjecture's value, as in stage r1e1 (M000044, unanswered). Is a level between 0.5 and 0.7 in bounds, and who fixes it? (3) Form. On two forecasts the fixed K is not distinguishable from a constant ordinary gross (-0.037, se 0.040, M000026; +0.025, se 0.056, M000075). I took the constant form to selection because its active_fraction does not depend on the scale of the features (M000091). Is that the form to carry? (4) A test only the host can run: the sized book against the gross-1 book of the same forecast on held-out days (cands/m_twostate_g070 against cands/m_armA_norm). On dev the paired se of that difference is 0.034 over 1500 days and 0.051 to 0.065 over each 500-day third, so a 355-day slice would see the dev effect (+0.196) at about 2.8 se; a coarse selection look cannot see it at all (M000091).",
+      "rationale": "M000002 gives the charter's reason for the scope rule; M000089 the what-if and the last-block fading of the carrier; M000007 and M000006 the scout's reports of the same fading; M000066 group A's dead end on f01 on the selection split and M000080 its book with slopes learned from trailing returns; M000077 the scan of the ordinary gross on the merged carrier; M000044 this seat's earlier, unanswered question; M000026 and M000075 the fixed-K comparisons on the two forecasts; M000091 the selection look; M000074 the sizing result whose held-out test is asked for. Assumption stated in the result: scalar levels from past returns are out of scope until ruled otherwise.",
+      "refs": [
+        "M000002",
+        "M000089",
+        "M000007",
+        "M000006",
+        "M000066",
+        "M000080",
+        "M000077",
+        "M000044",
+        "M000026",
+        "M000075",
+        "M000091",
+        "M000074"
+      ],
+      "evidence": null,
+      "cited_by": [
+        "M000101"
+      ],
+      "verdicts": [],
+      "tags": [
+        "question",
+        "director",
+        "scope",
+        "sizing",
+        "adaptive",
+        "active-fraction",
+        "m000010",
+        "next-round"
+      ],
+      "author": "B.1"
+    },
+    {
+      "id": "M000098",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much of the no-trade band's dev lead over the EMA book on group B's merged carrier is the level of its ordinary-day book, when the control is the EMA book at a CONSTANT ordinary gross equal to the banded book's mean (0.905)?",
+      "result": "With this control, about three quarters. EMA merged book at a constant ordinary gross of 0.905 (the banded book's mean on ordinary days), burst days at gross 1: dev net Sharpe 3.741, +1.62% over the same book at gross 1 (3.681, E000063). Written down before the run (notebook, from the trip-cost formula of M000095): 3.7405, +1.62%. Paired sharpe_diff_test against gross 1: +0.060, se 0.009, z 6.44; by third z 4.16, 3.85, 3.39. The banded book of the same forecast (3.763, E000090, the same book as seat B.2's E000083) against this control: +0.022, se 0.077, z 0.28; by third -0.043, -0.090, +0.199. So of the band's +0.082 lead over the gross-1 EMA book (M000081), +0.060 is what a constant ordinary gross of 0.905 gives the EMA book, and +0.022 is left for the trading rule. Seat B.2's size control (M000097) answers the same question another way: it holds its EMA book (one half-life of 2.5) at the banded book's gross day by day and finds +0.020 for size (se 0.023) and +0.048 for the rule (se 0.069, z 0.69). The two controls have the same mean gross_exposure (0.910) and the same turnover relative to their gross-1 book (0.93); they differ in whether the ordinary gross is constant or follows the banded book's daily path, and in the half-lives. I have not found which of the two accounts for the 0.040 between +0.060 and +0.020 (1.7 of the larger standard error). Either way the trading rule's own lead at the actual cost rate is under one standard error and negative in two thirds of three, as B.2's dead end M000094 concludes. What the level cannot explain: at 2 and 3 times the cost rate this control scores 2.62 and 1.46 against the banded book's 2.88 and 1.97, the lead B.2 measured at twice the cost rate. Metrics of the control: turnover 0.269, gross_exposure 0.910, active_fraction 1.0, gross Sharpe 4.811. Hard-coded: slopes 5.1, 5.8, 4.9, half-lives 2 and 2.75, 0.905 (taken from the banded book's replay, not tuned). Dev only.",
+      "rationale": "E000098 is the constant-level control; E000063 the same EMA book at gross 1 (M000073); E000090 the banded book (M000081), which the evaluator reports as a twin of seat B.2's E000083. M000097 is B.2's size control with a daily-matched gross and M000094 its dead end on the band's kill rule, which this complements. M000095 is the formula the prediction came from, M000074 the same two-level construction at 0.7. Paired tests: groups/B/seat-1/out/sdt_E000090_vs_E000098.txt and sdt_E000098_vs_E000063.txt; code: cands/m_twostate_g0905/strategy.py.",
+      "refs": [
+        "E000098",
+        "E000063",
+        "E000090",
+        "M000073",
+        "M000081",
+        "M000097",
+        "M000094",
+        "M000095",
+        "M000074",
+        "file:groups/B/seat-1/out/sdt_E000090_vs_E000098.txt",
+        "file:groups/B/seat-1/out/sdt_E000098_vs_E000063.txt",
+        "file:groups/B/seat-1/cands/m_twostate_g0905/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000098",
+        "split": "train",
+        "cand_id": "2d03b2e36e59",
+        "valid": true,
+        "score": 3.7406564575625003,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.26876610180428695,
+          "gross_exposure": 0.91032,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.025881080706488868,
+          "hit_rate": 0.5853333333333334,
+          "gross_sharpe": 4.81132703709016,
+          "annual_return": 0.22221929452920833,
+          "annual_volatility": 0.05940649643993549,
+          "annual_cost": 0.0677290576546803,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [],
+      "verdicts": [],
+      "tags": [
+        "no-trade-band",
+        "sizing",
+        "size-control",
+        "merged-carrier",
+        "paired-test",
+        "m000011",
+        "m000010",
+        "f01-free"
+      ]
+    },
+    {
+      "id": "M000101",
+      "kind": "conjecture",
+      "status": "open",
+      "round": 1,
+      "channel": "B",
+      "subtask": "On held-out days, does group B's two-level book (ordinary days at gross 0.7, f05 burst days at gross 1) still have a higher net Sharpe than the gross-1 book of the same merged forecast, as it does on dev?",
+      "result": "Untested on held-out data. Claim: on a fresh held-out slice the paired Sharpe difference of cands/m_twostate_g070 over cands/m_armA_norm (same forecast, same burst-day book, only the ordinary-day gross differs) is positive. What it rests on: (1) on dev the difference is +0.196 (se 0.034) and positive in each third (M000074), and seat B.2 found the same +0.197 on its own version of the forecast (M000097); (2) the difference is arithmetic on the mean return of each kind of day, and by that arithmetic it stays positive unless the burst leg earns less than 0.375 of its dev return while the carrier keeps all of its own (M000089); (3) the carrier was already at about 0.43 of its dev average in the last 250 dev days (M000089), which makes the sizing worth more, not less. What speaks against it: f01, the strongest dev relation, did not carry over to the selection days at all (M000066), and nothing rules out the same for f05's burst relation, which rests on 84 dev days and about 20 per 355-day slice; with a burst leg at zero the sized book would be about 8% behind. The three books of this group with an f05 leg scored 1.68, 1.68 and 2.53 (coarse) on the selection days and an f03 book without it 0.84 (M000043, M000060, M000091, M000072), which is compatible with a live burst leg but, in buckets of 0.84, is not a measurement of it. Test: the paired comparison of the two files on one held-out slice. If the dev effect holds, a 355-day slice sees it at about 2.8 standard errors (dev paired se 0.051 to 0.065 per 500-day third). Kill: a paired difference below zero on that slice.",
+      "rationale": "M000074 is the dev result and M000097 seat B.2's replication of it; M000089 the what-if with the break-even and the last-block fading; M000066 group A's dead end on f01 on the selection days; M000043, M000060, M000091 and M000072 the four coarse selection looks it mentions; M000010 the conjecture this descends from; M000096 asks the director for the test.",
+      "refs": [
+        "M000074",
+        "M000097",
+        "M000089",
+        "M000066",
+        "M000043",
+        "M000060",
+        "M000091",
+        "M000072",
+        "M000010",
+        "M000096"
+      ],
+      "evidence": null,
+      "cited_by": [],
+      "verdicts": [],
+      "confidence": 0.75,
+      "tags": [
+        "conjecture",
+        "sizing",
+        "two-level",
+        "held-out",
+        "burst-days",
+        "m000010",
+        "f01-free"
+      ]
+    }
+  ],
+  "reading_budget": {
+    "budget": 12,
+    "used": 12,
+    "remaining": 0
+  }
+}

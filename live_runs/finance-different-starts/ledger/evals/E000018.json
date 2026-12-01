@@ -1,0 +1,29 @@
+{
+  "id": "E000018",
+  "ts": "2026-12-01T06:03:06Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "802ee7ef802b",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.262,
+  "note": "finalist A.1 r1e1: rank of causal EMA(f01), half-life 3 days; passed the three red-team tests on dev",
+  "public_score": 0.0,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.8417732500909205,
+    "run_best_before": -0.8417732501,
+    "beats_incumbent_by_one_paired_se": false,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  }
+}

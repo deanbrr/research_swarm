@@ -1,0 +1,16 @@
+{
+  "id": "R000041",
+  "ts": "2026-12-01T06:37:53Z",
+  "seat": "B.1",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000011",
+    "M000024",
+    "M000006",
+    "M000059",
+    "M000023",
+    "M000007"
+  ],
+  "query": "merged carrier f03 f07*f10 full carrier band sizing"
+}

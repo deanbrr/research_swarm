@@ -1,0 +1,21 @@
+{
+  "posted": "M000135",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/verdicts/M000006.txt",
+    "artifact_sha256": "5ca571e1e0bdde63592a3b111627f62a03e346f5ee1c3ed4988ed88f9a792da2",
+    "quotes": [
+      "M000006 F6_f07_f10_interaction.txt b1a9d6e9868051b8 b1a9d6e9868051b8 b1a9d6e9868051b8 all three identical",
+      "M000006 (F6_f07_f10_interaction.txt): numbers in the result text: 68; with a match in the artifact: 68; without: 0",
+      "D1 IC f07=-0.00254 (t=-0.61); f10=-0.00100 (t=-0.23); f07*f10=+0.02683 (t=+6.39); sign agreement=+0.0190",
+      "D2 6-term regression (product demeaned within day): f07*f10 slope=+5.763 (t=+7.31); xs sd of the product=0.983; bp per sd=+5.67; f01 per sd=+10.87; f03 per sd=+4.43",
+      "D6 product IC by 250-day block: +0.0361 +0.0344 +0.0224 +0.0375 +0.0280 +0.0026",
+      "D7 3x3 tercile Wald test (8 df) on the residual label, smallest p of the 66 pairs: f07,f10:chi2=39.4,p=4.1e-06 f04,f08:chi2=16.4,p=0.037",
+      "D8 least-squares combination fitted on one half, judged on the other (mean of both directions): f01,f03,f05 in-sample=+0.0796 out-of-sample=+0.0799; with f07*f10 in-sample=+0.0876 out-of-sample=+0.0875",
+      "D9 78 products of within-day z-scores (66 pairs, 12 squares): |t|>3: 2; |t|>2: 4; largest: f07*f10:t=+6.40 f08*f08:t=+3.13 f04*f04:t=+2.42 f00*f01:t=-2.21"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/run_checks.py"
+  },
+  "warnings": []
+}

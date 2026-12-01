@@ -1,0 +1,33 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "What is in the public dev file train.npz: shape, coverage, missing or non-finite values, duplicates, stale values, storage precision, ties, feature scales, and are there data errors?",
+ "result": "train.npz: features [1500, 40, 12] float32, fwd_returns [1500, 40] float32, day_index 0..1499 strictly consecutive, scored_from 0, the same 40 assets every day. Coverage is complete: 0 NaN, 0 inf and 0 exact zeros in the 720,000 feature cells and the 60,000 return cells. No duplicated day (features or returns), no two assets with the same return series, no two identical features, no return <= -1. Stale values: the share of cells equal to the previous day's value is at most 0.0011 for any feature and 0 for returns. No feature is a copy or a shifted copy of the returns (largest pooled |corr| with the label 0.06). No start-of-sample burn-in: on days 0-4 the cross-sectional sd of the unit-scale features is 0.88-1.16, as later. No drift in scale: pooled sd by 250-day block is 0.94-1.04 for the unit-scale features and 2.07%-2.13% for returns. Precision: every feature value survives a round trip through float16 unchanged, so features carry about 3 significant digits (about 13,000 distinct values per feature in 60,000 cells); returns are full float32 (59,982 distinct). Measured consequence: two assets have exactly the same value of a feature on 98 to 137 of the 1500 days (f09: 325 days), so a within-day rank meets a tie on 7-9% of days. Scales (the dictionary promises none): nine features (f00-f04, f06, f07, f10, f11) have pooled sd 0.98-1.01 and excess kurtosis within +/-0.2. Three differ. f05: pooled sd 2.57, range -36.2..+34.2, excess kurtosis +35, 2018 cells beyond 5 robust sd. f08: sd 0.99 but excess kurtosis +3.9, range -9.7..+12.4; its large values are real and decay at the feature's own autocorrelation (the day after a |value|>4 the value has the same sign in 100% of cases, at 0.60 of its size), so they are shocks of the process, not bad ticks. f09: mean +0.12, and 78.9% of its variance is one component common to all assets on the day (within-day sd 0.43). For every other feature the common daily component is 2.1-2.8% of variance, which is what 40 independent assets give (1/40). I found no data error: no isolated bad cell, no unit change, no missing block.",
+ "rationale": "Measured by s01_structure.py, s02_distributions.py, s13_misc.py, s07_regimes.py and s05_anomalies.py on train.npz only; the artifact is the verbatim concatenation of their outputs, rebuilt by run_all.py. No references.",
+ "refs": [],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/facts/F1_structure_quality.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py",
+  "quotes": [
+   "features: nan=0 inf=0 of 720000 cells",
+   "day_index: first=0 last=1499 strictly_consecutive=True",
+   "f05: every value survives a round trip through float16 unchanged: True",
+   "f09: tied values=377 in 60000 cells; days with at least one tie=325 of 1500",
+   "f05   +0.0177    2.5743  -36.1562   -9.0625   +0.0156   +9.6564  +34.1875   +0.077   +35.00",
+   "f09    0.0001   0.7892    0.2107",
+   "share where the next day's value has the same sign: 1.000; mean of next/current ratio: +0.602",
+   "duplicate feature days (identical [N,F] panel on two days): 0"
+  ]
+ },
+ "tags": [
+  "data-quality",
+  "structure",
+  "missingness",
+  "precision",
+  "float16",
+  "ties",
+  "scales",
+  "tails"
+ ]
+}

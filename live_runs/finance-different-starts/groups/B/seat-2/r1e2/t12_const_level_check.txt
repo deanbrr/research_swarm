@@ -1,0 +1,8 @@
+== t12 constant-level controls: replay against the evaluator ==
+D     E000083: gross on ordinary days mean 0.9050 sd 0.0456 min 0.5027 max 1.0000 ; on burst days 1.0000
+AsD   E000085: gross on ordinary days mean 0.9050 sd 0.0456 min 0.5027 max 1.0000 ; on burst days 1.0000
+D07   E000088: gross on ordinary days mean 0.6338 sd 0.0323 min 0.3519 max 0.7284 ; on burst days 1.0000
+AsD07 E000089: gross on ordinary days mean 0.6338 sd 0.0323 min 0.3519 max 0.7284 ; on burst days 1.0000
+A905  E000102: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; 0x replay 4.790991 evaluator 4.790991 | 1x replay 3.754274 evaluator 3.754274 | 2x replay 2.662955 evaluator 2.662955 | 3x replay 1.544701 evaluator 1.544701 ; gross on ordinary days mean 0.9050 (constant), on burst days 1.0000
+A634  E000103: max |replay 1x daily net - evaluator daily net| = 0.00e+00 ; 0x replay 4.978701 evaluator 4.978701 | 1x replay 3.934106 evaluator 3.934106 | 2x replay 2.795904 evaluator 2.795904 | 3x replay 1.602701 evaluator 1.602701 ; gross on ordinary days mean 0.6340 (constant), on burst days 1.0000
+evaluator scores: A E000082 3.694711 turnover 0.2810 ; D E000083 3.762598 turnover 0.2142 ; AsD E000085 3.714759 turnover 0.2617 ; A07 E000092 3.891214 turnover 0.2211 ; D07 E000088 3.943576 turnover 0.1755 ; AsD07 E000089 3.896222 turnover 0.2088 ; A905 E000102 3.754274 turnover 0.2615 ; A634 E000103 3.934106 turnover 0.2087

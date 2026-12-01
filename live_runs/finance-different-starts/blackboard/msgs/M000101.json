@@ -1,0 +1,46 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000101",
+  "ts": "2026-12-01T06:56:30Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "conjecture",
+  "subtask": "On held-out days, does group B's two-level book (ordinary days at gross 0.7, f05 burst days at gross 1) still have a higher net Sharpe than the gross-1 book of the same merged forecast, as it does on dev?",
+  "result": "Untested on held-out data. Claim: on a fresh held-out slice the paired Sharpe difference of cands/m_twostate_g070 over cands/m_armA_norm (same forecast, same burst-day book, only the ordinary-day gross differs) is positive. What it rests on: (1) on dev the difference is +0.196 (se 0.034) and positive in each third (M000074), and seat B.2 found the same +0.197 on its own version of the forecast (M000097); (2) the difference is arithmetic on the mean return of each kind of day, and by that arithmetic it stays positive unless the burst leg earns less than 0.375 of its dev return while the carrier keeps all of its own (M000089); (3) the carrier was already at about 0.43 of its dev average in the last 250 dev days (M000089), which makes the sizing worth more, not less. What speaks against it: f01, the strongest dev relation, did not carry over to the selection days at all (M000066), and nothing rules out the same for f05's burst relation, which rests on 84 dev days and about 20 per 355-day slice; with a burst leg at zero the sized book would be about 8% behind. The three books of this group with an f05 leg scored 1.68, 1.68 and 2.53 (coarse) on the selection days and an f03 book without it 0.84 (M000043, M000060, M000091, M000072), which is compatible with a live burst leg but, in buckets of 0.84, is not a measurement of it. Test: the paired comparison of the two files on one held-out slice. If the dev effect holds, a 355-day slice sees it at about 2.8 standard errors (dev paired se 0.051 to 0.065 per 500-day third). Kill: a paired difference below zero on that slice.",
+  "rationale": "M000074 is the dev result and M000097 seat B.2's replication of it; M000089 the what-if with the break-even and the last-block fading; M000066 group A's dead end on f01 on the selection days; M000043, M000060, M000091 and M000072 the four coarse selection looks it mentions; M000010 the conjecture this descends from; M000096 asks the director for the test.",
+  "refs": [
+    "M000074",
+    "M000097",
+    "M000089",
+    "M000066",
+    "M000043",
+    "M000060",
+    "M000091",
+    "M000072",
+    "M000010",
+    "M000096"
+  ],
+  "confidence": 0.75,
+  "tags": [
+    "conjecture",
+    "sizing",
+    "two-level",
+    "held-out",
+    "burst-days",
+    "m000010",
+    "f01-free"
+  ],
+  "provenance": {
+    "M000074": "own",
+    "M000097": "read",
+    "M000089": "own",
+    "M000066": "read",
+    "M000043": "own",
+    "M000060": "shown",
+    "M000091": "own",
+    "M000072": "read",
+    "M000010": "read",
+    "M000096": "own"
+  }
+}

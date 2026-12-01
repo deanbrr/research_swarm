@@ -1,0 +1,58 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000025",
+  "ts": "2026-12-01T06:10:14Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Red team of the M000010 first test: is the gain of the fixed-scale book over daily gross 1 anything more than holding less of the weak f03 carrier? What does a two-level book score (ordinary days renormalised to a constant gross 0.7, f05 burst days at gross 1, no fixed K)?",
+  "result": "The two-level control reproduces the whole gain and a little more. Same forecast as arms A and B (2-day EMA of f03 plus f05 on burst days); weights 0.7 x F / sum|F| on ordinary days and F / sum|F| on burst days: dev net Sharpe 2.777 (se 0.397), +10.4% over arm A (2.516, E000010), against +8.9% for arm B with its fixed K (2.740, E000011). turnover 0.247, gross_exposure 0.717, active_fraction 1.0; by third 2.49, 3.60, 2.22; net Sharpe at 0, 1, 2, 3 times the cost rate 4.05, 2.78, 1.41, 0.01. Paired sharpe_diff_test, two-level against A: delta +0.261, se 0.038, z 6.87; by third +0.292 (z 4.69), +0.219 (z 4.26), +0.267 (z 3.33). So on this forecast the gain over gross 1 comes from the smaller ordinary book next to a full burst book, which is what the formula m/(v+m^2) asks for when the carrier is weak (it asks for ordinary gross 0.195) and is also exactly 'holding less of a carrier that earns little'; the two readings are the same statement here and this test cannot separate them by sign. Size: the two-state formula predicted +11.7% at 0.7 before any evaluation; the two-level book delivers +10.4%. The difference is the way out of a burst book, which the formula scales with the ordinary gross and the evaluator does not: in my private replica (it reproduces the evaluator's daily series of E000010 and E000011 to 5e-18) the day after a burst costs 11.7 bp at ordinary gross 0.7 against 0.7 x 13.5 = 9.5 bp assumed by the formula. Hard-coded: 5.1, 4.9, half-life 2, threshold 3, 0.7; in-sample for the slopes. Not checked: held-out data.",
+  "rationale": "E000025 is the two-level control, E000010 arm A and E000011 arm B (M000021 reports the first test). M000010 is the conjecture whose formula is compared; M000020 is the control book. Paired tests: groups/B/seat-1/out/sdt_E000025_vs_E000010.txt. The prediction: groups/B/seat-1/out/prediction_before_eval.txt. All arms are one file with different MODE and G_ORD (groups/B/seat-1/scratch/make_cands.py).",
+  "refs": [
+    "E000025",
+    "E000010",
+    "E000011",
+    "M000021",
+    "M000020",
+    "M000010",
+    "file:groups/B/seat-1/out/sdt_E000025_vs_E000010.txt",
+    "file:groups/B/seat-1/out/prediction_before_eval.txt",
+    "file:groups/B/seat-1/cands/ctl_twostate_g070/strategy.py"
+  ],
+  "evidence": {
+    "eval_id": "E000025",
+    "split": "train",
+    "cand_id": "93b506b6e05f",
+    "valid": true,
+    "score": 2.777102262020615,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.24695478798351625,
+      "gross_exposure": 0.7168,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.022630994290258277,
+      "hit_rate": 0.5406666666666666,
+      "gross_sharpe": 4.0502670395411835,
+      "annual_return": 0.12468667151433661,
+      "annual_volatility": 0.04489812032474987,
+      "annual_cost": 0.062232606571846094,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "m000010",
+    "red-team",
+    "sizing",
+    "two-level",
+    "burst-days",
+    "f01-free",
+    "decomposition"
+  ],
+  "provenance": {
+    "M000021": "own",
+    "M000020": "own",
+    "M000010": "read"
+  }
+}

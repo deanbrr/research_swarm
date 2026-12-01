@@ -1,0 +1,8 @@
+case0_dev_size_lead	band D vs best EMA A (gross 1), dev-size lead (delta 0.0679, correlation 0.97895)
+case0_twice_the_dev_size_lead	band D vs best EMA A (gross 1), twice the dev-size lead (delta 0.1358, correlation 0.97895)
+case1_dev_size_lead	band D vs EMA at equal size AsD, dev-size lead (delta 0.0479, correlation 0.98016)
+case1_twice_the_dev_size_lead	band D vs EMA at equal size AsD, twice the dev-size lead (delta 0.0958, correlation 0.98016)
+case2_dev_size_lead	sized band D07 vs sized EMA A07, dev-size lead (delta 0.0524, correlation 0.98107)
+case2_twice_the_dev_size_lead	sized band D07 vs sized EMA A07, twice the dev-size lead (delta 0.1048, correlation 0.98107)
+case3_dev_size_lead	sized band D07 vs EMA at equal size AsD07, dev-size lead (delta 0.0474, correlation 0.98262)
+case3_twice_the_dev_size_lead	sized band D07 vs EMA at equal size AsD07, twice the dev-size lead (delta 0.0948, correlation 0.98262)

@@ -1,0 +1,27 @@
+T9 columns read. 272 days (300 random draws plus the first two and the last).
+T9   f00, f01, f02, f04, f06, f08, f09, f11 replaced by Gaussian noise x 25 on every day: weights bitwise identical on 272 of 272 days
+T9   control, f03 alone replaced by noise: weights changed on 272 of 272 days
+T9   control, f05 alone replaced by noise: weights changed on 9 of 272 days
+T9   control, f07 alone replaced by noise: weights changed on 272 of 272 days
+T9   control, f10 alone replaced by noise: weights changed on 272 of 272 days
+
+T10 dose-response. Per day: cross-sectional variance of the market-demeaned label (bp^2) regressed on the cross-sectional variance of f05.
+T10   if the label is the usual label plus slope x f05, the regression slope is slope^2 = 24.08 bp^2 per unit^2; if f05 is a copy of a label of the usual size, it is 0.
+T10   all 1500 days: slope +25.66 (robust se 12.29, t=+2.09); intercept 34540 bp^2 (sd 185.9 bp)
+T10   the 84 burst days alone (variance of f05 from 51 to 181): slope -2.88 (robust se 52.13, t=-0.06)
+T10   bootstrap over days (5000 draws), all days: slope se 12.63, 95% interval +0.78 to +50.25; share of draws at or below 0: 0.0208
+
+T11 dependence between the evaluator's dev daily net series (1500 days) of the three group-B books taken to the selection split.
+T11   claim's candidate (E000139) with seat B.1's stage-r1e1 finalist (E000156, f03 carrier + f05 bursts): correlation +0.7469
+T11   claim's candidate (E000139) with seat B.2's stage-r1e1 finalist (E000158, f07*f10 band + f05 bursts): correlation +0.7393
+T11   the two earlier finalists with each other (E000156, E000158): correlation +0.1642
+T11   least squares of the claim's daily series on the two earlier finalists' series: coefficients +0.684, +0.452; R2 = 0.9486
+T11   claim's candidate with the incumbent (E000157): correlation +0.5342
+T11   days    0- 499: R2 of the same regression fitted inside the block = 0.9437
+T11   days  500- 999: R2 of the same regression fitted inside the block = 0.9519
+T11   days 1000-1499: R2 of the same regression fitted inside the block = 0.9501
+
+T12 the claim's candidate, evaluator's dev daily net series (E000139), summed by kind of day (burst day: cross-sectional sd of f05 > 3).
+T12   burst days               84 days: sum  +4103.9 bp ( 37.0% of the total +11094.3 bp), mean +48.86 bp a day
+T12   days after a burst day   80 days: sum   -605.8 bp ( -5.5% of the total +11094.3 bp), mean  -7.57 bp a day
+T12   all other days         1336 days: sum  +7596.1 bp ( 68.5% of the total +11094.3 bp), mean  +5.69 bp a day

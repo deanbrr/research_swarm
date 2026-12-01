@@ -1,0 +1,22 @@
+{
+  "id": "R000029",
+  "ts": "2026-12-01T06:30:24Z",
+  "seat": "B.1",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000010",
+    "M000005",
+    "M000011",
+    "M000007",
+    "M000003",
+    "M000024",
+    "M000008",
+    "M000023",
+    "M000004",
+    "M000014",
+    "M000016",
+    "M000002"
+  ],
+  "query": "sizing ordinary gross burst days fixed scale two-level"
+}

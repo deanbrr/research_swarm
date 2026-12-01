@@ -1,0 +1,16 @@
+panel: features (1500, 40, 12) fwd_returns (1500, 40) finite=True
+snapshot sha256: 3643665e5ffa1b9aeb5caa6a687adef6c6cbb960fbe34a34d63f514ef0bc8c5d
+module-level names of the snapshot: ['FEATURE', 'HALF_LIFE', 'LAG', 'WINDOW_HALF_LIVES', 'np', 'positions']
+defines fit: False
+constants: FEATURE=3 HALF_LIFE=3.0 LAG=0 WINDOW_HALF_LIVES=40
+a. lookahead_check snapshot: ok=True cuts_checked=63 n=1500 truncation=True tol=0.0 violations=0
+a2. lookahead_check snapshot, noise 25 sd, seed 7: ok=True cuts_checked=63 violations=0
+b. positive control (candidate handed one row too many): ok=False violations=126 kinds=['perturbation', 'truncation'] max_abs_diff=0.042736
+c. future part of the buffer replaced by garbage, all 1500 days: days with any change=0 max_abs_diff=0.0
+c2. control: garbage in TODAY's row changes the book on 1499 of 1499 days
+d. calls in random order vs calls in sequence, all 1500 days: max_abs_diff=0.0
+d2. returns_hist replaced by garbage (every 7th day): max_abs_diff=0.0
+d3. day 1000: garbage in rows 0..879 (older than the window): max_abs_diff=0.0
+e. my replication of the daily net series vs the evaluator's series file: n=1500 max_abs_diff=0.000e+00
+e2. gross of day t booked against fwd[t+1]: max_abs_diff to the evaluator's gross=2.211e-02 ; against fwd[t-1]: 2.213e-02
+e3. mean turnover in my replication=0.1569080892 ; first-day turnover=1.000000

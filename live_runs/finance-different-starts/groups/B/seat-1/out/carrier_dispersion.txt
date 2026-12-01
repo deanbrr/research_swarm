@@ -1,0 +1,25 @@
+== carrier dispersion sum|F| = sum_i |5.1 x EMA2(demeaned f03)| on the public dev split (a fact about the features, no scores) ==
+ordinary days: n=1416 mean=140.480 sd=15.800 cv=0.1125 min/mean=0.691 p05/mean=0.798 p20/mean=0.907 p95/mean=1.176 max/mean=1.300
+lag-1 autocorrelation of sum|F| over days: +0.949; lag-5: +0.513; lag-21: +0.050
+mean of sum|F| by 250-day block relative to the dev mean: b0=1.001 b1=0.964 b2=0.986 b3=1.010 b4=1.020 b5=1.019
+mean of sum|F| by third relative to the dev mean: third1=0.983 third2=0.998 third3=1.019
+sum|F|[t] / (mean over past ordinary days), ordinary days: by third third1=0.9795 third2=1.0136 third3=1.0229; share of ordinary days below 0.5/0.7=0.714: 0.0021; below 0.5/0.6=0.833: 0.0826
+level of sum|F| that would be needed to bring the active_fraction of the 0.7 book under 0.8: the 20th percentile of the ratio is 0.878, so a fall of the whole level by 18.6%
+
+== does the day's dispersion carry expected return? unit-gross carrier book w = EMA/sum|EMA|, ordinary days ==
+gross return of the unit-gross carrier book on ordinary days: mean=+6.160 bp sd=36.38 bp
+slope of that return on relative dispersion d = sum|F|/mean: -4.67 bp per unit of d (se 8.60, t=-0.54); proportionality (return = c x d) would need a slope of +6.16
+tercile of dispersion low : mean d=0.875 mean gross return=+6.537 bp (se 1.71) n=472
+tercile of dispersion mid : mean d=1.001 mean gross return=+7.841 bp (se 1.72) n=472
+tercile of dispersion high: mean d=1.124 mean gross return=+4.103 bp (se 1.58) n=472
+third1: mean d=0.983 corr(d, gross return)=+0.0353 mean gross return=+5.167 bp
+third2: mean d=0.998 corr(d, gross return)=-0.0039 mean gross return=+8.216 bp
+third3: mean d=1.019 corr(d, gross return)=-0.0638 mean gross return=+5.085 bp
+
+== net return per unit of gross by kind of day, from the EVALUATOR's daily series of arm A (E000010, gross 1 every day) ==
+burst days                   n=  84 mean_net= +46.450 bp sd=35.152 bp var= 1235.64 bp^2 m^2/v=1.74616 m/(v+m^2)=0.013689
+ordinary days (all)          n=1416 mean_net=  +3.586 bp sd=36.519 bp var= 1333.67 bp^2 m^2/v=0.00964 m/(v+m^2)=0.002663
+ordinary: day after a burst  n=  80 mean_net=  -9.031 bp sd=36.494 bp var= 1331.84 bp^2 m^2/v=0.06124 m/(v+m^2)=-0.006390
+ordinary: other              n=1336 mean_net=  +4.342 bp sd=36.382 bp var= 1323.67 bp^2 m^2/v=0.01424 m/(v+m^2)=0.003234
+ratio of m/(v+m^2), burst to ordinary = 5.140; ordinary gross the formula asks for with burst days at the cap = 0.1946
+burst days per third: 29 26 29

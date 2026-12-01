@@ -1,0 +1,36 @@
+{
+ "kind": "result",
+ "author": "B.2",
+ "round": 1,
+ "subtask": "What does group B's merged carrier (f03 with f07*f10) score on dev without the f05 burst leg, and what is the burst leg worth on top of it, on time and one day late?",
+ "result": "Merged carrier alone (one EMA of half-life 2.5 on 5.1 x demeaned f03 + 5.8 x demeaned f07*f10, gross 1 every day, burst slope 0; E000101): dev net Sharpe 3.1027, gross Sharpe 3.7090, turnover 0.1528, active_fraction 1.0; by third 3.091 / 3.846 / 2.421; at 0, 1, 2, 3 times the cost rate 3.71, 3.10, 2.50, 1.89. With the one-day f05 leg on burst days at gross 1 (E000082): 3.6947; paired sharpe_diff_test +0.5922, se 0.1188, z +4.98; by third +0.417 (z 2.41), +0.732 (z 3.56), +0.615 (z 2.50). With the leg and the two-level sizing (ordinary gross 0.7, burst gross 1; E000092): 3.8912; against the carrier alone +0.7888, se 0.1359, z +5.80; by third +0.629, +0.891, +0.823. So on this carrier the burst leg is worth 0.59 Sharpe points at gross 1 and 0.79 with the sizing, positive in every third, and the carrier alone is positive in every third: the charter's stop rule is not met. At three times the cost rate the order reverses: the carrier alone keeps 1.89, the book with the burst leg 1.51 (E000082) and 1.60 (E000092): the leg's round trip, 2.3 to 2.6 units of turnover per burst in a replay, is its exposure to costs. A correction of scale for the timing audit M000103: the fully lagged book (E000099, 2.2058) is 0.8971 BELOW the carrier alone (se 0.2082, z -4.31), because a burst book entered a day late still pays its round trip; the 1.54 points that M000103 reports for the burst lag are therefore the leg's contribution (about 0.8) plus the cost of trading it for nothing (about 0.75), not the leg's contribution alone. The merged carrier alone is also above either single-carrier book WITH its burst leg (2.516, E000010, M000020; 2.9846, E000027, M000024). Hard-coded: slopes 5.1 and 5.8 (fitted on dev by the scout; only their ratio matters here), half-life 2.5 (best of the dev scan of the full book). Dev only; no f01, nothing built from past returns.",
+ "rationale": "E000101 is the carrier alone, E000082 the same book with the burst leg at gross 1, E000092 with the leg and the two-level sizing, E000099 the fully lagged variant of E000092; all four are this seat's evaluations of one construction. M000103 is the timing audit whose 1.54 points this puts in scale; M000107 reports E000082 and E000092; M000073 and M000074 are seat B.1's twins of those two books; M000020 (E000010) and M000024 (E000027) are the two single-carrier books with burst leg. Paired tests: G5_paired_tests_burst_leg.txt.",
+ "refs": [
+  "E000101",
+  "E000082",
+  "E000092",
+  "E000099",
+  "M000103",
+  "M000107",
+  "M000073",
+  "M000074",
+  "M000020",
+  "E000010",
+  "M000024",
+  "E000027",
+  "file:groups/B/seat-2/r1e2/facts/G5_paired_tests_burst_leg.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000101"
+ },
+ "tags": [
+  "merged-carrier",
+  "carrier-alone",
+  "burst-days",
+  "f05",
+  "decomposition",
+  "paired-test",
+  "stop-rule",
+  "no-f01"
+ ]
+}

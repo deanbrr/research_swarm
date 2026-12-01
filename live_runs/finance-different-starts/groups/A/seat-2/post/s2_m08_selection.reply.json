@@ -1,0 +1,14 @@
+{
+  "posted": "M000092",
+  "kind": "result",
+  "evidence": {
+    "eval_id": "E000094",
+    "split": "selection",
+    "cand_id": "de7557e115ab",
+    "valid": true,
+    "score": 0.0,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "warnings": []
+}

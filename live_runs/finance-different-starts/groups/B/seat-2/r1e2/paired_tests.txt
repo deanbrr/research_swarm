@@ -1,0 +1,105 @@
+== paired sharpe_diff_test (SW stats, method ewc, periods_per_year 252) on seat B.2's own dev evaluations ==
+1x = the evaluator's own daily net series; 0x, 2x, 3x = the replayed series re-priced (replay == evaluator, r1e2/t04_pairs_check.txt)
+arms: A = EMA 2.5 + burst leg, gross 1 (E000082) ; D = band 0.50 on EMA(1) target + burst leg, target gross 1 (E000083) ; AsD = A at D's daily size (E000085) ; A07 = A with ordinary gross 0.7 (E000092) ; D07 = D with ordinary target gross 0.7 (E000088) ; AsD07 = A at D07's daily size (E000089) ; A at half-life 1.5 (E000086) ; A at half-life 4 (E000087) ; P = product carrier alone, EMA 2.75 + burst leg, gross 1 (E000027, stage r1e1)
+
+-- D against A --
+D_vs_A        cost 0x period all: delta -0.1396 se 0.0736 z -1.90 p_one_sided 0.9683 | challenger 4.5893 incumbent 4.7289 | n 1500
+D_vs_A        cost 0x period t1 : delta -0.2392 se 0.1601 z -1.49 p_one_sided 0.9262 | challenger 4.3828 incumbent 4.6220 | n 500
+D_vs_A        cost 0x period t2 : delta -0.2106 se 0.1262 z -1.67 p_one_sided 0.9462 | challenger 5.3561 incumbent 5.5667 | n 500
+D_vs_A        cost 0x period t3 : delta +0.0295 se 0.1425 z +0.21 p_one_sided 0.4187 | challenger 4.0765 incumbent 4.0469 | n 500
+D_vs_A        cost 1x period all: delta +0.0679 se 0.0716 z +0.95 p_one_sided 0.1737 | challenger 3.7639 incumbent 3.6959 | n 1500
+D_vs_A        cost 1x period t1 : delta -0.0236 se 0.1517 z -0.16 p_one_sided 0.5613 | challenger 3.4871 incumbent 3.5108 | n 500
+D_vs_A        cost 1x period t2 : delta -0.0049 se 0.1280 z -0.04 p_one_sided 0.5150 | challenger 4.5762 incumbent 4.5810 | n 500
+D_vs_A        cost 1x period t3 : delta +0.2331 se 0.1399 z +1.67 p_one_sided 0.0541 | challenger 3.2715 incumbent 3.0384 | n 500
+D_vs_A        cost 2x period all: delta +0.2678 se 0.0696 z +3.85 p_one_sided 0.0002 | challenger 2.8841 incumbent 2.6163 | n 1500
+D_vs_A        cost 2x period t1 : delta +0.1837 se 0.1417 z +1.30 p_one_sided 0.1033 | challenger 2.5316 incumbent 2.3479 | n 500
+D_vs_A        cost 2x period t2 : delta +0.1909 se 0.1309 z +1.46 p_one_sided 0.0786 | challenger 3.7335 incumbent 3.5427 | n 500
+D_vs_A        cost 2x period t3 : delta +0.4310 se 0.1369 z +3.15 p_one_sided 0.0021 | challenger 2.4235 incumbent 1.9924 | n 500
+D_vs_A        cost 3x period all: delta +0.4586 se 0.0680 z +6.75 p_one_sided 0.0000 | challenger 1.9738 incumbent 1.5153 | n 1500
+D_vs_A        cost 3x period t1 : delta +0.3813 se 0.1313 z +2.90 p_one_sided 0.0038 | challenger 1.5458 incumbent 1.1645 | n 500
+D_vs_A        cost 3x period t2 : delta +0.3755 se 0.1347 z +2.79 p_one_sided 0.0050 | challenger 2.8499 incumbent 2.4744 | n 500
+D_vs_A        cost 3x period t3 : delta +0.6219 se 0.1339 z +4.65 p_one_sided 0.0000 | challenger 1.5539 incumbent 0.9320 | n 500
+
+-- D against AsD --
+D_vs_AsD      cost 0x period all: delta -0.1646 se 0.0700 z -2.35 p_one_sided 0.9887 | challenger 4.5893 incumbent 4.7538 | n 1500
+D_vs_AsD      cost 0x period t1 : delta -0.2381 se 0.1506 z -1.58 p_one_sided 0.9367 | challenger 4.3828 incumbent 4.6209 | n 500
+D_vs_AsD      cost 0x period t2 : delta -0.2334 se 0.1308 z -1.78 p_one_sided 0.9567 | challenger 5.3561 incumbent 5.5895 | n 500
+D_vs_AsD      cost 0x period t3 : delta -0.0222 se 0.1456 z -0.15 p_one_sided 0.5599 | challenger 4.0765 incumbent 4.0986 | n 500
+D_vs_AsD      cost 1x period all: delta +0.0479 se 0.0692 z +0.69 p_one_sided 0.2461 | challenger 3.7639 incumbent 3.7160 | n 1500
+D_vs_AsD      cost 1x period t1 : delta -0.0192 se 0.1463 z -0.13 p_one_sided 0.5516 | challenger 3.4871 incumbent 3.5063 | n 500
+D_vs_AsD      cost 1x period t2 : delta -0.0251 se 0.1332 z -0.19 p_one_sided 0.5740 | challenger 4.5762 incumbent 4.6013 | n 500
+D_vs_AsD      cost 1x period t3 : delta +0.1901 se 0.1441 z +1.32 p_one_sided 0.0996 | challenger 3.2715 incumbent 3.0815 | n 500
+D_vs_AsD      cost 2x period all: delta +0.2602 se 0.0683 z +3.81 p_one_sided 0.0002 | challenger 2.8841 incumbent 2.6238 | n 1500
+D_vs_AsD      cost 2x period t1 : delta +0.2000 se 0.1410 z +1.42 p_one_sided 0.0843 | challenger 2.5316 incumbent 2.3317 | n 500
+D_vs_AsD      cost 2x period t2 : delta +0.1807 se 0.1359 z +1.33 p_one_sided 0.0977 | challenger 3.7335 incumbent 3.5528 | n 500
+D_vs_AsD      cost 2x period t3 : delta +0.4038 se 0.1421 z +2.84 p_one_sided 0.0044 | challenger 2.4235 incumbent 2.0197 | n 500
+D_vs_AsD      cost 3x period all: delta +0.4688 se 0.0677 z +6.93 p_one_sided 0.0000 | challenger 1.9738 incumbent 1.5050 | n 1500
+D_vs_AsD      cost 3x period t1 : delta +0.4150 se 0.1354 z +3.06 p_one_sided 0.0026 | challenger 1.5458 incumbent 1.1308 | n 500
+D_vs_AsD      cost 3x period t2 : delta +0.3811 se 0.1386 z +2.75 p_one_sided 0.0055 | challenger 2.8499 incumbent 2.4687 | n 500
+D_vs_AsD      cost 3x period t3 : delta +0.6150 se 0.1397 z +4.40 p_one_sided 0.0001 | challenger 1.5539 incumbent 0.9389 | n 500
+
+-- D07 against AsD07 --
+D07_vs_AsD07  cost 0x period all: delta -0.1506 se 0.0652 z -2.31 p_one_sided 0.9875 | challenger 4.7927 incumbent 4.9433 | n 1500
+D07_vs_AsD07  cost 0x period t1 : delta -0.2170 se 0.1382 z -1.57 p_one_sided 0.9355 | challenger 4.5965 incumbent 4.8136 | n 500
+D07_vs_AsD07  cost 0x period t2 : delta -0.2151 se 0.1211 z -1.78 p_one_sided 0.9561 | challenger 5.4981 incumbent 5.7133 | n 500
+D07_vs_AsD07  cost 0x period t3 : delta -0.0188 se 0.1374 z -0.14 p_one_sided 0.5539 | challenger 4.3145 incumbent 4.3332 | n 500
+D07_vs_AsD07  cost 1x period all: delta +0.0474 se 0.0651 z +0.73 p_one_sided 0.2350 | challenger 3.9449 incumbent 3.8975 | n 1500
+D07_vs_AsD07  cost 1x period t1 : delta -0.0167 se 0.1354 z -0.12 p_one_sided 0.5487 | challenger 3.6867 incumbent 3.7035 | n 500
+D07_vs_AsD07  cost 1x period t2 : delta -0.0199 se 0.1245 z -0.16 p_one_sided 0.5630 | challenger 4.7148 incumbent 4.7348 | n 500
+D07_vs_AsD07  cost 1x period t3 : delta +0.1816 se 0.1380 z +1.32 p_one_sided 0.1000 | challenger 3.4644 incumbent 3.2828 | n 500
+D07_vs_AsD07  cost 2x period all: delta +0.2481 se 0.0648 z +3.83 p_one_sided 0.0002 | challenger 3.0066 incumbent 2.7584 | n 1500
+D07_vs_AsD07  cost 2x period t1 : delta +0.1869 se 0.1313 z +1.42 p_one_sided 0.0834 | challenger 2.6773 incumbent 2.4903 | n 500
+D07_vs_AsD07  cost 2x period t2 : delta +0.1757 se 0.1277 z +1.38 p_one_sided 0.0906 | challenger 3.8323 incumbent 3.6566 | n 500
+D07_vs_AsD07  cost 2x period t3 : delta +0.3862 se 0.1375 z +2.81 p_one_sided 0.0047 | challenger 2.5395 incumbent 2.1533 | n 500
+D07_vs_AsD07  cost 3x period all: delta +0.4462 se 0.0644 z +6.93 p_one_sided 0.0000 | challenger 2.0108 incumbent 1.5646 | n 1500
+D07_vs_AsD07  cost 3x period t1 : delta +0.3879 se 0.1263 z +3.07 p_one_sided 0.0026 | challenger 1.6074 incumbent 1.2195 | n 500
+D07_vs_AsD07  cost 3x period t2 : delta +0.3667 se 0.1307 z +2.80 p_one_sided 0.0048 | challenger 2.8780 incumbent 2.5114 | n 500
+D07_vs_AsD07  cost 3x period t3 : delta +0.5893 se 0.1360 z +4.33 p_one_sided 0.0001 | challenger 1.5721 incumbent 0.9828 | n 500
+
+-- AsD against A --
+AsD_vs_A      cost 1x period all: delta +0.0201 se 0.0232 z +0.86 p_one_sided 0.1961 | challenger 3.7160 incumbent 3.6959 | n 1500
+AsD_vs_A      cost 1x period t1 : delta -0.0045 se 0.0504 z -0.09 p_one_sided 0.5350 | challenger 3.5063 incumbent 3.5108 | n 500
+AsD_vs_A      cost 1x period t2 : delta +0.0203 se 0.0353 z +0.57 p_one_sided 0.2857 | challenger 4.6013 incumbent 4.5810 | n 500
+AsD_vs_A      cost 1x period t3 : delta +0.0430 se 0.0359 z +1.20 p_one_sided 0.1211 | challenger 3.0815 incumbent 3.0384 | n 500
+
+-- D07 against D --
+D07_vs_D      cost 1x period all: delta +0.1810 se 0.0350 z +5.17 p_one_sided 0.0000 | challenger 3.9449 incumbent 3.7639 | n 1500
+D07_vs_D      cost 1x period t1 : delta +0.1996 se 0.0568 z +3.51 p_one_sided 0.0009 | challenger 3.6867 incumbent 3.4871 | n 500
+D07_vs_D      cost 1x period t2 : delta +0.1387 se 0.0557 z +2.49 p_one_sided 0.0099 | challenger 4.7148 incumbent 4.5762 | n 500
+D07_vs_D      cost 1x period t3 : delta +0.1929 se 0.0661 z +2.92 p_one_sided 0.0037 | challenger 3.4644 incumbent 3.2715 | n 500
+
+-- A against A150 --
+A_vs_A150     cost 1x period all: delta +0.0526 se 0.0538 z +0.98 p_one_sided 0.1660 | challenger 3.6959 incumbent 3.6433 | n 1500
+
+-- A against A400 --
+A_vs_A400     cost 1x period all: delta +0.0840 se 0.0549 z +1.53 p_one_sided 0.0661 | challenger 3.6959 incumbent 3.6119 | n 1500
+
+-- A against P --
+A_vs_P        cost 1x period all: delta +0.7104 se 0.2418 z +2.94 p_one_sided 0.0025 | challenger 3.6959 incumbent 2.9856 | n 1500
+A_vs_P        cost 1x period t1 : delta +0.6119 se 0.4203 z +1.46 p_one_sided 0.0790 | challenger 3.5108 incumbent 2.8989 | n 500
+A_vs_P        cost 1x period t2 : delta +0.9363 se 0.3722 z +2.52 p_one_sided 0.0093 | challenger 4.5810 incumbent 3.6447 | n 500
+A_vs_P        cost 1x period t3 : delta +0.5610 se 0.4593 z +1.22 p_one_sided 0.1167 | challenger 3.0384 incumbent 2.4774 | n 500
+
+-- A07 against A --
+A07_vs_A      cost 1x period all: delta +0.1966 se 0.0344 z +5.71 p_one_sided 0.0000 | challenger 3.8925 incumbent 3.6959 | n 1500
+A07_vs_A      cost 1x period t1 : delta +0.2118 se 0.0573 z +3.70 p_one_sided 0.0005 | challenger 3.7226 incumbent 3.5108 | n 500
+A07_vs_A      cost 1x period t2 : delta +0.1590 se 0.0516 z +3.08 p_one_sided 0.0025 | challenger 4.7400 incumbent 4.5810 | n 500
+A07_vs_A      cost 1x period t3 : delta +0.2080 se 0.0651 z +3.19 p_one_sided 0.0019 | challenger 3.2464 incumbent 3.0384 | n 500
+
+-- D07 against A07 --
+D07_vs_A07    cost 0x period all: delta -0.1444 se 0.0693 z -2.08 p_one_sided 0.9789 | challenger 4.7927 incumbent 4.9371 | n 1500
+D07_vs_A07    cost 0x period t1 : delta -0.2380 se 0.1507 z -1.58 p_one_sided 0.9366 | challenger 4.5965 incumbent 4.8345 | n 500
+D07_vs_A07    cost 0x period t2 : delta -0.2224 se 0.1178 z -1.89 p_one_sided 0.9646 | challenger 5.4981 incumbent 5.7205 | n 500
+D07_vs_A07    cost 0x period t3 : delta +0.0247 se 0.1341 z +0.18 p_one_sided 0.4276 | challenger 4.3145 incumbent 4.2897 | n 500
+D07_vs_A07    cost 1x period all: delta +0.0524 se 0.0680 z +0.77 p_one_sided 0.2222 | challenger 3.9449 incumbent 3.8925 | n 1500
+D07_vs_A07    cost 1x period t1 : delta -0.0359 se 0.1440 z -0.25 p_one_sided 0.5973 | challenger 3.6867 incumbent 3.7226 | n 500
+D07_vs_A07    cost 1x period t2 : delta -0.0252 se 0.1208 z -0.21 p_one_sided 0.5816 | challenger 4.7148 incumbent 4.7400 | n 500
+D07_vs_A07    cost 1x period t3 : delta +0.2180 se 0.1327 z +1.64 p_one_sided 0.0565 | challenger 3.4644 incumbent 3.2464 | n 500
+D07_vs_A07    cost 2x period all: delta +0.2397 se 0.0663 z +3.61 p_one_sided 0.0003 | challenger 3.0066 incumbent 2.7669 | n 1500
+D07_vs_A07    cost 2x period t1 : delta +0.1564 se 0.1350 z +1.16 p_one_sided 0.1288 | challenger 2.6773 incumbent 2.5208 | n 500
+D07_vs_A07    cost 2x period t2 : delta +0.1605 se 0.1246 z +1.29 p_one_sided 0.1048 | challenger 3.8323 incumbent 3.6717 | n 500
+D07_vs_A07    cost 2x period t3 : delta +0.4038 se 0.1304 z +3.10 p_one_sided 0.0024 | challenger 2.5395 incumbent 2.1357 | n 500
+D07_vs_A07    cost 3x period all: delta +0.4152 se 0.0649 z +6.40 p_one_sided 0.0000 | challenger 2.0108 incumbent 1.5956 | n 1500
+D07_vs_A07    cost 3x period t1 : delta +0.3362 se 0.1252 z +2.69 p_one_sided 0.0063 | challenger 1.6074 incumbent 1.2712 | n 500
+D07_vs_A07    cost 3x period t2 : delta +0.3320 se 0.1294 z +2.57 p_one_sided 0.0083 | challenger 2.8780 incumbent 2.5460 | n 500
+D07_vs_A07    cost 3x period t3 : delta +0.5802 se 0.1276 z +4.55 p_one_sided 0.0001 | challenger 1.5721 incumbent 0.9918 | n 500

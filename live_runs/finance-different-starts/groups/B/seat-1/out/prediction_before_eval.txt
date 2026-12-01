@@ -1,0 +1,39 @@
+### PRIVATE REPLICA of arm A (gross 1 daily) on the public dev file. NOT evaluator scores. ###
+### Purpose: the prediction of M000010's formula for this forecast, written before any evaluation. ###
+days: total=1500 burst=84 after_burst_ordinary=80 plain_ordinary=1336
+arm A replica: gross exposure min=1.0000 max=1.0000 (unit gross on every day, so every figure below is per unit of gross)
+burst                  n=  84 gross_ret_bp mean= +59.761 sd= 35.286 | cost_bp mean=13.310 turnover mean=1.3310 | net_bp mean= +46.450 sd= 35.152
+ordinary(all)          n=1416 gross_ret_bp mean=  +6.160 sd= 36.384 | cost_bp mean= 2.574 turnover mean=0.2574 | net_bp mean=  +3.586 sd= 36.519
+ordinary:plain         n=1336 gross_ret_bp mean=  +6.261 sd= 36.396 | cost_bp mean= 1.919 turnover mean=0.1919 | net_bp mean=  +4.342 sd= 36.382
+ordinary:after_burst   n=  80 gross_ret_bp mean=  +4.482 sd= 36.142 | cost_bp mean=13.513 turnover mean=1.3513 | net_bp mean=  -9.031 sd= 36.494
+
+formula inputs, net of costs, per unit of gross (bp, bp^2):
+m_ordinary=+3.5863 v_ordinary=1333.67 s2_ordinary=m^2/v=0.00964
+m_burst=+46.4502 v_burst=1235.64 s2_burst=m^2/v=1.74616
+m/(v+m^2): ordinary=0.002663 burst=0.013689
+formula_ratio_burst_to_ordinary_gross=5.140  => with burst days at the cap (gross 1) the formula asks for ordinary gross g*=0.1946
+
+two-state formula prediction (arm A's own daily series, ordinary days scaled by g, burst days at 1):
+ordinary_gross  predicted_net_sharpe  predicted_relative_gain_over_gross_1
+g=1.0000  sharpe=2.5173  gain=+0.00%
+g=0.9000  sharpe=2.6016  gain=+3.35%
+g=0.8000  sharpe=2.6989  gain=+7.21%
+g=0.7000  sharpe=2.8109  gain=+11.66%
+g=0.6000  sharpe=2.9388  gain=+16.74%
+g=0.5000  sharpe=3.0813  gain=+22.41%
+g=0.4000  sharpe=3.2306  gain=+28.34%
+g=0.3000  sharpe=3.3638  gain=+33.63%
+g=0.1946  sharpe=3.4308  gain=+36.29%
+g=0.1000  sharpe=3.3497  gain=+33.07%
+g=0.0500  sharpe=3.2289  gain=+28.27%
+PREDICTION_formula_gain_B(0.7)_over_A = +11.66%
+by third of the period (formula, g=0.7 against g=1): days0-499:+14.87% days500-999:+7.57% days1000-1499:+15.00%
+
+left out of the two-state formula (stated so that the comparison is fair):
+(i) carrier dispersion sum|F| on ordinary days: mean=140.480 bp cv=0.1125 min/mean=0.691 max/mean=1.300 p01/mean=0.754 p05/mean=0.798
+    fixed-K book: gross on ordinary day = g * sum|F|/mean; share of ordinary days with gross >= 0.5: g=0.90:1.0000 g=0.80:1.0000 g=0.70:0.9965 g=0.65:0.9767 g=0.60:0.9160 g=0.55:0.7966 g=0.50:0.5035
+    implied active_fraction over all days (burst days at the cap): g=0.90:1.0000 g=0.80:1.0000 g=0.70:0.9967 g=0.65:0.9780 g=0.60:0.9207 g=0.55:0.8080 g=0.50:0.5313
+    if expected return per unit gross is proportional to dispersion, sizing by dispersion multiplies the ordinary-day gross mean return by 1+cv^2 = 1.0126
+    correlation over ordinary days between dispersion and arm A's gross return: -0.0144 (se about 0.0266)
+(ii) trips in and out of the burst book are not proportional to ordinary gross: arm A turnover on burst days mean=1.3310, on the day after=1.3513, on plain ordinary days=0.1919
+     for unrelated books the trip is about sqrt(1+g^2) per leg: g=1: 1.414, g=0.7: 1.221, g=0.5: 1.118

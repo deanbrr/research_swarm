@@ -1,0 +1,64 @@
+== sharpe_diff_test challenger=E000091 (banded merged book, ordinary days at 0.7 of its scale) incumbent=E000090 (banded merged book as it is) period=full ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.18282250511059725,
+    "se": 0.035272882867781116,
+    "z": 5.183089394646293,
+    "p_one_sided": 1.8090056065920152e-06,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.946675666909166,
+    "incumbent": 3.763853161798569
+  }
+}
+== sharpe_diff_test challenger=E000091 (banded merged book, ordinary days at 0.7 of its scale) incumbent=E000090 (banded merged book as it is) period=third1 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.2010367622505375,
+    "se": 0.05664664912740476,
+    "z": 3.548961242144843,
+    "p_one_sided": 0.0007805960232504473,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.688173114434569,
+    "incumbent": 3.4871363521840313
+  }
+}
+== sharpe_diff_test challenger=E000091 (banded merged book, ordinary days at 0.7 of its scale) incumbent=E000090 (banded merged book as it is) period=third2 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.13946218579931763,
+    "se": 0.055817298319982576,
+    "z": 2.4985477620186107,
+    "p_one_sided": 0.009703145223962015,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.715615035735908,
+    "incumbent": 4.576152849936591
+  }
+}
+== sharpe_diff_test challenger=E000091 (banded merged book, ordinary days at 0.7 of its scale) incumbent=E000090 (banded merged book as it is) period=third3 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.19526251280050919,
+    "se": 0.0664553702188034,
+    "z": 2.938250319840368,
+    "p_one_sided": 0.003500170056933799,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.4667956220442506,
+    "incumbent": 3.2715331092437414
+  }
+}

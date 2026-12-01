@@ -1,0 +1,70 @@
+0. rows that change the book of day t when replaced by garbage (one row at a time, rows t-130 .. t+5)
+   day  130: 121 rows matter, from day 10 to day 130 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+   day  700: 121 rows matter, from day 580 to day 700 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+   day 1400: 121 rows matter, from day 1280 to day 1400 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+   day 1494: 121 rows matter, from day 1374 to day 1494 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+
+per-asset lag-1 autocorrelation, mean over assets: raw f03 0.8958 ; smoothed (half-life 3) 0.9865
+
+1. lead/lag profile.  IC(k) = mean daily Spearman corr( signal[t+k], fwd_returns[t] ) over the days where both exist
+   k    raw_f03_IC   t     ic0*rho^|k|   smoothed_IC   t      n_days
+  -12   +0.00766   +1.86    +0.00657     +0.00326   +0.79    1488
+  -11   +0.00861   +2.10    +0.00733     +0.00476   +1.15    1489
+  -10   +0.01025   +2.51    +0.00819     +0.00693   +1.68    1490
+   -9   +0.01392   +3.37    +0.00914     +0.00861   +2.10    1491
+   -8   +0.01327   +3.21    +0.01020     +0.01055   +2.57    1492
+   -7   +0.01113   +2.71    +0.01139     +0.01108   +2.71    1493
+   -6   +0.01194   +2.90    +0.01271     +0.01169   +2.87    1494
+   -5   +0.01346   +3.26    +0.01419     +0.01259   +3.09    1495
+   -4   +0.01591   +3.84    +0.01584     +0.01358   +3.32    1496
+   -3   +0.02127   +5.23    +0.01769     +0.01570   +3.86    1497
+   -2   +0.02386   +5.77    +0.01975     +0.01828   +4.45    1498
+   -1   +0.02494   +6.01    +0.02204     +0.02107   +5.10    1499
+   +0   +0.02461   +5.93    +0.02461     +0.02232   +5.40    1500
+   +1   +0.02187   +5.24    +0.02204     +0.02299   +5.55    1499
+   +2   +0.02018   +4.84    +0.01975     +0.02287   +5.48    1498
+   +3   +0.01781   +4.28    +0.01769     +0.02306   +5.52    1497
+   +4   +0.01603   +3.84    +0.01584     +0.02126   +5.10    1496
+   +5   +0.01436   +3.47    +0.01419     +0.01981   +4.75    1495
+   +6   +0.00981   +2.39    +0.01271     +0.01782   +4.30    1494
+   +7   +0.00934   +2.26    +0.01139     +0.01723   +4.15    1493
+   +8   +0.00616   +1.51    +0.01020     +0.01507   +3.64    1492
+   +9   +0.00532   +1.27    +0.00914     +0.01313   +3.18    1491
+  +10   +0.00206   +0.50    +0.00819     +0.01148   +2.80    1490
+  +11   +0.00330   +0.81    +0.00733     +0.00958   +2.34    1489
+  +12   -0.00083   -0.21    +0.00657     +0.00830   +2.04    1488
+   raw f03: mean IC over k=-5..-1 (usable rows) +0.01989 ; over k=+1..+5 (rows after the decision) +0.01805 ; k=0 +0.02461
+   raw f03: IC(0) - IC(-1) = -0.00034 ; IC(+1) - IC(0) = -0.00274 ; (one daily-IC standard error is about 0.00415)
+   same-day spike, paired by day: IC(0) - mean(IC(-1), IC(+1)) = +0.00120 (t=+0.79, n=1498); AR(1) expects +0.00256
+   asymmetry, paired by day: IC(+1) - IC(-1) = -0.00319 (t=-1.16, n=1498); a symmetric profile expects 0
+
+2. pooled regression of f03[t] (demeaned and scaled to unit variance within the day) on fwd_returns[t+j],
+   each demeaned within its day; rows t = 10 .. T-11
+   past returns j=-10..-1 (known at the close of t)        R2=0.00190  placebo (panel rolled 300/450/600/750/900 days) R2: 0.00019 0.00009 0.00007 0.00014 0.00029  n=59200
+   future returns j=0..+10 (not known at the close of t)   R2=0.00349  placebo (panel rolled 300/450/600/750/900 days) R2: 0.00003 0.00005 0.00014 0.00015 0.00097  n=59200
+   both, j=-10..+10                                        R2=0.00522  placebo (panel rolled 300/450/600/750/900 days) R2: 0.00022 0.00014 0.00021 0.00028 0.00125  n=59200
+   for scale: an exogenous AR(1) feature with IC(k) = ic0 * rho^|k| would give R2 of about 0.00279 (future side) and 0.00219 (past side)
+
+3. AR(1) innovation e[t] = (f03[t] - asset mean) - rho * (f03[t-1] - asset mean), rho = 0.8958
+   k    IC( e[t+k], fwd_returns[t] )   t
+   -4   +0.00268                       +0.64
+   -3   +0.01330                       +3.14
+   -2   +0.01056                       +2.58
+   -1   +0.00466                       +1.16
+   +0   +0.00760                       +1.84
+   +1   +0.00065                       +0.15
+   +2   -0.00071                       -0.17
+   +3   -0.00205                       -0.50
+   +4   -0.00020                       -0.05
+   an exogenous AR(1) feature expects ic0 * sqrt(1 - rho^2) * rho^|k| for k <= 0 (0.01094 at k=0) and 0 for k >= 1
+   sd of the innovation / sd of f03 (pooled): 0.4411 ; sqrt(1 - rho^2) = 0.4445
+
+4. universe
+   assets per day: 40 on every one of 1500 days; non-finite cells: features 0, returns 0
+   exact-zero daily returns per asset: max 0 ; days on which f03 repeats the previous day's value, per asset: max 3
+   per-asset return sd, first half / second half: min ratio 0.920 max ratio 1.079 (a dying asset would show a collapse)
+   per-asset mean daily return (bp): min -12.75 median -1.74 max +14.40 ; cross-sectional mean return per day (bp): -0.695

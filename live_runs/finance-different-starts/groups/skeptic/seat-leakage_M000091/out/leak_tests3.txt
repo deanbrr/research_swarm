@@ -1,0 +1,11 @@
+T13 scan of 78 terms (66 pair products, 12 squares) against the label, using days 0..d-1 only.
+T13 columns: cut day d | mean IC of f07*f10 | its t | its rank among the 78 by |t| | best other term and its t
+T13   d=  60 | +0.0569 | t=+2.66 | rank  1 | f03*f04 t=+2.61
+T13   d= 125 | +0.0552 | t=+3.84 | rank  1 | f04*f10 t=+2.79
+T13   d= 250 | +0.0361 | t=+3.47 | rank  1 | f01*f09 t=+2.51
+T13   d= 375 | +0.0370 | t=+4.45 | rank  1 | f01*f09 t=+3.01
+T13   d= 500 | +0.0352 | t=+4.98 | rank  1 | f01*f09 t=+3.40
+T13   d= 750 | +0.0310 | t=+5.31 | rank  1 | f01*f09 t=+2.05
+T13   d=1000 | +0.0326 | t=+6.35 | rank  1 | f08^2 t=+2.17
+T13   d=1250 | +0.0317 | t=+6.83 | rank  1 | f08^2 t=+3.44
+T13   d=1500 | +0.0268 | t=+6.39 | rank  1 | f08^2 t=+3.65

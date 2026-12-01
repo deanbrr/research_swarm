@@ -1,0 +1,43 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+--- reference ---
+slow EMA2 only                                             net   6.01 gross   6.61 to 0.144 act 1.00 | g  16.0 c  1.4 sd  38.5 bp
+slow EMA2 + f05 on burst days (proportional blend)         net   6.47 gross   7.44 to 0.259 act 1.00 | g  18.6 c  2.6 sd  39.3 bp
+   burst days: mean net 49.3 bp, sd 35.1 | day after: mean 1.0 sd 35.4 | other: mean 14.8 sd 38.7
+   turnover on burst days 1.19, on day after 1.19, other 0.144
+--- overlay weight k on burst days: w = S2 + k*mu5 ---
+blend k=0.15                                               net   6.41 gross   7.16 to 0.187 act 1.00 | g  17.6 c  1.9 sd  38.9 bp
+blend k=0.25                                               net   6.48 gross   7.30 to 0.210 act 1.00 | g  18.1 c  2.1 sd  39.2 bp
+blend k=0.40                                               net   6.51 gross   7.39 to 0.231 act 1.00 | g  18.4 c  2.3 sd  39.3 bp
+blend k=0.60                                               net   6.50 gross   7.42 to 0.246 act 1.00 | g  18.6 c  2.5 sd  39.3 bp
+blend k=1.00                                               net   6.47 gross   7.44 to 0.259 act 1.00 | g  18.6 c  2.6 sd  39.3 bp
+blend k=2.00                                               net   6.43 gross   7.44 to 0.269 act 1.00 | g  18.6 c  2.7 sd  39.3 bp
+--- soft threshold kappa (bp) on the f05 leg ---
+soft kappa=10 k=0.4                                        net   6.51 gross   7.36 to 0.221 act 1.00 | g  18.4 c  2.2 sd  39.4 bp
+soft kappa=10 k=1.0                                        net   6.50 gross   7.45 to 0.256 act 1.00 | g  18.8 c  2.6 sd  39.6 bp
+soft kappa=20 k=0.4                                        net   6.50 gross   7.30 to 0.209 act 1.00 | g  18.2 c  2.1 sd  39.3 bp
+soft kappa=20 k=1.0                                        net   6.51 gross   7.43 to 0.250 act 1.00 | g  18.8 c  2.5 sd  39.8 bp
+soft kappa=30 k=0.4                                        net   6.47 gross   7.23 to 0.195 act 1.00 | g  17.9 c  2.0 sd  39.2 bp
+soft kappa=30 k=1.0                                        net   6.51 gross   7.39 to 0.239 act 1.00 | g  18.7 c  2.4 sd  39.8 bp
+soft kappa=40 k=0.4                                        net   6.41 gross   7.14 to 0.182 act 1.00 | g  17.6 c  1.8 sd  39.0 bp
+soft kappa=40 k=1.0                                        net   6.49 gross   7.33 to 0.224 act 1.00 | g  18.5 c  2.2 sd  39.7 bp
+--- base book at reduced gross g0, burst overlay fills to the cap ---
+base gross 1.00 + overlay x=0.5                            net   6.38 gross   7.11 to 0.180 act 1.00 | g  17.4 c  1.8 sd  38.8 bp
+base gross 1.00 + overlay x=0.9                            net   6.48 gross   7.28 to 0.207 act 1.00 | g  18.0 c  2.1 sd  39.1 bp
+base gross 1.00 + overlay x=1.5                            net   6.51 gross   7.38 to 0.230 act 1.00 | g  18.4 c  2.3 sd  39.3 bp
+base gross 0.85 + overlay x=0.5                            net   6.45 gross   7.20 to 0.164 act 1.00 | g  15.2 c  1.6 sd  33.5 bp
+base gross 0.85 + overlay x=0.9                            net   6.53 gross   7.37 to 0.190 act 1.00 | g  15.9 c  1.9 sd  34.0 bp
+base gross 0.85 + overlay x=1.5                            net   6.55 gross   7.45 to 0.210 act 1.00 | g  16.2 c  2.1 sd  34.2 bp
+base gross 0.70 + overlay x=0.5                            net   6.49 gross   7.28 to 0.146 act 1.00 | g  12.9 c  1.5 sd  28.0 bp
+base gross 0.70 + overlay x=0.9                            net   6.56 gross   7.41 to 0.176 act 1.00 | g  13.8 c  1.8 sd  29.0 bp
+base gross 0.70 + overlay x=1.5                            net   6.56 gross   7.47 to 0.192 act 1.00 | g  14.0 c  1.9 sd  29.2 bp
+base gross 0.55 + overlay x=0.5                            net   6.53 gross   7.35 to 0.126 act 1.00 | g  10.5 c  1.3 sd  22.5 bp
+base gross 0.55 + overlay x=0.9                            net   6.50 gross   7.37 to 0.163 act 1.00 | g  11.6 c  1.6 sd  24.4 bp
+base gross 0.55 + overlay x=1.5                            net   6.49 gross   7.40 to 0.174 act 1.00 | g  11.8 c  1.7 sd  24.5 bp
+--- vol scaling of the slow book: w ~ s * rv^a ---
+weights x relvol^-1.0                                      net   6.52 gross   7.54 to 0.259 act 1.00 | g  18.0 c  2.6 sd  37.5 bp
+weights x relvol^-0.5                                      net   6.52 gross   7.51 to 0.259 act 1.00 | g  18.3 c  2.6 sd  38.3 bp
+weights x relvol^+0.0                                      net   6.47 gross   7.44 to 0.259 act 1.00 | g  18.6 c  2.6 sd  39.3 bp
+weights x relvol^+0.5                                      net   6.39 gross   7.32 to 0.258 act 1.00 | g  18.9 c  2.6 sd  40.6 bp
+weights x relvol^+1.0                                      net   6.27 gross   7.18 to 0.258 act 1.00 | g  19.2 c  2.6 sd  42.2 bp

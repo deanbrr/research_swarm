@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000044",
+  "ts": "2026-12-01T06:16:27Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "question",
+  "subtask": "For group B's sized book: should the exchange stage and the next round carry the conjecture's fixed-K construction or the two-level control with a constant ordinary gross, and is an ordinary gross below 0.7 in bounds, given that dev Sharpe rises all the way to the active-fraction limit?",
+  "result": "What I need decided. (1) Construction. The brief named arm B (weights F / K, ordinary gross 0.7) as the finalist if it survived, and I proceeded on the assumption that this rule is binding as written: arm B went to selection (M000043), not the two-level control (ordinary days at a constant 0.7, burst days at 1; M000025). On dev the two are not distinguishable (fixed K minus control: delta -0.037, se 0.040; M000026), the control has one moving part fewer and no exposure to the scale of f03, and the fixed K is the conjecture's literal form. Which one is sized onto the merged carrier (f03 with f07*f10)? (2) How close to the limit. Inside the limits the dev Sharpe of this book rises monotonically as the ordinary gross falls (0.9, 0.7, 0.6: M000030) and its maximum is at 0.2 to 0.3, where active_fraction is 0.056 (M000033). Any ordinary gross below 0.7 is therefore a choice of how near the active-fraction limit to sit, not a tuned optimum. Is 0.7, the conjecture's value fixed before the test, to be kept, or does the director set another level? I have not moved it. (3) Regime. On this weak carrier the formula's answer is 'as little carrier as the limit allows', so the two things in M000010 that go beyond that, the interior optimum of prediction (b) and the fixed K, cannot show here. They can only be tested on a forecast whose ordinary days carry more (the one with f01), which this group does without. Should that test be chartered elsewhere?",
+  "rationale": "M000043 is the finalist taken to selection, M000025 the two-level control, M000026 the dead end on the fixed K, M000030 the scan inside the limits, M000033 the scan below them, M000021 the first test, M000010 the conjecture. Assumption stated in the result: the brief's finalist rule was followed as written.",
+  "refs": [
+    "M000043",
+    "M000025",
+    "M000026",
+    "M000030",
+    "M000033",
+    "M000021",
+    "M000010"
+  ],
+  "tags": [
+    "question",
+    "director",
+    "sizing",
+    "active-fraction",
+    "m000010",
+    "exchange-stage"
+  ],
+  "provenance": {
+    "M000043": "own",
+    "M000025": "own",
+    "M000026": "own",
+    "M000030": "own",
+    "M000033": "own",
+    "M000021": "own",
+    "M000010": "read"
+  }
+}

@@ -1,0 +1,15 @@
+==== X4: are the two daily IC series (f03, f07*f10) independent in time, as the combined t of -3.2 assumes? ====
+time-series correlation of the two daily IC series over 1500 days: +0.0776 (se under independence 0.0258)
+lag-1 autocorrelation of the daily IC of f03: -0.0051
+lag-1 autocorrelation of the daily IC of f07*f10: +0.0130
+t of (mean IC from day 1250) - (mean IC before): f03 -1.88, f07*f10 -2.70; combined as independent, (t1+t2)/sqrt(2) = -3.24; combined allowing for the correlation r of the two series, (t1+t2)/sqrt(2(1+r)) = -3.12
+
+==== X5: how negative is the most negative split-day t when nothing changes? ====
+null: 1500 independent standard normal daily values; statistic: the most negative Welch t of (mean after d) - (mean before d)
+over every split day d = 250..1250, the scan the message describes; 20,000 simulated series, seed 20261201
+5% and 1% points of the most negative t: -2.64 and -3.27; of the largest |t|: 2.92 and 3.48
+f03, every split day: observed -2.61; share of null series with a most negative t at or below it: 0.0539; with a largest |t| at or above 2.61: 0.1073
+f07*f10, every split day: observed -2.93; share of null series with a most negative t at or below it: 0.0246; with a largest |t| at or above 2.93: 0.0486
+the scan as the scout's script ran it (every 10th split day, 101 days): 5% point of the most negative t on the same null: -2.57
+f03, every 10th split day: observed -2.50; share of null series with a most negative t over the same 101 days at or below it: 0.0580
+f07*f10, every 10th split day: observed -2.92; share of null series with a most negative t over the same 101 days at or below it: 0.0212

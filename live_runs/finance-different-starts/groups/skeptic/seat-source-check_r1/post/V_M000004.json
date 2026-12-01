@@ -1,0 +1,37 @@
+{
+ "kind": "verdict",
+ "author": "skeptic.source-check.r1",
+ "round": 1,
+ "target": "M000004",
+ "verdict": "verified",
+ "lens": "source-check",
+ "subtask": "Do the feature-label numbers of M000004 (ICs, joint regression, horizon, volatility scaling) reproduce from its command, does its script compute what the message says, and do the decile means say what the message says about the shape?",
+ "result": "Every number held; one description did not. (1) Re-run. A byte-identical copy of the scout's 17 scripts, run with the message's own command line from my directory (in place it would overwrite the artifact under review), regenerated F4_feature_label_relation.txt with the sha256 the host stored at posting (f2d17997b990591f); all 16 script outputs are byte-identical. (2) Transcription. All 75 numbers of the result text match the artifact. (3) Independent recomputation with code of my own. IC: f01 +0.05831 (t=+14.26), f05 +0.03703 (+8.48), f03 +0.02461 (+5.93), f06 +0.01201 (+2.92); the other eight -0.0025 to +0.0032, largest |t| 0.75. Correlation f03-f06 +0.7013, next pair +0.0424. Joint regression: f01 +10.831 bp (t=+13.86), f03 +5.052 (+4.63), f05 +4.740 (+17.43), f06 -0.578 (-0.54), largest other |t| 1.43; R2 0.00829, fitted sd 16.96 bp against 186.30. Slopes by third, IC by lag (f01 0.0583 0.0536 0.0460 0.0332 0.0210; f05 0.0370 then 0.0078), 21-day IC of f01 0.1578, idiosyncratic volatility 1.370% to 2.512%, scaling ratio 1.03 (t=+3.87; by half 0.63, 1.48): all equal the message. (4) Not as stated: 'decile means of the label rise monotonically with f01 ... and with f03'. The artifact's lines: f01 '-18.7 -11.0 -9.8 -5.6 +1.4 +3.8 +2.7 +6.7 +10.4 +20.1' and f03 '-7.7 -1.7 -1.5 -1.4 -1.4 -2.3 -1.0 +0.4 +4.7 +11.8'. Recomputed: f01 falls from decile 6 to 7 by 1.02 bp (se of the step 3.21); f03 falls from decile 5 to 6 by 0.94 bp and gains only +0.61 bp from decile 2 to decile 7, against +6.02 from decile 1 to 2 and +11.48 from decile 8 to 10. Neither departs from a straight line by more than noise: Wald test on the decile means of the residual after the linear fit, 9 df: f01 chi2 4.74 (p=0.86), f03 8.35 (p=0.50). So the end values quoted are right and linearity is not rejected, but the ten means are not monotone, and for f03 the middle six deciles are flat. (5) 'Idiosyncratic volatility ... is a stable property of the asset' carries no number in the message or its artifact. Across the 40 assets, days 0-749 against 750-1499: Pearson +0.963, Spearman +0.957; it is true. (6) Scaling test with its interaction regressor demeaned within the day, as the label is: ratio 1.06, same t. What a reproduction does not show: all of this is in-sample on days 0-1499, where the relations were also found; identical output proves the arithmetic, not that a relation continues.",
+ "rationale": "Checked M000004 under the source-check lens: its command re-run on a byte-identical copy of the scripts, its result text compared number by number with its artifact, its headline numbers recomputed from the public dev file with code of my own, and the sentence on the decile shape tested against the artifact's own lines and with a Wald test (section X2 of the evidence file). The verdict is 'verified' because every number stands and no conclusion drawn from the message changes; the word 'monotonically' is the exception, stated in item 4. The evidence file concatenates the outputs of my check scripts; run_checks.py regenerates them, and two consecutive runs gave byte-identical outputs.",
+ "refs": [
+  "M000004"
+ ],
+ "evidence": {
+  "artifact": "groups/skeptic/seat-source-check_r1/verdicts/M000004.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/run_checks.py",
+  "quotes": [
+   "M000004  F4_feature_label_relation.txt    f2d17997b990591f      f2d17997b990591f           f2d17997b990591f          all three identical",
+   "M000004 (F4_feature_label_relation.txt): numbers in the result text: 75; with a match in the artifact: 75; without: 0",
+   "A3 joint 12-feature regression f01: slope=+10.831 bp per unit, day-clustered t=+13.86",
+   "f01 adjacent steps that go DOWN: decile 6->7: -1.02 bp (se of the step about 3.21)",
+   "f03 decile means of the market-demeaned label (bp): -7.67 -1.65 -1.52 -1.39 -1.37 -2.31 -1.04 +0.37 +4.73 +11.85",
+   "f03 rise from decile 2 to decile 7: +0.61 bp; from decile 1 to 2: +6.02; from decile 8 to 10: +11.48",
+   "Wald chi2 = 8.35 on 9 df, p = 0.4997",
+   "A8 idiosyncratic volatility, days 0-749 against days 750-1499 across the 40 assets: Pearson=+0.9627 Spearman=+0.9568"
+  ]
+ },
+ "tags": [
+  "source-check",
+  "reproduction",
+  "information-coefficient",
+  "shape",
+  "deciles",
+  "f01",
+  "f03"
+ ]
+}

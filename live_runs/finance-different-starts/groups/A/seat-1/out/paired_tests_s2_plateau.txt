@@ -1,0 +1,7 @@
+E000054 minus E000058 (f03 linear EMA: h=3 vs h=2, dev, cost x1; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=1.7086 delta=+0.0539 se=0.0581 z=+0.93 p_one_sided=0.1793 n=1500 method=ledoit_wolf_ewc
+E000059 minus E000054 (f03 linear EMA: h=4 vs h=3, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=1.7625 delta=-0.0243 se=0.0476 z=-0.51 p_one_sided=0.6938 n=1500 method=ledoit_wolf_ewc
+E000059 minus E000058 (f03 linear EMA: h=4 vs h=2, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=1.7086 delta=+0.0296 se=0.1044 z=+0.28 p_one_sided=0.389 n=1500 method=ledoit_wolf_ewc
+E000058 minus E000004 (f03 linear EMA h=2 vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=1.7086 sharpe_incumbent=0.2672 delta=+1.4414 se=0.1734 z=+8.31 p_one_sided=2.062e-11 n=1500 method=ledoit_wolf_ewc
+E000059 minus E000004 (f03 linear EMA h=4 vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=0.2672 delta=+1.4710 se=0.2403 z=+6.12 p_one_sided=6.203e-08 n=1500 method=ledoit_wolf_ewc
+E000058 minus E000033 (f03 shape at h=2: linear EMA vs rank EMA, dev, cost x1; days 0-1499): sharpe_challenger=1.7086 sharpe_incumbent=1.4733 delta=+0.2354 se=0.0970 z=+2.43 p_one_sided=0.009375 n=1500 method=ledoit_wolf_ewc
+E000059 minus E000034 (f03 shape at h=4: linear EMA vs rank EMA, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=1.4354 delta=+0.3028 se=0.1103 z=+2.74 p_one_sided=0.004152 n=1500 method=ledoit_wolf_ewc

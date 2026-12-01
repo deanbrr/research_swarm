@@ -1,0 +1,70 @@
+{
+  "id": "E000081",
+  "ts": "2026-12-01T06:42:45Z",
+  "round": 1,
+  "stage": "r1e2",
+  "seat": "B.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "958ec17cb317",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": false,
+    "violations": [
+      {
+        "metric": "active_fraction",
+        "value": 0.056,
+        "rule": ">= 0.8",
+        "hard": true,
+        "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+      }
+    ]
+  },
+  "cached_from": null,
+  "runtime_s": 1.943,
+  "public_score": 3.694866739636965,
+  "score_se": 0.282666416974512,
+  "public_metrics": {
+    "turnover": 0.1377480785713284,
+    "gross_exposure": 0.24480000000000002,
+    "active_fraction": 0.056,
+    "max_drawdown": 0.006438714309021321,
+    "hit_rate": 0.5693333333333334,
+    "gross_sharpe": 4.643064934438172,
+    "annual_return": 0.09564404100814901,
+    "annual_volatility": 0.025885653732006155,
+    "annual_cost": 0.03471251579997475,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.28546,
+    "max_abs_unit_difference": 0.017430258831087307
+  },
+  "diagnostics": {
+    "net_sharpe": 3.694866739636965,
+    "gross_sharpe": 4.643064934438172,
+    "mean_daily_gross_bp": 5.17287923841761,
+    "mean_daily_cost_bp": 1.3774807857132838,
+    "mean_daily_net_bp": 3.7953984527043256,
+    "breakeven_cost_bp": 37.553186164691226,
+    "net_sharpe_at_cost_multiple": {
+      "0": 4.643064934438172,
+      "1": 3.694866739636965,
+      "2": 2.4925841021387627,
+      "3": 1.0974938948795465
+    },
+    "net_sharpe_by_third": [
+      3.561691592076753,
+      4.187318450720143,
+      3.314017786954693
+    ],
+    "share_of_net_return_from_best_5_days": 0.1022385396685899,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 1.8
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/ledger/series/E000081.json"
+}

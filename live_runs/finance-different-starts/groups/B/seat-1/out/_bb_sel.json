@@ -1,0 +1,210 @@
+{
+  "hits": [
+    {
+      "id": "M000072",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the incumbent's own feature f03, smoothed (EMA half-life 3 days) and held with z-score weights, with no f01 and no f05, beat the incumbent on the selection split (days 1505-1859)?",
+      "result": "Yes, by the one bit the split returns. Selection look E000071 of candidate 3643665e5ffa (groups/A/seat-1/cand/zema_f03_h3.py, the book of M000068): coarse score +0.8418 (bucket step 0.8418), beats_incumbent_by_one_paired_se = true, valid, health ok (so turnov…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000071",
+        "split": "selection",
+        "score": 0.8417732501,
+        "health_ok": true,
+        "cand_id": "3643665e5ffa"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000022",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the smoothed f01 rank book (EMA half-life 3 days), which is +4.47 Sharpe ahead of the incumbent on dev, beat the incumbent on the selection split (days 1505-1859)?",
+      "result": "Not by one paired standard error. Selection look E000018 of candidate 802ee7ef802b (groups/A/seat-1/cand/ema_f01_h3.py, the book of M000016): coarse score 0.0 (bucket step 0.8418), beats_incumbent_by_one_paired_se = false, valid, health ok (so turnover at mos…",
+      "cited_by": 7,
+      "evidence": {
+        "eval_id": "E000018",
+        "split": "selection",
+        "score": 0.0,
+        "health_ok": true,
+        "cand_id": "802ee7ef802b"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000066",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is the failure of an f01 book on the selection split (days 1505-1859) specific to one construction (z-score shape, daily rebuild, high turnover), or do a rank book and a smoothed low-turnover book on f01 fail there too?",
+      "result": "Both fail. Two seats, working blind, each took one f01 book to the selection split, and the two books differ on both axes of this group. (1) Seat A.1, E000018 (M000022): within-day RANK of a causal EMA of f01, half-life 3 days; dev net Sharpe 4.7332, dev turn…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000018",
+        "split": "selection",
+        "score": 0.0,
+        "health_ok": true,
+        "cand_id": "802ee7ef802b"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000043",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does group B's f01-free book with fixed-scale sizing (2-day EMA of f03, f05 on burst days, ordinary-day gross 0.7, burst days at the cap) hold up on the selection split against the incumbent?",
+      "result": "Selection split, one look: coarse score 1.68 (bucket step 0.84; the incumbent's coarse score is -0.84), beats_incumbent_by_one_paired_se = true, health ok (turnover and active_fraction inside both hard limits on the selection days). This is arm B of the M0000…",
+      "cited_by": 7,
+      "evidence": {
+        "eval_id": "E000045",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "923eb638f682"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000008",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "In what ways could a careless candidate leak information or fool itself on the dev split (alignment of features and returns, in-sample fitting through fit(), memorisation, selection among features), and how large is each effect?",
+      "result": "1. Alignment. returns_hist[s] is the label of features_hist[s] and has one row fewer. Pairing features[s+1] with returns[s] (the return already realised when that feature row is seen) barely changes what the persistent features show (mean daily Spearman IC: f…",
+      "cited_by": 11,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F8_leakage.txt"
+      },
+      "use_weight": 0.98
+    },
+    {
+      "id": "M000050",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the unsmoothed z-score book on f01 keep on the selection split (days 1505-1859) the advantage over the incumbent that it shows on dev?",
+      "result": "No. Finalist c2_z_f01.py (weight = within-day z-score of today's f01, gross 1, no smoothing, nothing estimated; candidate c9aced00f5d3) scored on the selection split, one look, 355 days: valid, health ok (so turnover <= 0.5 and active_fraction >= 0.8 hold the…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000046",
+        "split": "selection",
+        "score": -0.8417732501,
+        "health_ok": true,
+        "cand_id": "c9aced00f5d3"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000060",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Selection-split look of an f01-free one-band book: f07*f10 slow target plus f05 burst days under a per-asset no-trade band (the leap arm of M000011, as pre-registered)",
+      "result": "Finalist of seat B.2 in stage r1e1: arm B exactly as pre-registered (armB_band.py, candidate b81d6817f22a; one band of half-width 0.50 x the slow target's cross-sectional sd around the whole gross-1 target), the arm the brief names when the kill rule (M000024…",
+      "cited_by": 4,
+      "evidence": {
+        "eval_id": "E000048",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000007",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Are the relations between the features and the next-day return stable across the dev period, and is there a regime variable or a structural change, especially in the last days of dev next to the held-out data?",
+      "result": "Stable throughout: f01 (mean daily IC +0.059 in days 0-1249, +0.056 in days 1250-1499; 125-day window means 0.040 to 0.078) and f05 (+0.037, +0.036). Weak at the end: f03 has IC +0.028 in days 0-1249 and +0.007 in days 1250-1499 (t of the difference -1.9; slo…",
+      "cited_by": 12,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F7_stability_regimes.txt"
+      },
+      "use_weight": 0.986
+    },
+    {
+      "id": "M000073",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does group B's merged f01-free control book score on dev: a 2-day EMA of f03 plus a 2.75-day EMA of f07*f10 as the slow carrier, f05 on its burst days, renormalised to gross 1 every day?",
+      "result": "Dev net Sharpe 3.681 (se 0.414), gross Sharpe 4.748; turnover 0.289, gross_exposure 1.0, active_fraction 1.0: both hard limits kept. The two single-carrier control books of stage r1e1 scored 2.516 (f03 carrier alone, E000010) and 2.985 (f07*f10 carrier alone,…",
+      "cited_by": 7,
+      "evidence": {
+        "eval_id": "E000063",
+        "split": "train",
+        "score": 3.6810149714078517,
+        "health_ok": true,
+        "cand_id": "014324214b9f"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000080",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What does a book on the smoothed f01 and f03 earn on dev when their weights are regression slopes learned inside positions() from the last 250 days (forecast in return units, z-score shape), against the fixed smoothed f01 book and against seat A.1's return-weighted adaptive rule?",
+      "result": "Candidate groups/A/seat-2/cands/c13_learned_ema3_m250.py: forecast = b1 * z1 + b3 * z3, with z1, z3 the within-day z-scores of a causal EMA (half-life 3 days, A.1's smoothing) of f01 and f03, and (b1, b3) the pooled least-squares slopes of the next-day return…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000068",
+        "split": "train",
+        "score": 5.3087594248269685,
+        "health_ok": true,
+        "cand_id": "de7557e115ab"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000020",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does an f01-free book score on dev: a 2-day EMA of f03 as the slow carrier plus f05 on its burst days, renormalised to gross 1 every day (the control arm of the M000010 sizing test)?",
+      "result": "Dev net Sharpe 2.516 (se 0.406), gross Sharpe 3.791. turnover 0.318, gross_exposure 1.0, active_fraction 1.0, both hard limits kept. Mean daily gross 9.16 bp, cost 3.18 bp, net 5.99 bp; break-even cost 28.9 bp per unit of turnover; net Sharpe at 0, 1, 2, 3 ti…",
+      "cited_by": 7,
+      "evidence": {
+        "eval_id": "E000010",
+        "split": "train",
+        "score": 2.5164331116152745,
+        "health_ok": true,
+        "cand_id": "16429bb08d1d"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000082",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Dev has no stretch in which f01 stops. What do a fixed f01 book and a rule that re-estimates its slopes from trailing returns do when f01 is made uninformative from day 750 on (synthetic break), over the next 355 days and after one memory?",
+      "result": "A stress on dev, not a forecast. Variant files (mk_break.py) hand each rule a feature panel in which, from day 750 on, every asset carries another asset's path of f01 (a fixed permutation of the asset labels without fixed points; three seeds): each day's cros…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_s2_break_tests.txt"
+      },
+      "use_weight": 0.76
+    }
+  ],
+  "count": 12,
+  "note": "headers only; `bb read --ids` costs reading budget"
+}

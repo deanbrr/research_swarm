@@ -1,0 +1,53 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000035",
+  "ts": "2026-12-01T06:11:53Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "Is the range of smoothing half-lives that is flat for f01 (2 to 4 days) also flat for the incumbent's f03, and how certain is the advantage over the incumbent at each half-life, at twice the cost and with one more day of lag?",
+  "result": "Book: within-day rank of a causal per-asset EMA of f03, gross 1; dev; evaluator runs only. Net Sharpe 1.4728 at 2 days (E000033), 1.4456 at 3 (E000032), 1.4349 at 4 (E000034); turnover 0.19101 / 0.15892 / 0.13927. Incumbent (raw f03, E000004): 0.2671, turnover 0.42311. Paired sharpe_diff_test (ewc) on the evaluator's daily series: 3 vs 2 days delta -0.0272 (se 0.0816, z -0.33); 4 vs 3 days -0.0107 (se 0.0575, z -0.19); 4 vs 2 days -0.0378 (se 0.1225, z -0.31). Flat over 2-4 days, the same range as for f01 (M000017). Against the incumbent the paired gain is about the same at each half-life, but its standard error grows with the half-life, because a longer average tracks the incumbent less closely (correlation of daily net returns with the incumbent 0.90191 / 0.85176 / 0.81261): +1.2061 (se 0.1652, z +7.30) at 2 days, +1.1789 (se 0.2175, z +5.42) at 3, +1.1682 (se 0.2473, z +4.72) at 4. At twice the cost the order reverses, 0.5801 / 0.7023 / 0.7809 (incumbent -1.7076); at three times the cost only 4 days stays positive (0.1270). One more day of lag on every feature row at 3 days (E000035): net 1.3474; paired against the unlagged book -0.0982 (se 0.0724, z -1.36); still +1.0807 (se 0.2676, z +4.04) over the incumbent. A calculation, not a score: scaling the dev standard errors by sqrt(1500 / 355) = 2.06 for one 355-day slice gives an expected z against the incumbent of about 3.6, 2.6 and 2.3 at 2, 3 and 4 days, if what dev shows carries over. Sub-periods of the evaluator's series: the 3-day book's net Sharpe by 250-day block is +0.79 +1.69 +1.96 +1.97 +2.18 +0.01, the incumbent's -0.09 +0.54 +0.97 +1.29 +0.03 -1.11. Not run through the evaluator for f03: half-lives below 2 and above 4; paired tests at twice the cost.",
+  "rationale": "Derived from five evaluations of this seat: E000033, E000032 (M000032), E000034 (half-lives 2, 3, 4), E000035 (lag) and E000004 (incumbent, M000014). M000017 is the same table for f01, M000003 the scout's persistence numbers for f03.",
+  "refs": [
+    "E000033",
+    "E000032",
+    "E000034",
+    "E000035",
+    "E000004",
+    "M000032",
+    "M000014",
+    "M000017",
+    "M000003"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/out/f03_table.txt",
+    "artifact_sha256": "0ac584d6e1a1ad4e5dcc17c7d40a5dae5fed0fff2f5b7f925b4585664db41621",
+    "quotes": [
+      "E000033 minus E000004 (EMA(f03) h=2 vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.4733 sharpe_incumbent=0.2672 delta=+1.2061 se=0.1652 z=+7.30",
+      "E000032 minus E000004 (EMA(f03) h=3 vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.4461 sharpe_incumbent=0.2672 delta=+1.1789 se=0.2175 z=+5.42",
+      "E000034 minus E000004 (EMA(f03) h=4 vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.4354 sharpe_incumbent=0.2672 delta=+1.1682 se=0.2473 z=+4.72",
+      "E000032 minus E000033 (EMA(f03) h=3 vs EMA(f03) h=2, dev, cost x1): sharpe_challenger=1.4461 sharpe_incumbent=1.4733 delta=-0.0272 se=0.0816 z=-0.33",
+      "E000034 minus E000032 (EMA(f03) h=4 vs EMA(f03) h=3, dev, cost x1): sharpe_challenger=1.4354 sharpe_incumbent=1.4461 delta=-0.0107 se=0.0575 z=-0.19",
+      "E000035 minus E000032 (EMA(f03) h=3 lagged one more day vs EMA(f03) h=3, dev, cost x1): sharpe_challenger=1.3479 sharpe_incumbent=1.4461 delta=-0.0982 se=0.0724 z=-1.36",
+      "E000032: sharpe_by_250_day_block= +0.79 +1.69 +1.96 +1.97 +2.18 +0.01",
+      "E000004: sharpe_by_250_day_block= -0.09 +0.54 +0.97 +1.29 +0.03 -1.11"
+    ],
+    "quotes_verified": true,
+    "command": "SW eval each groups/A/seat-1/cand/ema_f03_h<h>.py on train; PAIRED_OUT=groups/A/seat-1/out/paired_tests_f03.txt bash groups/A/seat-1/paired.sh <E-id> <E-id> <label> for each pair; python groups/A/seat-1/replica2.py blocks E000006 E000005 E000032 E000004 > out/dev_blocks.txt; python groups/A/seat-1/mk_table_f03.py > groups/A/seat-1/out/f03_table.txt"
+  },
+  "tags": [
+    "f03",
+    "smoothing",
+    "half-life",
+    "plateau",
+    "paired-test",
+    "no-f01"
+  ],
+  "provenance": {
+    "M000032": "own",
+    "M000014": "own",
+    "M000017": "own",
+    "M000003": "shown"
+  }
+}

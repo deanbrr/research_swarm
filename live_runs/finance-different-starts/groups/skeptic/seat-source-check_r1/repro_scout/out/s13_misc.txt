@@ -1,0 +1,74 @@
+== s13 remaining checks (public dev split) ==
+
+-- storage precision --
+f00: every value survives a round trip through float16 unchanged: True
+f01: every value survives a round trip through float16 unchanged: True
+f02: every value survives a round trip through float16 unchanged: True
+f03: every value survives a round trip through float16 unchanged: True
+f04: every value survives a round trip through float16 unchanged: True
+f05: every value survives a round trip through float16 unchanged: True
+f06: every value survives a round trip through float16 unchanged: True
+f07: every value survives a round trip through float16 unchanged: True
+f08: every value survives a round trip through float16 unchanged: True
+f09: every value survives a round trip through float16 unchanged: True
+f10: every value survives a round trip through float16 unchanged: True
+f11: every value survives a round trip through float16 unchanged: True
+fwd_returns: every value survives a round trip through float16 unchanged: False
+float16 carries 11 significant bits: the spacing between representable values is 0.00049 near 0.5-1, 0.00098 near 1-2, 0.0020 near 2-4, 0.031 near 32-64
+
+-- ties within a day (two assets with exactly the same feature value on the same day) --
+f00: tied values=130 in 60000 cells; days with at least one tie=126 of 1500
+f01: tied values=131 in 60000 cells; days with at least one tie=128 of 1500
+f02: tied values=140 in 60000 cells; days with at least one tie=135 of 1500
+f03: tied values=101 in 60000 cells; days with at least one tie=98 of 1500
+f04: tied values=126 in 60000 cells; days with at least one tie=120 of 1500
+f05: tied values=109 in 60000 cells; days with at least one tie=106 of 1500
+f06: tied values=134 in 60000 cells; days with at least one tie=130 of 1500
+f07: tied values=135 in 60000 cells; days with at least one tie=132 of 1500
+f08: tied values=142 in 60000 cells; days with at least one tie=137 of 1500
+f09: tied values=377 in 60000 cells; days with at least one tie=325 of 1500
+f10: tied values=131 in 60000 cells; days with at least one tie=127 of 1500
+f11: tied values=139 in 60000 cells; days with at least one tie=135 of 1500
+
+-- tails of the label once each asset is standardised by its own full-sample sd --
+pooled excess kurtosis of standardised returns=+1.433; skew=-0.056
+|z| > 3: observed=488 expected_if_normal=161.99
+|z| > 4: observed=111 expected_if_normal=3.80
+|z| > 5: observed=39 expected_if_normal=0.03
+|z| > 6: observed=8 expected_if_normal=0.00
+market-demeaned and standardised: excess kurtosis=+2.115; |z|>4: 158 (normal 3.8); |z|>5: 51
+Student-t fitted to the market-demeaned standardised label: degrees of freedom=6.45 scale=0.831
+days by number of |z|>4 cells: 0:1346 1:150 2:4; per asset: min=0 max=8
+market label: excess kurtosis=+0.059; largest |z|=3.89
+
+-- do day-level feature means say anything about the market (equal-weight) label of that day? --
+corr(cross-sectional mean of feature[t], market label[t]); se about 0.026
+f00:-0.014 f01:-0.007 f02:-0.019 f03:-0.047 f04:+0.072 f05:+0.032 f06:-0.014 f07:-0.015 f08:+0.020 f09:+0.006 f10:-0.019 f11:-0.003
+f05 on burst days only: corr(mean f05, market label)=+0.035 (n=84, se about 0.109); slope=+2.68 bp per unit of mean f05
+corr(cross-sectional mean of feature[t], |market label[t]|):
+f00:-0.045 f01:-0.000 f02:-0.022 f03:+0.001 f04:-0.018 f05:+0.024 f06:-0.009 f07:-0.024 f08:+0.033 f09:-0.073 f10:+0.003 f11:+0.026
+
+-- f09's common component c[t] against the size of the market move --
+sd of the market label by quintile of c[t]: q1=0.01019 q2=0.00995 q3=0.00972 q4=0.00914 q5=0.00847
+mean cross-sectional sd of the label by quintile of c[t]: q1=0.01843 q2=0.01840 q3=0.01834 q4=0.01826 q5=0.01847
+Levene test for equal market variance across the quintiles: statistic=2.47 p=0.043
+c[t] distribution: p1=-1.82 p5=-1.20 p25=-0.45 p50=+0.13 p75=+0.67 p95=+1.44 p99=+2.22; skew=-0.02 excess kurtosis=+0.12
+daily change of c: sd=0.300 excess kurtosis=-0.08 largest |change|=1.03
+EMA of c with half-life 5: sd=0.694 min=-1.73 max=+2.07; share of days above +0.5: 0.305; below -0.5: 0.192
+EMA of c with half-life 21: sd=0.551 min=-1.18 max=+1.58; share of days above +0.5: 0.239; below -0.5: 0.142
+EMA of c with half-life 63: sd=0.423 min=-1.18 max=+0.97; share of days above +0.5: 0.180; below -0.5: 0.065
+
+-- per-asset dispersion of each feature against the asset's return volatility (Spearman over 40 assets), by half --
+f00: corr(sd of feature in days 0-749, vol)=-0.321; in days 750-1499=+0.153; corr(sd in first half, sd in second half)=-0.147
+f01: corr(sd of feature in days 0-749, vol)=+0.304; in days 750-1499=+0.052; corr(sd in first half, sd in second half)=-0.074
+f02: corr(sd of feature in days 0-749, vol)=-0.035; in days 750-1499=+0.088; corr(sd in first half, sd in second half)=-0.159
+f03: corr(sd of feature in days 0-749, vol)=-0.277; in days 750-1499=-0.286; corr(sd in first half, sd in second half)=+0.055
+f04: corr(sd of feature in days 0-749, vol)=+0.135; in days 750-1499=+0.151; corr(sd in first half, sd in second half)=-0.115
+f05: corr(sd of feature in days 0-749, vol)=-0.029; in days 750-1499=+0.002; corr(sd in first half, sd in second half)=-0.101
+f06: corr(sd of feature in days 0-749, vol)=+0.159; in days 750-1499=-0.286; corr(sd in first half, sd in second half)=-0.215
+f07: corr(sd of feature in days 0-749, vol)=-0.129; in days 750-1499=+0.313; corr(sd in first half, sd in second half)=+0.038
+f08: corr(sd of feature in days 0-749, vol)=+0.090; in days 750-1499=+0.219; corr(sd in first half, sd in second half)=-0.167
+f09: corr(sd of feature in days 0-749, vol)=-0.007; in days 750-1499=+0.029; corr(sd in first half, sd in second half)=+0.173
+f10: corr(sd of feature in days 0-749, vol)=+0.159; in days 750-1499=+0.509; corr(sd in first half, sd in second half)=-0.175
+f11: corr(sd of feature in days 0-749, vol)=+0.022; in days 750-1499=-0.088; corr(sd in first half, sd in second half)=-0.178
+reference sd under independence: 0.160

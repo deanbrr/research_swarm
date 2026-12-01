@@ -1,0 +1,56 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000041",
+  "ts": "2026-12-01T06:13:59Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Red-team for timing and for an estimate made inside positions(): what does one more day of lag on every feature row cost the unsmoothed f01 z-score book and the learned two-signal book on dev?",
+  "result": "Each rule was re-scored with today's feature row dropped and feature row s paired with returns_hist row s+1 (wrapper written by mk_lag.py); the lagged book holds nothing on day 0 (active_fraction 0.9993). Two-signal book with learned weights (c4, E000019) lagged = c7, this evaluation E000022: net Sharpe 4.5442 against 4.7203, gross 5.9938 against 6.1434, turnover 0.3430 against 0.3413; net by third 4.509 / 4.743 / 4.398 against 4.668 / 4.903 / 4.600; paired sharpe_diff_test, original minus lagged: +0.1762 (se 0.1219, z +1.445). z-score book on f01 (c2, E000016) lagged = c6, E000021: net 4.1925 against 4.4386, gross 5.5287 against 5.7656, turnover 0.3155 against 0.3157; net by third 4.440 / 3.567 / 4.554 against 4.562 / 3.932 / 4.807; paired, original minus lagged: +0.2462 (se 0.1309, z +1.881). Mean daily gross return falls from 13.716 to 13.048 bp (-4.9%) for the f01 book and from 14.741 to 14.196 bp (-3.7%) for the two-signal book. The scout measured an IC of 0.054 against 0.058 for f01 observed one day earlier (-7%) and no change for f03 (0.025 and 0.025). So one more day of lag costs 0.18 to 0.25 of net Sharpe, 4 to 5% of the gross return: neither nothing nor everything, the size the features' persistence predicts. In the code the regression asserts features_hist.shape[0] == t + 1 and uses feature rows lo..t-1 with return rows lo..t-1. A private check (out/check_candidates.txt, not a score) found the slopes inside the file equal to an independent least-squares fit on exactly those rows (+11.0433 and +4.6508 bp at t = 1499) and different from the fit with features taken one row later (+10.5652 and +4.4060 bp).",
+  "rationale": "E000022 is the lagged two-signal book and E000019 its original; E000021 is the lagged z-score book and E000016 its original. M000004 gave the IC of each feature observed L days earlier, the prediction this is checked against; M000008 warned that a timing error is nearly invisible on f01, which is why the pairing is asserted in code and tested with an independent fit and not judged by the score alone. Lines are in file groups/A/seat-2/facts/A2_lag_tests.txt; the private check is file groups/A/seat-2/out/check_candidates.txt.",
+  "refs": [
+    "E000022",
+    "E000019",
+    "E000021",
+    "E000016",
+    "M000004",
+    "M000008",
+    "file:groups/A/seat-2/facts/A2_lag_tests.txt",
+    "file:groups/A/seat-2/out/check_candidates.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000022",
+    "split": "train",
+    "cand_id": "dae7f91b8ed1",
+    "valid": true,
+    "score": 4.544217030932842,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.343017087189529,
+      "gross_exposure": 0.9993333333333333,
+      "active_fraction": 0.9993333333333333,
+      "max_drawdown": 0.027742312579503436,
+      "hit_rate": 0.6124082721814543,
+      "gross_sharpe": 5.993822220155601,
+      "annual_return": 0.27129478495431286,
+      "annual_volatility": 0.05970110650692694,
+      "annual_cost": 0.08644030597176133,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "red-team",
+    "lag",
+    "leakage",
+    "alignment",
+    "f01",
+    "f03",
+    "learned-weight"
+  ],
+  "provenance": {
+    "M000004": "read",
+    "M000008": "read"
+  }
+}

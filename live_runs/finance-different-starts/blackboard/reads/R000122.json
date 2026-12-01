@@ -1,0 +1,18 @@
+{
+  "id": "R000122",
+  "ts": "2026-12-01T07:34:03Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000002",
+    "M000004",
+    "M000011",
+    "M000028",
+    "M000003",
+    "M000073",
+    "M000007",
+    "M000043"
+  ],
+  "query": "permuted assets shuffled labels control book"
+}

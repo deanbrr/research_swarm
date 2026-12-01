@@ -1,0 +1,50 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000038",
+  "ts": "2026-12-01T06:13:14Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "fact",
+  "subtask": "What weight does a pooled regression of past returns on [z(f01), z(f03)] give f03 relative to f01 through the dev period, with all past days and with a 250-day memory, and what would it give in the first days?",
+  "result": "Slopes in bp of next-day return per unit of within-day z-score, from the candidates' own learned_slopes() run on the public dev data; a = slope_f03 / slope_f01 is the weight of z(f03) relative to z(f01) in the day's book. All past days (c4): a = +0.345 at decision day 250, +0.403 at 500, +0.476 at 750, +0.536 at 1000, +0.492 at 1250, +0.421 at 1499; over days 250-1499 min 0.314, median 0.477, max 0.555. 250-day memory (c5): a = +0.345, +0.486, +0.631, +0.748, +0.324, +0.076 on the same days; min 0.024, median 0.483, max 0.928. Neither learned slope is negative on any of the 1250 decision days after the warm-up, in either version. Realised slopes inside each 250-day block, in block order (in-sample description): f03 +4.47, +4.89, +6.74, +7.07, +3.75, +0.90 bp; f01 +12.95, +10.07, +10.69, +9.45, +11.59, +11.73 bp. By third: f03 +4.64, +6.90, +2.33 bp; f01 +11.51, +10.07, +11.60 bp. First days, had there been no warm-up: at decision day 1 the estimate is slope_f01 -8.14 bp and slope_f03 +21.41 bp (a = -2.629: a book short f01); day 2 +38.27 and +23.47; day 10 +21.18 and +17.73 (a 0.837); day 60 +14.85 and +5.47 (a 0.369); day 249 +12.90 and +4.34 (a 0.337). The candidates do not trade on those: with fewer than 250 days of history they hold the z(f01) book. On a held-out split the first call has t >= 1505, five days after the last dev decision day, where a was 0.421 (all past days) and 0.076 (250-day memory).",
+  "rationale": "Describes the estimates inside my evaluations E000019 (all past days, reported in M000036) and E000020 (250-day memory, reported in M000037). M000004 reported the full-sample joint slopes (+10.8 and +5.1 bp per unit of feature) and M000007 the weaker f03 slope in days 1250-1499; this adds what a rule that learns only from past rows would have used on each day. No score is involved: the artifact is the output of weight_path.py on train.npz.",
+  "refs": [
+    "M000036",
+    "M000037",
+    "E000019",
+    "E000020",
+    "M000004",
+    "M000007"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-2/facts/A2_learned_weight_path.txt",
+    "artifact_sha256": "fca70a1e127ed6a317d60f20b907db8ca26812cfaaecd27c3e74a88c839c8ee2",
+    "quotes": [
+      "c4 over decision days 250-1499: a min +0.314, 10th percentile +0.387, median +0.477, 90th percentile +0.526, max +0.555",
+      "c5 over decision days 250-1499: a min +0.024, 10th percentile +0.286, median +0.483, 90th percentile +0.743, max +0.928",
+      "c4 decision day 1499: slope_f01 +11.04 bp, slope_f03 +4.65 bp, a = +0.421",
+      "c5 decision day 1499: slope_f01 +12.15 bp, slope_f03 +0.92 bp, a = +0.076",
+      "c5 days on which the learned slope of f03 is negative: 0 of 1250; of f01: 0 of 1250",
+      "no warm-up, decision day 1: slope_f01 -8.14 bp, slope_f03 +21.41 bp, a = -2.629",
+      "realised, days 1250-1499: slope_f01 +11.73 bp, slope_f03 +0.90 bp, ratio +0.077",
+      "realised, days 500- 999: slope_f01 +10.07 bp, slope_f03 +6.90 bp, ratio +0.686"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy python groups/A/seat-2/weight_path.py > groups/A/seat-2/facts/A2_learned_weight_path.txt"
+  },
+  "tags": [
+    "f03",
+    "f01",
+    "learned-weight",
+    "pooled-regression",
+    "stability",
+    "cold-start"
+  ],
+  "provenance": {
+    "M000036": "own",
+    "M000037": "own",
+    "M000004": "read",
+    "M000007": "read"
+  }
+}

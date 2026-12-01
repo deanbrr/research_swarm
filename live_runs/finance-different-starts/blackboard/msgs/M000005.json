@@ -1,0 +1,46 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000005",
+  "ts": "2026-12-01T03:59:05Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Why does f05 have extreme tails (range +/-36, excess kurtosis 35), when do its large values occur, can they be anticipated, and how do they relate to the next-day return?",
+  "result": "f05 is a mixture by DAY, not by cell. On 84 of the 1500 days (5.6%) the whole cross-section of f05 is scaled up: its cross-sectional sd is 7.1 to 13.5 (mean 9.9) on those days and 0.65 to 1.36 on the other 1416, with no day in between; within a day the shape is normal in both cases. Those days hold 94.6% of all cells with |f05|>3 and 85.6% of f05's sum of squares. They arrive like independent draws: gaps between them have mean 17.3 and median 12 days (geometric: 17.9 and 12), 4 adjacent pairs (4.7 expected), autocorrelation of the burst indicator -0.009 at lag 1, 9 to 20 per 250-day block, no pattern in day_index mod 5 or mod 21. Nothing measured on the day before differs (sd of f05, |market return|, f09's common component), and on the burst day the other eleven features have their usual cross-sectional mean and sd (largest |t| 1.9). A burst day is recognisable at decision time from features[t] alone. Relation to the label: the slope of the market-demeaned label on f05 is the same on both kinds of day, +4.9 bp per unit on burst days (day-clustered t=+17.1) and +3.9 on other days (t=+5.0), and it stays linear into the tails (bucket means -70 bp where f05 is about -15, +79 bp where it is about +15). Because f05 is ten times larger on burst days, the part of the label it explains has sd 48.9 bp there (label sd 193 bp, R2 6.4%) against 3.9 bp on other days (R2 0.04%). Daily Spearman IC of f05: +0.263 on burst days (t=+16.3, positive on 95% of them), +0.024 on other days (t=+5.5). Burst days carry 88% of f05's total cross-sectional covariance with the label and 40% of the sum of its daily ICs. The relation lasts one day: for burst days the IC with fwd_returns[t+1] is +0.016 (t=+1.0), with the sum over t+1..t+10 +0.028 (t=+1.5), and with the return already realised on the burst day -0.021 (t=-1.3). The slope is stable by third of the period (4.8, 5.5, 4.5 bp per unit). Two mechanical consequences: a within-day rank or z-score of f05 removes the scale that separates the two kinds of day, and any pooled or rolling sd of f05 is dominated by burst days (pooled sd 2.57 against 0.99 on ordinary days).",
+  "rationale": "Measured by s06_f05_bursts.py and s05_anomalies.py on train.npz only; the artifact concatenates their outputs. Extends M000004 (f05's mean IC of +0.037 and its one-day horizon) by showing where that relation sits, and M000001 (f05's tails).",
+  "refs": [
+    "M000004",
+    "M000001"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/facts/F5_f05_burst_days.txt",
+    "artifact_sha256": "e190f8b8bf3445778b1c96163cb6b8a303d780896b29757efd1ebe014919148e",
+    "quotes": [
+      "burst day := cross-sectional sd of f05 > 3. burst days: 84 of 1500 (0.0560); largest sd on a non-burst day: 1.355; smallest sd on a burst day: 7.148",
+      "gaps between consecutive burst days: mean=17.29 median=12.0 min=1 max=76",
+      "Spearman IC with the label: burst days mean=+0.2632 sd=0.1477 t=+16.33 share>0=0.952 min=-0.025",
+      "Spearman IC with the label: other days mean=+0.0236 sd=0.1607 t=+5.53 share>0=0.564",
+      "pooled slope of the market-demeaned label on f05, burst days: +4.907 bp per unit (day-clustered se 0.287, t=+17.08); R2=0.06418; sd of fitted part=48.88 bp vs sd of label=192.96 bp",
+      "pooled slope of the market-demeaned label on f05, other days: +3.921 bp per unit (day-clustered se 0.791, t=+4.95); R2=0.00044; sd of fitted part=3.89 bp vs sd of label=185.89 bp",
+      "h= +1 +0.0164 +0.96 +0.0072 +1.71",
+      "sum over days of sum_i f05c[t,i]*label[t,i]: burst days share = 0.8823 of the total, from 0.0560 of the days"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py"
+  },
+  "tags": [
+    "f05",
+    "burst-days",
+    "regime",
+    "tails",
+    "scale-mixture",
+    "event-days",
+    "information-coefficient",
+    "normalisation"
+  ],
+  "provenance": {
+    "M000004": "own",
+    "M000001": "own"
+  }
+}

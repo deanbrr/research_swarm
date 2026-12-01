@@ -1,0 +1,16 @@
+evaluate.py: my copy is byte-identical to the run's evaluator file: True (sha256 e0449ad9ae557ff9)
+worker.py: my copy is byte-identical to the run's evaluator file: True (sha256 d2f24535e0897df7)
+A. evaluator loop, first=0, snapshot: 1500 days; weights vs my in-process calls: max_abs_diff=0.0
+B. evaluator loop, first=1145 (history sent in one piece, then one day at a time), snapshot: 355 days; weights vs calls in sequence from day 0: max_abs_diff=0.0
+B. cold probe under first=1145: days traded 355 of 355; its weights vs the snapshot's: max_abs_diff=0.0
+B. control, cold probe (expects its first call on day 1145) under first=1144: days traded 0 of 356
+B. control, cold probe (expects its first call on day 1145) under first=1146: days traded 0 of 354
+C. cut day    0: days up to the cut bit-identical 1 of 1; days after the cut that changed 1499 of 1499
+C. cut day    1: days up to the cut bit-identical 2 of 2; days after the cut that changed 1498 of 1498
+C. cut day  120: days up to the cut bit-identical 121 of 121; days after the cut that changed 1379 of 1379
+C. cut day  121: days up to the cut bit-identical 122 of 122; days after the cut that changed 1378 of 1378
+C. cut day  500: days up to the cut bit-identical 501 of 501; days after the cut that changed 999 of 999
+C. cut day  999: days up to the cut bit-identical 1000 of 1000; days after the cut that changed 500 of 500
+C. cut day 1300: days up to the cut bit-identical 1301 of 1301; days after the cut that changed 199 of 199
+C. cut day 1498: days up to the cut bit-identical 1499 of 1499; days after the cut that changed 1 of 1
+C. total over 8 cuts: days at or before the cut bit-identical 4547 of 4547; days after the cut that changed 7453 of 7453

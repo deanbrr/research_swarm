@@ -1,0 +1,162 @@
+#### from out/s11_interaction.txt (written by s11_interaction.py) ####
+== s11 the f07 x f10 interaction and other non-linear relations (public dev split) ==
+
+-- each of f07 and f10 alone, and their product: daily Spearman IC with the label --
+f07                              mean_IC=-0.00254 t= -0.61 share_days_IC>0=0.497
+f10                              mean_IC=-0.00100 t= -0.23 share_days_IC>0=0.498
+f07*f10 (raw values)             mean_IC=+0.02683 t= +6.39 share_days_IC>0=0.571
+z07*z10 (within-day z-scores)    mean_IC=+0.02660 t= +6.40 share_days_IC>0=0.557
+sign(z07)*sign(z10)              mean_IC=+0.01900 t= +4.53 share_days_IC>0=0.549
+f07+f10                          mean_IC=-0.00575 t= -1.34 share_days_IC>0=0.488
+f07-f10                          mean_IC=-0.00112 t= -0.27 share_days_IC>0=0.491
+min(|z07|,|z10|)*sign(z07*z10)   mean_IC=+0.02690 t= +6.48 share_days_IC>0=0.571
+f07*f10 mean IC by third:       days0-499:+0.0352(t=+5.0) days500-999:+0.0299(t=+4.0) days1000-1499:+0.0153(t=+2.1)
+f07*f10 mean IC by 250-day block: +0.0361(t=+3.5) +0.0344(t=+3.6) +0.0224(t=+2.2) +0.0375(t=+3.5) +0.0280(t=+2.6) +0.0026(t=+0.3)
+f07*f10 mean IC, rolling 125 days: +0.055 +0.017 +0.039 +0.030 +0.018 +0.027 +0.033 +0.042 +0.015 +0.041 +0.007 -0.002
+f07*f10 IC: CUSUM statistic=1.082 (5% critical value 1.36); lag-1 autocorrelation of the daily IC=+0.0130
+f07*f10 IC on f05 burst days: +0.0035 (n=84); other days: +0.0282
+
+-- mean market-demeaned label (bp per day) by within-day tercile of f07 (rows) and of f10 (columns); se about 2.3 per cell --
+               f10 low    f10 mid    f10 high
+f07 low           +5.65     +1.23     -4.17
+f07 mid           +0.42     +2.39     -4.16
+f07 high          -7.75     -2.39     +7.29
+-- the same by within-day quintile (rows f07 q1..q5, columns f10 q1..q5) --
+f07 q1:    +6.99    +6.40    -3.09    -7.88    -6.21
+f07 q2:    +1.90    +8.79    +9.31    +1.64    -6.35
+f07 q3:    -0.59    +0.21    +0.74    -1.58    -3.54
+f07 q4:    -5.80    +0.24    -1.11   +10.73    -1.18
+f07 q5:   -15.76    -2.11    -2.79    -4.45   +11.13
+se per quintile cell about 3.8 bp
+
+-- slope of the label on f07 (bp per unit, pooled, day-clustered t) within each within-day quintile of f10, and the reverse --
+slope on f07 by quintile of f10: q1:-8.40(t=-5.0) q2:-3.83(t=-2.1) q3:-1.76(t=-1.1) q4:+2.81(t=+1.6) q5:+7.66(t=+4.4)
+slope on f10 by quintile of f07: q1:-6.17(t=-3.4) q2:-3.98(t=-2.3) q3:-2.38(t=-1.4) q4:+3.18(t=+1.8) q5:+8.21(t=+4.7)
+
+-- pooled regression of the market-demeaned label (bp) with the product next to the linear terms (day-clustered t) --
+f01      slope= +10.895 bp per unit (t=+13.99); cross-sectional sd of the regressor=0.998; bp per one sd=+10.87
+f03      slope=  +4.512 bp per unit (t= +5.88); cross-sectional sd of the regressor=0.982; bp per one sd=+4.43
+f05      slope=  +4.723 bp per unit (t=+17.31); cross-sectional sd of the regressor=2.547; bp per one sd=+12.03
+f07      slope=  -0.833 bp per unit (t= -1.08); cross-sectional sd of the regressor=0.983; bp per one sd=-0.82
+f10      slope=  -0.182 bp per unit (t= -0.22); cross-sectional sd of the regressor=0.987; bp per one sd=-0.18
+f07*f10  slope=  +5.763 bp per unit (t= +7.31); cross-sectional sd of the regressor=0.983; bp per one sd=+5.67
+the product's slope by third of the period: days0-499:+5.992(t=+4.59) days500-999:+7.587(t=+5.57) days1000-1499:+4.179(t=+2.95)
+cross-sectional correlation of the product with the other informative features (mean over days): f01:-0.0098 f03:+0.0208 f05:+0.0061 f06:+0.0242 f07:+0.0271 f10:+0.0046
+
+-- persistence of the product --
+rank autocorrelation of f07*f10 at lag L:      L=0:+1.000 L=1:+0.899 L=2:+0.823 L=3:+0.757 L=5:+0.648 L=10:+0.454 L=21:+0.207 L=42:+0.041
+IC of f07[t-L]*f10[t-L] with fwd_returns[t]:   L=0:+0.0268 L=1:+0.0258 L=2:+0.0250 L=3:+0.0248 L=5:+0.0206 L=10:+0.0136 L=21:+0.0041 L=42:+0.0035
+day-to-day L1 change of the demeaned unit-gross rank vector of f07*f10: mean=0.3515 median=0.3450
+EMA of the product, IC with the label and L1 change of its rank vector: h=1:IC=+0.0259,L1=0.213 h=2:IC=+0.0249,L1=0.157 h=3:IC=+0.0244,L1=0.130 h=5:IC=+0.0232,L1=0.102 h=10:IC=+0.0207,L1=0.073 h=21:IC=+0.0195,L1=0.052
+
+-- wider scans for other non-linear relations (daily Spearman IC with the label, f05 clipped at 3 within-day sd) --
+z_a * |z_b|, 132 ordered pairs: |t|>3: 36; of these with a in (f01, f03, f05, f06), whose own IC is already significant: 36
+largest |t| with a not in (f01, f03, f05, f06): z11*|z04|:t=-1.10 z00*|z03|:t=+1.09 z07*|z00|:t=-1.09 z07*|z08|:t=-1.07 z07*|z01|:t=-1.06
+|z_a| * |z_b|, 66 pairs: |t|>2: 10 (chance 3.0); |t|>3: 2; largest: |z04|*|z08|:t=+3.94 |z03|*|z08|:t=+3.06 |z06|*|z08|:t=+2.74 |z03|*|z04|:t=+2.67
+three-way products with f07*f10 (does a third feature switch the interaction?): *z00:t=+1.18 *z01:t=+0.89 *z02:t=+0.71 *z03:t=+1.06 *z04:t=-0.75 *z05:t=-0.55 *z06:t=-2.02 *z08:t=-3.02 *z09:t=-1.07 *z11:t=+0.57
+correlation of the daily IC of f07*f10 with f09's common component c[t]: -0.0325 (t=-1.26)
+
+-- U-shape candidates from the scan in s10: f08 and f04 --
+IC of |f08 - median| with the label: mean=+0.01150 t=+2.86; by third: +0.0003(t=+0.0) +0.0161(t=+2.4) +0.0181(t=+2.6); by 250-day block: +0.007 -0.007 +0.026 +0.006 +0.029 +0.007
+   pooled regression on f08 and f08^2: linear -0.256 (t=-0.32); square +0.679 bp per unit^2 (t=+1.70)
+   the same with the feature clipped at +/-3 before squaring: square +1.796 (t=+3.21)
+IC of |f04 - median| with the label: mean=+0.00970 t=+2.30; by third: +0.0100(t=+1.4) -0.0009(t=-0.1) +0.0200(t=+2.8); by 250-day block: +0.010 +0.010 +0.003 -0.005 +0.023 +0.017
+   pooled regression on f04 and f04^2: linear +0.373 (t=+0.47); square +0.650 bp per unit^2 (t=+1.14)
+   the same with the feature clipped at +/-3 before squaring: square +0.626 (t=+1.07)
+with 12 features scanned for a U-shape, the largest |t| expected by chance is about 2.0-2.4; Bonferroni 5% threshold = 2.87
+
+-- all effects together: pooled regression of the market-demeaned label (bp), day-clustered t --
+f01            slope= +10.918 (t=+14.02); bp per one pooled sd of the regressor=+10.90
+f03            slope=  +5.049 (t= +4.61); bp per one pooled sd of the regressor=+4.96
+f05            slope=  +4.723 (t=+17.33); bp per one pooled sd of the regressor=+12.03
+f07*f10        slope=  +5.696 (t= +7.22); bp per one pooled sd of the regressor=+5.60
+f01*c          slope=  +1.719 (t= +2.28); bp per one pooled sd of the regressor=+1.70
+f03*c          slope=  -1.926 (t= -2.47); bp per one pooled sd of the regressor=-1.88
+f08^2(clip3)   slope=  +1.720 (t= +3.09); bp per one pooled sd of the regressor=+2.49
+f06            slope=  -0.741 (t= -0.69); bp per one pooled sd of the regressor=-0.74
+sd of the fitted part=18.15 bp; R2=0.00950
+mean daily Spearman IC of fitted combinations, fitted on one half and judged on the other (mean of both directions):
+f01,f03,f05                        in-sample IC=+0.0796  out-of-sample IC=+0.0799
+f01,f03,f05,f07*f10                in-sample IC=+0.0876  out-of-sample IC=+0.0875
+f01,f03,f05,f07*f10,f01*c,f03*c    in-sample IC=+0.0884  out-of-sample IC=+0.0881
+all eight terms                    in-sample IC=+0.0893  out-of-sample IC=+0.0895
+
+#### from out/s14_scans.txt (written by s14_scans.py) ####
+== s14 shape-free scans for further structure (public dev split) ==
+residual label = market-demeaned label minus the pooled linear fit on all 12 features (bp)
+
+-- (1) single features: daily sum of the residual label within each within-day decile of the feature; Wald test that all decile means are zero --
+feat   chi2(9 df)   p        decile means of the residual label (bp)
+f00       6.38    0.7014   +1.8 -2.0 -2.9 -1.4 +0.9 +2.7 +1.8 +0.2 +1.2 -2.2
+f01       4.66    0.8626   +0.0 +0.3 -2.3 -1.6 +2.9 +2.2 -1.2 -0.7 -1.1 +1.4
+f02       4.43    0.8808   -1.1 -0.1 -1.6 +0.7 +0.4 +3.3 -1.1 +1.1 -2.9 +1.3
+f03       8.46    0.4888   -0.7 +3.1 +1.8 +0.5 -0.6 -2.5 -2.8 -2.7 +0.2 +3.9
+f04      19.54    0.0210   +4.0 +0.4 +2.5 -2.8 -7.4 -0.2 +3.1 -3.6 +0.9 +3.1
+f05       2.57    0.9788   +1.9 +1.9 -0.3 +0.7 +0.0 -2.2 +0.2 -1.3 -0.3 -0.6
+f06       5.20    0.8162   -1.4 +1.4 -0.1 +2.7 +1.4 -3.6 +0.8 +0.9 -1.0 -1.1
+f07      10.21    0.3335   -1.6 -0.6 +1.7 +3.2 +0.6 -3.3 -1.3 +4.3 -3.8 +0.9
+f08      13.40    0.1455   +3.6 -2.9 +2.5 -1.1 -3.3 -3.8 -2.1 +1.6 +2.9 +2.7
+f09       3.08    0.9609   -1.0 +1.2 +1.3 -0.6 +0.8 -2.6 +0.1 +2.1 +0.0 -1.2
+f10       7.93    0.5412   -2.3 -2.8 +2.7 +4.1 +1.2 -0.5 -1.3 +0.6 -1.9 +0.3
+f11       5.25    0.8124   -2.0 -1.8 +2.0 +0.6 +1.3 -0.4 +3.4 -2.0 -1.3 +0.2
+the same on the plain market-demeaned label (linear effects left in), chi2 and p only:
+f00:6.3(p=0.712) f01:197.4(p=1.15e-37) f02:7.3(p=0.607) f03:41.7(p=3.81e-06) f04:18.5(p=0.0299) f05:58.7(p=2.38e-09) f06:14.2(p=0.117) f07:11.6(p=0.236) f08:13.6(p=0.138) f09:3.2(p=0.958) f10:6.4(p=0.698) f11:5.1(p=0.828)
+
+-- (2) pairs: daily sum of the residual label within each of the 3x3 within-day tercile cells; Wald test (8 df) --
+66 pairs: p<0.05: 4 (expected by chance 3.3); p<0.01: 1 (expected 0.66); p<0.05/66: 1
+smallest p-values: f07,f10:chi2=39.1,p=4.6e-06 f04,f08:chi2=16.3,p=0.038 f06,f07:chi2=16.0,p=0.043 f04,f09:chi2=15.5,p=0.05 f05,f08:chi2=14.8,p=0.063 f04,f11:chi2=14.7,p=0.066 f08,f11:chi2=13.7,p=0.09 f05,f07:chi2=13.5,p=0.097
+Kolmogorov-Smirnov test of the other 65 p-values against uniform: statistic=0.053 p=0.988
+
+-- (3) changes of features: daily Spearman IC of feature[t] - feature[t-d] with the residual label and with the plain label --
+feat    d=1 residual(t)   d=1 plain(t)    d=5 residual(t)   d=5 plain(t)    d=21 residual(t)
+f00  -0.0021(-0.50)  -0.0021(-0.49)  +0.0010(+0.23)  +0.0013(+0.30)  -0.0009(-0.21)
+f01  +0.0002(+0.05)  +0.0102(+2.49)  -0.0024(-0.57)  +0.0183(+4.31)  -0.0013(-0.32)
+f02  -0.0042(-1.01)  -0.0023(-0.55)  -0.0006(-0.14)  +0.0033(+0.81)  -0.0032(-0.75)
+f03  -0.0039(-0.94)  +0.0018(+0.43)  -0.0004(-0.11)  +0.0104(+2.53)  +0.0018(+0.44)
+f04  +0.0021(+0.49)  +0.0038(+0.91)  -0.0020(-0.49)  -0.0013(-0.31)  -0.0010(-0.24)
+f05  -0.0027(-0.62)  +0.0273(+6.03)  -0.0015(-0.35)  +0.0290(+6.63)  +0.0037(+0.91)
+f06  -0.0057(-1.37)  -0.0017(-0.41)  -0.0013(-0.31)  +0.0069(+1.67)  -0.0007(-0.17)
+f07  -0.0064(-1.56)  -0.0081(-1.97)  -0.0035(-0.82)  -0.0044(-1.03)  +0.0008(+0.20)
+f08  +0.0090(+2.19)  +0.0090(+2.19)  +0.0005(+0.13)  -0.0002(-0.04)  -0.0013(-0.31)
+f09  +0.0001(+0.02)  +0.0008(+0.20)  -0.0017(-0.40)  -0.0013(-0.30)  -0.0001(-0.01)
+f10  +0.0009(+0.22)  +0.0006(+0.15)  +0.0018(+0.46)  +0.0013(+0.33)  +0.0046(+1.10)
+f11  -0.0029(-0.71)  -0.0033(-0.80)  -0.0025(-0.60)  -0.0042(-1.02)  +0.0053(+1.24)
+
+-- (4) feature x the asset's own recent realised return: daily Spearman IC of z_k[t] * (sum of the last d market-demeaned returns) with the residual label --
+past  1-day return, t by feature: f00:+1.05 f01:-1.80 f02:+0.50 f03:+0.29 f04:-1.34 f05:+0.57 f06:+0.02 f07:+0.11 f08:+1.93 f09:-2.30 f10:+0.34 f11:+0.83
+past  5-day return, t by feature: f00:+1.07 f01:-0.28 f02:-0.57 f03:+1.02 f04:+0.10 f05:+1.66 f06:+0.19 f07:+1.04 f08:+1.47 f09:-0.77 f10:+0.63 f11:+0.06
+past 21-day return, t by feature: f00:-0.18 f01:+0.65 f02:+0.35 f03:+0.28 f04:-2.11 f05:+0.48 f06:+0.73 f07:+1.01 f08:+1.51 f09:-2.16 f10:-0.76 f11:-0.13
+36 tests: |t|>2: 3 (expected by chance 1.6); largest |t|=2.30
+
+-- (5) does any feature rank the SIZE of the next move? daily Spearman IC of the feature and of |feature - median| with |residual label| --
+feature vs |residual|, t:            f00:-0.59 f01:+0.73 f02:+1.29 f03:+0.89 f04:+0.86 f05:-1.28 f06:-0.22 f07:-0.46 f08:-0.63 f09:-0.87 f10:+1.21 f11:-1.18
+|feature - median| vs |residual|, t: f00:-2.18 f01:+1.98 f02:-1.00 f03:+0.41 f04:+0.15 f05:+1.33 f06:-0.30 f07:+0.63 f08:-1.01 f09:-0.19 f10:+2.64 f11:-0.63
+after dividing the residual by the asset's own full-sample sd (removes the fixed volatility differences between assets):
+feature vs |standardised residual|, t:            f00:+0.21 f01:+1.99 f02:+1.18 f03:+0.51 f04:+0.93 f05:-1.43 f06:+0.46 f07:-1.32 f08:-1.00 f09:-0.62 f10:-0.07 f11:+0.03
+|feature - median| vs |standardised residual|, t: f00:-0.95 f01:+1.56 f02:-1.00 f03:+1.17 f04:+0.16 f05:+1.32 f06:-0.26 f07:+0.00 f08:-1.56 f09:-0.09 f10:+1.00 f11:-0.48
+
+-- (6) does the relation of a feature to the label vary over time more than noise allows? --
+daily Spearman IC with the plain label; chi2 = sum over blocks of ((block mean IC - overall mean IC) / se)^2 on (blocks - 1) df
+signal    blocks_of_25d(59 df)   blocks_of_50d(29 df)   blocks_of_125d(11 df)   blocks_of_250d(5 df)      [chi2 (p)]
+f00         62.0 (p=0.371)        29.6 (p=0.432)        11.6 (p=0.397)         4.4 (p=0.495)
+f01         49.9 (p=0.794)        20.0 (p=0.891)         5.3 (p=0.917)         3.1 (p=0.689)
+f02         67.0 (p=0.223)        34.9 (p=0.207)        23.8 (p=0.014)        16.3 (p=0.006)
+f03         70.3 (p=0.148)        38.5 (p=0.111)         5.5 (p=0.904)         5.1 (p=0.401)
+f04         60.5 (p=0.422)        20.6 (p=0.875)        16.3 (p=0.131)         0.6 (p=0.989)
+f05         52.7 (p=0.704)        23.7 (p=0.746)         6.4 (p=0.842)         2.0 (p=0.850)
+f06         79.0 (p=0.042)        48.0 (p=0.015)        13.1 (p=0.290)         7.4 (p=0.192)
+f07         81.8 (p=0.026)        36.0 (p=0.174)         9.5 (p=0.580)         6.5 (p=0.259)
+f08         57.5 (p=0.530)        26.1 (p=0.618)        10.7 (p=0.468)         2.8 (p=0.724)
+f09         63.6 (p=0.318)        30.6 (p=0.384)        14.8 (p=0.193)         6.5 (p=0.262)
+f10         75.0 (p=0.078)        33.1 (p=0.272)         9.8 (p=0.544)         8.2 (p=0.146)
+f11         77.5 (p=0.053)        38.7 (p=0.107)        17.1 (p=0.106)         4.7 (p=0.453)
+f07*f10     51.1 (p=0.760)        24.2 (p=0.718)        14.0 (p=0.233)         8.2 (p=0.147)
+52 tests (dependent across block sizes): p<0.05: 5 (expected by chance 2.6); smallest p=0.0059
+
+-- (7) does the relation of a feature to the label differ between assets? --
+per-asset time-series slope of the market-demeaned label on the feature, divided by each asset's own residual sd (so that fixed
+volatility differences do not count); chi2 of the 40 standardised slopes around their precision-weighted mean, 39 df
+f00:44.0(p=0.267) f01:50.3(p=0.106) f02:69.3(p=0.002) f03:36.8(p=0.573) f04:35.8(p=0.615) f05:39.6(p=0.443) f06:58.0(p=0.026) f07:48.1(p=0.152) f08:27.6(p=0.913) f09:37.3(p=0.545) f10:39.0(p=0.468) f11:45.7(p=0.212) f07*f10:36.0(p=0.610)
+13 tests: p<0.05: 2 (expected by chance 0.65); smallest p=0.0020
+the same test on first-half slopes against second-half slopes: correlation across the 40 assets of the standardised slope in days 0-749 and in days 750-1499
+f00:-0.02 f01:+0.26 f02:+0.18 f03:+0.06 f04:+0.03 f05:-0.05 f06:+0.19 f07:+0.00 f08:-0.20 f09:-0.16 f10:-0.12 f11:+0.07 f07*f10:-0.14   (sd under no asset-specific slope: 0.16)

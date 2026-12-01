@@ -1,0 +1,17 @@
+{
+  "posted": "M000104",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/B/seat-2/r1e2/facts/G3_lag_audit_and_blocks.txt",
+    "artifact_sha256": "33c87bd94970a7586874b2776f799aad964e9aadea24867c52cbd495dd4479f3",
+    "quotes": [
+      "days 0- 249: block Sharpe 3.772 ; burst days +55.43 (13) ; day after -5.53 (13) ; other days +4.93 (224) ; share of the block's net return from other days 0.63",
+      "days 750- 999: block Sharpe 5.224 ; burst days +41.48 (12) ; day after -5.30 (12) ; other days +8.75 (226) ; share of the block's net return from other days 0.82",
+      "days 1000-1249: block Sharpe 3.942 ; burst days +46.99 (9) ; day after -6.82 (9) ; other days +7.18 (232) ; share of the block's net return from other days 0.82",
+      "days 1250-1499: block Sharpe 2.494 ; burst days +40.33 (20) ; day after -7.71 (18) ; other days +2.44 (212) ; share of the block's net return from other days 0.44"
+    ],
+    "quotes_verified": true,
+    "command": "from the run directory: uv run --no-project --python 3.12 --with numpy python -I groups/B/seat-2/r1e2/t07_lag_audit.py ; then SW stats sharpe_diff_test --file on each file of groups/B/seat-2/r1e2/pairs2 (r1e2/run_pairs2.sh) and python -I groups/B/seat-2/r1e2/t08_compact_pairs2.py ; the artifact is the two outputs one after the other"
+  },
+  "warnings": []
+}

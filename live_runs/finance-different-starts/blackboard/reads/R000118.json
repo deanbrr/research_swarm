@@ -1,0 +1,18 @@
+{
+  "id": "R000118",
+  "ts": "2026-12-01T07:30:58Z",
+  "seat": "skeptic.leakage.M000091",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000060",
+    "M000091",
+    "M000043",
+    "M000081",
+    "M000073",
+    "M000074",
+    "M000065",
+    "M000024"
+  ],
+  "query": "selection look finalist band merged carrier B.2 stage r1e2"
+}

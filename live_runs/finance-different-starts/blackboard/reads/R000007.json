@@ -1,0 +1,17 @@
+{
+  "id": "R000007",
+  "ts": "2026-12-01T05:52:25Z",
+  "seat": "A.1",
+  "stage": "r1e1",
+  "mode": "shown",
+  "ids": [
+    "M000003",
+    "M000006",
+    "M000004",
+    "M000002",
+    "M000008",
+    "M000007",
+    "M000009"
+  ],
+  "query": "f01 smoothing half-life EMA turnover net Sharpe"
+}

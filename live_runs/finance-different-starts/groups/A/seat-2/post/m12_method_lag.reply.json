@@ -1,0 +1,9 @@
+{
+  "posted": "M000058",
+  "kind": "method",
+  "evidence": {
+    "artifact": "groups/A/seat-2/mk_lag.py",
+    "artifact_sha256": "6ad69976eb1955c7750beadd12e8c05c4b9a1cc179a7eb32e72e0bf09cd2eaad"
+  },
+  "warnings": []
+}

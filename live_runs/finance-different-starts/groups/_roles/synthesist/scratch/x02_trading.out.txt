@@ -1,0 +1,27 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+incumbent replica (rank f03)                   net   0.27 gross   2.24 turnover 0.423 active 1.00 | gross   4.8bp cost  4.2bp sd  34.0bp
+--- slow signals only, unit gross each day ---
+slow raw                                       net   5.25 gross   6.66 turnover 0.344 active 1.00 | gross  16.3bp cost  3.4bp sd  38.9bp
+slow EMA hl=1                                  net   5.89 gross   6.71 turnover 0.200 active 1.00 | gross  16.4bp cost  2.0bp sd  38.7bp
+slow EMA hl=2                                  net   6.01 gross   6.61 turnover 0.144 active 1.00 | gross  16.0bp cost  1.4bp sd  38.5bp
+slow EMA hl=3                                  net   5.98 gross   6.47 turnover 0.118 active 1.00 | gross  15.6bp cost  1.2bp sd  38.4bp
+slow EMA hl=5                                  net   5.81 gross   6.20 turnover 0.092 active 1.00 | gross  14.8bp cost  0.9bp sd  38.0bp
+slow EMA hl=8                                  net   5.51 gross   5.82 turnover 0.073 active 1.00 | gross  13.8bp cost  0.7bp sd  37.6bp
+slow EMA hl=13                                 net   5.02 gross   5.27 turnover 0.058 active 1.00 | gross  12.4bp cost  0.6bp sd  37.4bp
+--- per-signal EMA (different half-lives) ---
+slow EMA f01=2 f03=2 p=2                       net   6.01 gross   6.61 turnover 0.144 active 1.00 | gross  16.0bp cost  1.4bp sd  38.5bp
+slow EMA f01=3 f03=2 p=3                       net   5.97 gross   6.49 turnover 0.126 active 1.00 | gross  15.7bp cost  1.3bp sd  38.4bp
+slow EMA f01=5 f03=2 p=5                       net   5.83 gross   6.28 turnover 0.110 active 1.00 | gross  15.1bp cost  1.1bp sd  38.3bp
+slow EMA f01=5 f03=1 p=3                       net   5.76 gross   6.34 turnover 0.139 active 1.00 | gross  15.4bp cost  1.4bp sd  38.6bp
+slow EMA f01=3 f03=1 p=3                       net   5.89 gross   6.50 turnover 0.147 active 1.00 | gross  15.8bp cost  1.5bp sd  38.6bp
+slow EMA f01=8 f03=3 p=8                       net   5.60 gross   5.98 turnover 0.089 active 1.00 | gross  14.3bp cost  0.9bp sd  38.0bp
+--- all four signals raw linear (f05 raw value), unit gross ---
+slow raw + f05 raw                             net   5.38 gross   7.96 turnover 0.645 active 1.00 | gross  19.7bp cost  6.4bp sd  39.1bp
+slow EMA hl=2 + f05 raw                        net   5.41 gross   7.82 turnover 0.602 active 1.00 | gross  19.3bp cost  6.0bp sd  38.9bp
+slow EMA hl=2 + f05 burst only                 net   6.47 gross   7.44 turnover 0.259 active 1.00 | gross  18.6bp cost  2.6bp sd  39.3bp
+slow EMA hl=3 + f05 raw                        net   5.22 gross   7.68 turnover 0.611 active 1.00 | gross  18.9bp cost  6.1bp sd  38.8bp
+slow EMA hl=3 + f05 burst only                 net   6.42 gross   7.29 turnover 0.236 active 1.00 | gross  18.2bp cost  2.4bp sd  39.2bp
+slow EMA hl=5 + f05 raw                        net   4.85 gross   7.42 turnover 0.634 active 1.00 | gross  18.1bp cost  6.3bp sd  38.5bp
+slow EMA hl=5 + f05 burst only                 net   6.25 gross   7.04 turnover 0.214 active 1.00 | gross  17.4bp cost  2.1bp sd  38.9bp

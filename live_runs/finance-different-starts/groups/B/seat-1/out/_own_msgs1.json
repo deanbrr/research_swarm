@@ -1,0 +1,386 @@
+{
+  "messages": [
+    {
+      "id": "M000073",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does group B's merged f01-free control book score on dev: a 2-day EMA of f03 plus a 2.75-day EMA of f07*f10 as the slow carrier, f05 on its burst days, renormalised to gross 1 every day?",
+      "result": "Dev net Sharpe 3.681 (se 0.414), gross Sharpe 4.748; turnover 0.289, gross_exposure 1.0, active_fraction 1.0: both hard limits kept. The two single-carrier control books of stage r1e1 scored 2.516 (f03 carrier alone, E000010) and 2.985 (f07*f10 carrier alone, seat B.2's E000027, M000024). Mean daily gross 12.36 bp, cost 2.89 bp, net 9.47 bp; break-even cost 42.8 bp per unit of turnover; net Sharpe at 0, 1, 2, 3 times the cost rate 4.75, 3.68, 2.57, 1.43; by third 3.46, 4.61, 3.01; share of the net return from the best 5 days 0.050; correlation of its daily series with the incumbent's 0.57. By kind of day, from the evaluator's daily series: the 84 burst days +47.2 bp a day, the 80 days after one -7.7 bp, the other 1336 days +8.12 bp (f03 book: +4.34; seat B.2's f07*f10 book: +7.31, M000059). Burst days plus days after are 24% of the net return (35% in the f03 book). By third: other days +7.10, +10.30, +6.95 bp a day; burst plus after 1095, 1284, 973 bp: both parts are positive in each third, so the charter's stop rule is not met. Construction: F = 5.1 x EMA (half-life 2 days) of demeaned f03 + 5.8 x EMA (half-life 2.75 days) of demeaned f07*f10, plus 4.9 x demeaned f05 on burst days (cross-sectional sd of f05 above min(3, 3 x its median over past days)); weights F / sum|F|. Each leg is taken exactly as the seat that held it evaluated it; nothing was re-tuned for the merge. A pure function of features_hist: no f01, no past returns, no fit(). Hard-coded and in-sample on dev: the slopes 5.1, 5.8, 4.9 (scout) and the half-life 2.75 (seat B.2's dev scan); half-life 2 comes from the brief. Not checked: any held-out split; one common half-life; leg weights other than the scout's slopes.",
+      "rationale": "E000063 is the evaluation. E000010 (this seat, M000020) and M000024 (seat B.2's E000027) are the two single-carrier control books it merges; M000059 gives B.2's split by kind of day. M000004, M000006 and M000005 supply the slopes of f03, f07*f10 and f05 and the burst rule. The day-type split is groups/B/seat-1/out/merged_daytype_dispersion.txt (scratch/daytype2.py). Code: groups/B/seat-1/cands/m_armA_norm/strategy.py, written by scratch/make_cands2.py.",
+      "refs": [
+        "E000063",
+        "E000010",
+        "M000020",
+        "M000024",
+        "M000059",
+        "M000004",
+        "M000006",
+        "M000005",
+        "file:groups/B/seat-1/cands/m_armA_norm/strategy.py",
+        "file:groups/B/seat-1/out/merged_daytype_dispersion.txt"
+      ],
+      "evidence": {
+        "eval_id": "E000063",
+        "split": "train",
+        "cand_id": "014324214b9f",
+        "valid": true,
+        "score": 3.6810149714078517,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.28906017293683633,
+          "gross_exposure": 1.0,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.028597879233689394,
+          "hit_rate": 0.5853333333333334,
+          "gross_sharpe": 4.748077374069841,
+          "annual_return": 0.23861046599486638,
+          "annual_volatility": 0.06482192217316811,
+          "annual_cost": 0.07284316358008275,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000075",
+        "M000077",
+        "M000081",
+        "M000083",
+        "M000089",
+        "M000091",
+        "M000094",
+        "M000098"
+      ],
+      "verdicts": [],
+      "tags": [
+        "f01-free",
+        "control",
+        "merged-carrier",
+        "f03",
+        "f07-f10",
+        "f05",
+        "burst-days",
+        "gross-1"
+      ]
+    },
+    {
+      "id": "M000074",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does the sizing gain of M000010 shrink on a stronger carrier, as its formula says? Two-level book (ordinary days at gross 0.7, f05 burst days at gross 1) against daily gross 1 on group B's merged carrier (f03 with f07*f10), prediction written first",
+      "result": "Yes, by the predicted amount. Two-level book on the merged forecast: dev net Sharpe 3.877 against 3.681 for the same forecast at gross 1 daily (E000063), +5.33%. Written down before any evaluation of this forecast (out/prediction2_before_eval.txt): +5.3%, band +4.8% to +5.8%; by third +6.1%, +3.4%, +6.9% predicted and +6.2%, +3.4%, +6.9% measured. On the f03 carrier alone the same construction gave +10.4% (E000025 against E000010, M000025). The gain halved while the ordinary days' m^2/v rose from 0.0096 to 0.0327 (per unit of gross, net of costs: m +3.59 to +7.23 bp, v 1334 to 1600 bp^2; burst days the same in both, m +47 bp, m^2/v 1.74). A cut of the ordinary book is worth less the more that book earns: the formula gets the size on a second forecast, which 'any cut of a weak carrier helps' does not predict. Paired sharpe_diff_test: delta +0.196, se 0.034, z 5.71; by third +0.213 (z 3.69), +0.156 (z 3.05), +0.208 (z 3.20). Metrics: turnover 0.227 (gross 1: 0.289), gross_exposure 0.717, active_fraction 1.0 by construction; gross Sharpe 4.954 against 4.748; at 0, 1, 2, 3 times the cost rate 4.95, 3.88, 2.72, 1.52 against 4.75, 3.68, 2.57, 1.43; mean daily net 7.40 bp against 9.47 bp: 22% less return for 26% less volatility. The prediction is the conjecture's two-state formula with the cost of the trip in and out of a burst book put in: plain ordinary days scale with the ordinary gross g, entry and exit turnover scale as sqrt(1 + g^2 - 2 g rho) with rho pinned by the gross-1 arm's own turnover (scratch/predict2.py), computed from a private replica of the gross-1 arm only. Run afterwards on the f03 forecast it gives +10.35% where the evaluator gave +10.36%. What this does not show: because the formula reproduces both outcomes to 0.01 points, the dev gain is arithmetic on the gross-1 arm's returns by kind of day; it is in-sample for those means (ordinary +7.2 bp, burst +47 bp) and is no evidence that they hold out of sample. Hard-coded: 0.7 (the conjecture's level, not tuned), slopes 5.1, 5.8, 4.9, half-lives 2 and 2.75.",
+      "rationale": "E000065 is the two-level book and E000063 the same forecast at gross 1 daily (posted as M000073); both are this seat's evaluations. M000010 is the conjecture and its formula; M000025 is the same construction on the f03 carrier (E000025 against E000010) and M000033 the evidence that the trip cost does not scale with the ordinary gross, which is what the formula now includes. Prediction: groups/B/seat-1/out/prediction2_before_eval.txt; its check on the f03 forecast: out/prediction2_calibration_f03.txt; paired tests: out/sdt_E000065_vs_E000063.txt; formula inputs from the evaluator's series: out/merged_daytype_dispersion.txt.",
+      "refs": [
+        "E000065",
+        "E000063",
+        "M000073",
+        "E000025",
+        "E000010",
+        "M000010",
+        "M000025",
+        "M000033",
+        "file:groups/B/seat-1/out/prediction2_before_eval.txt",
+        "file:groups/B/seat-1/out/prediction2_calibration_f03.txt",
+        "file:groups/B/seat-1/out/sdt_E000065_vs_E000063.txt",
+        "file:groups/B/seat-1/cands/m_twostate_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000065",
+        "split": "train",
+        "cand_id": "67efb38bd4ae",
+        "valid": true,
+        "score": 3.8772355431701557,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.22681767978836948,
+          "gross_exposure": 0.7168,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.020018515463582742,
+          "hit_rate": 0.584,
+          "gross_sharpe": 4.954213967410672,
+          "annual_return": 0.1863841719807205,
+          "annual_volatility": 0.04807140807038167,
+          "annual_cost": 0.057158055306669106,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000089",
+        "M000091",
+        "M000095",
+        "M000096",
+        "M000097",
+        "M000098",
+        "M000101",
+        "M000103"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "sizing",
+        "two-level",
+        "merged-carrier",
+        "prediction",
+        "burst-days",
+        "f01-free",
+        "paired-test"
+      ]
+    },
+    {
+      "id": "M000075",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "First test of M000010 repeated on group B's merged carrier (f03 with f07*f10, f05 burst days): does the fixed-scale book (weights F / K, mean ordinary gross 0.7) pass the conjecture's kill rule, and does the fixed K add anything over a constant ordinary gross?",
+      "result": "Kill rule passed on dev: the fixed-K book scores 3.903 against 3.681 for the same forecast at gross 1 daily (E000063), +6.02% (the rule asks for at least +1%); active_fraction 0.986 (rule: at least 0.9; predicted 0.986), gross_exposure 0.727, turnover 0.229. Predicted beforehand: between +3% and +6.5%. Paired sharpe_diff_test against gross 1: delta +0.222, se 0.055, z 4.00; by third +0.279 (z 3.20), +0.292 (z 3.97), +0.089 (z 0.85). Against the two-level book with a constant ordinary gross of 0.7 (E000065, 3.877): delta +0.025, se 0.056, z 0.45; by third +0.066 (z 1.16), +0.136 (z 2.15), -0.118 (z -1.15). Predicted beforehand: inside 2 se of zero. On the f03 carrier the same comparison gave -0.037, se 0.040 (M000026). On two forecasts, then, the fixed K, which is the conjecture's distinctive construction, is not distinguishable from a constant ordinary gross; what can be detected is the level of the ordinary book (M000074). Why it cannot be detected: the merged carrier's sum|slow| has a cv of 0.146 over ordinary days (0.1125 for f03), so sizing by it can raise the ordinary-day Sharpe by a factor of at most sqrt(1 + cv^2) = 1.011, about 0.02 Sharpe points of this book, under half a paired se. The data do not contradict the mechanism either: over the 1416 ordinary days the gross return of the unit-gross merged carrier book regressed on its relative dispersion has slope +12.3 bp per unit (se 7.2, t 1.70; proportionality needs +9.5), and by tercile of dispersion the book earns +7.4, +6.7, +14.4 bp a day (se about 1.8); on f03 alone the slope was -4.7 (se 8.6). Side effect of the fixed K: its gross moves with the scale of the features. This book falls under active_fraction 0.8 if the level of sum|slow| drops by 16.7%, and its ordinary gross is 3.5% above target in the middle third; the two-level book has active_fraction 1.0 whatever the scale. Hard-coded: 0.7, slopes 5.1, 5.8, 4.9, half-lives 2 and 2.75; dev scores are in-sample for the slopes.",
+      "rationale": "E000067 is the fixed-K arm, E000063 the gross-1 arm (M000073) and E000065 the two-level arm (M000074), all this seat's evaluations of one forecast that differ only in the constants MODE and G_ORD. M000010 is the conjecture and its kill rule; M000021 its first test on the f03 carrier and M000026 the same fixed-K-against-constant comparison there. Paired tests: groups/B/seat-1/out/sdt_E000067_vs_E000063.txt and sdt_E000067_vs_E000065.txt; dispersion facts: out/merged_daytype_dispersion.txt (scratch/daytype2.py); prediction: out/prediction2_before_eval.txt and the notebook entry written before the evaluations.",
+      "refs": [
+        "E000067",
+        "E000063",
+        "E000065",
+        "M000073",
+        "M000074",
+        "M000010",
+        "M000021",
+        "M000026",
+        "file:groups/B/seat-1/out/sdt_E000067_vs_E000065.txt",
+        "file:groups/B/seat-1/out/sdt_E000067_vs_E000063.txt",
+        "file:groups/B/seat-1/out/merged_daytype_dispersion.txt",
+        "file:groups/B/seat-1/cands/m_fixed_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000067",
+        "split": "train",
+        "cand_id": "4257aceafd65",
+        "valid": true,
+        "score": 3.9025669836937857,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.22902166081272393,
+          "gross_exposure": 0.7267257200631186,
+          "active_fraction": 0.986,
+          "max_drawdown": 0.023507801985705568,
+          "hit_rate": 0.5826666666666667,
+          "gross_sharpe": 4.9613282996397325,
+          "annual_return": 0.1929298257806027,
+          "annual_volatility": 0.049436646849811236,
+          "annual_cost": 0.057713458524806444,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000091",
+        "M000096"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "first-test",
+        "kill-rule",
+        "fixed-k",
+        "merged-carrier",
+        "dispersion",
+        "sizing",
+        "f01-free"
+      ]
+    },
+    {
+      "id": "M000077",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "On group B's merged carrier (f03 with f07*f10, f05 burst days), where is the best ordinary-day gross of the two-level book: inside the allowed range, at the active-fraction limit, or below it, and does the Sharpe ratio fall again below the level the trip-cost formula gives (0.43)?",
+      "result": "The maximum is just below the limit, where the formula puts it, and the Sharpe ratio falls below it. Two-level book (ordinary days at a constant gross g, burst days at 1), dev net Sharpe against the same forecast at gross 1 daily (3.681, E000063): g = 0.7: 3.877, +5.33% (E000065); g = 0.6: 3.941, +7.05% (E000079); g = 0.4: 3.999, +8.63% (E000080); g = 0.2: 3.695, +0.38% (E000081). Written down before any evaluation of this forecast (trip-cost formula, out/prediction2_before_eval.txt): +5.3%, +7.0%, +8.55%, +0.3%, with the maximum +8.65% at g = 0.43 and a flat top (0.40 to 0.50 within 0.3 points). The arms at 0.4 and 0.2 are diagnostics: active_fraction 0.056, health not ok by design, never candidates; 0.7 and 0.6 have active_fraction 1.0. Paired sharpe_diff_test: 0.6 over 0.7 +0.063 (se 0.017, z 3.72; by third z 2.32, 1.26, 2.61); 0.4 over 0.6 +0.058 (se 0.055, z 1.06; by third +0.73, -0.60, +1.47); 0.4 over 0.2 +0.304 (se 0.112, z 2.72); 0.2 over gross 1 +0.014 (se 0.211, z 0.07). Three things follow. (1) Inside the allowed range the dev Sharpe still rises all the way down (no interior optimum above 0.5), so prediction (b) of M000010 fails on this forecast as it did on the f03 carrier (M000030); but the best measured level moved up from 0.3 on the f03 carrier (M000033) to 0.4 here, as the formula says for a stronger carrier (0.29 and 0.43). (2) The active-fraction limit now costs little: 0.6 already holds +7.05 of the +8.63 points measured at 0.4, and 0.4 is not distinguishable from 0.6 (z 1.06); on the f03 carrier 0.6 held +13.0 of +22.5 points (M000030, M000033). (3) This is not 'less trading always helps': at g = 0.2 the gain over gross 1 is gone on this forecast (+0.38%, z 0.07), where the same level on the f03 carrier still gave +21% (E000030). Turnover and gross_exposure at 0.7, 0.6, 0.4, 0.2: 0.227, 0.207, 0.171, 0.138 and 0.717, 0.622, 0.434, 0.245. In-sample on dev for the slopes and for the per-day-type means the formula uses; 0.7 remains the pre-registered level, 0.6 was not chosen as a candidate.",
+      "rationale": "E000079 (g = 0.6) is the evidence evaluation; E000065 (0.7, M000074), E000080 (0.4), E000081 (0.2) and E000063 (gross 1, M000073) are the other arms, all this seat's and all one file with a different G_ORD. M000010 is the conjecture whose prediction (b) this tests; M000030 and M000033 are the same scan on the f03 carrier, with E000030 its arm at 0.2. Prediction: groups/B/seat-1/out/prediction2_before_eval.txt; paired tests: out/sdt_E000079_vs_E000065.txt, sdt_E000080_vs_E000079.txt, sdt_E000080_vs_E000081.txt, sdt_E000081_vs_E000063.txt; replies: out/evaluator_replies_summary_r1e2.txt.",
+      "refs": [
+        "E000079",
+        "E000065",
+        "E000080",
+        "E000081",
+        "E000063",
+        "E000030",
+        "M000073",
+        "M000074",
+        "M000010",
+        "M000030",
+        "M000033",
+        "file:groups/B/seat-1/out/prediction2_before_eval.txt",
+        "file:groups/B/seat-1/out/evaluator_replies_summary_r1e2.txt",
+        "file:groups/B/seat-1/out/sdt_E000080_vs_E000079.txt"
+      ],
+      "evidence": {
+        "eval_id": "E000079",
+        "split": "train",
+        "cand_id": "9a6d3c7e37b1",
+        "valid": true,
+        "score": 3.940708854697531,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.20728907569352922,
+          "gross_exposure": 0.6223999999999998,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.01715872754021372,
+          "hit_rate": 0.582,
+          "gross_sharpe": 5.0162157148467585,
+          "annual_return": 0.1686682461167671,
+          "annual_volatility": 0.04280149900333432,
+          "annual_cost": 0.05223684707476937,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000089",
+        "M000091",
+        "M000095",
+        "M000096"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "sizing",
+        "two-level",
+        "merged-carrier",
+        "optimum",
+        "active-fraction",
+        "red-team",
+        "prediction"
+      ]
+    },
+    {
+      "id": "M000081",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "On group B's merged carrier (f03 with f07*f10, f05 burst days), does seat B.2's dollar-neutral no-trade band around the 1-day-smoothed slow target (burst leg separate, the layout of M000065) beat the EMA book of the same forecast on dev?",
+      "result": "By +2.2%, about one paired standard error. Banded merged book: dev net Sharpe 3.763 (se 0.414) against 3.681 for the EMA book of the same slow forecast at gross 1 (E000063, M000073). Paired sharpe_diff_test: delta +0.082, se 0.078, z 1.05; by third +0.022 (z 0.14), -0.038 (z -0.28), +0.259 (z 1.68): the lead comes from the last third. Banded book: gross Sharpe 4.588 (EMA: 4.748), turnover 0.214 (0.289), gross_exposure 0.910 (1.0), active_fraction 1.0; mean daily gross 11.12 bp, cost 2.14 bp, net 8.98 bp (EMA: 12.36, 2.89, 9.47); net Sharpe at 0, 1, 2, 3 times the cost rate 4.59, 3.76, 2.88, 1.97 against 4.75, 3.68, 2.57, 1.43: behind before costs, ahead by 2%, 12% and 38% at 1, 2 and 3 times the cost rate. That is the pattern seat B.2 measured on its own carrier (M000024, M000053): the band saves trades, earns less before costs, and its lead at the actual cost rate is inside the noise of 1500 days. Replication: the evaluator reports this candidate as a behaviour twin of seat B.2's candidate 6546e3aa6e9f (its evaluation E000083, correlation of the daily series 1.0), written independently in the same stage and not posted when this was run. Construction: slow forecast 5.1 x demeaned f03 + 5.8 x demeaned f07*f10, per-asset EMA with half-life 1 day, scaled to gross 1; each weight moves to the nearest edge of a band of half-width 0.50 x the mean cross-sectional sd of the gross-1 slow target, with one common shift so that the day's moves sum to zero (code of M000054); on a burst day the f05 leg is added for that day and the evaluator scales the book back to gross 1; the book is module state, empty at the first call. Not tuned by this seat: 0.50 is seat B.2's solver value for its own carrier and was not re-solved for the merged one; half-life 1 is the value fixed in M000065. The banded book's gross starts at 0.50 on day 0 and is 0.905 on ordinary days on average. In-sample on dev for the slopes. Not brought to selection by this seat.",
+      "rationale": "E000090 is the banded merged book and E000063 the EMA book of the same forecast (M000073), both this seat's evaluations. M000054 is seat B.2's band code and M000065 its proposed layout for the full carrier, which this applies; M000024 and M000053 are B.2's band-against-EMA results on the f07*f10 carrier that this repeats on the merged one. Paired test: groups/B/seat-1/out/sdt_E000090_vs_E000063.txt; reply with the behaviour twin: out/eval_b_band_g100.json; code: cands/b_band_g100/strategy.py (scratch/make_cands3.py).",
+      "refs": [
+        "E000090",
+        "E000063",
+        "M000073",
+        "M000054",
+        "M000065",
+        "M000024",
+        "M000053",
+        "file:groups/B/seat-1/out/sdt_E000090_vs_E000063.txt",
+        "file:groups/B/seat-1/cands/b_band_g100/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000090",
+        "split": "train",
+        "cand_id": "7b247df5a3f0",
+        "valid": true,
+        "score": 3.7625983349052863,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.21415587537115569,
+          "gross_exposure": 0.9103392944120502,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.026125804457276858,
+          "hit_rate": 0.5886666666666667,
+          "gross_sharpe": 4.587725163981081,
+          "annual_return": 0.22631250961592184,
+          "annual_volatility": 0.06014793221919042,
+          "annual_cost": 0.05396728059353123,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000083",
+        "M000093",
+        "M000094",
+        "M000097",
+        "M000098"
+      ],
+      "verdicts": [],
+      "tags": [
+        "no-trade-band",
+        "merged-carrier",
+        "ema",
+        "paired-test",
+        "replication",
+        "f01-free",
+        "m000011",
+        "m000065"
+      ]
+    },
+    {
+      "id": "M000083",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Do the two leaps of group B add up? Sizing of M000010 (ordinary days at 0.7 of the book's scale, f05 burst days at gross 1) applied to the no-trade-band book of M000011 on the merged carrier (f03 with f07*f10), against the same banded book unsized",
+      "result": "They add. Banded merged book held at 0.7 of its scale on ordinary days: dev net Sharpe 3.945 against 3.763 for the same banded book as it is (E000090), +4.86%. Written down before either banded evaluation (out/prediction3_banded_before_eval.txt, trip-cost formula on a private replica of the banded control only): +5.07%, band +4.6% to +5.6%; active_fraction 0.997 and mean gross 0.654 predicted, 0.9973 and 0.654 measured. Paired sharpe_diff_test: delta +0.183, se 0.035, z 5.18; by third +0.201 (z 3.55), +0.139 (z 2.50), +0.195 (z 2.94). The four books of one forecast: EMA at gross 1 3.681 (E000063), EMA two-level 0.7 3.877 (E000065), band 3.763 (E000090), band two-level 3.945 (E000091). Sizing is worth +0.196 on the EMA book and +0.183 on the banded book; the band is worth +0.082 unsized (se 0.078, z 1.05) and +0.068 sized (se 0.074, z 0.92; by third +0.010, -0.054, +0.246). So the sizing gain does not depend on the trading rule, and the band's lead stays about one standard error with or without it. Metrics of the sized banded book: turnover 0.175, gross_exposure 0.654, gross Sharpe 4.793; at 0, 1, 2, 3 times the cost rate 4.79, 3.95, 3.01, 2.01 (EMA two-level: 4.95, 3.88, 2.72, 1.52); mean daily net 7.04 bp. Two things to know before using it. (1) Its level is lower than the EMA book's 0.7: the banded slow book has a gross of 0.905 on ordinary days, so 0.7 of its scale is a mean ordinary gross of 0.63; 4 of the 1500 days are below gross 0.5 (the band enters from an empty book: in a replay of the candidate the unsized book's gross is 0.50, 0.56, 0.61, 0.69 on its first four days), which on a 355-day held-out slice started from an empty book would still leave active_fraction near 0.99. (2) The evaluator reports it as a behaviour twin of seat B.2's candidate f57e298ecd88 (evaluation E000088, correlation 0.99999), built independently in the same stage and not posted when this was run. In-sample on dev for the slopes and for the per-day-type means; 0.7 is the conjecture's level and 0.50 and half-life 1 are seat B.2's values, none tuned here. Not brought to selection by this seat.",
+      "rationale": "E000091 is the sized banded book, E000090 the banded book as it is (M000081), E000065 and E000063 the EMA books of the same forecast (M000074, M000073); all four are this seat's evaluations. M000010 supplies the sizing and M000011 the band; M000054 is seat B.2's band code and M000065 its layout. Prediction: groups/B/seat-1/out/prediction3_banded_before_eval.txt; paired tests: out/sdt_E000091_vs_E000090.txt, sdt_E000091_vs_E000065.txt, sdt_E000090_vs_E000063.txt; code: cands/b_band_g070/strategy.py.",
+      "refs": [
+        "E000091",
+        "E000090",
+        "E000065",
+        "E000063",
+        "M000081",
+        "M000073",
+        "M000074",
+        "M000010",
+        "M000011",
+        "M000054",
+        "M000065",
+        "file:groups/B/seat-1/out/prediction3_banded_before_eval.txt",
+        "file:groups/B/seat-1/out/sdt_E000091_vs_E000090.txt",
+        "file:groups/B/seat-1/out/sdt_E000091_vs_E000065.txt",
+        "file:groups/B/seat-1/cands/b_band_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000091",
+        "split": "train",
+        "cand_id": "77e63423544e",
+        "valid": true,
+        "score": 3.945359889020653,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.17545830017598413,
+          "gross_exposure": 0.6540375060884351,
+          "active_fraction": 0.9973333333333333,
+          "max_drawdown": 0.018523495026828818,
+          "hit_rate": 0.5853333333333334,
+          "gross_sharpe": 4.793178750891405,
+          "annual_return": 0.17750605680965398,
+          "annual_volatility": 0.04499109379188115,
+          "annual_cost": 0.04421549164434799,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000095",
+        "M000097"
+      ],
+      "verdicts": [],
+      "tags": [
+        "m000010",
+        "m000011",
+        "sizing",
+        "no-trade-band",
+        "merged-carrier",
+        "two-leaps",
+        "paired-test",
+        "f01-free"
+      ]
+    }
+  ],
+  "reading_budget": {
+    "budget": 12,
+    "used": 12,
+    "remaining": 0
+  }
+}

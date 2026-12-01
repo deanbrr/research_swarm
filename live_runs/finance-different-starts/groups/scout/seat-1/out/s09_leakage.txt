@@ -1,0 +1,60 @@
+== s09 leakage and self-deception checks (public dev split) ==
+
+-- (1) alignment --
+In the candidate interface returns_hist[s] is the label of features_hist[s] and returns_hist has one row fewer.
+Mean daily Spearman IC of each pairing, with t (iid days):
+feat   correct: f[s] with r[s]   wrong A: f[s+1] with r[s]   wrong B: f[s-1] with r[s]   wrong A keeps   wrong B keeps
+       (the label)               (feature paired with the     (trading on yesterday's     (share of the    (share of the
+                                  return already realised)     feature row)                correct IC)      correct IC)
+f00   +0.0007 (t= +0.16)      +0.0016 (t= +0.40)      +0.0025 (t= +0.58)          nan            nan
+f01   +0.0583 (t=+14.26)      +0.0551 (t=+13.39)      +0.0536 (t=+13.27)         0.95           0.92
+f02   +0.0031 (t= +0.75)      -0.0015 (t= -0.37)      +0.0040 (t= +0.98)          nan            nan
+f03   +0.0246 (t= +5.93)      +0.0219 (t= +5.24)      +0.0249 (t= +6.01)         0.89           1.01
+f04   -0.0007 (t= -0.17)      -0.0023 (t= -0.55)      -0.0071 (t= -1.72)          nan            nan
+f05   +0.0370 (t= +8.48)      +0.0061 (t= +1.49)      +0.0078 (t= +1.89)         0.16           0.21
+f06   +0.0120 (t= +2.92)      +0.0127 (t= +3.09)      +0.0146 (t= +3.54)         1.06           1.22
+f07   -0.0025 (t= -0.61)      -0.0025 (t= -0.60)      -0.0018 (t= -0.43)          nan            nan
+f08   +0.0023 (t= +0.56)      +0.0040 (t= +0.98)      -0.0065 (t= -1.57)          nan            nan
+f09   +0.0001 (t= +0.02)      -0.0092 (t= -2.22)      -0.0009 (t= -0.22)          nan            nan
+f10   -0.0010 (t= -0.23)      -0.0004 (t= -0.10)      -0.0010 (t= -0.23)          nan            nan
+f11   -0.0020 (t= -0.48)      -0.0006 (t= -0.15)      -0.0030 (t= -0.73)          nan            nan
+largest |IC| of any feature with the return already realised on the decision day (wrong A): 0.0551
+
+-- (2) in-sample fitting --
+Each model is fitted by least squares on the market-demeaned label, then judged by the mean daily Spearman IC of its
+prediction with the label: on the days it was fitted on (in-sample) and on the other half of the period (out-of-sample).
+placebo = the same fit after the label is permuted across the 40 assets independently on every day (seed 0, mean of
+20 permutations): every relation of the label to the features and to the identity of the asset is destroyed, so
+whatever IC the placebo shows on the days it was fitted on is noise that the fit has absorbed.
+
+model              free_numbers   IC_in_sample_full   IC_in_sample_half   IC_out_of_sample_half   placebo_IC_in_sample_full   placebo_IC_out_of_sample_half
+asset_means                  40             +0.0292             +0.0402                 +0.0053                     +0.0216                         -0.0018
+pooled12                     12             +0.0804             +0.0813                 +0.0766                     +0.0129                         +0.0014
+pooled_quadratic             90             +0.0904             +0.0934                 +0.0728                     +0.0329                         -0.0005
+per_asset12                 480             +0.1130             +0.1386                 +0.0409                     +0.0784                         -0.0011
+reference: the standard error of a mean daily IC is about 0.0041 over 1500 days and 0.0058 over 750 days
+IC_in_sample_half and IC_out_of_sample_half are means over the two directions (fit on days 0-749, judge on 750-1499, and the reverse)
+
+-- (2a) memorisation --
+distinct 12-feature rows among the 60000 (day, asset) cells: 60000; distinct daily feature panels among the 1500 days: 1500
+every (day, asset) row of the dev features is unique, so a model with enough capacity that is fitted on the dev data can
+recognise each dev row and return its label: on the dev split such a model's IC is 1 by construction, whatever it would do on new days.
+1-nearest-neighbour on the 12 standardised features, 60 random days (seed 0): mean daily Spearman IC when the day itself is in the fitted data = +1.0000; when that day is held out = +0.0101 (se about 0.021)
+
+-- (2b) the constant per-asset tilt in detail --
+per-asset mean of the market-demeaned label over the dev period, bp per day: min=-12.05 max=+15.09 sd across assets=6.30
+standard error of one asset's mean: 4.74 bp per day; chi2 of the 40 means against zero = 66.6 on about 39 df (p=0.004)
+correlation across the 40 assets between the mean in days 0-749 and the mean in days 750-1499: Pearson=+0.184 Spearman=+0.126 (sd under no persistence 0.160)
+the same after removing what the 12 features explain (residual of the pooled 12-feature regression):
+  per-asset mean residual, bp per day: sd across assets=5.22; chi2=45.6 (p=0.216); split-half correlation Pearson=+0.021
+  per-asset mean of the fitted part, bp per day: sd across assets=1.88; correlation with the per-asset mean label: +0.674
+
+-- (3) selection among features --
+mean daily IC of the eight features whose IC is not distinguishable from zero (f00 f02 f04 f07 f08 f09 f10 f11):
+full period: f00:+0.0007 f02:+0.0031 f04:-0.0007 f07:-0.0025 f08:+0.0023 f09:+0.0001 f10:-0.0010 f11:-0.0020; largest |.| = 0.0031
+days 0-354 (355 days, the length of a held-out slice): largest |mean IC| among the eight = 0.0164 (f02, sign +); the same feature on the next 355 days: +0.0081
+days 355-709 (355 days, the length of a held-out slice): largest |mean IC| among the eight = 0.0121 (f11, sign +); the same feature on the next 355 days: -0.0093
+days 710-1064 (355 days, the length of a held-out slice): largest |mean IC| among the eight = 0.0192 (f07, sign -); the same feature on the next 355 days: +0.0118
+days 1065-1419 (355 days, the length of a held-out slice): largest |mean IC| among the eight = 0.0151 (f04, sign +); the same feature on the next 355 days: +nan
+for scale: mean IC of f03 (the incumbent's feature) on the same four 355-day windows: +0.0200 +0.0368 +0.0287 +0.0156
+standard error of a mean daily IC over 355 days: about 0.0085

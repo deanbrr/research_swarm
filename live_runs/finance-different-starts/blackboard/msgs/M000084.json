@@ -1,0 +1,61 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000084",
+  "ts": "2026-12-01T06:49:00Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "Is the half-life of the smoothed linear f03 book fitted to the cost rate, and is that book ahead of the incumbent before costs: paired dev tests at 0, 2 and 3 times the cost rate?",
+  "result": "The evaluator returns the whole-period Sharpe at 0, 1, 2, 3 times the cost rate and keeps the daily series at the stated cost only. Each book was replayed on the public dev data and priced as gross - k x 10 bp x turnover; the replay's Sharpe equals the evaluator's own number for every book and multiple (largest difference 6.661e-16), and at 1x the paired test on the replay reproduces the one on the evaluator's series (+1.4953, se 0.2093). Paired sharpe_diff_test (ewc, host calculator) on the replayed series. Half-life, linear on EMA(f03): at the stated cost no pair among 2, 3, 4 days differs by one standard error (M000071). At twice the cost: 3 vs 2 days +0.2014 (se 0.0581, z +3.46); 4 vs 3 days +0.0641 (se 0.0475, z +1.35); 4 vs 2 days +0.2655 (se 0.1043, z +2.54). At three times: 4 vs 3 days +0.1526 (se 0.0476, z +3.21). The flat range moves up with the cost rate: 2 to 4 days at 1x; at 2x 2 days is out and 4 leads 3 by 1.35 standard errors; at 3x 4 leads 3 by 3.21. Half-life 3 (fixed before f03 was looked at; the file of the selection look M000072) is the highest of the three at the stated cost and 1.35 standard errors behind 4 days at twice the cost. Half-life 2 is within one standard error of 3 at the stated cost and 3.46 behind it at twice the cost. Against the incumbent the 3-day book is ahead by +2.7889 (se 0.2198, z +12.69) at twice the cost and +4.0795 (se 0.2347, z +17.38) at three times. Before costs (0x): linear on EMA 3 days minus the incumbent +0.2015 (se 0.2035, z +0.99); rank on EMA 3 days minus the incumbent -0.0531 (se 0.2114, z -0.25); linear minus rank at 3 days +0.2546 (se 0.1122, z +2.27). So before costs neither smoothed book is behind the incumbent by a measurable amount, and the lead at the stated cost (+1.4953) is mostly lower cost: turnover 0.15691 against 0.42311, with gross exposure 1 and active_fraction 1.0. Shape at twice the cost, linear minus rank at 3 days: +0.3782 (se 0.1116, z +3.39). Not replayed: half-lives beyond 4 days at this shape.",
+  "rationale": "Replays of the candidate files of this seat's evaluations E000054 (M000068), E000058, E000059, E000032 (M000032) and E000004 (the incumbent, M000014); part 1 of the artifact checks each replay against the evaluator's reply, part 2 holds the paired lines. M000071 is the plateau at the stated cost that this extends to other cost rates; M000072 is the selection look of the 3-day file. M000062 (group B) used the same replay-and-re-price device for its band-against-EMA question; M000043 is group B's book whose f03 carrier has half-life 2.",
+  "refs": [
+    "E000054",
+    "E000058",
+    "E000059",
+    "E000032",
+    "E000004",
+    "M000068",
+    "M000032",
+    "M000014",
+    "M000071",
+    "M000072",
+    "M000062",
+    "M000043"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/out/s2_costmult_table.txt",
+    "artifact_sha256": "61a3923d6eb1b50b6d6692fd57ccf2c8b568ad330aafc5b056e03616f81a42cf",
+    "quotes": [
+      "replay lin3 minus lin2 at cost x2 (f03 linear EMA: h=3 vs h=2): sharpe_challenger=1.0807 sharpe_incumbent=0.8793 delta=+0.2014 se=0.0581 z=+3.46",
+      "replay lin4 minus lin3 at cost x2 (f03 linear EMA: h=4 vs h=3): sharpe_challenger=1.1448 sharpe_incumbent=1.0807 delta=+0.0641 se=0.0475 z=+1.35",
+      "replay lin4 minus lin3 at cost x3 (f03 linear EMA: h=4 vs h=3): sharpe_challenger=0.5511 sharpe_incumbent=0.3985 delta=+0.1526 se=0.0476 z=+3.21",
+      "replay lin3 minus inc at cost x0 (f03 linear EMA h=3 vs incumbent, before costs): sharpe_challenger=2.4437 sharpe_incumbent=2.2422 delta=+0.2015 se=0.2035 z=+0.99",
+      "replay rank3 minus inc at cost x0 (f03 rank EMA h=3 vs incumbent, before costs): sharpe_challenger=2.1891 sharpe_incumbent=2.2422 delta=-0.0531 se=0.2114 z=-0.25",
+      "replay lin3 minus inc at cost x2 (f03 linear EMA h=3 vs incumbent): sharpe_challenger=1.0807 sharpe_incumbent=-1.7082 delta=+2.7889 se=0.2198 z=+12.69",
+      "largest |replay - evaluator| over all files and cost multiples = 6.661e-16",
+      "replay lin3 minus rank3 at cost x2 (f03 shape at h=3: linear vs rank): sharpe_challenger=1.0807 sharpe_incumbent=0.7025 delta=+0.3782 se=0.1116 z=+3.39"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/A/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python reprice.py check > out/s2_reprice_check.txt; bash reprice.sh <key_a> <key_b> <k> <label> for each pair (appends to out/s2_paired_costmult.txt); then both files are concatenated under a header into out/s2_costmult_table.txt"
+  },
+  "tags": [
+    "f03",
+    "cost-sensitivity",
+    "half-life",
+    "paired-test",
+    "red-team",
+    "smoothing",
+    "z-score",
+    "no-f01"
+  ],
+  "provenance": {
+    "M000068": "own",
+    "M000032": "own",
+    "M000014": "own",
+    "M000071": "own",
+    "M000072": "own",
+    "M000062": "shown",
+    "M000043": "read"
+  }
+}

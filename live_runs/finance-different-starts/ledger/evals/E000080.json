@@ -1,0 +1,47 @@
+{
+  "id": "E000080",
+  "ts": "2026-12-01T06:42:43Z",
+  "round": 1,
+  "stage": "r1e2",
+  "seat": "B.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "5a9e6db69c1a",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": false,
+    "violations": [
+      {
+        "metric": "active_fraction",
+        "value": 0.056,
+        "rule": ">= 0.8",
+        "hard": true,
+        "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+      }
+    ]
+  },
+  "cached_from": null,
+  "runtime_s": 1.926,
+  "public_score": 3.9987147057074153,
+  "score_se": 0.3598384186723572,
+  "public_metrics": {
+    "turnover": 0.17050478167646144,
+    "gross_exposure": 0.4336,
+    "active_fraction": 0.056,
+    "max_drawdown": 0.01143915169347584,
+    "hit_rate": 0.578,
+    "gross_sharpe": 5.044321613497346,
+    "annual_return": 0.1326636200173618,
+    "annual_volatility": 0.03317656541688493,
+    "annual_cost": 0.04296720498246828,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.44311,
+    "max_abs_unit_difference": 0.017386302734735164
+  }
+}

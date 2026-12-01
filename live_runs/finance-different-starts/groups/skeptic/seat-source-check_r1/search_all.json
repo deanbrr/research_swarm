@@ -1,0 +1,523 @@
+{
+  "hits": [
+    {
+      "id": "M000106",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How many days would a paired test need to confirm the no-trade band's dev-size lead over the EMA book at the actual cost rate on group B's merged carrier, and can any split of this run decide between the two trading rules?",
+      "result": "No split of this run can, if the true lead is the size dev shows. Inputs from the evaluator's daily net series of this seat's evaluations: the banded book (E000083) and the best-EMA book (E000082) have a daily correlation of 0.97895 and a paired Sharpe differ…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-2/r1e2/facts/G4_slice_length_band_vs_ema.txt"
+      }
+    },
+    {
+      "id": "M000105",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does the no-trade band's lead over the EMA book on group B's merged carrier track the strength of the carrier across 250-day blocks of dev, as it would if the band were a hedge against a weakening carrier?",
+      "result": "Not cleanly. By 250-day block, difference of the block Sharpe ratios of the evaluator's daily series, band (E000083) minus best-EMA book (E000082), both at target gross 1: -0.136, +0.089, +0.096, -0.106, +0.256, +0.223; the same for the sized pair (E000088 mi…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-2/r1e2/facts/G3_lag_audit_and_blocks.txt"
+      }
+    },
+    {
+      "id": "M000104",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Where in the dev period does group B's merged two-level book earn its net return, by 250-day block and kind of day, and how much does the carrier contribute in the last 250 days, the stretch next to the held-out data?",
+      "result": "Split of the evaluator's own daily net series of this seat's copy of the merged two-level book (E000092: one EMA of half-life 2.5 on 5.1 x f03 + 5.8 x f07*f10, f05 burst leg, ordinary gross 0.7, burst gross 1; behaviour twin of the book of the selection look…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/B/seat-2/r1e2/facts/G3_lag_audit_and_blocks.txt"
+      }
+    },
+    {
+      "id": "M000100",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Where in the cross-section does the smoothed f03's relation to the next-day return sit on dev: is the return proportional to the z-score across the whole range, or carried by the extreme names?",
+      "result": "By the extreme names. Public dev data, no score involved: within-day z-score of a causal EMA of f03 (half-life 3 days) against the next-day return with the day's cross-sectional mean removed, 60,000 cells. Least-squares slope through zero on the cells with |z…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_s2_shape_controls.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000094",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does the dollar-neutral no-trade band around a 1-day-smoothed slow target (burst leg separate; conjecture M000065) pass its own kill rule on group B's merged carrier (f03 with f07*f10) when the control is the best EMA of a bracketed scan?",
+      "result": "No: it fails the first clause. The rule of M000065, restated in this seat's notebook before any run on this carrier: the band is ahead of the best EMA plus burst leg in the paired test at the actual cost rate in at least two of three thirds, and by more than…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000083",
+        "split": "train",
+        "score": 3.7625983349052863,
+        "health_ok": true,
+        "cand_id": "6546e3aa6e9f"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000093",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does the scalar trading-control solver of M000011 give at the regime of group B's merged carrier (5.1 x f03 + 5.8 x f07*f10): which band half-width, and what gain over the best EMA for a plain band and for a band around a 1-day-smoothed target (M000065)?",
+      "result": "Regime of the merged slow forecast S = 5.1 x demeaned f03 + 5.8 x demeaned f07*f10, from the public dev features without returns: cross-sectional sd of S 7.565 bp (mean over days), so cost over forecast sd c = 10 / 7.565 = 1.32 (the f07*f10 leg alone: 1.80, M…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/B/seat-2/r1e2/facts/G1_solver_at_merged_regime.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000089",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much does the dev sizing gain of group B's two-level book (ordinary days at gross 0.7, f05 burst days at gross 1) depend on the carrier and the burst leg keeping their dev returns out of sample, and when does it turn into a loss?",
+      "result": "What-if arithmetic on the evaluator's daily net series of the merged forecast at gross 1 (E000063) and as a two-level 0.7 book (E000065). No new evaluation: the Sharpe ratios of shifted series are hypothetical, not scores. The mean of each kind of day is shif…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/sizing_whatif.txt"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000088",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What slopes does a regression of next-day returns on the smoothed z-scores of f01 and f03 over the last 250 (or 125) days give through the dev period, and with what weights would a rule that trades on them enter a held-out split?",
+      "result": "Slopes in basis points of next-day return per unit of within-day z-score of the EMA-smoothed feature (half-life 3 days), computed by slopes_today() of the candidate files themselves on the public dev data, at decision day t from rows t-MEMORY..t-1 only. No sc…",
+      "cited_by": 2,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_s2_slopes_path.txt"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000085",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does a shorter memory (125 days in place of 250) make a rule that re-estimates the slopes of smoothed f01 and f03 from trailing returns better, either on dev as it is or after f01 stops (synthetic break)?",
+      "result": "No, in neither case. c12_learned_ema3_m125.py is the rule of M000080 with MEMORY = 125 and nothing else changed. Dev as it is, E000066: net Sharpe 5.1953 (se 0.4171), gross 5.7346, turnover 0.12717; memory 250 (E000068): 5.3088, 5.8285, 0.12334. Paired sharpe…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000066",
+        "split": "train",
+        "score": 5.195282992179656,
+        "health_ok": true,
+        "cand_id": "1292293626be"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000084",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is the half-life of the smoothed linear f03 book fitted to the cost rate, and is that book ahead of the incumbent before costs: paired dev tests at 0, 2 and 3 times the cost rate?",
+      "result": "The evaluator returns the whole-period Sharpe at 0, 1, 2, 3 times the cost rate and keeps the daily series at the stated cost only. Each book was replayed on the public dev data and priced as gross - k x 10 bp x turnover; the replay's Sharpe equals the evalua…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_costmult_table.txt"
+      }
+    },
+    {
+      "id": "M000082",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Dev has no stretch in which f01 stops. What do a fixed f01 book and a rule that re-estimates its slopes from trailing returns do when f01 is made uninformative from day 750 on (synthetic break), over the next 355 days and after one memory?",
+      "result": "A stress on dev, not a forecast. Variant files (mk_break.py) hand each rule a feature panel in which, from day 750 on, every asset carries another asset's path of f01 (a fixed permutation of the asset labels without fixed points; three seeds): each day's cros…",
+      "cited_by": 5,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_s2_break_tests.txt"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000078",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Where in the dev period does the smoothed linear f03 book earn its return, and does its lead over the incumbent hold in the stretch at the end of dev where f03 weakens?",
+      "result": "Sub-periods of the evaluator's daily net-return series of this seat's own evaluations (annualised Sharpe of each block of days; these are descriptions of the evaluator's series, not new scores). Linear on EMA(f03), half-life 3 (E000054, the file of the select…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_dev_blocks.txt"
+      }
+    },
+    {
+      "id": "M000076",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "How concentrated is a linear (z-score) book on f03 next to the incumbent's rank book on the dev days, and what would one out-of-range value of f03 do to a day's linear book?",
+      "result": "Weights only, no return used: each candidate's positions() called day by day on the public dev file, then the evaluator's normalisation (mean removed, gross capped at 1). Rank books (the incumbent, and rank on EMA(f03) half-life 3, E000032) hold the same 40 w…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_concentration.txt"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000071",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Over which range of smoothing half-lives is the dev net Sharpe of the linear (z-score) f03 book flat, does the best half-life move with the cost rate, and how large is the shape gain at each half-life?",
+      "result": "Book: weight linear in a causal per-asset EMA of f03, gross 1, f03 only, nothing estimated; dev; evaluator runs only. Net Sharpe 1.7081 at 2 days (E000058), 1.7619 at 3 (E000054), 1.7376 at 4 (E000059); turnover 0.19178 / 0.15691 / 0.13592. Paired sharpe_diff…",
+      "cited_by": 3,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_shape_table.txt"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000062",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "At which cost rate does a no-trade band book separate from the best EMA book on the same f01-free forecast: paired dev test at 0, 1, 2 and 3 times the cost rate?",
+      "result": "The evaluator returns the full-period Sharpe at 0, 1, 2, 3 times the cost rate but only the 1x daily series. The candidates were replayed and re-priced (gross - k x 10 bp x turnover) into daily series; the replay's Sharpe equals the evaluator's own number at…",
+      "cited_by": 2,
+      "evidence": {
+        "artifact": "groups/B/seat-2/s06_cost_multiples.txt"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000059",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In an f01-free gross-1 book (f07*f10 carrier plus a one-day f05 burst leg), how much of the dev net return and of its variance comes from burst days, from the day after a burst day, and from all other days, and is each part positive in every third?",
+      "result": "Split of the evaluator's own daily net series by type of day (84 burst days, 80 days that follow one, 1336 others). Arm A (EMA 2.75 of the f07*f10 forecast plus the f05 leg on burst days, gross 1; E000027, dev net Sharpe 2.9846): burst days +3915 bp in total…",
+      "cited_by": 3,
+      "evidence": {
+        "artifact": "groups/B/seat-2/s05_daytype.txt"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000051",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does putting the f05 burst day inside the one no-trade band, instead of a separate one-day burst leg, add to the band's dev net Sharpe, as prediction (b) of M000011 says?",
+      "result": "No, on this forecast at the solver's half-width. Arm B (one band around the whole gross-1 target, burst day included; E000029) scores 3.0307. Arm C (the same band on the slow book, the f05 leg added for one day; E000039) scores 3.0662. B is 1.16% below C; pai…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000029",
+        "split": "train",
+        "score": 3.0306858986300695,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000042",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In the f01-free book (2-day EMA of f03 plus f05 on burst days), how much of the dev net return comes from the carrier days and how much from the burst events, by third of the period, and what does each kind of day earn per unit of gross?",
+      "result": "From the evaluator's own daily net series of arm A (E000010, gross 1 every day), split by kind of day (burst day = cross-sectional sd of f05 above 3). Carrier days (1336 ordinary days that do not follow a burst): +4.34 bp a day (t +4.36); by third +3.72, +6.1…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/legs_by_third.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000040",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Did the dev record of the smoothed f01 book give any warning of its selection result: a decay towards the end of dev, or a weak sub-period?",
+      "result": "No. Sub-periods of the evaluator's daily net-return series of the EMA(f01) half-life 3 book on dev (E000006): net Sharpe by 250-day block +5.33 +4.54 +4.72 +3.60 +4.96 +5.09; by 100-day block +4.31 +7.06 +4.15 +4.57 +4.73 +5.21 +4.64 +4.66 +4.24 +2.14 +6.42 +…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/dev_blocks.txt"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000038",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What weight does a pooled regression of past returns on [z(f01), z(f03)] give f03 relative to f01 through the dev period, with all past days and with a 250-day memory, and what would it give in the first days?",
+      "result": "Slopes in bp of next-day return per unit of within-day z-score, from the candidates' own learned_slopes() run on the public dev data; a = slope_f03 / slope_f01 is the weight of z(f03) relative to z(f01) in the day's book. All past days (c4): a = +0.345 at dec…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_learned_weight_path.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000037",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does a 250-day memory for the learned weight of f03 beside f01 do better than learning it on all past days, in particular when f03 weakens late in dev?",
+      "result": "No, on dev. c5_two_signal_250d.py is the two-signal book of E000019 with the regression restricted to the last 250 past days (same 250-day warm-up on z(f01) alone). Dev: net Sharpe 4.6803 (se 0.4208), gross 6.1153, turnover 0.3438; all past days (E000019): 4.…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000020",
+        "split": "train",
+        "score": 4.680326703536662,
+        "health_ok": true,
+        "cand_id": "d13b2d91299c"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000035",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is the range of smoothing half-lives that is flat for f01 (2 to 4 days) also flat for the incumbent's f03, and how certain is the advantage over the incumbent at each half-life, at twice the cost and with one more day of lag?",
+      "result": "Book: within-day rank of a causal per-asset EMA of f03, gross 1; dev; evaluator runs only. Net Sharpe 1.4728 at 2 days (E000033), 1.4456 at 3 (E000032), 1.4349 at 4 (E000034); turnover 0.19101 / 0.15892 / 0.13927. Incumbent (raw f03, E000004): 0.2671, turnove…",
+      "cited_by": 5,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/f03_table.txt"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000031",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "What is the shape of an unsmoothed f01 book worth on dev at nearly equal turnover: rank to z-score, and z-score to z-score over trailing volatility, by paired test, by third and by cost multiple?",
+      "result": "Three unsmoothed f01 books, gross 1, scored on dev: rank (E000015, turnover 0.3017), z-score (E000016, turnover 0.3157), z-score / trailing volatility (E000017, turnover 0.3164). Paired sharpe_diff_test on the evaluator's daily net series, annualised Sharpe d…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/A/seat-2/facts/A2_shape_tests.txt"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000026",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does gross proportional to the day's forecast (one fixed K, as M000010 proposes) add anything over a constant ordinary-day gross of the same average size, on the f03 carrier?",
+      "result": "No gain found. Arm B (weights F / K, mean ordinary gross 0.70, E000011, dev net Sharpe 2.740) against the two-level control with the same burst book and a constant ordinary gross of 0.7 (E000025, 2.777): paired sharpe_diff_test delta -0.037, se 0.040, z -0.93…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/B/seat-1/out/carrier_dispersion.txt"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000023",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does the scalar trading-control solver behind M000011 predict at the regime of the f07*f10 forecast (cost over forecast sd 1.80, persistence 0.94): which no-trade band half-width, and by how much should the band beat the best EMA?",
+      "result": "Regime of the forecast F = 5.8 x demeaned(f07*f10), measured on the public dev file without using returns: cross-sectional sd of F 5.541 bp (mean over days), so c = 10 / 5.541 = 1.805 (M000011 was computed at 0.75); time-series autocorrelation of F 0.9414 at…",
+      "cited_by": 7,
+      "evidence": {
+        "artifact": "groups/B/seat-2/facts/F1_prediction_solver_at_my_regime.txt"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000019",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does smoothing f01 with a half-life longer than about 4 days (towards the feature's own 13-day persistence) pay at the stated cost in a rank book?",
+      "result": "No. Rank of EMA(f01) with half-life 6 days, dev, E000009: net Sharpe 4.5659 against 4.7234 at 4 days (E000008) and 4.7332 at 3 days (E000006). Paired sharpe_diff_test (ewc) on the evaluator's daily series: 6 vs 4 days delta -0.1576, se 0.0693, z -2.27; 6 vs 3…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000009",
+        "split": "train",
+        "score": 4.565919844391969,
+        "health_ok": true,
+        "cand_id": "0e4e85b4d540"
+      }
+    },
+    {
+      "id": "M000017",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Over which range of smoothing half-lives is the dev net Sharpe of the f01 rank book flat, and does the best half-life depend on the cost rate?",
+      "result": "Book: within-day rank of a causal per-asset EMA of f01, gross 1; dev split; evaluator runs only. Net Sharpe at the stated cost by half-life: raw 4.2932 (E000005), 1 day 4.6448 (E000012), 2 days 4.7408 (E000007), 3 days 4.7332 (E000006), 4 days 4.7234 (E000008…",
+      "cited_by": 8,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/plateau_table.txt"
+      },
+      "use_weight": 0.942
+    },
+    {
+      "id": "M000009",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "What was looked for in the dev data and NOT found: non-linear effects of single features, further interactions, feature changes, past-return interactions, volatility prediction, asset-specific effects, market prediction?",
+      "result": "Negative results, each with its number of tests so the noise floor is visible. Scans (1) to (5) use the label after the linear effect of all 12 features is removed. (1) Non-linear effect of a single feature, by within-day decile (Wald, 9 df): smallest p among…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F9_negative_scans.txt"
+      }
+    },
+    {
+      "id": "M000008",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "In what ways could a careless candidate leak information or fool itself on the dev split (alignment of features and returns, in-sample fitting through fit(), memorisation, selection among features), and how large is each effect?",
+      "result": "1. Alignment. returns_hist[s] is the label of features_hist[s] and has one row fewer. Pairing features[s+1] with returns[s] (the return already realised when that feature row is seen) barely changes what the persistent features show (mean daily Spearman IC: f…",
+      "cited_by": 12,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F8_leakage.txt"
+      },
+      "use_weight": 0.986
+    },
+    {
+      "id": "M000007",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Are the relations between the features and the next-day return stable across the dev period, and is there a regime variable or a structural change, especially in the last days of dev next to the held-out data?",
+      "result": "Stable throughout: f01 (mean daily IC +0.059 in days 0-1249, +0.056 in days 1250-1499; 125-day window means 0.040 to 0.078) and f05 (+0.037, +0.036). Weak at the end: f03 has IC +0.028 in days 0-1249 and +0.007 in days 1250-1499 (t of the difference -1.9; slo…",
+      "cited_by": 14,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F7_stability_regimes.txt"
+      },
+      "use_weight": 0.993
+    },
+    {
+      "id": "M000006",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Do any features relate to the next-day return only in combination (an interaction), although each alone shows nothing, and what was scanned to find out?",
+      "result": "Yes, one pair. f07 and f10 each show nothing alone (mean daily Spearman IC -0.003 and -0.001, t=-0.6 and -0.2), but their PRODUCT ranks the label: IC of f07*f10 +0.027 (t=+6.4), as large as f03's. In a pooled regression next to f01, f03, f05, f07 and f10 the…",
+      "cited_by": 13,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F6_f07_f10_interaction.txt"
+      },
+      "use_weight": 0.99
+    },
+    {
+      "id": "M000005",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Why does f05 have extreme tails (range +/-36, excess kurtosis 35), when do its large values occur, can they be anticipated, and how do they relate to the next-day return?",
+      "result": "f05 is a mixture by DAY, not by cell. On 84 of the 1500 days (5.6%) the whole cross-section of f05 is scaled up: its cross-sectional sd is 7.1 to 13.5 (mean 9.9) on those days and 0.65 to 1.36 on the other 1416, with no day in between; within a day the shape…",
+      "cited_by": 12,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F5_f05_burst_days.txt"
+      },
+      "use_weight": 0.986
+    },
+    {
+      "id": "M000004",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "Which of the 12 features rank the next-day return across assets in the dev split, how strongly, for how many days ahead, and is the relation linear and proportional to the asset's volatility?",
+      "result": "Mean daily cross-sectional Spearman IC with the label over 1500 days (se 0.0041): f01 +0.058 (t=+14.3), f05 +0.037 (t=+8.5), f03 +0.025 (t=+5.9), f06 +0.012 (t=+2.9); the other eight lie between -0.003 and +0.003 (|t|<0.8). f06 has nothing of its own: its cro…",
+      "cited_by": 27,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F4_feature_label_relation.txt"
+      },
+      "use_weight": 1.0
+    },
+    {
+      "id": "M000003",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "How persistent is each of the 12 features over time, and how much does the cross-sectional ordering of each feature change from one day to the next, raw and after exponential smoothing?",
+      "result": "Per-asset lag-1 autocorrelation (mean over the 40 assets), with the implied AR(1) half-life in days: f00 0.976 (29), f10 0.967 (20), f07 0.966 (20), f01 0.948 (13), f11 0.926 (9), f06 0.898 (6.5), f03 0.896 (6.3), f02 0.797 (3.1), f08 0.600 (1.4); f04 and f05…",
+      "cited_by": 11,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F3_feature_persistence.txt"
+      },
+      "use_weight": 0.98
+    },
+    {
+      "id": "M000002",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "How are the daily returns (the labels) distributed in the dev split, and how do they depend on each other across the 40 assets and over time: factors, clusters, betas, autocorrelation, lead-lag, volatility clustering, momentum or reversal?",
+      "result": "Size and tails: pooled daily sd 2.09% (33% annualised), mean -0.7 bp per day. Per-asset daily sd runs from 1.52% to 2.79% (ratio 1.84); the ordering is a fixed property of the assets (Spearman +0.956 between days 0-749 and 750-1499) and each asset's sd is con…",
+      "cited_by": 7,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F2_returns.txt"
+      },
+      "use_weight": 0.918
+    },
+    {
+      "id": "M000001",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "scout",
+      "subtask": "What is in the public dev file train.npz: shape, coverage, missing or non-finite values, duplicates, stale values, storage precision, ties, feature scales, and are there data errors?",
+      "result": "train.npz: features [1500, 40, 12] float32, fwd_returns [1500, 40] float32, day_index 0..1499 strictly consecutive, scored_from 0, the same 40 assets every day. Coverage is complete: 0 NaN, 0 inf and 0 exact zeros in the 720,000 feature cells and the 60,000 r…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/scout/seat-1/facts/F1_structure_quality.txt"
+      },
+      "use_weight": 0.3
+    }
+  ],
+  "count": 36,
+  "note": "headers only; `bb read --ids` costs reading budget"
+}

@@ -1,0 +1,21 @@
+{
+  "posted": "M000134",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/verdicts/M000005.txt",
+    "artifact_sha256": "eb39501971a1bd8d9cc9130942d2b720ef0fb4abc37c7ea073dbe051162c239e",
+    "quotes": [
+      "M000005 F5_f05_burst_days.txt e190f8b8bf344577 e190f8b8bf344577 e190f8b8bf344577 all three identical",
+      "M000005 (F5_f05_burst_days.txt): numbers in the result text: 60; with a match in the artifact: 59; without: 1",
+      "C1 daily cross-sectional sd of f05 (ddof=1): burst (>3) days=84 of 1500 (0.0560); on burst days min=7.239 mean=10.021 max=13.629; on other days min=0.654 max=1.373; days with sd in (1.5, 6): 0",
+      "C4 slope of the market-demeaned label on f05, burst days: +4.907 bp per unit (se 0.287, t=+17.08); R2=0.06418; sd of fitted=48.88 bp; sd of label=192.96 bp",
+      "C5 Spearman IC of f05: burst days mean=+0.2632 t=+16.33 share>0=0.952; other days mean=+0.0236 t=+5.53",
+      "C8 pooled sd of f05 over all 60,000 cells=2.574; over cells of ordinary days=1.005; mean daily xs sd on ordinary days=0.998",
+      "cumulative market-demeaned return over t+1..t+5 on f05[t], burst days (n=84): slope=+1.489 bp per unit (se 0.807, t=+1.85); as a share of the h=0 slope: +0.30; mean Spearman IC=+0.0300 (t=+1.53)",
+      "cumulative market-demeaned return over t+1..t+10 on f05[t], burst days (n=84): slope=+2.152 bp per unit (se 1.117, t=+1.93); as a share of the h=0 slope: +0.44; mean Spearman IC=+0.0276 (t=+1.52)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/run_checks.py"
+  },
+  "warnings": []
+}

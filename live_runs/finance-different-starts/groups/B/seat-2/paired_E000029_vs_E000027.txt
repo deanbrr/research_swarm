@@ -1,0 +1,65 @@
+== sharpe_diff_test (SW stats), challenger = arm B E000029, incumbent = arm A E000027, periods_per_year 252 ==
+-- period: all 1500 days
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.04612469888047407,
+    "se": 0.12328414306249962,
+    "z": 0.37413326430059124,
+    "p_one_sided": 0.35491322829634914,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.0316966326580443,
+    "incumbent": 2.98557193377757
+  }
+}
+-- period: _t1
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": -0.1372761368919532,
+    "se": 0.23912260617091707,
+    "z": -0.5740826394047942,
+    "p_one_sided": 0.7144792543270297,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 2.7616339448717007,
+    "incumbent": 2.8989100817636535
+  }
+}
+-- period: _t2
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.2023340116424908,
+    "se": 0.21906205409550744,
+    "z": 0.9236378818682879,
+    "p_one_sided": 0.18225217428543855,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.8470478276217728,
+    "incumbent": 3.644713815979282
+  }
+}
+-- period: _t3
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.10237540262407945,
+    "se": 0.19094111519262777,
+    "z": 0.5361621697914549,
+    "p_one_sided": 0.29829268517870333,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 2.579759574013319,
+    "incumbent": 2.477384171389239
+  }
+}

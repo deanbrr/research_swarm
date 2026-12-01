@@ -1,0 +1,34 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+signed residual label on day k after an f08 shock, by |shock| bin (bp, se):
+ |shock| [1.0,1.5) n= 5712: k=0   +3.7( 2.4)  k=1   -4.1( 2.4)  k=2   -1.7( 2.4)  k=3   -4.1( 2.4)
+ |shock| [1.5,2.0) n= 1987: k=0   +4.1( 4.1)  k=1   +0.8( 4.0)  k=2   +5.7( 4.2)  k=3   -0.3( 4.1)
+ |shock| [2.0,2.5) n=  706: k=0   -3.8( 6.9)  k=1   +1.1( 6.8)  k=2   -7.9( 7.3)  k=3   -6.2( 6.5)
+ |shock| [2.5,3.0) n=  318: k=0   -3.3(10.4)  k=1   +6.4(11.1)  k=2  -16.0( 9.9)  k=3   -5.3( 9.2)
+ |shock| [3.0,4.0) n=  223: k=0  -13.3(13.0)  k=1  -32.0(12.7)  k=2   +2.7(11.4)  k=3   +6.5(12.0)
+ |shock| [4.0,20.0) n=  121: k=0  +13.7(17.2)  k=1  -39.5(15.0)  k=2   +6.8(15.6)  k=3  -22.6(15.7)
+
+by half, |shock|>3, k=1:
+  days 1-750 n=160 mean -37.2 se 14.9
+  days 750-1499 n=184 mean -32.5 se 12.9
+
+linear: slope of E[t+1] on shock[t] and on f08[t] (pooled, day-clustered t)
+  shock[t] -> E[t+1]: -1.94 t=-2.01
+  shock[t] clipped at 3 -> E[t+1]: -1.62 t=-1.61
+  f08[t]   -> E[t+1]: -1.70 t=-2.22
+  f08[t]   -> E[t]  : -0.07 t=-0.09
+
+chance gauge: signed E[t+k] after |innovation|> q99.4 of each feature (same share of cells as |f08 shock|>3), k=0..3
+  f00 (phi 0.98, thr 0.55): t at k=0..3:  -0.8  +0.2  -0.1  +0.3
+  f01 (phi 0.95, thr 0.87): t at k=0..3:  -0.0  +0.1  -1.0  -0.3
+  f02 (phi 0.80, thr 1.63): t at k=0..3:  +0.5  +1.3  +0.4  +0.4
+  f03 (phi 0.90, thr 1.20): t at k=0..3:  -0.9  +0.4  +0.5  +1.9
+  f04 (phi 0.01, thr 2.73): t at k=0..3:  +1.6  -1.6  -0.5  -0.5
+  f05 (phi 0.01, thr 2.71): t at k=0..3:  +1.0  -1.2  +0.2  -0.0
+  f06 (phi 0.90, thr 1.20): t at k=0..3:  -0.9  +1.4  +0.5  +1.3
+  f07 (phi 0.97, thr 0.67): t at k=0..3:  +0.1  +0.0  -0.3  +0.8
+  f08 (phi 0.60, thr 3.00): t at k=0..3:  -0.4  -3.5  +0.5  -0.4
+  f09 (phi 0.01, thr 2.65): t at k=0..3:  -1.1  +0.4  +2.0  -0.4
+  f10 (phi 0.97, thr 0.67): t at k=0..3:  +0.0  +2.0  +0.4  -0.9
+  f11 (phi 0.93, thr 1.01): t at k=0..3:  -0.7  -0.9  -0.4  +0.9

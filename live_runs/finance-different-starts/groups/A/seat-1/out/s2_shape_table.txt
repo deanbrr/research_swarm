@@ -1,0 +1,122 @@
+Seat A.1, round 1, stage r1e2. Dev split (days 0-1499), cost 10 bp per unit of turnover, gross 1 every day.
+Shape (weights linear in rank, or linear in the value = within-day z-score) x smoothing (causal per-asset EMA
+of the feature before the cross-section is taken). One feature per book; nothing estimated.
+Every number in the first block is copied from a `swarm eval` reply (files in groups/A/seat-1/evals/).
+
+--- books on f03 ---
+E000004 f03 rank, raw (the incumbent):
+  E000004 net_sharpe=0.2671 score_se=0.4097 gross_sharpe=2.2414 turnover=0.42311 active_fraction=1.000 health_ok=True
+  E000004 mean_daily_gross_bp=4.803 mean_daily_cost_bp=4.231 mean_daily_net_bp=0.572 breakeven_cost_bp=11.35 annual_volatility=0.05399
+  E000004 net_sharpe_at_cost_x0=2.2414 x1=0.2671 x2=-1.7076 x3=-3.6798
+  E000004 net_sharpe_by_third=0.240 / 1.129 / -0.561 share_of_net_return_from_best_5_days=0.6091 max_drawdown=0.1155 correlation_with_incumbent=1.0
+E000053 f03 linear (z-score), raw:
+  E000053 net_sharpe=0.4769 score_se=0.4094 gross_sharpe=2.4301 turnover=0.45170 active_fraction=1.000 health_ok=True
+  E000053 mean_daily_gross_bp=5.620 mean_daily_cost_bp=4.517 mean_daily_net_bp=1.103 breakeven_cost_bp=12.44 annual_volatility=0.05827
+  E000053 net_sharpe_at_cost_x0=2.4301 x1=0.4769 x2=-1.4759 x3=-3.4257
+  E000053 net_sharpe_by_third=0.371 / 1.591 / -0.505 share_of_net_return_from_best_5_days=0.3321 max_drawdown=0.1152 correlation_with_incumbent=0.97159
+E000033 f03 rank on EMA, half-life 2 days:
+  E000033 net_sharpe=1.4728 score_se=0.4086 gross_sharpe=2.3646 turnover=0.19101 active_fraction=1.000 health_ok=True
+  E000033 mean_daily_gross_bp=5.061 mean_daily_cost_bp=1.910 mean_daily_net_bp=3.151 breakeven_cost_bp=26.50 annual_volatility=0.05391
+  E000033 net_sharpe_at_cost_x0=2.3646 x1=1.4728 x2=0.5801 x3=-0.3130
+  E000033 net_sharpe_by_third=1.280 / 2.072 / 1.057 share_of_net_return_from_best_5_days=0.1199 max_drawdown=0.0723 correlation_with_incumbent=0.90191
+E000032 f03 rank on EMA, half-life 3 days:
+  E000032 net_sharpe=1.4456 score_se=0.4084 gross_sharpe=2.1884 turnover=0.15892 active_fraction=1.000 health_ok=True
+  E000032 mean_daily_gross_bp=4.679 mean_daily_cost_bp=1.589 mean_daily_net_bp=3.090 breakeven_cost_bp=29.45 annual_volatility=0.05387
+  E000032 net_sharpe_at_cost_x0=2.1884 x1=1.4456 x2=0.7023 x3=-0.0412
+  E000032 net_sharpe_by_third=1.264 / 1.968 / 1.088 share_of_net_return_from_best_5_days=0.1260 max_drawdown=0.0580 correlation_with_incumbent=0.85176
+E000034 f03 rank on EMA, half-life 4 days:
+  E000034 net_sharpe=1.4349 score_se=0.4081 gross_sharpe=2.0888 turnover=0.13927 active_fraction=1.000 health_ok=True
+  E000034 mean_daily_gross_bp=4.448 mean_daily_cost_bp=1.393 mean_daily_net_bp=3.056 breakeven_cost_bp=31.94 annual_volatility=0.05367
+  E000034 net_sharpe_at_cost_x0=2.0888 x1=1.4349 x2=0.7809 x3=0.1270
+  E000034 net_sharpe_by_third=1.336 / 1.900 / 1.051 share_of_net_return_from_best_5_days=0.1249 max_drawdown=0.0508 correlation_with_incumbent=0.81261
+E000058 f03 linear on EMA, half-life 2 days:
+  E000058 net_sharpe=1.7081 score_se=0.4072 gross_sharpe=2.5364 turnover=0.19178 active_fraction=1.000 health_ok=True
+  E000058 mean_daily_gross_bp=5.868 mean_daily_cost_bp=1.918 mean_daily_net_bp=3.950 breakeven_cost_bp=30.60 annual_volatility=0.05828
+  E000058 net_sharpe_at_cost_x0=2.5364 x1=1.7081 x2=0.8790 x3=0.0495
+  E000058 net_sharpe_by_third=1.642 / 2.417 / 1.071 share_of_net_return_from_best_5_days=0.1049 max_drawdown=0.0708 correlation_with_incumbent=0.89207
+E000054 f03 linear on EMA, half-life 3 days:
+  E000054 net_sharpe=1.7619 score_se=0.4071 gross_sharpe=2.4429 turnover=0.15691 active_fraction=1.000 health_ok=True
+  E000054 mean_daily_gross_bp=5.623 mean_daily_cost_bp=1.569 mean_daily_net_bp=4.054 breakeven_cost_bp=35.84 annual_volatility=0.05799
+  E000054 net_sharpe_at_cost_x0=2.4429 x1=1.7619 x2=1.0803 x3=0.3983
+  E000054 net_sharpe_by_third=1.751 / 2.316 / 1.216 share_of_net_return_from_best_5_days=0.1025 max_drawdown=0.0604 correlation_with_incumbent=0.84948
+E000059 f03 linear on EMA, half-life 4 days:
+  E000059 net_sharpe=1.7376 score_se=0.4073 gross_sharpe=2.3304 turnover=0.13592 active_fraction=1.000 health_ok=True
+  E000059 mean_daily_gross_bp=5.339 mean_daily_cost_bp=1.359 mean_daily_net_bp=3.980 breakeven_cost_bp=39.28 annual_volatility=0.05771
+  E000059 net_sharpe_at_cost_x0=2.3304 x1=1.7376 x2=1.1444 x3=0.5509
+  E000059 net_sharpe_by_third=1.756 / 2.212 / 1.241 share_of_net_return_from_best_5_days=0.1033 max_drawdown=0.0539 correlation_with_incumbent=0.81322
+E000055 f03 linear on EMA, half-life 3 days, every feature row one day older:
+  E000055 net_sharpe=1.6261 score_se=0.4071 gross_sharpe=2.3092 turnover=0.15682 active_fraction=1.000 health_ok=True
+  E000055 mean_daily_gross_bp=5.298 mean_daily_cost_bp=1.568 mean_daily_net_bp=3.730 breakeven_cost_bp=33.78 annual_volatility=0.05780
+  E000055 net_sharpe_at_cost_x0=2.3092 x1=1.6261 x2=0.9426 x3=0.2588
+  E000055 net_sharpe_by_third=1.656 / 1.980 / 1.239 share_of_net_return_from_best_5_days=0.1120 max_drawdown=0.0573 correlation_with_incumbent=0.76693
+
+--- books on f01 ---
+E000005 f01 rank, raw (control):
+  E000005 net_sharpe=4.2932 score_se=0.4199 gross_sharpe=5.6809 turnover=0.30167 active_fraction=1.000 health_ok=True
+  E000005 mean_daily_gross_bp=12.328 mean_daily_cost_bp=3.017 mean_daily_net_bp=9.311 breakeven_cost_bp=40.87 annual_volatility=0.05465
+  E000005 net_sharpe_at_cost_x0=5.6809 x1=4.2932 x2=2.9030 x3=1.5117
+  E000005 net_sharpe_by_third=4.498 / 3.742 / 4.611 share_of_net_return_from_best_5_days=0.0434 max_drawdown=0.0262 correlation_with_incumbent=0.00077
+E000057 f01 linear (z-score), raw:
+  E000057 net_sharpe=4.4386 score_se=0.4218 gross_sharpe=5.7656 turnover=0.31572 active_fraction=1.000 health_ok=True
+  E000057 mean_daily_gross_bp=13.716 mean_daily_cost_bp=3.157 mean_daily_net_bp=10.559 breakeven_cost_bp=43.44 annual_volatility=0.05995
+  E000057 net_sharpe_at_cost_x0=5.7656 x1=4.4386 x2=3.1108 x3=1.7831
+  E000057 net_sharpe_by_third=4.562 / 3.932 / 4.807 share_of_net_return_from_best_5_days=0.0423 max_drawdown=0.0336 correlation_with_incumbent=-0.00225
+E000006 f01 rank on EMA, half-life 3 days:
+  E000006 net_sharpe=4.7332 score_se=0.4181 gross_sharpe=5.2630 turnover=0.11445 active_fraction=1.000 health_ok=True
+  E000006 mean_daily_gross_bp=11.400 mean_daily_cost_bp=1.145 mean_daily_net_bp=10.255 breakeven_cost_bp=99.60 annual_volatility=0.05460
+  E000006 net_sharpe_at_cost_x0=5.2630 x1=4.7332 x2=4.2032 x3=3.6733
+  E000006 net_sharpe_by_third=4.953 / 4.180 / 5.031 share_of_net_return_from_best_5_days=0.0394 max_drawdown=0.0219 correlation_with_incumbent=0.0018
+E000056 f01 linear on EMA, half-life 3 days:
+  E000056 net_sharpe=4.9609 score_se=0.4206 gross_sharpe=5.4224 turnover=0.10936 active_fraction=1.000 health_ok=True
+  E000056 mean_daily_gross_bp=12.880 mean_daily_cost_bp=1.094 mean_daily_net_bp=11.787 breakeven_cost_bp=117.78 annual_volatility=0.05987
+  E000056 net_sharpe_at_cost_x0=5.4224 x1=4.9609 x2=4.4993 x3=4.0377
+  E000056 net_sharpe_by_third=5.254 / 4.290 / 5.302 share_of_net_return_from_best_5_days=0.0382 max_drawdown=0.0284 correlation_with_incumbent=-0.00075
+
+Paired tests on the evaluator's daily net-return series (swarm stats sharpe_diff_test, annualised, ewc).
+Two ids on a side = the equal-weight blend of the two daily series (the interaction test).
+[paired_tests_s2.txt]
+  E000054 minus E000032 (f03: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=1.4461 delta=+0.3164 se=0.1118 z=+2.83 p_one_sided=0.003298 n=1500 method=ledoit_wolf_ewc
+  E000054 minus E000032 (f03: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; third 1, days 0-499): sharpe_challenger=1.7524 sharpe_incumbent=1.2654 delta=+0.4871 se=0.2018 z=+2.41 p_one_sided=0.01173 n=500 method=ledoit_wolf_ewc
+  E000054 minus E000032 (f03: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; third 2, days 500-999): sharpe_challenger=2.3188 sharpe_incumbent=1.9702 delta=+0.3485 se=0.1776 z=+1.96 p_one_sided=0.03044 n=500 method=ledoit_wolf_ewc
+  E000054 minus E000032 (f03: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=1.2171 sharpe_incumbent=1.0893 delta=+0.1278 se=0.1915 z=+0.67 p_one_sided=0.2553 n=500 method=ledoit_wolf_ewc
+  E000053 minus E000004 (f03: linear shape raw vs incumbent rank raw, dev, cost x1; days 0-1499): sharpe_challenger=0.4770 sharpe_incumbent=0.2672 delta=+0.2098 se=0.0888 z=+2.36 p_one_sided=0.01098 n=1500 method=ledoit_wolf_ewc
+  E000053 minus E000004 (f03: linear shape raw vs incumbent rank raw, dev, cost x1; third 1, days 0-499): sharpe_challenger=0.3713 sharpe_incumbent=0.2405 delta=+0.1308 se=0.1115 z=+1.17 p_one_sided=0.1259 n=500 method=ledoit_wolf_ewc
+  E000053 minus E000004 (f03: linear shape raw vs incumbent rank raw, dev, cost x1; third 2, days 500-999): sharpe_challenger=1.5929 sharpe_incumbent=1.1298 delta=+0.4631 se=0.1351 z=+3.43 p_one_sided=0.001059 n=500 method=ledoit_wolf_ewc
+  E000053 minus E000004 (f03: linear shape raw vs incumbent rank raw, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=-0.5054 sharpe_incumbent=-0.5612 delta=+0.0558 se=0.1923 z=+0.29 p_one_sided=0.387 n=500 method=ledoit_wolf_ewc
+  E000054 minus E000053 (f03: linear EMA h=3 vs linear raw, dev, cost x1; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=0.4770 delta=+1.2855 se=0.2027 z=+6.34 p_one_sided=2.771e-08 n=1500 method=ledoit_wolf_ewc
+  E000054 minus E000004 (f03: linear EMA h=3 vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=0.2672 delta=+1.4953 se=0.2093 z=+7.14 p_one_sided=1.456e-09 n=1500 method=ledoit_wolf_ewc
+  E000054 minus E000004 (f03: linear EMA h=3 vs incumbent, dev, cost x1; third 1, days 0-499): sharpe_challenger=1.7524 sharpe_incumbent=0.2405 delta=+1.5119 se=0.3094 z=+4.89 p_one_sided=2.494e-05 n=500 method=ledoit_wolf_ewc
+  E000054 minus E000004 (f03: linear EMA h=3 vs incumbent, dev, cost x1; third 2, days 500-999): sharpe_challenger=2.3188 sharpe_incumbent=1.1298 delta=+1.1890 se=0.2967 z=+4.01 p_one_sided=0.0002433 n=500 method=ledoit_wolf_ewc
+  E000054 minus E000004 (f03: linear EMA h=3 vs incumbent, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=1.2171 sharpe_incumbent=-0.5612 delta=+1.7783 se=0.4536 z=+3.92 p_one_sided=0.0003036 n=500 method=ledoit_wolf_ewc
+  E000054,E000004 minus E000032,E000053 (f03 interaction: blend of [linear EMA h=3, rank raw] vs blend of [rank EMA h=3, linear raw], dev, cost x1; days 0-1499): sharpe_challenger=1.0831 sharpe_incumbent=0.9817 delta=+0.1014 se=0.0557 z=+1.82 p_one_sided=0.03712 n=1500 method=ledoit_wolf_ewc
+[paired_tests_s2_plateau.txt]
+  E000054 minus E000058 (f03 linear EMA: h=3 vs h=2, dev, cost x1; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=1.7086 delta=+0.0539 se=0.0581 z=+0.93 p_one_sided=0.1793 n=1500 method=ledoit_wolf_ewc
+  E000059 minus E000054 (f03 linear EMA: h=4 vs h=3, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=1.7625 delta=-0.0243 se=0.0476 z=-0.51 p_one_sided=0.6938 n=1500 method=ledoit_wolf_ewc
+  E000059 minus E000058 (f03 linear EMA: h=4 vs h=2, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=1.7086 delta=+0.0296 se=0.1044 z=+0.28 p_one_sided=0.389 n=1500 method=ledoit_wolf_ewc
+  E000058 minus E000004 (f03 linear EMA h=2 vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=1.7086 sharpe_incumbent=0.2672 delta=+1.4414 se=0.1734 z=+8.31 p_one_sided=2.062e-11 n=1500 method=ledoit_wolf_ewc
+  E000059 minus E000004 (f03 linear EMA h=4 vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=0.2672 delta=+1.4710 se=0.2403 z=+6.12 p_one_sided=6.203e-08 n=1500 method=ledoit_wolf_ewc
+  E000058 minus E000033 (f03 shape at h=2: linear EMA vs rank EMA, dev, cost x1; days 0-1499): sharpe_challenger=1.7086 sharpe_incumbent=1.4733 delta=+0.2354 se=0.0970 z=+2.43 p_one_sided=0.009375 n=1500 method=ledoit_wolf_ewc
+  E000059 minus E000034 (f03 shape at h=4: linear EMA vs rank EMA, dev, cost x1; days 0-1499): sharpe_challenger=1.7382 sharpe_incumbent=1.4354 delta=+0.3028 se=0.1103 z=+2.74 p_one_sided=0.004152 n=1500 method=ledoit_wolf_ewc
+[paired_tests_s2_lag.txt]
+  E000055 minus E000054 (f03 linear EMA h=3: every feature row one day older vs unlagged, dev, cost x1; days 0-1499): sharpe_challenger=1.6266 sharpe_incumbent=1.7625 delta=-0.1359 se=0.0615 z=-2.21 p_one_sided=0.9842 n=1500 method=ledoit_wolf_ewc
+  E000055 minus E000054 (f03 linear EMA h=3: every feature row one day older vs unlagged, dev, cost x1; third 1, days 0-499): sharpe_challenger=1.6572 sharpe_incumbent=1.7524 delta=-0.0952 se=0.1062 z=-0.90 p_one_sided=0.8108 n=500 method=ledoit_wolf_ewc
+  E000055 minus E000054 (f03 linear EMA h=3: every feature row one day older vs unlagged, dev, cost x1; third 2, days 500-999): sharpe_challenger=1.9822 sharpe_incumbent=2.3188 delta=-0.3366 se=0.0814 z=-4.13 p_one_sided=0.9998 n=500 method=ledoit_wolf_ewc
+  E000055 minus E000054 (f03 linear EMA h=3: every feature row one day older vs unlagged, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=1.2403 sharpe_incumbent=1.2171 delta=+0.0231 se=0.1039 z=+0.22 p_one_sided=0.4128 n=500 method=ledoit_wolf_ewc
+  E000055 minus E000004 (f03 linear EMA h=3 lagged one more day vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=1.6266 sharpe_incumbent=0.2672 delta=+1.3594 se=0.2631 z=+5.17 p_one_sided=1.914e-06 n=1500 method=ledoit_wolf_ewc
+  E000055 minus E000004 (f03 linear EMA h=3 lagged one more day vs incumbent, dev, cost x1; third 1, days 0-499): sharpe_challenger=1.6572 sharpe_incumbent=0.2405 delta=+1.4167 se=0.4050 z=+3.50 p_one_sided=0.0008882 n=500 method=ledoit_wolf_ewc
+  E000055 minus E000004 (f03 linear EMA h=3 lagged one more day vs incumbent, dev, cost x1; third 2, days 500-999): sharpe_challenger=1.9822 sharpe_incumbent=1.1298 delta=+0.8524 se=0.3669 z=+2.32 p_one_sided=0.0143 n=500 method=ledoit_wolf_ewc
+  E000055 minus E000004 (f03 linear EMA h=3 lagged one more day vs incumbent, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=1.2403 sharpe_incumbent=-0.5612 delta=+1.8015 se=0.5417 z=+3.33 p_one_sided=0.001364 n=500 method=ledoit_wolf_ewc
+[paired_tests_s2_f01.txt]
+  E000056 minus E000006 (f01: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; days 0-1499): sharpe_challenger=4.9625 sharpe_incumbent=4.7348 delta=+0.2277 se=0.1216 z=+1.87 p_one_sided=0.03338 n=1500 method=ledoit_wolf_ewc
+  E000056 minus E000006 (f01: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; third 1, days 0-499): sharpe_challenger=5.2595 sharpe_incumbent=4.9580 delta=+0.3015 se=0.2100 z=+1.44 p_one_sided=0.0817 n=500 method=ledoit_wolf_ewc
+  E000056 minus E000006 (f01: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; third 2, days 500-999): sharpe_challenger=4.2944 sharpe_incumbent=4.1841 delta=+0.1102 se=0.2002 z=+0.55 p_one_sided=0.2934 n=500 method=ledoit_wolf_ewc
+  E000056 minus E000006 (f01: linear shape on EMA h=3 vs rank on EMA h=3, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=5.3071 sharpe_incumbent=5.0363 delta=+0.2708 se=0.1740 z=+1.56 p_one_sided=0.06608 n=500 method=ledoit_wolf_ewc
+  E000057 minus E000005 (f01: linear shape raw vs rank raw control, dev, cost x1; days 0-1499): sharpe_challenger=4.4401 sharpe_incumbent=4.2946 delta=+0.1455 se=0.1090 z=+1.33 p_one_sided=0.09388 n=1500 method=ledoit_wolf_ewc
+  E000057 minus E000005 (f01: linear shape raw vs rank raw control, dev, cost x1; third 1, days 0-499): sharpe_challenger=4.5666 sharpe_incumbent=4.5029 delta=+0.0637 se=0.2214 z=+0.29 p_one_sided=0.3879 n=500 method=ledoit_wolf_ewc
+  E000057 minus E000005 (f01: linear shape raw vs rank raw control, dev, cost x1; third 2, days 500-999): sharpe_challenger=3.9360 sharpe_incumbent=3.7456 delta=+0.1904 se=0.1900 z=+1.00 p_one_sided=0.163 n=500 method=ledoit_wolf_ewc
+  E000057 minus E000005 (f01: linear shape raw vs rank raw control, dev, cost x1; third 3, days 1000-1499): sharpe_challenger=4.8120 sharpe_incumbent=4.6155 delta=+0.1965 se=0.1894 z=+1.04 p_one_sided=0.1547 n=500 method=ledoit_wolf_ewc
+  E000056 minus E000057 (f01: linear EMA h=3 vs linear raw, dev, cost x1; days 0-1499): sharpe_challenger=4.9625 sharpe_incumbent=4.4401 delta=+0.5224 se=0.1497 z=+3.49 p_one_sided=0.0004975 n=1500 method=ledoit_wolf_ewc
+  E000006 minus E000005 (f01: rank EMA h=3 vs rank raw control, dev, cost x1; days 0-1499): sharpe_challenger=4.7348 sharpe_incumbent=4.2946 delta=+0.4402 se=0.1778 z=+2.48 p_one_sided=0.0083 n=1500 method=ledoit_wolf_ewc
+  E000056 minus E000005 (f01: linear EMA h=3 vs rank raw control, dev, cost x1; days 0-1499): sharpe_challenger=4.9625 sharpe_incumbent=4.2946 delta=+0.6679 se=0.1963 z=+3.40 p_one_sided=0.0006445 n=1500 method=ledoit_wolf_ewc
+  E000056,E000005 minus E000006,E000057 (f01 interaction: blend of [linear EMA h=3, rank raw] vs blend of [rank EMA h=3, linear raw], dev, cost x1; days 0-1499): sharpe_challenger=4.7698 sharpe_incumbent=4.6958 delta=+0.0740 se=0.0482 z=+1.54 p_one_sided=0.06519 n=1500 method=ledoit_wolf_ewc
+  E000056 minus E000004 (f01: linear EMA h=3 vs incumbent, dev, cost x1; days 0-1499): sharpe_challenger=4.9625 sharpe_incumbent=0.2672 delta=+4.6953 se=0.5763 z=+8.15 p_one_sided=3.729e-11 n=1500 method=ledoit_wolf_ewc

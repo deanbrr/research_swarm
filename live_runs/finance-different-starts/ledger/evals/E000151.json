@@ -1,0 +1,39 @@
+{
+  "id": "E000151",
+  "ts": "2026-12-01T07:22:32Z",
+  "round": 1,
+  "stage": "r1verify",
+  "seat": "skeptic.leakage.M000091",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "3d7d724560fb",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.771,
+  "public_score": 2.9464078985838653,
+  "score_se": 0.4111972771640363,
+  "public_metrics": {
+    "turnover": 0.11333832776939687,
+    "gross_exposure": 0.7,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.03204813537757417,
+    "hit_rate": 0.5653333333333334,
+    "gross_sharpe": 3.592569216047519,
+    "annual_return": 0.13018189319332332,
+    "annual_volatility": 0.04418325556888873,
+    "annual_cost": 0.02856125859788801,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.56511,
+    "max_abs_unit_difference": 0.01370318712792892
+  }
+}

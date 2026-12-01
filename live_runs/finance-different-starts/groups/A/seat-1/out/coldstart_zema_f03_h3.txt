@@ -1,0 +1,1 @@
+cold-start check of zema_f03_h3.py: days [0, 1, 2, 7, 50, 499, 500, 1000, 1498, 1499]; max |cold - in-sequence| weight difference = 0.000e+00

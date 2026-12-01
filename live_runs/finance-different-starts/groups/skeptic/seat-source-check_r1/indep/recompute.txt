@@ -1,0 +1,153 @@
+sanity: max |my daily Spearman - scipy.stats.spearmanr| on 25 days of f01 = 5.55e-17
+
+==== M000004 (F4_feature_label_relation) ====
+A1 IC f00: mean=+0.00067 t=+0.16  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f01: mean=+0.05831 t=+14.26  scout: +0.058 (t=+14.3)
+A1 IC f02: mean=+0.00315 t=+0.75  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f03: mean=+0.02461 t=+5.93  scout: +0.025 (t=+5.9)
+A1 IC f04: mean=-0.00071 t=-0.17  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f05: mean=+0.03703 t=+8.48  scout: +0.037 (t=+8.5)
+A1 IC f06: mean=+0.01201 t=+2.92  scout: +0.012 (t=+2.9)
+A1 IC f07: mean=-0.00254 t=-0.61  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f08: mean=+0.00228 t=+0.56  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f09: mean=+0.00008 t=+0.02  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f10: mean=-0.00100 t=-0.23  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 IC f11: mean=-0.00204 t=-0.48  scout: one of the eight within -0.003..+0.003, |t|<0.8
+A1 the other eight: min mean IC=-0.00254 max=+0.00315 max |t|=0.75   scout: between -0.003 and +0.003, |t|<0.8
+A1 se of a mean daily IC (iid days), min and max over the 12 features: 0.00409 0.00437   scout: se 0.0041
+A2 mean daily cross-sectional Pearson correlation, largest pair: f03-f06 +0.7013; second largest: f07-f10 +0.0424   scout: f03-f06 +0.70, every other |r|<0.05
+A3 joint 12-feature regression f00: slope=-0.242 bp per unit, day-clustered t=-0.30
+A3 joint 12-feature regression f01: slope=+10.831 bp per unit, day-clustered t=+13.86  scout: +10.8 (t=+13.9)
+A3 joint 12-feature regression f02: slope=+1.128 bp per unit, day-clustered t=+1.43
+A3 joint 12-feature regression f03: slope=+5.052 bp per unit, day-clustered t=+4.63  scout: +5.1 (t=+4.6)
+A3 joint 12-feature regression f04: slope=+0.461 bp per unit, day-clustered t=+0.58
+A3 joint 12-feature regression f05: slope=+4.740 bp per unit, day-clustered t=+17.43  scout: +4.7 (t=+17.4)
+A3 joint 12-feature regression f06: slope=-0.578 bp per unit, day-clustered t=-0.54  scout: -0.6 (t=-0.5)
+A3 joint 12-feature regression f07: slope=-0.702 bp per unit, day-clustered t=-0.91
+A3 joint 12-feature regression f08: slope=-0.151 bp per unit, day-clustered t=-0.19
+A3 joint 12-feature regression f09: slope=+0.605 bp per unit, day-clustered t=+0.35
+A3 joint 12-feature regression f10: slope=-0.171 bp per unit, day-clustered t=-0.21
+A3 joint 12-feature regression f11: slope=-0.802 bp per unit, day-clustered t=-1.01
+A3 max |t| among the nine features other than f01, f03, f05: 1.43   scout: every other |t|<1.5
+A3 R2=0.00829 sd of fitted part=16.96 bp sd of label=186.30 bp   scout: R2 0.83%, 17 bp against 186 bp
+A4 joint slope by third f01: +11.334 +9.531 +11.809   scout: 11.3, 9.5, 11.8
+A4 joint slope by third f03: +5.363 +5.911 +3.779   scout: 5.4, 5.9, 3.8
+A4 joint slope by third f05: +4.588 +5.325 +4.361   scout: 4.6, 5.3, 4.4
+A5 decile means of the market-demeaned label (bp), f01: -18.6 -11.0 -9.8 -5.6 +1.5 +3.7 +2.7 +6.7 +10.4 +20.1   scout: -18.7 lowest, +20.1 highest; 'rise monotonically'
+A5   adjacent deciles where the mean FALLS, f01: decile 6->7: +3.70 -> +2.68
+A5   iid standard error of a decile mean, f01: 2.40 bp; spread (max - min) of deciles 2..7: 14.68 bp
+A5 decile means of the market-demeaned label (bp), f03: -7.7 -1.7 -1.5 -1.4 -1.4 -2.3 -1.0 +0.4 +4.7 +11.9   scout: -7.7 lowest, +11.8 highest; 'rise monotonically'
+A5   adjacent deciles where the mean FALLS, f03: decile 5->6: -1.37 -> -2.31
+A5   iid standard error of a decile mean, f03: 2.40 bp; spread (max - min) of deciles 2..7: 1.27 bp
+A6 IC of f01 observed L days earlier, L=0,1,5,10,21: +0.0583 +0.0536 +0.0460 +0.0332 +0.0210   scout: 0.058, 0.054, 0.046, 0.033, 0.021
+A6 IC of f03 observed L days earlier, L=0,1,5,10,21: +0.0246 +0.0249 +0.0135 +0.0102 +0.0011   scout: 0.025, 0.025, 0.014, 0.010, 0.001
+A6 IC of f05 observed L days earlier, L=0,1,5,10,21: +0.0370 +0.0078 +0.0001 +0.0066 -0.0050   scout: 0.037, then 0.008 at L=1
+A7 IC of f01[t] with the sum of the next 21 labels: +0.1578   scout: 0.158
+A8 idiosyncratic daily volatility across assets: min=0.01370 max=0.02512 ratio=1.834   scout: 1.37% to 2.51% (1.83x)
+A8 idiosyncratic volatility, days 0-749 against days 750-1499 across the 40 assets: Pearson=+0.9627 Spearman=+0.9568   scout: 'a stable property of the asset' (no number in the message)
+A8 idiosyncratic volatility by 250-day block, ratio largest/smallest block per asset: min=1.061 median=1.171 max=1.285
+A9 4-term model slopes f01, f03, f05, f07*f10: +10.903(t=+14.0) +4.506(t=+5.9) +4.723(t=+17.3) +5.742(t=+7.3)   scout (s12): +10.903 +4.506 +4.723 +5.742
+A9 label on s and s x (v_i - 1), not demeaned again: slope=+0.994 (t=+24.03); extra=+1.025 (t=+3.87; se 0.265); ratio=+1.03   scout: slope +0.994, extra +1.025 (t=+3.87), ratio 1.03 (se 0.27)
+A9 label on s and s x (v_i - 1), demeaned within day: slope=+0.994 (t=+24.04); extra=+1.050 (t=+3.87; se 0.272); ratio=+1.06   scout: slope +0.994, extra +1.025 (t=+3.87), ratio 1.03 (se 0.27)
+A9 days 0-749: ratio=+0.63 (t of extra=+1.96)   scout: 0.63 and 1.48
+A9 days 750-1499: ratio=+1.48 (t of extra=+3.37)   scout: 0.63 and 1.48
+
+==== M000003 (F3_feature_persistence) ====
+B1 f00 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.9768 acf-estimator=+0.9762 implied half-life=28.8 d   scout: 0.976 | B2 L1 change of rank vector=0.2018   scout: 0.20
+B1 f01 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.9489 acf-estimator=+0.9481 implied half-life=13.0 d   scout: 0.948 | B2 L1 change of rank vector=0.3012   scout: 0.30
+B1 f02 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.7974 acf-estimator=+0.7969 implied half-life=3.1 d   scout: 0.797 | B2 L1 change of rank vector=0.5902   scout: 0.59
+B1 f03 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.8964 acf-estimator=+0.8958 implied half-life=6.3 d   scout: 0.896 | B2 L1 change of rank vector=0.4227   scout: 0.42
+B1 f04 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.0061 acf-estimator=+0.0061 implied half-life=0.1 d   scout: 0.006 | B2 L1 change of rank vector=1.3244   scout: 1.32
+B1 f05 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.0067 acf-estimator=+0.0067 implied half-life=0.1 d   scout: 0.007 | B2 L1 change of rank vector=1.3304   scout: 1.33
+B1 f06 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.8990 acf-estimator=+0.8982 implied half-life=6.5 d   scout: 0.898 | B2 L1 change of rank vector=0.4191   scout: 0.42
+B1 f07 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.9667 acf-estimator=+0.9660 implied half-life=20.0 d   scout: 0.966 | B2 L1 change of rank vector=0.2447   scout: 0.24
+B1 f08 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.5999 acf-estimator=+0.5995 implied half-life=1.4 d   scout: 0.600 | B2 L1 change of rank vector=0.7889   scout: 0.79
+B1 f09 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.7395 acf-estimator=+0.7384 implied half-life=2.3 d   scout: (f09 treated separately) | B2 L1 change of rank vector=1.3269   scout: 1.33
+B1 f10 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.9673 acf-estimator=+0.9666 implied half-life=20.4 d   scout: 0.967 | B2 L1 change of rank vector=0.2393   scout: 0.24
+B1 f11 per-asset lag-1 autocorrelation, mean over assets: corrcoef=+0.9271 acf-estimator=+0.9264 implied half-life=9.1 d   scout: 0.926 | B2 L1 change of rank vector=0.3573   scout: 0.36
+B3 f01 L1 change raw, EMA half-life 2, 5, 10, 21: 0.301 0.136 0.090 0.066 0.047   scout: 0.301, 0.136, 0.090, 0.066, 0.047
+B3 f01 IC raw, EMA half-life 2, 5, 10, 21: +0.0583 +0.0543 +0.0515 +0.0463 +0.0375   scout: 0.058, 0.054, 0.052, 0.046, 0.038
+B3 f03 L1 change raw, EMA half-life 2, 5, 10, 21: 0.423 0.190 0.125 0.091 0.065   scout: 0.423, 0.190, 0.125, 0.091, 0.065
+B3 f03 IC raw, EMA half-life 2, 5, 10, 21: +0.0246 +0.0243 +0.0194 +0.0142 +0.0082   scout: 0.025, 0.024, 0.019, 0.014, 0.008
+B3 f05 L1 change raw, EMA half-life 2, 5, 10, 21: 1.330 0.606 0.359 0.232 0.150   scout: 1.330, 0.606, 0.359, 0.232, 0.150
+B3 f05 IC raw, EMA half-life 2, 5, 10, 21: +0.0370 +0.0302 +0.0260 +0.0222 +0.0201   scout: 0.037, 0.030, 0.026, 0.022, 0.020
+B4 f09 common component c[t]: autocorrelation lag 1=+0.933 lag 63=+0.206; AR(1) from the lag-1 value at lag 63=+0.013   scout: 0.933, +0.21, AR(1) +0.01
+B4 rank autocorrelation of f09 across days at lag 1: +0.0069   scout: +0.007
+B5 IC of the 21-day EMA of f05 with the label: burst days mean=+0.1794 (t=+10.80, n=84), other days mean=+0.0107 (t=+2.56, n=1416); share of the summed IC earned on burst days=0.499
+
+==== M000005 (F5_f05_burst_days) ====
+C1 daily cross-sectional sd of f05 (ddof=1): burst (>3) days=84 of 1500 (0.0560); on burst days min=7.239 mean=10.021 max=13.629; on other days min=0.654 max=1.373; days with sd in (1.5, 6): 0   scout: 84 days (5.6%), 7.1 to 13.5 (mean 9.9), 0.65 to 1.36
+C1 the same count with ddof=0: 84
+C2 share of cells with |f05|>3 on burst days=0.9460; share of the sum of squares of f05 on burst days=0.8561   scout: 94.6% and 85.6%
+C3 gaps between burst days: mean=17.29 median=12.0; adjacent pairs=4 (expected 4.70); lag-1 autocorrelation of the indicator=-0.0089; per 250-day block: 13 16 14 12 9 20   scout: 17.3, 12, 4 pairs (4.7), -0.009, 9 to 20 per block
+C4 slope of the market-demeaned label on f05, burst days: +4.907 bp per unit (se 0.287, t=+17.08); R2=0.06418; sd of fitted=48.88 bp; sd of label=192.96 bp   scout: +4.9 (t=+17.1), fitted sd 48.9, label sd 193, R2 6.4%
+C4 slope of the market-demeaned label on f05, other days: +3.921 bp per unit (se 0.791, t=+4.95); R2=0.00044; sd of fitted=3.89 bp; sd of label=185.89 bp   scout: +3.9 (t=+5.0), fitted sd 3.9, R2 0.04%
+C4 difference of the two slopes: +0.985, se 0.842, t=+1.17   scout: 'the same on both kinds of day'
+C5 Spearman IC of f05: burst days mean=+0.2632 t=+16.33 share>0=0.952; other days mean=+0.0236 t=+5.53   scout: +0.263 (t=+16.3, 95% positive), +0.024 (t=+5.5)
+C6 burst days: IC of f05[t] with fwd_returns[t+1]=+0.0164 (t=+0.96, n=84); with the sum over t+1..t+10=+0.0276 (t=+1.52, n=84); with the return realised on day t=-0.0210 (t=-1.31)   scout: +0.016 (t=+1.0), +0.028 (t=+1.5), -0.021 (t=-1.3)
+C7 burst days' share of the summed cross-sectional covariance of f05 with the label=0.8823; of the summed daily IC=0.3980   scout: 88% and 40%
+C8 pooled sd of f05 over all 60,000 cells=2.574; over cells of ordinary days=1.005; mean daily xs sd on ordinary days=0.998   scout: pooled sd 2.57 against 0.99 on ordinary days
+C9 cells with f05<=-10: n=536 mean f05=-15.12 mean label=-69.89 bp; cells with f05>10: n=575 mean f05=+15.12 mean label=+79.02 bp   scout: -70 bp at about -15, +79 bp at about +15
+C10 burst-day slope by third: +4.77 +5.50 +4.50   scout: 4.8, 5.5, 4.5
+C11 the day before a burst day vs before other days: xs sd of f05 1.391 vs 1.510; |market return realised that day| 0.00754 vs 0.00759   scout: 1.373 vs 1.491; 0.00754 vs 0.00759
+
+==== M000006 (F6_f07_f10_interaction) ====
+D1 IC f07=-0.00254 (t=-0.61); f10=-0.00100 (t=-0.23); f07*f10=+0.02683 (t=+6.39); sign agreement=+0.0190   scout: -0.003 (-0.6), -0.001 (-0.2), +0.027 (+6.4), sign +0.019
+D2 6-term regression (product demeaned within day): f07*f10 slope=+5.763 (t=+7.31); xs sd of the product=0.983; bp per sd=+5.67; f01 per sd=+10.87; f03 per sd=+4.43   scout: +5.8 (t=+7.3), 5.7 per sd, f01 10.9, f03 4.4
+D2 6-term regression (product as is): f07*f10 slope=+5.635 (t=+7.31); xs sd of the product=0.983; bp per sd=+5.54; f01 per sd=+10.87; f03 per sd=+4.43   scout: +5.8 (t=+7.3), 5.7 per sd, f01 10.9, f03 4.4
+D2 mean daily correlation of the product with f01, f03, f05, f06, f07, f10: -0.0098 +0.0208 +0.0061 +0.0242 +0.0271 +0.0046   scout: |r|<0.03
+D3 slope of the label on f07 by within-day quintile of f10: q1:-8.42(t=-5.0) q2:-3.88(t=-2.2) q3:-1.68(t=-1.0) q4:+2.81(t=+1.6) q5:+7.64(t=+4.4)   scout: -8.4 (t=-5.0) in q1 to +7.7 (t=+4.4) in q5
+D3 slope of the label on f10 by within-day quintile of f07: q1:-6.16(t=-3.4) q2:-4.01(t=-2.3) q3:-2.35(t=-1.3) q4:+3.17(t=+1.8) q5:+8.21(t=+4.7)   scout: -6.2 in q1 to +8.2 in q5
+D4 tercile cell means of the label (bp), rows f07 low/mid/high, columns f10 low/mid/high: +5.67 +1.28 -4.21 | +0.43 +2.36 -4.24 | -7.77 -2.33 +7.31   scout: low f07 +5.7 and -4.2; high f07 -7.8 and +7.3
+D5 rank autocorrelation of the product: lag 1=+0.899 lag 10=+0.454; IC observed L days earlier, L=0,1,5,10: +0.0268 +0.0258 +0.0206 +0.0136; L1 change=0.3515; after EMA half-life 5: L1=0.102, IC=+0.0232   scout: 0.90, 0.45; 0.027, 0.026, 0.021, 0.014; 0.35; 0.10, 0.023
+D6 product slope by third: +5.992(t=+4.59) +7.587(t=+5.57) +4.179(t=+2.95)   scout: +6.0 (t=+4.6), +7.6 (t=+5.6), +4.2 (t=+3.0)
+D6 product IC by 250-day block: +0.0361 +0.0344 +0.0224 +0.0375 +0.0280 +0.0026   scout: 0.036, 0.034, 0.022, 0.038, 0.028, 0.003
+D7 3x3 tercile Wald test (8 df) on the residual label, smallest p of the 66 pairs: f07,f10:chi2=39.4,p=4.1e-06 f04,f08:chi2=16.4,p=0.037 f06,f07:chi2=15.9,p=0.043 f04,f09:chi2=15.7,p=0.046; pairs with p<0.05: 4; KS p of the other 65 against uniform=0.976   scout: f07,f10 chi2=39.1 p=4.6e-06; next f04,f08 p=0.038; 4 below 0.05; KS p=0.99
+D8 least-squares combination fitted on one half, judged on the other (mean of both directions): f01,f03,f05 in-sample=+0.0796 out-of-sample=+0.0799; with f07*f10 in-sample=+0.0876 out-of-sample=+0.0875   scout: 0.080 -> 0.088 out of sample
+D9 78 products of within-day z-scores (66 pairs, 12 squares): |t|>3: 2; |t|>2: 4; largest: f07*f10:t=+6.40 f08*f08:t=+3.13 f04*f04:t=+2.42 f00*f01:t=-2.21   scout: |t|>3 only for f07*f10 (+6.4) and f08 squared (+3.1)
+
+==== M000007 (F7_stability_regimes) ====
+E1 f01: mean IC days 0-1249=+0.0587, days 1250-1499=+0.0563, t of the difference=-0.22; CUSUM=0.457 at day 839   scout: +0.059, +0.056
+E1 f03: mean IC days 0-1249=+0.0282, days 1250-1499=+0.0069, t of the difference=-1.88; CUSUM=1.068 at day 1170   scout: +0.028, +0.007, t -1.9
+E1 f05: mean IC days 0-1249=+0.0372, days 1250-1499=+0.0364, t of the difference=-0.07; CUSUM=0.802 at day 870   scout: +0.037, +0.036
+E1 f07*f10: mean IC days 0-1249=+0.0317, days 1250-1499=+0.0026, t of the difference=-2.70; CUSUM=1.082 at day 1212   scout: +0.032, +0.003, t -2.7
+E1 mean daily correlation of f03 with f07*f10=+0.0208; combined t=(t1+t2)/sqrt(2)=-3.24   scout: uncorrelated; -3.2; CUSUM 1.07 and 1.08 (5% value 1.36)
+E2 slope of the label on f01 alone, days 0-1249 | days 1250-1499: +10.642 (t=+12.51) | +12.358 (t=+6.33)
+E2 slope of the label on f03 alone, days 0-1249 | days 1250-1499: +5.144 (t=+6.09) | +1.545 (t=+0.81)   scout: +5.1 (t=+6.1) then +1.5 (t=+0.8)
+E2 slope of the label on f05 alone, days 0-1249 | days 1250-1499: +4.858 (t=+15.68) | +4.434 (t=+7.83)
+E2 slope of the label on f07*f10 alone, days 0-1249 | days 1250-1499: +6.408 (t=+7.40) | +3.012 (t=+1.58)   scout: +6.4 (t=+7.4) then +3.0 (t=+1.6)
+E3 f03: most negative t over split days 250..1250 = -2.61 at day 1171   scout: -2.5 at day 1190
+E3 f07*f10: most negative t over split days 250..1250 = -2.93 at day 1239   scout: -2.9 at day 1240
+E4 f01 mean IC by 125-day window: min=+0.0401 max=+0.0776   scout: 0.040 to 0.078
+E5 c[t] = cross-sectional mean of f09: lag-1 autocorrelation=+0.933; 100-day block means min=-0.68 max=+1.39; blocks 1000-1099, 1300-1399, 1400-1499: +1.39 +0.83 +0.53   scout: 0.93; -0.68 to +1.39; high in days 1000-1100 and 1300-1499
+E5 f01 x c interaction t: alone=+2.64; with x*time=+2.72; with x*late=+2.52; halves=+1.89, +1.99; largest |t| with the cross-sectional mean of another feature in place of c=1.10   scout: +2.6; with trend/late 1.8..2.7; halves +1.89, +1.99; others <1.5
+E5 f03 x c interaction t: alone=-2.12; with x*time=-1.91; with x*late=-1.80; halves=-0.33, -2.41; largest |t| with the cross-sectional mean of another feature in place of c=1.48   scout: -2.1; halves -0.33, -2.41; others <1.5
+E5 f06 x c interaction t: alone=-2.78; with x*time=-2.68; with x*late=-2.59; halves=-1.77, -2.02; largest |t| with the cross-sectional mean of another feature in place of c=1.22   scout: -2.8; halves -1.77, -2.02; others <1.5
+E6 f07*f10 x c interaction t=-0.74   scout: -0.7
+E6 daily IC of f03 on const, late dummy, c_high dummy: late=-0.0170 (t=-1.50) c_high=-0.0200 (t=-1.90)   scout (s12): late t=-1.50, c_high t=-1.90
+E6 daily IC of f07*f10 on const, late dummy, c_high dummy: late=-0.0283 (t=-2.47) c_high=-0.0036 (t=-0.34)   scout: late t=-2.5, c t=-0.3
+E7 slope of the label on f02 alone, days 0-749: +2.983 (t=+2.61)   scout: +3.0 (t=+2.6) then -0.6 (t=-0.5)
+E7 slope of the label on f02 alone, days 750-1499: -0.552 (t=-0.50)   scout: +3.0 (t=+2.6) then -0.6 (t=-0.5)
+E7 f02 dispersion of the IC across 250-day blocks: chi2=16.3 on 5 df, p=0.0059   scout: p=0.006
+E8 pooled sd of returns by 250-day block: 0.02125 0.02090 0.02095 0.02087 0.02084 0.02069   scout: 2.07% to 2.13%
+E9 conditioning scan, my own construction of the 23 states x 12 features: cells=275; |t|>2: 19; |t|>3: 3 (xsmean_f07 x f11: +3.62; xs_disp_21d x f06: -3.01; mkt_ret_63d x f06: -3.03); row xsmean_f09 (c): -1.49 +2.53 +0.23 -1.81 -0.72 +0.06 -2.03 -0.70 +0.01 +0.63 +0.82 -1.13   scout: 275 cells, 19 above 2, 3 above 3, none on c
+
+==== M000008 (F8_leakage) ====
+F1 f01: correct pairing IC=+0.0583; wrong A (f[s+1] with r[s])=+0.0551 (t=+13.39); wrong B (f[s-1] with r[s])=+0.0536 (t=+13.27); wrong A keeps 0.95, wrong B keeps 0.92   scout: 0.058 / 0.055 / 0.054
+F1 f03: correct pairing IC=+0.0246; wrong A (f[s+1] with r[s])=+0.0219 (t=+5.24); wrong B (f[s-1] with r[s])=+0.0249 (t=+6.01); wrong A keeps 0.89, wrong B keeps 1.01   scout: 0.025 / 0.022 / 0.025
+F1 f05: correct pairing IC=+0.0370; wrong A (f[s+1] with r[s])=+0.0061 (t=+1.49); wrong B (f[s-1] with r[s])=+0.0078 (t=+1.89); wrong A keeps 0.16, wrong B keeps 0.21   scout: 0.037 / 0.006 / 0.008
+F1 largest |IC| of any feature with the return already realised on the decision day: 0.0551   scout: 0.055 (f01)
+F2 asset_means: IC in-sample on all days=+0.0292; in-sample half=+0.0402; fitted on one half, judged on the other=+0.0053; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0232 +0.0223 +0.0241   scout: 0.029 / 0.005 / 0.022 (placebo seed 0)
+F2 pooled12: IC in-sample on all days=+0.0804; in-sample half=+0.0813; fitted on one half, judged on the other=+0.0766; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0125 +0.0119 +0.0117   scout: 0.080 / 0.077 / 0.013 (placebo seed 0)
+F2 pooled_quadratic: IC in-sample on all days=+0.0926; in-sample half=+0.0948; fitted on one half, judged on the other=+0.0756; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0324 +0.0333 +0.0331   scout: 0.090 / 0.073 / 0.033 (placebo seed 0)
+F2 pooled_quadratic_dm: IC in-sample on all days=+0.0926; in-sample half=+0.0950; fitted on one half, judged on the other=+0.0744; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0325 +0.0335 +0.0331   scout: 0.090 / 0.073 / 0.033 (placebo seed 0)
+F2 pooled_quadratic_clip5: IC in-sample on all days=+0.0904; in-sample half=+0.0934; fitted on one half, judged on the other=+0.0728; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0332 +0.0340 +0.0338   scout: 0.090 / 0.073 / 0.033 (placebo seed 0)
+F2 per_asset12: IC in-sample on all days=+0.1130; in-sample half=+0.1386; fitted on one half, judged on the other=+0.0409; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0782 +0.0790 +0.0795   scout: 0.113 / 0.041 / 0.078 (placebo seed 0)
+F3 distinct 12-feature rows among the 60,000 cells: 60000; distinct daily panels: 1500   scout: 60000 and 1500
+F4 1-nearest-neighbour on the 12 standardised features, ALL 1500 days (no sampling, no seed): mean daily Spearman IC with the day in the fitted data=+1.0000; with the day held out=+0.0136 (se 0.0043)   scout: 1.000 and +0.010 on 60 random days (seed 0, se about 0.021)
+F5 per-asset mean of the market-demeaned label: sd across assets=6.38 bp; chi2 against zero=66.6 (p on 39 df=0.004); split-half Pearson=+0.184; after removing the 12-feature fit: chi2=45.9 (p=0.206), split-half Pearson=+0.021   scout: +0.18 between halves; chi2 p=0.22; split-half +0.02
+F6 days 0-354: largest |mean IC| among the eight = 0.0164 (f02, sign +); same feature on the next 355 days: +0.0081; f03 on this window: +0.0200
+F6 days 355-709: largest |mean IC| among the eight = 0.0121 (f11, sign +); same feature on the next 355 days: -0.0093; f03 on this window: +0.0368
+F6 days 710-1064: largest |mean IC| among the eight = 0.0192 (f07, sign -); same feature on the next 355 days: +0.0118; f03 on this window: +0.0287
+F6 days 1065-1419: largest |mean IC| among the eight = 0.0151 (f04, sign +); same feature on the next 355 days: +nan; f03 on this window: +0.0156
+F6   scout: 0.012 to 0.019 against 0.016 to 0.037 for f03; next window +0.016 -> +0.008, +0.012 -> -0.009, -0.019 -> +0.012; se of a 355-day mean IC 0.0085; mine: 0.0086

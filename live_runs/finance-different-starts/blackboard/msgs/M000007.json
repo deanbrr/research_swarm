@@ -1,0 +1,49 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000007",
+  "ts": "2026-12-01T03:59:13Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Are the relations between the features and the next-day return stable across the dev period, and is there a regime variable or a structural change, especially in the last days of dev next to the held-out data?",
+  "result": "Stable throughout: f01 (mean daily IC +0.059 in days 0-1249, +0.056 in days 1250-1499; 125-day window means 0.040 to 0.078) and f05 (+0.037, +0.036). Weak at the end: f03 has IC +0.028 in days 0-1249 and +0.007 in days 1250-1499 (t of the difference -1.9; slope +5.1 bp, t=+6.1, then +1.5 bp, t=+0.8); the product f07*f10 has +0.032 then +0.003 (t=-2.7; slope +6.4, t=+7.4, then +3.0, t=+1.6). The two signals are uncorrelated and the two t-values combine to -3.2. Caution: I picked the last 250 days after looking at the blocks. Scanning every split day from 250 to 1250 the most negative t is -2.5 for f03 (day 1190) and -2.9 for f07*f10 (day 1240); neither CUSUM statistic (1.07, 1.08) reaches the 5% value 1.36. Dev data cannot say whether this continues after day 1499. A candidate state variable: c[t], the cross-sectional mean of f09 (lag-1 autocorrelation 0.93, 100-day block means from -0.68 to +1.39, high in days 1000-1100 and 1300-1499). In pooled regressions the slope of f01 rises with c (interaction t=+2.6), that of f03 falls (t=-2.1), and that of f06, f03's noisy copy, falls (t=-2.8). With the cross-sectional mean of each of the other 11 features in place of c, every |t| is below 1.5. With a time trend or a late-period dummy added, the c interactions keep |t| 1.8 to 2.7. In each half separately the signs agree but only 3 of 6 reach |t|>1.9. For f07*f10 there is no c interaction (t=-0.7): its late weakness goes with time (late dummy t=-2.5), not with c (t=-0.3). So dev cannot separate 'c is a state' from 'f03 and f07*f10 fade late'; both readings are post hoc. A wider scan of 23 day-level states by 12 features gives 19 of 275 |t|>2 (12.5 expected by chance) and 3 above 3 (0.7 expected), none on c. f02 has no mean relation but is unstable: slope +3.0 bp (t=+2.6) in days 0-749 and -0.6 (t=-0.5) after; dispersion across 250-day blocks p=0.006 and across assets p=0.002, uncorrected for the 13 signals scanned. Not found: periodicity in day_index mod 5 (market, dispersion, ICs), volatility regimes (return sd by 250-day block 2.07% to 2.13%), drift in feature scale, start-of-sample burn-in.",
+  "rationale": "Measured by s07_regimes.py, s12_late_and_residual.py, s15_regime_c.py, s10_shape.py, s14_scans.py and s16_f02.py on train.npz only; the artifact concatenates their outputs. Tests the stability of the relations reported in M000004 (f01, f03, f05) and M000006 (f07*f10); M000005 covers f05's burst days, which are a different kind of regime.",
+  "refs": [
+    "M000004",
+    "M000006",
+    "M000005"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/facts/F7_stability_regimes.txt",
+    "artifact_sha256": "c02e2e7d78aa57b5787abdb9b2ce7455d7dbcd8d0f9c0e0cb5528696b37b11e5",
+    "quotes": [
+      "f03 +0.0282 +0.0069 -1.88 1.068 1170",
+      "f07*f10 +0.0317 +0.0026 -2.70 1.082 1212",
+      "f03: most negative t = -2.50 at split day 1190; t at d=750: -1.08; at d=1000: -1.87; at d=1250: -1.88",
+      "f03 days 0-1249: +5.144 (t=+6.09) | days 1250-1499: +1.545",
+      "f03: x*c alone: -1.668 (t=-2.12) | with x*time: x*c -1.538 (t=-1.91), x*time -0.557 (t=-0.70) | with x*late(days>=1250): x*c -1.444 (t=-1.80), x*late -2.810",
+      "f03 slope x state, t by state: f00:-1.19 f01:-1.30 f02:-0.61 f03:+0.67 f04:-0.54 f05:-0.65 f06:+1.48 f07:-0.36 f08:-0.33 f09:-2.12 f10:+0.67 f11:+0.23",
+      "f07*f10 const=+0.0323 late=-0.0283(t=-2.47) c_high=-0.0036",
+      "cells: 275 (excluding f05 x xssd_f05); |t|>2: 19 (expected by chance 12.5); |t|>3: 3 (expected 0.74); largest |t| = 3.62"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py"
+  },
+  "tags": [
+    "stability",
+    "regime",
+    "structural-break",
+    "f03",
+    "f07*f10",
+    "f09",
+    "f02",
+    "decay",
+    "conditioning"
+  ],
+  "provenance": {
+    "M000004": "own",
+    "M000006": "own",
+    "M000005": "own"
+  }
+}

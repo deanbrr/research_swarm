@@ -1,0 +1,64 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000085",
+  "ts": "2026-12-01T06:49:15Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "dead_end",
+  "subtask": "Does a shorter memory (125 days in place of 250) make a rule that re-estimates the slopes of smoothed f01 and f03 from trailing returns better, either on dev as it is or after f01 stops (synthetic break)?",
+  "result": "No, in neither case. c12_learned_ema3_m125.py is the rule of M000080 with MEMORY = 125 and nothing else changed. Dev as it is, E000066: net Sharpe 5.1953 (se 0.4171), gross 5.7346, turnover 0.12717; memory 250 (E000068): 5.3088, 5.8285, 0.12334. Paired sharpe_diff_test, memory 250 minus memory 125: +0.1135 (se 0.0597, z +1.90); by third +0.1853 / +0.1866 / -0.0255. After a synthetic break of f01 at day 750 (three permutations, M000082), memory 250 minus memory 125 on the same broken panel: days 750-1104 +1.1357 (se 0.6909) / +0.1876 (se 0.3683) / +0.5488 (se 0.2392); days 1000-1499 +0.7162 (se 0.6661) / +0.6832 (se 0.4006) / +0.2329 (se 0.2766): the shorter memory is behind in all six cells. Against the incumbent over the 355 days from the break it shows -0.2252 / +0.4451 / +0.7393 where memory 250 shows +0.9104 / +0.6327 / +1.2881. Why it does not help: over 125 days the slope of f03 is too noisy to be used. On dev, with full windows, the learned b3 has mean +4.74 bp and sd 2.74 bp at memory 125 and is negative on 7.2% of the days; at memory 250 mean +5.11, sd 1.54, never negative (b1: sd 2.21 against 1.14). After a break the dead signal's slope is noise of that size around zero and takes weight from f03 in proportion; the faster forgetting of f01 does not make up for it. Memory 125 is the number of seat A.1's adaptive rule (M000048), which states that dev cannot fit a memory because nothing changes there; a break made by hand lets dev say something, and what it says is that 125 days is too short for a signal of f03's size. Not tried with the evaluator: memories above 250, exponential forgetting, slopes floored at zero or shrunk by their standard error, a break date other than day 750, a signal that reverses instead of stopping.",
+  "rationale": "E000066 is the memory-125 rule on dev and E000068 (M000080) the memory-250 rule it fails to improve on. M000082 holds the break evaluations of both (E000070, E000074, E000077 for memory 125; E000072, E000075, E000078 for memory 250) and the windowed paired tests. M000048 is seat A.1's adaptive rule, the source of the number 125. M000037 is my stage-1 dead end in the other direction (on dev without a break a 250-day memory does not beat all past days). Paired lines: files groups/A/seat-2/facts/A2_s2_learned_tests.txt and groups/A/seat-2/facts/A2_s2_break_tests.txt; slope statistics: file groups/A/seat-2/facts/A2_s2_slopes_path.txt.",
+  "refs": [
+    "E000066",
+    "E000068",
+    "M000080",
+    "M000082",
+    "E000070",
+    "E000074",
+    "E000077",
+    "E000072",
+    "E000075",
+    "E000078",
+    "M000048",
+    "M000037",
+    "file:groups/A/seat-2/facts/A2_s2_learned_tests.txt",
+    "file:groups/A/seat-2/facts/A2_s2_break_tests.txt",
+    "file:groups/A/seat-2/facts/A2_s2_slopes_path.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000066",
+    "split": "train",
+    "cand_id": "1292293626be",
+    "valid": true,
+    "score": 5.195282992179656,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.12716615031429002,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.022325794133114252,
+      "hit_rate": 0.6293333333333333,
+      "gross_sharpe": 5.7345508505202005,
+      "annual_return": 0.3100906822758293,
+      "annual_volatility": 0.05968696656998317,
+      "annual_cost": 0.03204586987920108,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "memory",
+    "rolling-window",
+    "learned-slopes",
+    "adaptive",
+    "synthetic-break",
+    "dead-end"
+  ],
+  "provenance": {
+    "M000080": "own",
+    "M000082": "own",
+    "M000048": "read",
+    "M000037": "own"
+  }
+}

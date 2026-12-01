@@ -1,0 +1,71 @@
+{
+  "id": "E000082",
+  "ts": "2026-12-01T06:42:57Z",
+  "round": 1,
+  "stage": "r1e2",
+  "seat": "B.2",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "968b173792ef",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.354,
+  "public_score": 3.6947114228553586,
+  "score_se": 0.4139071298041607,
+  "public_metrics": {
+    "turnover": 0.28095808544938955,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.0277225445648398,
+    "hit_rate": 0.5866666666666667,
+    "gross_sharpe": 4.727327833501164,
+    "annual_return": 0.239979781879315,
+    "annual_volatility": 0.06495223967826237,
+    "annual_cost": 0.07080143753324616,
+    "n_days": 1500.0
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "014324214b9f",
+      "eval_id": "E000063",
+      "correlation": 0.99864,
+      "seat": "B.1"
+    }
+  ],
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.54192,
+    "max_abs_unit_difference": 0.01786239706885798
+  },
+  "diagnostics": {
+    "net_sharpe": 3.6947114228553586,
+    "gross_sharpe": 4.727327833501164,
+    "mean_daily_gross_bp": 12.332588071927033,
+    "mean_daily_cost_bp": 2.809580854493895,
+    "mean_daily_net_bp": 9.523007217433136,
+    "breakeven_cost_bp": 43.894761213941166,
+    "net_sharpe_at_cost_multiple": {
+      "0": 4.727327833501164,
+      "1": 3.6947114228553586,
+      "2": 2.6154341765335944,
+      "3": 1.5147730959185663
+    },
+    "net_sharpe_by_third": [
+      3.5072486152901723,
+      4.5764354700785645,
+      3.0353820128340905
+    ],
+    "share_of_net_return_from_best_5_days": 0.04968814974044442,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 0.2
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/ledger/series/E000082.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

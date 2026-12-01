@@ -1,0 +1,46 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-12-01T03:59:06Z",
+  "round": 1,
+  "channel": "scout",
+  "author": "scout.1",
+  "kind": "fact",
+  "subtask": "Do any features relate to the next-day return only in combination (an interaction), although each alone shows nothing, and what was scanned to find out?",
+  "result": "Yes, one pair. f07 and f10 each show nothing alone (mean daily Spearman IC -0.003 and -0.001, t=-0.6 and -0.2), but their PRODUCT ranks the label: IC of f07*f10 +0.027 (t=+6.4), as large as f03's. In a pooled regression next to f01, f03, f05, f07 and f10 the product has a slope of +5.8 bp per unit (day-clustered t=+7.3), i.e. 5.7 bp per cross-sectional sd against 10.9 for f01 and 4.4 for f03, and it is uncorrelated with the other informative features (|r|<0.03). The form is bilinear: the slope of the label on f07 goes from -8.4 bp (t=-5.0) in the lowest within-day quintile of f10 to +7.7 bp (t=+4.4) in the highest, and the same holds for f10 by quintile of f07 (-6.2 to +8.2). Tercile cell means of the label in bp: low f07 +5.7 (low f10) and -4.2 (high f10); high f07 -7.8 and +7.3. Sign agreement alone gives IC +0.019 (t=+4.5). The product is persistent because both factors are (lag-1 autocorrelation 0.97 each): its rank autocorrelation is 0.90 at lag 1 and 0.45 at lag 10; observed L days earlier its IC is 0.027, 0.026, 0.021, 0.014 at L = 0, 1, 5, 10; the day-to-day L1 change of its rank vector is 0.35, and 0.10 after an EMA of half-life 5 days (IC then 0.023). By third of the period the slope is +6.0 (t=+4.6), +7.6 (t=+5.6), +4.2 (t=+3.0); by 250-day block the IC is 0.036, 0.034, 0.022, 0.038, 0.028, 0.003: weak in the last block (see the stability message). How it was found: a scan of the products of all 66 pairs and the 12 squares gave |t|>3 only for f07*f10 (+6.4) and for the square of f08 (+3.1). A shape-free check (3x3 within-day tercile cells, Wald test with 8 df, on the label after all linear effects are removed) gives p=4.6e-06 for (f07, f10); the next smallest p of the 66 pairs is 0.038 and the other 65 are indistinguishable from uniform (KS p=0.99). Adding the product to f01, f03 and f05 raises the mean daily IC of a least-squares combination fitted on one half and judged on the other from 0.080 to 0.088. Dependence measured in dev data; no trading rule was scored.",
+  "rationale": "Measured by s11_interaction.py (the interaction in detail) and s14_scans.py (shape-free pair scan) on train.npz only; the artifact concatenates their outputs. Extends M000004, where f07 and f10 are among the eight features with no linear relation, and uses M000003 for the persistence of f07 and f10.",
+  "refs": [
+    "M000004",
+    "M000003"
+  ],
+  "evidence": {
+    "artifact": "groups/scout/seat-1/facts/F6_f07_f10_interaction.txt",
+    "artifact_sha256": "b1a9d6e9868051b8a079628a1fd7741c0a559487d63172e49b5d881001a578ca",
+    "quotes": [
+      "f07*f10 (raw values) mean_IC=+0.02683 t= +6.39 share_days_IC>0=0.571",
+      "f07 mean_IC=-0.00254 t= -0.61 share_days_IC>0=0.497",
+      "f07*f10 slope= +5.763 bp per unit (t= +7.31); cross-sectional sd of the regressor=0.983; bp per one sd=+5.67",
+      "slope on f07 by quintile of f10: q1:-8.40(t=-5.0) q2:-3.83(t=-2.1) q3:-1.76(t=-1.1) q4:+2.81(t=+1.6) q5:+7.66",
+      "smallest p-values: f07,f10:chi2=39.1,p=4.6e-06 f04,f08:chi2=16.3,p=0.038",
+      "f07*f10 mean IC by 250-day block: +0.0361(t=+3.5) +0.0344(t=+3.6) +0.0224(t=+2.2) +0.0375(t=+3.5) +0.0280(t=+2.6) +0.0026",
+      "rank autocorrelation of f07*f10 at lag L: L=0:+1.000 L=1:+0.899 L=2:+0.823 L=3:+0.757 L=5:+0.648 L=10:+0.454 L=21:+0.207 L=42:+0.041",
+      "f01,f03,f05,f07*f10 in-sample IC=+0.0876 out-of-sample IC=+0.0875"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py"
+  },
+  "tags": [
+    "interaction",
+    "f07",
+    "f10",
+    "product",
+    "non-linear",
+    "pair-scan",
+    "information-coefficient",
+    "persistence"
+  ],
+  "provenance": {
+    "M000004": "own",
+    "M000003": "own"
+  }
+}

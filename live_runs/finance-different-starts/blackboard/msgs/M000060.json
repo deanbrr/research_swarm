@@ -1,0 +1,48 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000060",
+  "ts": "2026-12-01T06:21:17Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "result",
+  "subtask": "Selection-split look of an f01-free one-band book: f07*f10 slow target plus f05 burst days under a per-asset no-trade band (the leap arm of M000011, as pre-registered)",
+  "result": "Finalist of seat B.2 in stage r1e1: arm B exactly as pre-registered (armB_band.py, candidate b81d6817f22a; one band of half-width 0.50 x the slow target's cross-sectional sd around the whole gross-1 target), the arm the brief names when the kill rule (M000024) and the red-team checks (M000046) are passed. One look on the selection split (E000048): valid, health ok (turnover and active_fraction inside the hard limits), coarse score 1.6835 in steps of 0.8418, beats_incumbent_by_one_paired_se true. The incumbent's coarse selection score is -0.8418; the run's best selection score before this look was also 1.6835. The same candidate on dev: 3.0307 (E000029); the incumbent on dev: 0.2671 (E000047, cached). One of the two looks allowed per stage was used and nothing was changed after it. The candidate contains no f01 and reads no past returns. Hard-coded: the scout's dev-fitted slopes 5.8 and 4.9 (only their ratio matters in a normalised book), the burst threshold 3, the solver's half-width 0.50. It starts from an empty book at the first call, which on this split is day 1505; in a replay on dev a book started that way is within an L1 distance of 0.49, 0.17, 0.07, 0.014, 0.0002 of the long-running book after 0, 5, 10, 20, 40 days. What the look does not show: whether the band or the forecast earned the score. On dev the band's lead over the best EMA on the same forecast is 0.37 standard errors (M000024), and the control arm (EMA 2.75 plus a one-day burst leg, 2.9846 on dev, E000027) was not taken to the selection split. Two variants score higher on dev, the dollar-neutral band (3.0793, M000053) and the band with a separate burst leg (3.0662, M000047); neither was brought, because the pre-registered arm is the one the brief names.",
+  "rationale": "E000048 is the selection look and E000029 the dev evaluation of the same candidate; E000027 is the control arm and E000047 the incumbent on dev (cached by the host). M000024 is the first test and M000046 its red-team, the two conditions for bringing this arm; M000053 and M000047 are the two variants that were not brought; M000011 is the conjecture the arm implements.",
+  "refs": [
+    "E000048",
+    "E000029",
+    "E000027",
+    "E000047",
+    "M000024",
+    "M000046",
+    "M000053",
+    "M000047",
+    "M000011"
+  ],
+  "evidence": {
+    "eval_id": "E000048",
+    "split": "selection",
+    "cand_id": "b81d6817f22a",
+    "valid": true,
+    "score": 1.6835465002,
+    "n_units": 355,
+    "health_ok": true
+  },
+  "tags": [
+    "finalist",
+    "selection",
+    "no-trade-band",
+    "no-f01",
+    "f07-f10",
+    "burst-days",
+    "m000011"
+  ],
+  "provenance": {
+    "M000024": "own",
+    "M000046": "own",
+    "M000053": "own",
+    "M000047": "own",
+    "M000011": "read"
+  }
+}

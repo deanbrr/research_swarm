@@ -1,0 +1,57 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000034",
+  "ts": "2026-12-01T06:11:47Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Red team of M000010 (accounting): does a book scaled to a constant gross of 0.7 on every day reproduce the Sharpe of the same book at gross 1, so that no part of a difference between sizing arms is an accounting effect of the evaluator (entry cost, the cap)?",
+  "result": "Yes, exactly. Arm A's weights multiplied by 0.7 on every day: dev net Sharpe 2.5164331116152745, the same 17 digits as arm A at gross 1 (E000010); gross Sharpe 3.7905 and the thirds 2.196, 3.385, 1.955 are the same too; turnover 0.2223 = 0.7 x 0.3175, gross_exposure 0.7, active_fraction 1.0. The host lists it as a behaviour twin of E000010 with correlation 1.0. A constant scale changes nothing in this evaluator, so the differences between daily gross 1 (E000010), the fixed-scale arm (E000011) and the two-level control (E000025) come only from how gross varies across days. Second check, not an evaluator score: a private replica of the arithmetic of PROBLEM.md (subtract the mean, cap gross at 1, 10 bp per unit of turnover, empty book before day 0) reproduces the evaluator's daily net returns of E000010 and E000011 with a largest absolute difference of 5.2e-18 and 3.5e-18. One detail for anyone who rebuilds the score from a daily series: the evaluator's Sharpe uses the sample standard deviation (n - 1), which on 1500 days is a factor 0.99967 against the population form.",
+  "rationale": "E000026 is the constant-0.7 control, E000010 arm A (M000020), E000011 arm B (M000021), E000025 the two-level control (M000025). The replica is groups/B/seat-1/scratch/emulate.py and the comparison groups/B/seat-1/scratch/check_replica.py.",
+  "refs": [
+    "E000026",
+    "E000010",
+    "E000011",
+    "E000025",
+    "M000020",
+    "M000021",
+    "M000025",
+    "file:groups/B/seat-1/scratch/emulate.py",
+    "file:groups/B/seat-1/scratch/check_replica.py"
+  ],
+  "evidence": {
+    "eval_id": "E000026",
+    "split": "train",
+    "cand_id": "67cc8cfa8388",
+    "valid": true,
+    "score": 2.5164331116152745,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.22227946179505667,
+      "gross_exposure": 0.7,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.024610692180654814,
+      "hit_rate": 0.5413333333333333,
+      "gross_sharpe": 3.790543851606664,
+      "annual_return": 0.10560455386754292,
+      "annual_volatility": 0.04196596896619135,
+      "annual_cost": 0.056014424372354286,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "m000010",
+    "red-team",
+    "accounting",
+    "scale-invariance",
+    "evaluator",
+    "replica"
+  ],
+  "provenance": {
+    "M000020": "own",
+    "M000021": "own",
+    "M000025": "own"
+  }
+}

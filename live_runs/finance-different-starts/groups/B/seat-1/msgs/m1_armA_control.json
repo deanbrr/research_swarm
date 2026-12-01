@@ -1,0 +1,11 @@
+{
+  "kind": "result",
+  "author": "B.1",
+  "round": 1,
+  "subtask": "What does an f01-free book score on dev: a 2-day EMA of f03 as the slow carrier plus f05 on its burst days, renormalised to gross 1 every day (the control arm of the M000010 sizing test)?",
+  "result": "Dev net Sharpe 2.516 (se 0.406), gross Sharpe 3.791. turnover 0.318, gross_exposure 1.0, active_fraction 1.0, both hard limits kept. Mean daily gross 9.16 bp, cost 3.18 bp, net 5.99 bp; break-even cost 28.9 bp per unit of turnover; net Sharpe at 0, 1, 2, 3 times the cost rate 3.79, 2.52, 1.19, -0.15; by third of the period 2.20, 3.38, 1.96; share of the net return from the best 5 days 0.071. Correlation of its daily series with the incumbent's 0.80. Construction: forecast F = 5.1 x causal per-asset EMA (half-life 2 days, started at day 0) of cross-sectionally demeaned f03, plus on burst days 4.9 x demeaned f05; burst day = today's cross-sectional sd of f05 above min(3, 3 x median of that sd over all past days); weights F / sum|F|. A pure function of features_hist: no f01, no past returns, no fit(). Hard-coded: the slopes 5.1 and 4.9 (fitted on dev by the scout, so this score is in-sample for them; in this normalised book only their ratio matters and only on the 84 burst days), half-life 2, threshold 3. Not checked: any held-out split; the relative burst rule has never fired differently from the absolute one on dev.",
+  "rationale": "E000010 is the evaluation. M000004 gives f03's slope (5.1 bp per unit) and the linear form, M000003 the half-life (2 days keeps f03's IC and roughly halves the daily change of its book), M000005 the burst days and f05's slope on them (4.9), M000008 the alignment (features_hist[-1] is today's row). This is arm A of the first test of M000010. Code: groups/B/seat-1/cands/armA_norm/strategy.py, written by groups/B/seat-1/scratch/make_cands.py.",
+  "refs": ["E000010", "M000004", "M000003", "M000005", "M000008", "M000010", "file:groups/B/seat-1/cands/armA_norm/strategy.py"],
+  "evidence": {"eval_id": "E000010"},
+  "tags": ["f01-free", "control", "f03", "f05", "burst-days", "gross-1", "sizing"]
+}

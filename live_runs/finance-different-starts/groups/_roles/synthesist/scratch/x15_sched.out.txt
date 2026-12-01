@@ -1,0 +1,25 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+EMA2, no band (fixed scale 0.7)                                  net  6.627 gross   7.57 to 0.204 act 1.00
+EMA1, no band                                                    net  6.567 gross   7.71 to 0.239 act 0.99
+raw target, band 0.2 sd                                          net  6.567 gross   7.68 to 0.229 act 0.99
+raw target x0.93, band 0.2 sd                                    net  6.570 gross   7.65 to 0.216 act 0.97
+EMA1 target, band 0.2 sd                                         net  6.718 gross   7.58 to 0.187 act 0.99
+raw target, band 0.3 sd                                          net  6.647 gross   7.63 to 0.205 act 0.99
+raw target x0.93, band 0.3 sd                                    net  6.635 gross   7.59 to 0.194 act 0.96
+EMA1 target, band 0.3 sd                                         net  6.726 gross   7.53 to 0.175 act 0.99
+raw target, band 0.4 sd                                          net  6.681 gross   7.58 to 0.189 act 0.99
+raw target x0.93, band 0.4 sd                                    net  6.668 gross   7.54 to 0.179 act 0.95
+EMA1 target, band 0.4 sd                                         net  6.680 gross   7.44 to 0.165 act 0.99
+--- ordinary-day f05 inside the band target ---
+raw target + 0.25 x f05 (ordinary days), band 0.3 sd             net  6.703 gross   7.71 to 0.210 act 0.99
+raw target + 0.50 x f05 (ordinary days), band 0.3 sd             net  6.711 gross   7.80 to 0.225 act 0.99
+raw target + 1.00 x f05 (ordinary days), band 0.3 sd             net  6.517 gross   7.96 to 0.293 act 1.00
+--- f05 as scheduler of triggered trades ---
+raw target, band 0.3 sd, postpone if f05 opposes by > 0.0, wait<=1 net  6.644 gross   7.59 to 0.198 act 0.99
+raw target, band 0.3 sd, postpone if f05 opposes by > 0.0, wait<=2 net  6.701 gross   7.63 to 0.195 act 0.99
+raw target, band 0.3 sd, postpone if f05 opposes by > 0.5, wait<=1 net  6.703 gross   7.66 to 0.201 act 0.99
+raw target, band 0.3 sd, postpone if f05 opposes by > 0.5, wait<=2 net  6.702 gross   7.65 to 0.199 act 0.99
+raw target, band 0.3 sd, postpone if f05 opposes by > 1.0, wait<=1 net  6.697 gross   7.67 to 0.203 act 0.99
+raw target, band 0.3 sd, postpone if f05 opposes by > 1.0, wait<=2 net  6.714 gross   7.68 to 0.202 act 0.99

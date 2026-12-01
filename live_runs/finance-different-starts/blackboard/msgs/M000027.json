@@ -1,0 +1,50 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000027",
+  "ts": "2026-12-01T06:10:49Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "What does the incumbent's rank book earn on the dev split when f01 replaces f03 and nothing else changes (no smoothing, gross 1), next to the incumbent, by third and at twice the cost rate?",
+  "result": "Control c1_control_rank_f01.py = the incumbent's file with FEATURE = 1 and nothing else. Dev: net Sharpe 4.2932 (se 0.4199), gross Sharpe 5.6809, turnover 0.3017, active_fraction 1.0, mean daily gross 12.33 bp, cost 3.02 bp. The incumbent on the same days (E000014, served from the host's cache): net 0.2671, gross 2.2414, turnover 0.4231, gross 4.80 bp, cost 4.23 bp. Net Sharpe at 2x the cost rate: 2.9030 against -1.7076; at 3x: 1.5117 against -3.6798. Net Sharpe by third: 4.498 / 3.742 / 4.611 against 0.240 / 1.129 / -0.561. Paired sharpe_diff_test on the two daily series: +4.027 (se 0.563, z +7.16); by third +4.262 (z +4.11), +2.616 (z +2.45), +5.177 (z +4.46). Share of the net return earned on the best 5 days: 0.043 (incumbent 0.609). The evaluator's reply lists a behaviour twin with correlation 1.0: E000005 of seat A.1, which I had not read (blind stage): the same control written independently, same per-day series. In-sample on dev: the choice of f01 and its positive sign come from the scout's dev analysis; nothing is estimated in the file.",
+  "rationale": "E000015 is the control. E000014 is the incumbent scored by its candidate id; its daily series is the paired reference. M000004 is where the choice of f01 and its sign come from. The paired-test lines are in file groups/A/seat-2/facts/A2_shape_tests.txt (produced by paired.sh and mk_facts.py).",
+  "refs": [
+    "E000015",
+    "E000014",
+    "M000004",
+    "file:groups/A/seat-2/facts/A2_shape_tests.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000015",
+    "split": "train",
+    "cand_id": "ae05c768933e",
+    "valid": true,
+    "score": 4.293188330900694,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.3016666666666667,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.02619979812007245,
+      "hit_rate": 0.6166666666666667,
+      "gross_sharpe": 5.680859295428324,
+      "annual_return": 0.2346374653348794,
+      "annual_volatility": 0.05465342939792566,
+      "annual_cost": 0.07602,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f01",
+    "control",
+    "rank",
+    "replication",
+    "cost-sensitivity",
+    "thirds"
+  ],
+  "provenance": {
+    "M000004": "read"
+  }
+}

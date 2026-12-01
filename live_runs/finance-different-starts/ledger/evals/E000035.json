@@ -1,0 +1,40 @@
+{
+  "id": "E000035",
+  "ts": "2026-12-01T06:08:27Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "1677565b0c18",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.322,
+  "note": "E4 red team: EMA(f03) h=3 book with every feature row lagged one more day",
+  "public_score": 1.3474304988156338,
+  "score_se": 0.40809049907418904,
+  "public_metrics": {
+    "turnover": 0.15883333333333335,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.05051367683642577,
+    "hit_rate": 0.5253333333333333,
+    "gross_sharpe": 2.0921567990573355,
+    "annual_return": 0.07239285951158322,
+    "annual_volatility": 0.053726600054856403,
+    "annual_cost": 0.040026,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.76538,
+    "max_abs_unit_difference": 0.010561260313701352
+  }
+}

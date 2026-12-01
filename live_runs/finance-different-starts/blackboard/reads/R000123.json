@@ -1,0 +1,18 @@
+{
+  "id": "R000123",
+  "ts": "2026-12-01T07:34:03Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000032",
+    "M000003",
+    "M000023",
+    "M000011",
+    "M000072",
+    "M000074",
+    "M000006",
+    "M000021"
+  ],
+  "query": "cost saving without prediction persistence of ordering"
+}

@@ -1,0 +1,12 @@
+A_vs_CARRIER__k1__all	evaluator series E000082 vs E000101	all
+A_vs_CARRIER__k1__t1	evaluator series E000082 vs E000101	t1
+A_vs_CARRIER__k1__t2	evaluator series E000082 vs E000101	t2
+A_vs_CARRIER__k1__t3	evaluator series E000082 vs E000101	t3
+A07_vs_CARRIER__k1__all	evaluator series E000092 vs E000101	all
+A07_vs_CARRIER__k1__t1	evaluator series E000092 vs E000101	t1
+A07_vs_CARRIER__k1__t2	evaluator series E000092 vs E000101	t2
+A07_vs_CARRIER__k1__t3	evaluator series E000092 vs E000101	t3
+LAG_vs_CARRIER__k1__all	evaluator series E000099 vs E000101	all
+LAG_vs_CARRIER__k1__t1	evaluator series E000099 vs E000101	t1
+LAG_vs_CARRIER__k1__t2	evaluator series E000099 vs E000101	t2
+LAG_vs_CARRIER__k1__t3	evaluator series E000099 vs E000101	t3

@@ -1,0 +1,18 @@
+{
+  "id": "R000001",
+  "ts": "2026-12-01T05:10:36Z",
+  "seat": "synthesist",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000005",
+    "M000003",
+    "M000004",
+    "M000002",
+    "M000001",
+    "M000006",
+    "M000007",
+    "M000009"
+  ],
+  "query": "gross exposure scale normalise weights sum fixed scale burst days Sharpe"
+}

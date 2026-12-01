@@ -1,0 +1,100 @@
+{
+  "run_dir": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1",
+  "run_id": "finance-signal-20261201T030911Z",
+  "name": "finance-signal",
+  "domain": "finance",
+  "regime": "statistical",
+  "kit_root": "C:/Users/dean/ai_envs/swarm_research/swarm-research",
+  "seat_keys": true,
+  "objective": {
+    "metric": "net annualised Sharpe ratio",
+    "aggregate": "sharpe",
+    "periods_per_year": 252,
+    "description": "Sharpe ratio of daily returns after proportional transaction costs, dollar neutral, gross exposure at most 1, computed over every scored day (flat days included)"
+  },
+  "evaluator_intact": true,
+  "seat_key_fingerprint": "0dbb8ad2",
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm_total": 3,
+    "confirm_left": 3,
+    "reused_slice": false,
+    "vault": "vault",
+    "vault_opened": false
+  },
+  "closed": false,
+  "acceptance_run": false,
+  "champion": {
+    "cand_id": "ed42f8a4f1e8",
+    "since_round": 0,
+    "is_baseline": true,
+    "releases": 0
+  },
+  "rounds_completed": 0,
+  "rounds_with_messages": 1,
+  "gates": {
+    "total": 0,
+    "released": 0,
+    "flat_streak": 0
+  },
+  "blackboard": {
+    "messages": 83,
+    "by_kind": {
+      "fact": 22,
+      "conjecture": 5,
+      "charter": 2,
+      "result": 41,
+      "dead_end": 5,
+      "method": 4,
+      "question": 4
+    },
+    "by_status": {
+      "unverified": 72,
+      "open": 9
+    }
+  },
+  "ledger": {
+    "evaluations": 92,
+    "by_split": {
+      "train": {
+        "calls": 86,
+        "valid": 86,
+        "distinct_candidates": 79
+      },
+      "selection": {
+        "calls": 6,
+        "valid": 6,
+        "distinct_candidates": 6
+      }
+    },
+    "selection_trials": 6,
+    "gates": 0,
+    "released": 0,
+    "flat": 0,
+    "confirm_slices_total": 3,
+    "confirm_slices_consumed": 0,
+    "sealed_access_granted": 0,
+    "sealed_access_denied": 0,
+    "vault_opens": 0
+  },
+  "selection_feedback": {
+    "mechanism": "bucket",
+    "step": 0.8417732500909205,
+    "budget_per_stage": 2,
+    "baseline_public_score": -0.8417732501,
+    "incumbent_public_score": -0.8417732501
+  },
+  "read_budget_per_stage": 12,
+  "defaults": {
+    "groups": 3,
+    "seats": 2,
+    "rounds": 3
+  },
+  "files": {
+    "problem": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/context/PROBLEM.md",
+    "candidate_interface": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/context/CANDIDATE.md",
+    "public_data": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/fin-problem/data/public",
+    "champion_snapshot": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/candidates/ed42f8a4f1e8"
+  }
+}

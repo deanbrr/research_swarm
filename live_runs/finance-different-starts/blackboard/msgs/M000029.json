@@ -1,0 +1,52 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000029",
+  "ts": "2026-12-01T06:10:50Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "Does dividing the z-score weights of the unsmoothed f01 book by each asset's trailing volatility (weight = forecast over variance) add after costs, and how does the difference change with the cost rate?",
+  "result": "c3_z_f01_over_vol.py: weight = z(f01) / volatility, where volatility is the root mean square of all the asset's past returns in returns_hist (rows 0..t-1), shrunk to the pooled value with the weight of 20 days, so the book is the plain z book on day 0. Dev: net Sharpe 4.5119 (se 0.4214), gross 5.8859, turnover 0.3164, active_fraction 1.0, annual volatility 5.80%. z alone (E000016): 4.4386, 5.7656, 0.3157, 5.99%. Evaluator net Sharpe, z/vol minus z, at 0x / 1x / 2x / 3x the cost rate: +0.1203 / +0.0733 / +0.0258 / -0.0219. Paired sharpe_diff_test at the stated cost: +0.0733 (se 0.0579, z +1.267); by third +0.0980, +0.1317, -0.0085. Turnover is the same as for z (0.3164 against 0.3157); the difference shrinks with the cost rate because 1/vol moves gross exposure to the quiet assets: less volatility per unit of gross, so the same daily cost is a larger share of daily volatility (0.0866 against 0.0836). Against the rank control (E000015): paired +0.2188 (se 0.1267, z +1.727), by third +0.1617, +0.3220, +0.1880; +0.2336 at 2x cost by the evaluator's cost multiples. Net by third 4.660 / 4.064 / 4.799. Hard-coded: f01 and its sign (dev analysis), the prior weight of 20 days (set before any run, not tuned; on a held-out split t >= 1505 and it weighs 1.3%). Volatility is estimated inside positions() from returns_hist only.",
+  "rationale": "E000017 is the z/vol book, E000016 the z book it is compared with, E000015 the rank control. M000004 measured that the effect of f01 in bp is proportional to the asset's volatility (ratio 1.03, se 0.27), which is the reason for 1/vol and not 1/vol^2; M000002 reported that per-asset volatility is a stable property (Spearman +0.956 between halves), the reason for using all past days. Paired lines are in file groups/A/seat-2/facts/A2_shape_tests.txt.",
+  "refs": [
+    "E000017",
+    "E000016",
+    "E000015",
+    "M000004",
+    "M000002",
+    "file:groups/A/seat-2/facts/A2_shape_tests.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000017",
+    "split": "train",
+    "cand_id": "fbb9438149be",
+    "valid": true,
+    "score": 4.51189135578949,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.31644004564290373,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.02996088479652914,
+      "hit_rate": 0.6226666666666667,
+      "gross_sharpe": 5.885912800436501,
+      "annual_return": 0.2616765702496901,
+      "annual_volatility": 0.0579970902698968,
+      "annual_cost": 0.07974289150201175,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f01",
+    "shape",
+    "volatility-scaling",
+    "cost-sensitivity",
+    "turnover"
+  ],
+  "provenance": {
+    "M000004": "read",
+    "M000002": "read"
+  }
+}

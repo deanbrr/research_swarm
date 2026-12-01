@@ -1,0 +1,11 @@
+{
+  "id": "R000084",
+  "ts": "2026-12-01T07:04:03Z",
+  "seat": "B.2",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000026"
+  ],
+  "query": "verdict refuted"
+}

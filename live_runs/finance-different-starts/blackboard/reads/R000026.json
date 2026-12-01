@@ -1,0 +1,12 @@
+{
+  "id": "R000026",
+  "ts": "2026-12-01T06:28:22Z",
+  "seat": "B.2",
+  "stage": "r1e1",
+  "mode": "shown",
+  "ids": [
+    "M000011",
+    "M000003"
+  ],
+  "query": "band EMA first test M000011"
+}

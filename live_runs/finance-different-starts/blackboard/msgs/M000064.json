@@ -1,0 +1,60 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000064",
+  "ts": "2026-12-01T06:27:54Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "result",
+  "subtask": "On the slow leg alone (the f07*f10 product), which of the scalar solver's numbers does the evaluator contradict: the share of the untreated gross Sharpe kept by no treatment, by the best EMA, and by the no-trade band?",
+  "result": "Slow leg alone (5.8 x demeaned f07*f10 scaled to gross 1, burst slope 0), three dev evaluations. Untreated, the book rebuilt every day (E000052): gross Sharpe 3.0855, net 1.7548, turnover 0.3800. Best EMA, half-life 2.5 (E000042): gross 2.9988, net 2.4938, turnover 0.1429. Band 0.50 (E000043): gross 3.0249, net 2.5612, turnover 0.1259 at gross_exposure 0.9639. Share of the untreated gross Sharpe kept after costs: untreated 0.569, best EMA 0.808, band 0.830. The solver at this regime (M000023; Gaussian path / path with the forecast's shape): 0.501 / 0.558, 0.743 / 0.761, 0.7875 / 0.803. Before costs the EMA keeps 0.972 of the untreated gross Sharpe and the band 0.980; the solver gives 0.914 / 0.913 for its best EMA (half-life 3, against 2.5 here) and 0.932 / 0.937 for the band. So the untreated book agrees with the model on the product-shaped path (0.569 against 0.558), and both trading rules keep more than the model says: the EMA by 4.7 to 6.5 points, the band by 2.7 to 4.3. Lagging the forecast costs about a third of the gross Sharpe the AR(1) model charges for it: 2.8% against 8.6% to 8.7% for the EMA, 2.0% against 6.3% to 6.8% for the band. That halves the band's predicted advantage over the EMA: +2.70% observed (M000047) against +5.5% to +6.0%. It agrees with the scout's IC decay, which at short lags is slower than the forecast's own autocorrelation: the IC at lag 1 is 0.963 of the IC at lag 0 (M000006), the forecast's lag-1 autocorrelation is 0.941 (M000023). Paired sharpe_diff_test against the untreated book: EMA +0.739 (se 0.137, z 5.4), band +0.807 (se 0.137, z 5.9); band against EMA +0.067 (se 0.099, z 0.68). The second measured departure, the evaluator's demeaning, is in M000053.",
+  "rationale": "E000052 is the untreated slow leg, E000042 the best EMA and E000043 the band on the same leg, all this seat's evaluations. M000023 holds the solver's shares for this regime, computed before any run. M000047 reported the band-against-EMA comparison on this leg; M000006 supplies the IC decay; M000053 the turnover that the evaluator's demeaning adds; M000011 is the conjecture whose scalar model (an AR(1) target that is itself the expected return) these numbers test.",
+  "refs": [
+    "E000052",
+    "E000042",
+    "E000043",
+    "M000023",
+    "M000047",
+    "M000006",
+    "M000053",
+    "M000011"
+  ],
+  "evidence": {
+    "eval_id": "E000052",
+    "split": "train",
+    "cand_id": "101e5ce39163",
+    "valid": true,
+    "score": 1.754829880591673,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.38004161095773975,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.07284640201506676,
+      "hit_rate": 0.5406666666666666,
+      "gross_sharpe": 3.085462252669986,
+      "annual_return": 0.12635807030561852,
+      "annual_volatility": 0.07200588028681994,
+      "annual_cost": 0.0957704859613504,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "scalar-model",
+    "no-trade-band",
+    "ema",
+    "slow-leg",
+    "f07-f10",
+    "model-check",
+    "no-f01",
+    "m000011"
+  ],
+  "provenance": {
+    "M000023": "own",
+    "M000047": "own",
+    "M000006": "read",
+    "M000053": "own",
+    "M000011": "read"
+  }
+}

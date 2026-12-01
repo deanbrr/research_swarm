@@ -1,0 +1,4 @@
+c15_nscore_ema3_f03.py             net=+1.620 gross=+2.386 to=0.176 net2x=+0.853 net3x=+0.086 thirds=[+1.53 +2.17 +1.15] thirds2x=[+0.75 +1.41 +0.39] gross_bp=5.49 cost_bp=1.76 vol=0.0579 act=1.00
+   max|w - vectorised| = 1.39e-17; cold out-of-order calls at 8 days: max|difference| = 0.00e+00; cold first call at t=1505 on a tiled panel vs call in sequence: 0.00e+00; largest |weight| mean 0.0707 max 0.0707; gross min 1.000000
+c16_zpow15_ema3_f03.py             net=+1.916 gross=+2.588 to=0.178 net2x=+1.243 net3x=+0.569 thirds=[+2.00 +2.54 +1.22] thirds2x=[+1.32 +1.86 +0.57] gross_bp=6.85 cost_bp=1.78 vol=0.0667 act=1.00
+   max|w - vectorised| = 5.55e-17; cold out-of-order calls at 8 days: max|difference| = 0.00e+00; cold first call at t=1505 on a tiled panel vs call in sequence: 0.00e+00; largest |weight| mean 0.1116 max 0.2099; gross min 1.000000

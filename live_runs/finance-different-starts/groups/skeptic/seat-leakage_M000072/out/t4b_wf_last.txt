@@ -1,0 +1,4 @@
+wf_f03_A.py: configuration held on day 1499: linear h=3 ; on days 1490-1499: ['linear h=3']
+wf_f03_A.py: first day on which (linear, h=3) is held: 60 ; last day on which anything outside linear h=2..4 is held: 110 ; days on (linear, h=3): 952 of 1500
+wf_f03_B.py: configuration held on day 1499: linear h=3 ; on days 1490-1499: ['linear h=12', 'linear h=3', 'linear h=4']
+wf_f03_B.py: first day on which (linear, h=3) is held: 60 ; last day on which anything outside linear h=2..4 is held: 1498 ; days on (linear, h=3): 340 of 1500

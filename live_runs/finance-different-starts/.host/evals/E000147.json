@@ -1,0 +1,105 @@
+{
+  "id": "E000147",
+  "ts": "2026-12-01T07:22:12Z",
+  "round": 1,
+  "stage": "r1verify",
+  "seat": "skeptic.leakage.M000091",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "8a3491c0bdaf",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.881,
+  "public_score": 3.8772355431701557,
+  "score_se": 0.40377478854943477,
+  "public_metrics": {
+    "turnover": 0.22681767978836948,
+    "gross_exposure": 0.7168,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.020018515463582742,
+    "hit_rate": 0.584,
+    "gross_sharpe": 4.954213967410672,
+    "annual_return": 0.1863841719807205,
+    "annual_volatility": 0.04807140807038167,
+    "annual_cost": 0.057158055306669106,
+    "n_days": 1500.0
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "7537885ce19e",
+      "eval_id": "E000146",
+      "correlation": 1.0,
+      "seat": "skeptic.leakage.M000091"
+    },
+    {
+      "cand_id": "67efb38bd4ae",
+      "eval_id": "E000139",
+      "correlation": 1.0,
+      "seat": "skeptic.leakage.M000091"
+    },
+    {
+      "cand_id": "b5501ecbdd88",
+      "eval_id": "E000092",
+      "correlation": 0.99878,
+      "seat": "B.2"
+    }
+  ],
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.53421,
+    "max_abs_unit_difference": 0.01722725159953675
+  },
+  "score": 3.8772355431701557,
+  "reported_score": 3.8772355431701557,
+  "metrics": {
+    "turnover": 0.22681767978836948,
+    "gross_exposure": 0.7168,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.020018515463582742,
+    "hit_rate": 0.584,
+    "gross_sharpe": 4.954213967410672,
+    "annual_return": 0.1863841719807205,
+    "annual_volatility": 0.04807140807038167,
+    "annual_cost": 0.057158055306669106,
+    "n_days": 1500.0
+  },
+  "diagnostics": {
+    "net_sharpe": 3.8772355431701557,
+    "gross_sharpe": 4.954213967410672,
+    "mean_daily_gross_bp": 9.664374098705935,
+    "mean_daily_cost_bp": 2.2681767978836946,
+    "mean_daily_net_bp": 7.396197300822241,
+    "breakeven_cost_bp": 42.60855726821298,
+    "net_sharpe_at_cost_multiple": {
+      "0": 4.954213967410672,
+      "1": 3.8772355431701557,
+      "2": 2.719143373748221,
+      "3": 1.516049878875252
+    },
+    "net_sharpe_by_third": [
+      3.674769339840222,
+      4.765322859721505,
+      3.2174970370864773
+    ],
+    "share_of_net_return_from_best_5_days": 0.05236810323996356,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 1.73
+  },
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 1.881,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

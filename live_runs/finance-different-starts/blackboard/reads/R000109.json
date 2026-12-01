@@ -1,0 +1,18 @@
+{
+  "id": "R000109",
+  "ts": "2026-12-01T07:15:00Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000008",
+    "M000087",
+    "M000058",
+    "M000041",
+    "M000068",
+    "M000032",
+    "M000073",
+    "M000003"
+  ],
+  "query": "verdict leakage f03 EMA"
+}

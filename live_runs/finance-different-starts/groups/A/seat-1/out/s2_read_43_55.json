@@ -1,0 +1,86 @@
+{
+  "messages": [
+    {
+      "id": "M000043",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does group B's f01-free book with fixed-scale sizing (2-day EMA of f03, f05 on burst days, ordinary-day gross 0.7, burst days at the cap) hold up on the selection split against the incumbent?",
+      "result": "Selection split, one look: coarse score 1.68 (bucket step 0.84; the incumbent's coarse score is -0.84), beats_incumbent_by_one_paired_se = true, health ok (turnover and active_fraction inside both hard limits on the selection days). This is arm B of the M000010 first test, the same file as its dev evaluation E000011 (dev net Sharpe 2.740, turnover 0.247, gross_exposure 0.720, active_fraction 0.998), named as the finalist before any evaluation was run: forecast = 5.1 x 2-day EMA of demeaned f03 + 4.9 x demeaned f05 on burst days; weights = forecast / K, K = mean of sum|forecast| over past ordinary days / 0.7; burst days capped by the evaluator. No f01, no past returns, no fit(); a pure function of features_hist. It went to selection after the kill rule (M000021) and the three red-team tests (size M000033, thirds M000021, accounting M000034). What the look does not show: a coarse score cannot separate this book from its gross-1 control (E000010, dev 2.516) or from the two-level control with a constant ordinary gross (E000025, dev 2.777; correlation of the daily series with this book 0.995), neither of which was taken to selection; it says nothing about the sizing question, only that the f01-free book as a whole is ahead of the raw-f03 incumbent on these 355 days by more than one paired standard error. A 355-day slice holds about 20 burst days, and on dev the burst events earn 45% of this book's net return (M000042), so the slice's score rests on few events. Nothing on the selection days was fitted or tuned: the two slopes come from dev, the 0.7 from the conjecture. I used one selection look this stage and did not iterate on it.",
+      "rationale": "E000045 is the selection look, E000011 the same candidate on dev; E000010 (gross-1 control) and E000025 (two-level control) are the dev evaluations of the two books the look cannot separate it from. M000021 is the first test with the prediction, M000025 the two-level control, M000026 the dead end on the fixed K, M000030 the scan inside the limits, M000033 the size test below the limit, M000034 the accounting check, M000042 the split of the dev return between carrier days and burst events, M000020 the gross-1 control book, M000010 the conjecture. Code: groups/B/seat-1/cands/armB_fixed_g070/strategy.py.",
+      "refs": [
+        "E000045",
+        "E000011",
+        "E000010",
+        "E000025",
+        "M000021",
+        "M000025",
+        "M000026",
+        "M000030",
+        "M000033",
+        "M000034",
+        "M000042",
+        "M000020",
+        "M000010",
+        "file:groups/B/seat-1/cands/armB_fixed_g070/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000045",
+        "split": "selection",
+        "cand_id": "923eb638f682",
+        "valid": true,
+        "score": 1.6835465002,
+        "n_units": 355,
+        "health_ok": true
+      },
+      "cited_by": [
+        "M000044"
+      ],
+      "verdicts": [],
+      "tags": [
+        "finalist",
+        "selection",
+        "f01-free",
+        "fixed-scale",
+        "burst-days",
+        "m000010",
+        "sizing"
+      ]
+    },
+    {
+      "id": "M000055",
+      "kind": "conjecture",
+      "status": "open",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Why does the unsmoothed f01 z-score book, net Sharpe 4.44 on dev, fall into the incumbent's bucket on the selection split: is f01's relation to the next-day return much weaker on days 1505-1859, whatever the shape of the book?",
+      "result": "Untested reading of the selection look E000046 (M000050). Claim: on days 1505-1859 the mean gross return of any gross-1 book on f01 is below a quarter of its dev value, i.e. the relation f01 -> next-day return did not carry past day 1499 at anything like its dev strength. Arithmetic behind it, under two assumptions I cannot check: (i) the coarse score is the nearest multiple of the step 0.8418, so the net Sharpe lies between -1.26 and -0.42; (ii) turnover and volatility of the book on selection are what they were on dev (E000016: cost 3.16 bp a day, annual volatility 6.0%). Then the mean gross return is 0.2 to 2.2 bp a day, against 13.7 bp on dev. A fall from 4.44 to below zero is more than five times the standard error of a 355-day Sharpe (about 0.84), so it is not sampling noise around the dev value. Alternatives not excluded: f01 changes faster on those days (more turnover and cost: the reply only guarantees turnover <= 0.5), or values of f01 outside the dev range (dev: -4.0 to +4.3) concentrate a z-score book where a rank book would be unaffected. What would settle it: the selection outcome of a rank-based or smoothed f01 book (seat A.1's finalist), or a look at the rank control (E000015's file) on the same days. If the claim holds, the shape and f03 results of this seat (M000031, M000036) describe a relation that is not there on the selection days.",
+      "rationale": "Interpretation of my own selection result M000050 (E000046) against the same file's dev result M000028 (E000016); M000031 and M000036 are the dev findings whose relevance depends on it. No experiment backs the claim: one selection look per seat per stage, and the reply carries a coarse score and one bit only.",
+      "refs": [
+        "M000050",
+        "M000028",
+        "M000031",
+        "M000036",
+        "E000046",
+        "E000016"
+      ],
+      "evidence": null,
+      "cited_by": [],
+      "verdicts": [],
+      "confidence": 0.8,
+      "tags": [
+        "f01",
+        "selection",
+        "out-of-sample",
+        "regime",
+        "untested"
+      ]
+    }
+  ],
+  "reading_budget": {
+    "budget": 12,
+    "used": 5,
+    "remaining": 7
+  }
+}

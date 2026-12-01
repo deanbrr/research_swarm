@@ -1,0 +1,24 @@
+{
+  "kind": "fact",
+  "author": "B.2",
+  "round": 1,
+  "subtask": "What does the scalar trading-control solver behind M000011 predict at the regime of the f07*f10 forecast (cost over forecast sd 1.80, persistence 0.94): which no-trade band half-width, and by how much should the band beat the best EMA?",
+  "result": "Regime of the forecast F = 5.8 x demeaned(f07*f10), measured on the public dev file without using returns: cross-sectional sd of F 5.541 bp (mean over days), so c = 10 / 5.541 = 1.805 (M000011 was computed at 0.75); time-series autocorrelation of F 0.9414 at lag 1 and 0.94 per lag up to lag 10, so phi = 0.94; F is not Gaussian (excess kurtosis 8.3). The synthesist's solver (unmodified copy; only the comparison grids are wider, because at this c the best half-life and half-width lie beyond the original grids) gives at phi 0.94, c 1.80: optimal no-trade interval [-0.45, +0.45] at forecast 0 and [+0.42, +1.32] at forecast 1 sd, i.e. centre 0.87 x forecast, half-width 0.45; as a band centred on the target itself the best half-width is 0.50 forecast sd. Share of the zero-cost figure of merit kept on a simulated Gaussian AR(1) path: untreated 0.501, best EMA 0.7431 (half-life 3), best constant band 0.7875, optimal policy 0.7875. Predicted gain of the band over the best EMA: +5.98% on the Gaussian path, +5.52% on a path with the forecast's own shape (product of two AR(1), same autocorrelation). Neighbours (Gaussian / product path): c 1.50 +5.04% / +4.35%; c 2.10 +7.05% / +6.23%; phi 0.92 +7.76% / +6.96%; phi 0.96 +4.29% / +3.83%. The two rules re-priced at 0, 1, 2, 3 times the cost rate: band lead +1.97%, +5.98%, +12.39%, +24.25% (Gaussian) and +2.64%, +5.52%, +9.83%, +17.01% (product path), so at this c the model expects a small lead already before costs. Band at 2/3 and at 1.5 times the best half-width: +3.49% and +3.29% over the best EMA. At (0.94, 0.75) the same driver returns the numbers quoted in M000011 (best EMA 0.864, band 0.883). Model numbers, no data in the solver and no score. They were written into this seat's notebook before either arm of the first test was run, as the number that test is compared with; for the whole test book (slow leg plus f05 burst days) the notebook entry expected less, about +4% to +5%.",
+  "rationale": "Regime from s00_regime.py (forecast only, no returns); model numbers from s01_solver_myregime.py, which imports solve(), path() and merit() from an unmodified copy of the solver that M000011 names; the artifact concatenates their outputs. M000011 contributes the scalar model, its solver and the first test this prediction belongs to. M000006 contributes the slope 5.8 bp per unit that sets the forecast's scale, and the IC decay (0.027, 0.026, 0.021, 0.014 at lags 0, 1, 5, 10) that agrees with phi 0.94.",
+  "refs": ["M000011", "M000006"],
+  "evidence": {
+    "artifact": "groups/B/seat-2/facts/F1_prediction_solver_at_my_regime.txt",
+    "command": "from the run directory: uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/B/seat-2/s00_regime.py ; the same with groups/B/seat-2/s01_solver_myregime.py 0.94 1.80 (and 0.94 1.50, 0.94 2.10, 0.92 1.80, 0.96 1.80, 0.94 0.75) ; then python -I groups/B/seat-2/build_facts.py F1",
+    "quotes": [
+      "cross-sectional sd of F in bp: mean=5.541 median=5.416 p05=3.702 p95=7.795 ; pooled sd=5.703",
+      "c = 10 bp / mean xs sd = 1.805",
+      "lag  1: acf=+0.9414  phi=acf^(1/L)=0.9414",
+      "optimal no-trade interval at forecast a=0: [-0.45, +0.45]  a=1: [+0.42, +1.32]",
+      "best EMA: half-life 3 keeps 0.7431",
+      "best band: half-width 0.50 keeps 0.7875",
+      "PREDICTED GAIN of the best constant band over the best EMA: +5.98%",
+      "PREDICTED GAIN of the best constant band over the best EMA: +5.52%"
+    ]
+  },
+  "tags": ["no-trade-band", "transaction-costs", "optimal-control", "prediction", "f07-f10", "ema", "M000011"]
+}

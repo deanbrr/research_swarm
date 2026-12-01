@@ -1,0 +1,48 @@
+Shape of an unsmoothed f01 book: rank, z-score, z-score over volatility
+=======================================================================
+
+Seat A.2, round 1, stage r1e1.  No smoothing in time in any book here; gross exposure 1 every day.
+Numbers are copied from `swarm eval` replies and `swarm stats sharpe_diff_test` replies; see mk_facts.py.
+
+-- evaluator replies on the dev split (train, days 0-1499), one line per evaluation --
+   candidate incumbent = rank(f03), the incumbent ed42f8a4f1e8
+   candidate control = rank(f01): the incumbent's file with f01 for f03 (c1_control_rank_f01.py)
+   candidate z = within-day z-score of f01 (c2_z_f01.py)
+   candidate zvol = z-score of f01 / trailing volatility (c3_z_f01_over_vol.py)
+E000014 incumbent: net_sharpe=0.2671 score_se=0.4097 gross_sharpe=2.2414 turnover=0.4231 active_fraction=1.0000 net_at_0x=2.2414 net_at_1x=0.2671 net_at_2x=-1.7076 net_at_3x=-3.6798 thirds=0.240/1.129/-0.561 gross_bp=4.803 cost_bp=4.231 annual_vol=0.05399 cost_over_daily_vol=0.1244 best5_share=0.6091
+E000015 control: net_sharpe=4.2932 score_se=0.4199 gross_sharpe=5.6809 turnover=0.3017 active_fraction=1.0000 net_at_0x=5.6809 net_at_1x=4.2932 net_at_2x=2.9030 net_at_3x=1.5117 thirds=4.498/3.742/4.611 gross_bp=12.328 cost_bp=3.017 annual_vol=0.05465 cost_over_daily_vol=0.0876 best5_share=0.0434
+E000016 z: net_sharpe=4.4386 score_se=0.4218 gross_sharpe=5.7656 turnover=0.3157 active_fraction=1.0000 net_at_0x=5.7656 net_at_1x=4.4386 net_at_2x=3.1108 net_at_3x=1.7831 thirds=4.562/3.932/4.807 gross_bp=13.716 cost_bp=3.157 annual_vol=0.05995 cost_over_daily_vol=0.0836 best5_share=0.0423
+E000017 zvol: net_sharpe=4.5119 score_se=0.4214 gross_sharpe=5.8859 turnover=0.3164 active_fraction=1.0000 net_at_0x=5.8859 net_at_1x=4.5119 net_at_2x=3.1366 net_at_3x=1.7612 thirds=4.660/4.064/4.799 gross_bp=13.548 cost_bp=3.164 annual_vol=0.05800 cost_over_daily_vol=0.0866 best5_share=0.0414
+
+-- differences of the evaluator's net Sharpe at 0, 1, 2 and 3 times the cost rate --
+control minus incumbent (E000015 minus E000014), evaluator net Sharpe by cost multiple: 0x +3.4394 | 1x +4.0261 | 2x +4.6107 | 3x +5.1915 ; turnover 0.3017 against 0.4231
+z minus control (E000016 minus E000015), evaluator net Sharpe by cost multiple: 0x +0.0847 | 1x +0.1454 | 2x +0.2078 | 3x +0.2715 ; turnover 0.3157 against 0.3017
+zvol minus z (E000017 minus E000016), evaluator net Sharpe by cost multiple: 0x +0.1203 | 1x +0.0733 | 2x +0.0258 | 3x -0.0219 ; turnover 0.3164 against 0.3157
+zvol minus control (E000017 minus E000015), evaluator net Sharpe by cost multiple: 0x +0.2051 | 1x +0.2187 | 2x +0.2336 | 3x +0.2496 ; turnover 0.3164 against 0.3017
+
+-- paired tests: swarm stats sharpe_diff_test on the evaluator's daily net series (annualised) --
+   part: all = days 0-1499; third1..3 = days 0-499, 500-999, 1000-1499; bNNNN = the 250 days from day NNNN
+control_vs_incumbent all challenger=E000015 incumbent=E000014 sharpe_challenger=+4.2946 sharpe_incumbent=+0.2672 delta=+4.0274 se=0.5626 z=+7.159 p_one_sided=0.0000 df=52.0 n=1500 method=ledoit_wolf_ewc
+control_vs_incumbent third1 challenger=E000015 incumbent=E000014 sharpe_challenger=+4.5029 sharpe_incumbent=+0.2405 delta=+4.2624 se=1.0375 z=+4.108 p_one_sided=0.0002 df=25.0 n=500 method=ledoit_wolf_ewc
+control_vs_incumbent third2 challenger=E000015 incumbent=E000014 sharpe_challenger=+3.7456 sharpe_incumbent=+1.1298 delta=+2.6158 se=1.0668 z=+2.452 p_one_sided=0.0108 df=25.0 n=500 method=ledoit_wolf_ewc
+control_vs_incumbent third3 challenger=E000015 incumbent=E000014 sharpe_challenger=+4.6155 sharpe_incumbent=-0.5612 delta=+5.1767 se=1.1603 z=+4.461 p_one_sided=0.0001 df=25.0 n=500 method=ledoit_wolf_ewc
+z_vs_control all challenger=E000016 incumbent=E000015 sharpe_challenger=+4.4401 sharpe_incumbent=+4.2946 delta=+0.1455 se=0.1090 z=+1.335 p_one_sided=0.0939 df=52.0 n=1500 method=ledoit_wolf_ewc
+z_vs_control third1 challenger=E000016 incumbent=E000015 sharpe_challenger=+4.5666 sharpe_incumbent=+4.5029 delta=+0.0637 se=0.2214 z=+0.288 p_one_sided=0.3879 df=25.0 n=500 method=ledoit_wolf_ewc
+z_vs_control third2 challenger=E000016 incumbent=E000015 sharpe_challenger=+3.9360 sharpe_incumbent=+3.7456 delta=+0.1904 se=0.1900 z=+1.002 p_one_sided=0.1630 df=25.0 n=500 method=ledoit_wolf_ewc
+z_vs_control third3 challenger=E000016 incumbent=E000015 sharpe_challenger=+4.8120 sharpe_incumbent=+4.6155 delta=+0.1965 se=0.1894 z=+1.037 p_one_sided=0.1547 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_control all challenger=E000017 incumbent=E000015 sharpe_challenger=+4.5134 sharpe_incumbent=+4.2946 delta=+0.2188 se=0.1267 z=+1.727 p_one_sided=0.0450 df=52.0 n=1500 method=ledoit_wolf_ewc
+zvol_vs_control third1 challenger=E000017 incumbent=E000015 sharpe_challenger=+4.6646 sharpe_incumbent=+4.5029 delta=+0.1617 se=0.2140 z=+0.756 p_one_sided=0.2284 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_control third2 challenger=E000017 incumbent=E000015 sharpe_challenger=+4.0677 sharpe_incumbent=+3.7456 delta=+0.3220 se=0.2086 z=+1.544 p_one_sided=0.0676 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_control third3 challenger=E000017 incumbent=E000015 sharpe_challenger=+4.8035 sharpe_incumbent=+4.6155 delta=+0.1880 se=0.2333 z=+0.806 p_one_sided=0.2140 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_z all challenger=E000017 incumbent=E000016 sharpe_challenger=+4.5134 sharpe_incumbent=+4.4401 delta=+0.0733 se=0.0579 z=+1.267 p_one_sided=0.1055 df=52.0 n=1500 method=ledoit_wolf_ewc
+zvol_vs_z third1 challenger=E000017 incumbent=E000016 sharpe_challenger=+4.6646 sharpe_incumbent=+4.5666 delta=+0.0980 se=0.0552 z=+1.775 p_one_sided=0.0440 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_z third2 challenger=E000017 incumbent=E000016 sharpe_challenger=+4.0677 sharpe_incumbent=+3.9360 delta=+0.1317 se=0.1130 z=+1.166 p_one_sided=0.1274 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_z third3 challenger=E000017 incumbent=E000016 sharpe_challenger=+4.8035 sharpe_incumbent=+4.8120 delta=-0.0085 se=0.1115 z=-0.076 p_one_sided=0.5300 df=25.0 n=500 method=ledoit_wolf_ewc
+z_vs_incumbent all challenger=E000016 incumbent=E000014 sharpe_challenger=+4.4401 sharpe_incumbent=+0.2672 delta=+4.1729 se=0.5643 z=+7.395 p_one_sided=0.0000 df=52.0 n=1500 method=ledoit_wolf_ewc
+z_vs_incumbent third1 challenger=E000016 incumbent=E000014 sharpe_challenger=+4.5666 sharpe_incumbent=+0.2405 delta=+4.3261 se=1.0171 z=+4.253 p_one_sided=0.0001 df=25.0 n=500 method=ledoit_wolf_ewc
+z_vs_incumbent third2 challenger=E000016 incumbent=E000014 sharpe_challenger=+3.9360 sharpe_incumbent=+1.1298 delta=+2.8062 se=1.0770 z=+2.606 p_one_sided=0.0076 df=25.0 n=500 method=ledoit_wolf_ewc
+z_vs_incumbent third3 challenger=E000016 incumbent=E000014 sharpe_challenger=+4.8120 sharpe_incumbent=-0.5612 delta=+5.3732 se=1.1864 z=+4.529 p_one_sided=0.0001 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_incumbent all challenger=E000017 incumbent=E000014 sharpe_challenger=+4.5134 sharpe_incumbent=+0.2672 delta=+4.2462 se=0.5593 z=+7.592 p_one_sided=0.0000 df=52.0 n=1500 method=ledoit_wolf_ewc
+zvol_vs_incumbent third1 challenger=E000017 incumbent=E000014 sharpe_challenger=+4.6646 sharpe_incumbent=+0.2405 delta=+4.4241 se=0.9972 z=+4.437 p_one_sided=0.0001 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_incumbent third2 challenger=E000017 incumbent=E000014 sharpe_challenger=+4.0677 sharpe_incumbent=+1.1298 delta=+2.9379 se=1.0706 z=+2.744 p_one_sided=0.0055 df=25.0 n=500 method=ledoit_wolf_ewc
+zvol_vs_incumbent third3 challenger=E000017 incumbent=E000014 sharpe_challenger=+4.8035 sharpe_incumbent=-0.5612 delta=+5.3647 se=1.1885 z=+4.514 p_one_sided=0.0001 df=25.0 n=500 method=ledoit_wolf_ewc

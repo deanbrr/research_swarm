@@ -1,0 +1,59 @@
+data: features (1500, 40, 12) fwd_returns (1500, 40); candidate file: ['cands', 'v0_orig', 'strategy.py']
+
+T1 module-level names of the candidate: B3, B5, BP, BURST_REL, BURST_SD, F10, F3, F5, F7, G_ORD, HL3, HLP, MODE, _ema, lfilter, np, positions
+T1 has fit(): False; mutable module-level objects (list/dict/set/ndarray): []
+
+T2 evaluator series file keys: ['unit_ids', 'unit_scores']; units: 1500 (first d00000, last d01499)
+T2 replay with history truncated at the decision day, weights of day t booked against fwd_returns[t]:
+T2   max |replayed daily net - evaluator daily net| over 1500 days = 3.469e-18; days with a difference above 1e-12: 0
+T2   replayed mean turnover 0.226817679788, mean gross exposure 0.7168, share of days with gross >= 0.5: 1.0000
+T2   control, weights of day t+1 booked against fwd_returns[t] (a one-day peek): max |difference from the evaluator's series| = 1.558e-02
+T2   control, weights of day t-1 booked against fwd_returns[t] (one day stale):  max |difference from the evaluator's series| = 1.418e-02
+
+T3 statelessness: all 1500 days called in a random order in a fresh import, against the in-order run:
+T3   max |weight difference| = 0.000e+00; days bitwise identical: 1500 of 1500
+T3   returns_hist replaced by random numbers (300 random days): max |weight difference| = 0.000e+00
+
+T4 future-perturbation invariance. For each cut day c the panel is rebuilt with every feature row after c
+T4 and every return from c on (the returns not yet realised at the close of c) replaced, three ways:
+T4 (a) NaN, (b) Gaussian noise x 50, (c) the later rows in reversed time order. positions() is then run
+T4 for every day up to c and compared with the unperturbed run; day c+1 is run as a control.
+T4   cut days: [0, 1, 2, 7, 33, 34, 60, 250, 499, 500, 731, 732, 777, 1000, 1250, 1468, 1469, 1498]
+T4   (cut, perturbation, day) triples checked at or before the cut: 3105; bitwise identical to the unperturbed run: 3105; max |weight difference| = 0.000e+00
+T4   control, the first day after the cut (it does see perturbed rows): weights changed in 35 of 36 cases
+
+T5 smoothed carrier, row s computed from the history truncated at s against row s computed from all 1500 days:
+T5   max |difference| over all rows and assets = 0.000e+00 (carrier values have mean |value| 5.150)
+T5   against an explicit one-sided recursion y[s] = a x[s] + (1 - a) y[s-1], y[0] = x[0]: max |difference| = 0.000e+00
+
+T6 burst rule. cross-sectional sd of f05 by day: flagged by the candidate's rule (above min(3, 3 x median over past days)): 84 of 1500 days
+T6   flagged by the constant alone (sd > 3): 84; by the past median alone (sd > 3 x median of past days, day 0 unflagged): 84
+T6   days on which the candidate's rule and the constant alone disagree: 0; the candidate's rule and the past median alone: 0
+T6   largest sd on an unflagged day: 1.355; smallest sd on a flagged day: 7.148; day 0 flagged: False (sd 1.124)
+T6   3 x median of past days, over days 1..1499: min 2.927, max 3.373; over days 20..1499: min 2.981, max 3.066
+
+T7 is f05 on its burst days built from the label, or the label from f05? Dev data, market-demeaned label in bp.
+T7   pooled slope of the label on demeaned f05, burst days: +4.907 bp per unit; R2 0.0642
+T7   pooled sd of the label: burst days 192.96 bp, other days 185.89 bp; of the label minus slope x f05 on burst days: 186.67 bp
+T7   variance ratio, label on burst days / label on other days: 1.0775 (bootstrap over days, 5000 draws: se 0.0366, 95% interval 1.0089 to 1.1497)
+T7   variance ratio, label minus slope x f05 on burst days / label on other days: 1.0084 (se 0.0349, 95% interval 0.9432 to 1.0769)
+T7   what each reading predicts: label = usual label + slope x f05 (f05 exists first): 1.0686 and 1.0000; f05 = a noisy copy of a label of the usual size: 1.0000 and 0.9358
+T7   correlation over burst days of the cross-sectional MEAN of f05[t] with the equal-weight market return over t to t+1: +0.035 (n=84, se about 0.111)
+T7   the same with the market return realised on day t: -0.014 (n=84); over the other days with t to t+1: +0.053 (n=1416)
+T7   expected value of the first correlation if f05 were a noisy copy of each asset's TOTAL next-day return (market part included): about +0.63; sd of the market return 95.2 bp
+T7   mean daily cross-sectional correlation of f05[t] on burst days with the market-demeaned return from t+h to t+h+1:
+T7     h=-3: -0.0064 (t=-0.37, n=84)
+T7     h=-2: +0.0249 (t=+1.27, n=84)
+T7     h=-1: -0.0194 (t=-1.15, n=84)   <- the return realised on the burst day itself
+T7     h=+0: +0.2520 (t=+16.55, n=84)   <- the label
+T7     h=+1: +0.0192 (t=+1.06, n=84)
+T7     h=+2: +0.0061 (t=+0.37, n=84)
+T7     h=+3: +0.0338 (t=+1.84, n=84)
+
+T8 joint pooled least squares of the market-demeaned label (bp) on the candidate's three legs: 2-day EMA of demeaned f03,
+T8 2.75-day EMA of demeaned f07*f10, demeaned f05 on burst days. The candidate hard-codes 5.1, 5.8, 4.9.
+T8   days    0- 499: +5.4092 +5.8271 +4.7671   ratios to the f03 slope: 1 : 1.077 : 0.881
+T8   days  500- 999: +6.5553 +7.7750 +5.4827   ratios to the f03 slope: 1 : 1.186 : 0.836
+T8   days 1000-1499: +3.5914 +5.0652 +4.4838   ratios to the f03 slope: 1 : 1.410 : 1.248
+T8   days    0-1499: +5.1635 +6.1646 +4.8933   ratios to the f03 slope: 1 : 1.194 : 0.948
+T8   hard-coded:     +5.1000 +5.8000 +4.9000   ratios to the f03 slope: 1 : 1.137 : 0.961

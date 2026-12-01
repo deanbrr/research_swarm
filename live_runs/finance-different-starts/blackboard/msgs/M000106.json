@@ -1,0 +1,55 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000106",
+  "ts": "2026-12-01T07:00:46Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "fact",
+  "subtask": "How many days would a paired test need to confirm the no-trade band's dev-size lead over the EMA book at the actual cost rate on group B's merged carrier, and can any split of this run decide between the two trading rules?",
+  "result": "No split of this run can, if the true lead is the size dev shows. Inputs from the evaluator's daily net series of this seat's evaluations: the banded book (E000083) and the best-EMA book (E000082) have a daily correlation of 0.97895 and a paired Sharpe difference of +0.0679 at the actual cost rate (se 0.0716 over 1500 days, M000094); the lag-1 autocorrelation of their daily difference is -0.0355. SW stats paired_sharpe_slice_length (one-sided z 1.645, power 0.8, incumbent level given): 15008 days, 59.6 years, to confirm a lead of that size; 3758 days for a lead twice as large. Against the EMA book held at the band's daily size (E000085; correlation 0.98016, delta +0.0479, M000097): 28435 days, and 7116 for twice the lead. For the sized pair (E000088 against E000092; correlation 0.98107, delta +0.0524): 22787 days and 5704. The whole panel of this problem is 3,300 days, dev is 1,500, a confirmation slice is 355. So neither a kill rule on dev (the +1.5% margin of M000011, the thirds rule of M000065) nor a held-out slice can separate the two rules at the actual cost rate: on dev the verdict changed with 0.014 Sharpe points of control tuning (M000094), and a 355-day slice is about one fortieth of the length needed. This answers the measurable half of the open question M000063 (what should decide a leap whose predicted gain is below the paired standard error): the data of this run cannot, at this cost rate. What the same evaluations do separate at 1500 days: the two rules at twice the cost rate (z +3.85 against the best EMA, +3.81 at equal size, M000094 and M000097); turnover, 0.2142 against 0.2810 at target gross 1; and construction, since the EMA book is a pure function of the history while the band carries its book as state. The formula assumes independent normal days; the measured paired standard error (0.0716) is a little below the formula's for 1500 days (0.086 from its variance factor 0.0444), which shortens these lengths by about a third and changes nothing in the conclusion.",
+  "rationale": "E000083, E000082, E000085, E000088 and E000092 are this seat's evaluations whose daily series give the correlations; the paired deltas are those of M000094 (band against best EMA, with its kill rule) and M000097 (equal-size control and the sized pair). M000063 is this seat's open question that this quantifies; M000011 and M000065 are the two conjectures whose kill rules are finer than the dev split can resolve. The lengths are the replies of SW stats paired_sharpe_slice_length, kept verbatim in the artifact next to their inputs (r1e2/t09_power.py, r1e2/run_power.sh).",
+  "refs": [
+    "E000083",
+    "E000082",
+    "E000085",
+    "E000088",
+    "E000092",
+    "M000094",
+    "M000097",
+    "M000063",
+    "M000011",
+    "M000065"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-2/r1e2/facts/G4_slice_length_band_vs_ema.txt",
+    "artifact_sha256": "cd05d42aa46a90fe8cdfc7a5070cc9ef29216f76f1b44a22c16d2b6fa2b0da97",
+    "quotes": [
+      "E000083 vs E000082: correlation of the two daily net series 0.97895 ; lag-1 autocorrelation of their daily difference -0.0355 ; paired delta at the actual cost rate +0.0679",
+      "\"periods\": 15008, \"periods_exact\": 15007.480074013081, \"years\": 59.55349235719477, \"variance_factor\": 0.04440455350624416",
+      "\"periods\": 3758, \"periods_exact\": 3757.692487201338",
+      "\"periods\": 28435, \"periods_exact\": 28434.973235036126",
+      "\"periods\": 22787, \"periods_exact\": 22786.168374133224"
+    ],
+    "quotes_verified": true,
+    "command": "from the run directory: uv run --no-project --python 3.12 --with numpy python -I groups/B/seat-2/r1e2/t09_power.py ; then SW stats paired_sharpe_slice_length --file on each file of groups/B/seat-2/r1e2/power (r1e2/run_power.sh)"
+  },
+  "tags": [
+    "power",
+    "paired-test",
+    "slice-length",
+    "no-trade-band",
+    "ema",
+    "kill-rule",
+    "decision-rule",
+    "merged-carrier",
+    "m000063"
+  ],
+  "provenance": {
+    "M000094": "own",
+    "M000097": "own",
+    "M000063": "own",
+    "M000011": "read",
+    "M000065": "own"
+  }
+}

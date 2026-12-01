@@ -1,0 +1,6 @@
+alignment check of adaptive_f01_f03_m125.py on decision days [20, 21, 60, 125, 126, 300, 751, 1499]:
+  max |book weight (file) - book weight (slow, per-day single-signal calls paired with the return each earned)| = 2.168e-19
+  max |today's book (file) - single-signal candidate's weights| = 0.000e+00
+  max change of the weights when every later feature row and return is replaced by NaN = 0.000e+00
+  seconds for 400 calls with about 1300 days of history = 0.58
+cold-start check of adaptive_f01_f03_m125.py: days [0, 1, 2, 7, 50, 499, 500, 1000, 1498, 1499]; max |cold - in-sequence| weight difference = 0.000e+00

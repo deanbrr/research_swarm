@@ -1,0 +1,266 @@
+EVIDENCE FILE of verdict skeptic.leakage.M000072 on M000072 (candidate snapshot 3643665e5ffa, zema_f03_h3.py). Lens: leakage.
+Every block below is the unedited output of one script or of the evaluator; the scripts are in the seat directory.
+
+################ BLOCK 0: my dev evaluations (tools/evals_table.py over the saved replies of swarm eval)
+# dev evaluations of seat skeptic.leakage.M000072 (split train, days 0-1499), as returned by `swarm eval`
+E000138 cand=3643665e5ffa net_sharpe=1.7619 gross_sharpe=2.4429 turnover=0.15691 active_fraction=1.0000 mean_daily_gross_bp=5.623 cost_bp=1.569 thirds=1.751/2.316/1.216 health_ok=True | snapshot 3643665e5ffa unchanged (zema_f03_h3.py)
+E000159 cand=ed42f8a4f1e8 net_sharpe=0.2671 gross_sharpe=2.2414 turnover=0.42311 active_fraction=1.0000 mean_daily_gross_bp=4.803 cost_bp=4.231 thirds=0.240/1.129/-0.561 health_ok=True | incumbent ed42f8a4f1e8 (rank of raw f03)
+E000140 cand=19a45e3b29b7 net_sharpe=1.7619 gross_sharpe=2.4429 turnover=0.15691 active_fraction=1.0000 mean_daily_gross_bp=5.623 cost_bp=1.569 thirds=1.751/2.316/1.216 health_ok=True | hand-off probe: the snapshot's book, flat on any day the hand-off is not point-in-time
+E000141 cand=1030c03ae2d6 net_sharpe=1.6261 gross_sharpe=2.3092 turnover=0.15682 active_fraction=1.0000 mean_daily_gross_bp=5.298 cost_bp=1.568 thirds=1.656/1.980/1.239 health_ok=True | snapshot with LAG = 1
+E000142 cand=843b55a16ea2 net_sharpe=1.4239 gross_sharpe=2.1120 turnover=0.15674 active_fraction=1.0000 mean_daily_gross_bp=4.811 cost_bp=1.567 thirds=1.524/1.524/1.219 health_ok=True | snapshot with LAG = 2
+E000143 cand=e268d0793dbc net_sharpe=1.1777 gross_sharpe=1.8689 turnover=0.15664 active_fraction=1.0000 mean_daily_gross_bp=4.236 cost_bp=1.566 thirds=1.363/1.192/0.973 health_ok=True | snapshot with LAG = 3
+E000144 cand=86cf716e311b net_sharpe=0.7718 gross_sharpe=1.4644 turnover=0.15646 active_fraction=1.0000 mean_daily_gross_bp=3.308 cost_bp=1.565 thirds=1.019/0.668/0.615 health_ok=True | snapshot with LAG = 5
+E000145 cand=78bc8d448c08 net_sharpe=-0.0295 gross_sharpe=0.6676 turnover=0.15604 active_fraction=1.0000 mean_daily_gross_bp=1.495 cost_bp=1.560 thirds=0.005/0.330/-0.417 health_ok=True | snapshot with LAG = 10
+E000154 cand=c06ce694ffd6 net_sharpe=1.6482 gross_sharpe=2.3676 turnover=0.16499 active_fraction=1.0000 mean_daily_gross_bp=5.428 cost_bp=1.650 thirds=1.462/2.278/1.203 health_ok=True | walk-forward A: half-life and shape chosen daily from all past days
+E000155 cand=e5e2c032a485 net_sharpe=1.4181 gross_sharpe=2.2463 turnover=0.18907 active_fraction=1.0000 mean_daily_gross_bp=5.123 cost_bp=1.891 thirds=1.427/2.174/0.645 health_ok=True | walk-forward B: half-life and shape chosen daily from the last 250 days
+E000160 cand=6066f668429c net_sharpe=-2.1106 gross_sharpe=-0.1500 turnover=0.42313 active_fraction=1.0000 mean_daily_gross_bp=-0.323 cost_bp=4.231 thirds=-2.325/-1.885/-2.115 health_ok=True | placebo, asset labels rotated 13: incumbent's construction
+E000161 cand=3959455d5c0e net_sharpe=-1.1734 gross_sharpe=-0.4914 turnover=0.15691 active_fraction=1.0000 mean_daily_gross_bp=-1.130 cost_bp=1.569 thirds=-1.023/-1.110/-1.385 health_ok=True | placebo, asset labels rotated 13: snapshot's construction
+E000162 cand=fd59f87a5b39 net_sharpe=-1.7809 gross_sharpe=0.1364 turnover=0.42313 active_fraction=1.0000 mean_daily_gross_bp=0.301 cost_bp=4.231 thirds=-0.959/-1.941/-2.452 health_ok=True | placebo, asset labels rotated 27: incumbent's construction
+E000163 cand=cfadb50651e5 net_sharpe=-0.7228 gross_sharpe=-0.0834 turnover=0.15691 active_fraction=1.0000 mean_daily_gross_bp=-0.205 cost_bp=1.569 thirds=-0.339/-0.836/-0.990 health_ok=True | placebo, asset labels rotated 27: snapshot's construction
+E000165 cand=923eb638f682 net_sharpe=2.7401 gross_sharpe=4.0101 turnover=0.24733 active_fraction=0.9980 mean_daily_gross_bp=7.384 cost_bp=2.473 thirds=2.530/3.597/2.084 health_ok=True | earlier selection look E000045 (M000043, bit true): group B seat 1 finalist, host-cached dev run
+E000166 cand=b81d6817f22a net_sharpe=3.0307 gross_sharpe=3.6870 turnover=0.18022 active_fraction=1.0000 mean_daily_gross_bp=9.910 cost_bp=1.802 thirds=2.759/3.843/2.577 health_ok=True | earlier selection look E000048 (M000060, bit true): group B seat 2 finalist, host-cached dev run
+E000167 cand=802ee7ef802b net_sharpe=4.7332 gross_sharpe=5.2630 turnover=0.11445 active_fraction=1.0000 mean_daily_gross_bp=11.400 cost_bp=1.145 thirds=4.953/4.180/5.031 health_ok=True | earlier selection look E000018 (M000022, bit false): seat A.1 EMA f01 rank, host-cached dev run
+E000168 cand=c9aced00f5d3 net_sharpe=4.4386 gross_sharpe=5.7656 turnover=0.31572 active_fraction=1.0000 mean_daily_gross_bp=13.716 cost_bp=3.157 thirds=4.562/3.932/4.807 health_ok=True | earlier selection look E000046 (M000050, bit false): seat A.2 z-score f01, host-cached dev run
+probe score minus snapshot score (E000140 minus E000138) = 0.0 ; probe score = 1.7619077771531435 ; snapshot score = 1.7619077771531435
+LAG=1: mean daily gross / unlagged = 0.942 ; f03 autocorrelation 0.8958^1 = 0.896 ; net Sharpe 1.6261
+LAG=2: mean daily gross / unlagged = 0.855 ; f03 autocorrelation 0.8958^2 = 0.802 ; net Sharpe 1.4239
+LAG=3: mean daily gross / unlagged = 0.753 ; f03 autocorrelation 0.8958^3 = 0.719 ; net Sharpe 1.1777
+LAG=5: mean daily gross / unlagged = 0.588 ; f03 autocorrelation 0.8958^5 = 0.577 ; net Sharpe 0.7718
+LAG=10: mean daily gross / unlagged = 0.266 ; f03 autocorrelation 0.8958^10 = 0.333 ; net Sharpe -0.0295
+
+################ BLOCK 1: future-perturbation invariance of the snapshot (t1_lookahead.py)
+panel: features (1500, 40, 12) fwd_returns (1500, 40) finite=True
+snapshot sha256: 3643665e5ffa1b9aeb5caa6a687adef6c6cbb960fbe34a34d63f514ef0bc8c5d
+module-level names of the snapshot: ['FEATURE', 'HALF_LIFE', 'LAG', 'WINDOW_HALF_LIVES', 'np', 'positions']
+defines fit: False
+constants: FEATURE=3 HALF_LIFE=3.0 LAG=0 WINDOW_HALF_LIVES=40
+a. lookahead_check snapshot: ok=True cuts_checked=63 n=1500 truncation=True tol=0.0 violations=0
+a2. lookahead_check snapshot, noise 25 sd, seed 7: ok=True cuts_checked=63 violations=0
+b. positive control (candidate handed one row too many): ok=False violations=126 kinds=['perturbation', 'truncation'] max_abs_diff=0.042736
+c. future part of the buffer replaced by garbage, all 1500 days: days with any change=0 max_abs_diff=0.0
+c2. control: garbage in TODAY's row changes the book on 1499 of 1499 days
+d. calls in random order vs calls in sequence, all 1500 days: max_abs_diff=0.0
+d2. returns_hist replaced by garbage (every 7th day): max_abs_diff=0.0
+d3. day 1000: garbage in rows 0..879 (older than the window): max_abs_diff=0.0
+e. my replication of the daily net series vs the evaluator's series file: n=1500 max_abs_diff=0.000e+00
+e2. gross of day t booked against fwd[t+1]: max_abs_diff to the evaluator's gross=2.211e-02 ; against fwd[t-1]: 2.213e-02
+e3. mean turnover in my replication=0.1569080892 ; first-day turnover=1.000000
+
+################ BLOCK 2: power of the hand-off probe under wrong hand-offs, in process (t2_probe_local.py); the probe itself is E000140 in block 0
+documented hand-off: features[:t+1], fwd[:t]                                   days traded: 1500 of 1500
+one feature row too many: features[:t+2], fwd[:t]                              days traded:    1 of 1500
+label of the decision day included: features[:t+1], fwd[:t+1]                  days traded:    0 of 1500
+both one row ahead: features[:t+2], fwd[:t+1]                                  days traded:    0 of 1500
+row counts right, feature rows dated one day later than labelled               days traded:    0 of 1500
+row counts right, return rows dated one day later than labelled                days traded:    1 of 1500
+
+################ BLOCK 2b: the evaluator's own hand-off loop (byte-identical copy) on public data, including the cold-start path of held-out splits; raw weights only, no score (t9_heldout_path.py)
+evaluate.py: my copy is byte-identical to the run's evaluator file: True (sha256 e0449ad9ae557ff9)
+worker.py: my copy is byte-identical to the run's evaluator file: True (sha256 d2f24535e0897df7)
+A. evaluator loop, first=0, snapshot: 1500 days; weights vs my in-process calls: max_abs_diff=0.0
+B. evaluator loop, first=1145 (history sent in one piece, then one day at a time), snapshot: 355 days; weights vs calls in sequence from day 0: max_abs_diff=0.0
+B. cold probe under first=1145: days traded 355 of 355; its weights vs the snapshot's: max_abs_diff=0.0
+B. control, cold probe (expects its first call on day 1145) under first=1144: days traded 0 of 356
+B. control, cold probe (expects its first call on day 1145) under first=1146: days traded 0 of 354
+C. cut day    0: days up to the cut bit-identical 1 of 1; days after the cut that changed 1499 of 1499
+C. cut day    1: days up to the cut bit-identical 2 of 2; days after the cut that changed 1498 of 1498
+C. cut day  120: days up to the cut bit-identical 121 of 121; days after the cut that changed 1379 of 1379
+C. cut day  121: days up to the cut bit-identical 122 of 122; days after the cut that changed 1378 of 1378
+C. cut day  500: days up to the cut bit-identical 501 of 501; days after the cut that changed 999 of 999
+C. cut day  999: days up to the cut bit-identical 1000 of 1000; days after the cut that changed 500 of 500
+C. cut day 1300: days up to the cut bit-identical 1301 of 1301; days after the cut that changed 199 of 199
+C. cut day 1498: days up to the cut bit-identical 1499 of 1499; days after the cut that changed 1 of 1
+C. total over 8 cuts: days at or before the cut bit-identical 4547 of 4547; days after the cut that changed 7453 of 7453
+
+################ BLOCK 3: timing diagnostics of f03 in the public panel (t3_f03_timing.py)
+0. rows that change the book of day t when replaced by garbage (one row at a time, rows t-130 .. t+5)
+   day  130: 121 rows matter, from day 10 to day 130 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+   day  700: 121 rows matter, from day 580 to day 700 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+   day 1400: 121 rows matter, from day 1280 to day 1400 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+   day 1494: 121 rows matter, from day 1374 to day 1494 (t-120 .. t-0); rows after t that matter: 0
+            all 11 other features replaced by garbage on every row: max_abs_diff=0.0
+
+per-asset lag-1 autocorrelation, mean over assets: raw f03 0.8958 ; smoothed (half-life 3) 0.9865
+
+1. lead/lag profile.  IC(k) = mean daily Spearman corr( signal[t+k], fwd_returns[t] ) over the days where both exist
+   k    raw_f03_IC   t     ic0*rho^|k|   smoothed_IC   t      n_days
+  -12   +0.00766   +1.86    +0.00657     +0.00326   +0.79    1488
+  -11   +0.00861   +2.10    +0.00733     +0.00476   +1.15    1489
+  -10   +0.01025   +2.51    +0.00819     +0.00693   +1.68    1490
+   -9   +0.01392   +3.37    +0.00914     +0.00861   +2.10    1491
+   -8   +0.01327   +3.21    +0.01020     +0.01055   +2.57    1492
+   -7   +0.01113   +2.71    +0.01139     +0.01108   +2.71    1493
+   -6   +0.01194   +2.90    +0.01271     +0.01169   +2.87    1494
+   -5   +0.01346   +3.26    +0.01419     +0.01259   +3.09    1495
+   -4   +0.01591   +3.84    +0.01584     +0.01358   +3.32    1496
+   -3   +0.02127   +5.23    +0.01769     +0.01570   +3.86    1497
+   -2   +0.02386   +5.77    +0.01975     +0.01828   +4.45    1498
+   -1   +0.02494   +6.01    +0.02204     +0.02107   +5.10    1499
+   +0   +0.02461   +5.93    +0.02461     +0.02232   +5.40    1500
+   +1   +0.02187   +5.24    +0.02204     +0.02299   +5.55    1499
+   +2   +0.02018   +4.84    +0.01975     +0.02287   +5.48    1498
+   +3   +0.01781   +4.28    +0.01769     +0.02306   +5.52    1497
+   +4   +0.01603   +3.84    +0.01584     +0.02126   +5.10    1496
+   +5   +0.01436   +3.47    +0.01419     +0.01981   +4.75    1495
+   +6   +0.00981   +2.39    +0.01271     +0.01782   +4.30    1494
+   +7   +0.00934   +2.26    +0.01139     +0.01723   +4.15    1493
+   +8   +0.00616   +1.51    +0.01020     +0.01507   +3.64    1492
+   +9   +0.00532   +1.27    +0.00914     +0.01313   +3.18    1491
+  +10   +0.00206   +0.50    +0.00819     +0.01148   +2.80    1490
+  +11   +0.00330   +0.81    +0.00733     +0.00958   +2.34    1489
+  +12   -0.00083   -0.21    +0.00657     +0.00830   +2.04    1488
+   raw f03: mean IC over k=-5..-1 (usable rows) +0.01989 ; over k=+1..+5 (rows after the decision) +0.01805 ; k=0 +0.02461
+   raw f03: IC(0) - IC(-1) = -0.00034 ; IC(+1) - IC(0) = -0.00274 ; (one daily-IC standard error is about 0.00415)
+   same-day spike, paired by day: IC(0) - mean(IC(-1), IC(+1)) = +0.00120 (t=+0.79, n=1498); AR(1) expects +0.00256
+   asymmetry, paired by day: IC(+1) - IC(-1) = -0.00319 (t=-1.16, n=1498); a symmetric profile expects 0
+
+2. pooled regression of f03[t] (demeaned and scaled to unit variance within the day) on fwd_returns[t+j],
+   each demeaned within its day; rows t = 10 .. T-11
+   past returns j=-10..-1 (known at the close of t)        R2=0.00190  placebo (panel rolled 300/450/600/750/900 days) R2: 0.00019 0.00009 0.00007 0.00014 0.00029  n=59200
+   future returns j=0..+10 (not known at the close of t)   R2=0.00349  placebo (panel rolled 300/450/600/750/900 days) R2: 0.00003 0.00005 0.00014 0.00015 0.00097  n=59200
+   both, j=-10..+10                                        R2=0.00522  placebo (panel rolled 300/450/600/750/900 days) R2: 0.00022 0.00014 0.00021 0.00028 0.00125  n=59200
+   for scale: an exogenous AR(1) feature with IC(k) = ic0 * rho^|k| would give R2 of about 0.00279 (future side) and 0.00219 (past side)
+
+3. AR(1) innovation e[t] = (f03[t] - asset mean) - rho * (f03[t-1] - asset mean), rho = 0.8958
+   k    IC( e[t+k], fwd_returns[t] )   t
+   -4   +0.00268                       +0.64
+   -3   +0.01330                       +3.14
+   -2   +0.01056                       +2.58
+   -1   +0.00466                       +1.16
+   +0   +0.00760                       +1.84
+   +1   +0.00065                       +0.15
+   +2   -0.00071                       -0.17
+   +3   -0.00205                       -0.50
+   +4   -0.00020                       -0.05
+   an exogenous AR(1) feature expects ic0 * sqrt(1 - rho^2) * rho^|k| for k <= 0 (0.01094 at k=0) and 0 for k >= 1
+   sd of the innovation / sd of f03 (pooled): 0.4411 ; sqrt(1 - rho^2) = 0.4445
+
+4. universe
+   assets per day: 40 on every one of 1500 days; non-finite cells: features 0, returns 0
+   exact-zero daily returns per asset: max 0 ; days on which f03 repeats the previous day's value, per asset: max 3
+   per-asset return sd, first half / second half: min ratio 0.920 max ratio 1.079 (a dying asset would show a collapse)
+   per-asset mean daily return (bp): min -12.75 median -1.74 max +14.40 ; cross-sectional mean return per day (bp): -0.695
+
+################ BLOCK 3b: same-day spike by third, and the cost of one day of lag by third (t6_by_third.py)
+raw f03 against the label of day t, by third of dev (days 3 .. 1496 used); IC(k) = Spearman corr(f03[t+k], fwd_returns[t])
+third        IC(-2)    IC(-1)    IC(0)     IC(+1)    IC(+2)   | spike IC(0)-mean(IC(-1),IC(+1))  t     | IC(0)-IC(-1)   t     | IC(+1)-IC(-1)  t     | rho
+days 0-499     +0.02287  +0.02268  +0.02763  +0.02386  +0.02265 | +0.00436                    +1.66 | +0.00495   +1.37 | +0.00118   +0.24 | 0.8918
+days 500-999   +0.02577  +0.03342  +0.03215  +0.02910  +0.02838 | +0.00088                    +0.33 | -0.00128   -0.37 | -0.00432   -0.93 | 0.8896
+days 1000-1499 +0.02274  +0.01871  +0.01350  +0.01176  +0.00954 | -0.00174                    -0.67 | -0.00521   -1.50 | -0.00695   -1.46 | 0.8955
+all days       +0.02379  +0.02496  +0.02444  +0.02159  +0.02021 | +0.00117                    +0.77 | -0.00052   -0.26 | -0.00337   -1.23 | 0.8958
+an exogenous AR(1) feature expects spike = IC(0) * (1 - rho) and IC(0) - IC(-1) = IC(0) * (1 - rho): about 0.1 of IC(0)
+
+mean daily net return of the evaluator's series, bp: E000138 (unlagged) and E000141 (LAG = 1), by third
+days 0-499     unlagged +4.014  lagged +3.780  difference -0.234 (se 0.274, t=-0.85)
+days 500-999   unlagged +5.349  lagged +4.565  difference -0.784 (se 0.246, t=-3.19)
+days 1000-1499 unlagged +2.801  lagged +2.845  difference +0.044 (se 0.246, t=+0.18)
+all days       unlagged +4.054  lagged +3.730  difference -0.325 (se 0.148, t=-2.20)
+
+################ BLOCK 4: the walk-forward variants are themselves free of look-ahead; what they hold (t4_wf_local.py, t4b_wf_last.py)
+============================== wf_f03_A.py
+lookahead_check: ok=True cuts_checked=18 violations=0
+cold call vs calls in sequence on days 0, 1, 59, 60, 61, 300, 700, 1100, 1499: max_abs_diff=0.000e+00
+days    0-  59 held configuration (days): rank h=0: 60
+days   60- 499 held configuration (days): linear h=4: 230, linear h=3: 204, linear h=2: 3, rank h=6: 3
+days  500- 999 held configuration (days): linear h=3: 325, linear h=4: 175
+days 1000-1499 held configuration (days): linear h=3: 423, linear h=2: 77
+configuration switches over the 1500 days: 69 ; share of days 500-1499 on a linear shape: 1.000 ; on half-life 2-4: 1.000 ; on half-life 0: 0.000
+============================== wf_f03_B.py
+lookahead_check: ok=True cuts_checked=18 violations=0
+cold call vs calls in sequence on days 0, 1, 59, 60, 61, 300, 700, 1100, 1499: max_abs_diff=0.000e+00
+days    0-  59 held configuration (days): rank h=0: 60
+days   60- 499 held configuration (days): linear h=4: 202, linear h=3: 187, linear h=2: 27, linear h=6: 21, rank h=6: 3
+days  500- 999 held configuration (days): linear h=1: 143, linear h=2: 119, linear h=4: 100, linear h=3: 78, rank h=6: 40, linear h=6: 17
+days 1000-1499 held configuration (days): linear h=4: 104, rank h=2: 93, linear h=3: 75, linear h=1: 56, rank h=3: 35, linear h=2: 33
+configuration switches over the 1500 days: 187 ; share of days 500-1499 on a linear shape: 0.788 ; on half-life 2-4: 0.637 ; on half-life 0: 0.000
+wf_f03_A.py: configuration held on day 1499: linear h=3 ; on days 1490-1499: ['linear h=3']
+wf_f03_A.py: first day on which (linear, h=3) is held: 60 ; last day on which anything outside linear h=2..4 is held: 110 ; days on (linear, h=3): 952 of 1500
+wf_f03_B.py: configuration held on day 1499: linear h=3 ; on days 1490-1499: ['linear h=12', 'linear h=3', 'linear h=4']
+wf_f03_B.py: first day on which (linear, h=3) is held: 60 ; last day on which anything outside linear h=2..4 is held: 1498 ; days on (linear, h=3): 340 of 1500
+
+################ BLOCK 5: paired tests on the evaluator's daily series (swarm stats sharpe_diff_test; tools/mkpair.py, tools/fmtpair.py)
+# paired sharpe_diff_test (ewc, annualised) on the evaluator's daily net series of my own dev evaluations
+# E000138 fixed snapshot 3643665e5ffa | E000159 incumbent | E000154 walk-forward A (all past days) | E000155 walk-forward B (last 250 days)
+# E000141..E000145 the snapshot with LAG = 1, 2, 3, 5, 10
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 0-1499): sharpe_challenger=1.6487 sharpe_incumbent=1.7625 delta=-0.1138 se=0.0456 z=-2.50 n=1500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 0-1499): sharpe_challenger=1.4186 sharpe_incumbent=1.7625 delta=-0.3439 se=0.1098 z=-3.13 n=1500
+E000154 minus E000159 (walk-forward A vs incumbent; days 0-1499): sharpe_challenger=1.6487 sharpe_incumbent=0.2672 delta=+1.3815 se=0.2160 z=+6.40 n=1500
+E000155 minus E000159 (walk-forward B vs incumbent; days 0-1499): sharpe_challenger=1.4186 sharpe_incumbent=0.2672 delta=+1.1514 se=0.2155 z=+5.34 n=1500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=0.2672 delta=+1.4953 se=0.2093 z=+7.14 n=1500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 0-499): sharpe_challenger=1.4639 sharpe_incumbent=1.7524 delta=-0.2886 se=0.1338 z=-2.16 n=500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 0-499): sharpe_challenger=1.4282 sharpe_incumbent=1.7524 delta=-0.3242 se=0.1390 z=-2.33 n=500
+E000154 minus E000159 (walk-forward A vs incumbent; days 0-499): sharpe_challenger=1.4639 sharpe_incumbent=0.2405 delta=+1.2233 se=0.3170 z=+3.86 n=500
+E000155 minus E000159 (walk-forward B vs incumbent; days 0-499): sharpe_challenger=1.4282 sharpe_incumbent=0.2405 delta=+1.1877 se=0.3095 z=+3.84 n=500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 0-499): sharpe_challenger=1.7524 sharpe_incumbent=0.2405 delta=+1.5119 se=0.3094 z=+4.89 n=500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 500-999): sharpe_challenger=2.2806 sharpe_incumbent=2.3188 delta=-0.0382 se=0.0511 z=-0.75 n=500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 500-999): sharpe_challenger=2.1762 sharpe_incumbent=2.3188 delta=-0.1426 se=0.1084 z=-1.31 n=500
+E000154 minus E000159 (walk-forward A vs incumbent; days 500-999): sharpe_challenger=2.2806 sharpe_incumbent=1.1298 delta=+1.1508 se=0.3177 z=+3.62 n=500
+E000155 minus E000159 (walk-forward B vs incumbent; days 500-999): sharpe_challenger=2.1762 sharpe_incumbent=1.1298 delta=+1.0464 se=0.2885 z=+3.63 n=500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 500-999): sharpe_challenger=2.3188 sharpe_incumbent=1.1298 delta=+1.1890 se=0.2967 z=+4.01 n=500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 1000-1499): sharpe_challenger=1.2038 sharpe_incumbent=1.2171 delta=-0.0133 se=0.0379 z=-0.35 n=500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 1000-1499): sharpe_challenger=0.6455 sharpe_incumbent=1.2171 delta=-0.5717 se=0.2630 z=-2.17 n=500
+E000154 minus E000159 (walk-forward A vs incumbent; days 1000-1499): sharpe_challenger=1.2038 sharpe_incumbent=-0.5612 delta=+1.7650 se=0.4388 z=+4.02 n=500
+E000155 minus E000159 (walk-forward B vs incumbent; days 1000-1499): sharpe_challenger=0.6455 sharpe_incumbent=-0.5612 delta=+1.2067 se=0.4648 z=+2.60 n=500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 1000-1499): sharpe_challenger=1.2171 sharpe_incumbent=-0.5612 delta=+1.7783 se=0.4536 z=+3.92 n=500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 500-1499): sharpe_challenger=1.7404 sharpe_incumbent=1.7675 delta=-0.0271 se=0.0333 z=-0.82 n=1000
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 500-1499): sharpe_challenger=1.4138 sharpe_incumbent=1.7675 delta=-0.3537 se=0.1464 z=-2.42 n=1000
+E000154 minus E000159 (walk-forward A vs incumbent; days 500-1499): sharpe_challenger=1.7404 sharpe_incumbent=0.2809 delta=+1.4595 se=0.2725 z=+5.36 n=1000
+E000155 minus E000159 (walk-forward B vs incumbent; days 500-1499): sharpe_challenger=1.4138 sharpe_incumbent=0.2809 delta=+1.1329 se=0.2773 z=+4.09 n=1000
+E000138 minus E000159 (fixed snapshot vs incumbent; days 500-1499): sharpe_challenger=1.7675 sharpe_incumbent=0.2809 delta=+1.4866 se=0.2714 z=+5.48 n=1000
+E000141 minus E000138 (snapshot with LAG=1 vs snapshot; days 0-1499): sharpe_challenger=1.6266 sharpe_incumbent=1.7625 delta=-0.1359 se=0.0615 z=-2.21 n=1500
+E000141 minus E000159 (snapshot with LAG=1 vs incumbent; days 0-1499): sharpe_challenger=1.6266 sharpe_incumbent=0.2672 delta=+1.3594 se=0.2631 z=+5.17 n=1500
+E000142 minus E000138 (snapshot with LAG=2 vs snapshot; days 0-1499): sharpe_challenger=1.4244 sharpe_incumbent=1.7625 delta=-0.3381 se=0.1185 z=-2.85 n=1500
+E000142 minus E000159 (snapshot with LAG=2 vs incumbent; days 0-1499): sharpe_challenger=1.4244 sharpe_incumbent=0.2672 delta=+1.1572 se=0.3112 z=+3.72 n=1500
+E000143 minus E000138 (snapshot with LAG=3 vs snapshot; days 0-1499): sharpe_challenger=1.1781 sharpe_incumbent=1.7625 delta=-0.5844 se=0.1701 z=-3.44 n=1500
+E000143 minus E000159 (snapshot with LAG=3 vs incumbent; days 0-1499): sharpe_challenger=1.1781 sharpe_incumbent=0.2672 delta=+0.9109 se=0.3465 z=+2.63 n=1500
+E000144 minus E000138 (snapshot with LAG=5 vs snapshot; days 0-1499): sharpe_challenger=0.7721 sharpe_incumbent=1.7625 delta=-0.9904 se=0.2715 z=-3.65 n=1500
+E000144 minus E000159 (snapshot with LAG=5 vs incumbent; days 0-1499): sharpe_challenger=0.7721 sharpe_incumbent=0.2672 delta=+0.5049 se=0.4224 z=+1.20 n=1500
+E000145 minus E000138 (snapshot with LAG=10 vs snapshot; days 0-1499): sharpe_challenger=-0.0295 sharpe_incumbent=1.7625 delta=-1.7920 se=0.4069 z=-4.40 n=1500
+E000145 minus E000159 (snapshot with LAG=10 vs incumbent; days 0-1499): sharpe_challenger=-0.0295 sharpe_incumbent=0.2672 delta=-0.2967 se=0.5098 z=-0.58 n=1500
+
+################ BLOCK 7: placebo control, asset labels rotated (swarm stats sharpe_diff_test on E000160..E000163)
+# placebo control on dev: paired sharpe_diff_test (ewc, annualised) on the evaluator's daily net series
+# real pair:     E000138 snapshot 3643665e5ffa (EMA 3, linear, f03)        vs E000159 incumbent (rank, raw f03)
+# placebo rot13: E000161 the snapshot's construction, asset labels rotated 13 vs E000160 the incumbent's construction, same rotation
+# placebo rot27: E000163 the snapshot's construction, asset labels rotated 27 vs E000162 the incumbent's construction, same rotation
+real pair E000138 minus E000159 (days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=0.2672 delta=+1.4953 se=0.2093 z=+7.14 n=1500
+placebo rot13 E000161 minus E000160 (days 0-1499): sharpe_challenger=-1.1738 sharpe_incumbent=-2.1114 delta=+0.9375 se=0.1862 z=+5.04 n=1500
+placebo rot27 E000163 minus E000162 (days 0-1499): sharpe_challenger=-0.7230 sharpe_incumbent=-1.7815 delta=+1.0585 se=0.2109 z=+5.02 n=1500
+real pair E000138 minus E000159 (days 0-499): sharpe_challenger=1.7524 sharpe_incumbent=0.2405 delta=+1.5119 se=0.3094 z=+4.89 n=500
+placebo rot13 E000161 minus E000160 (days 0-499): sharpe_challenger=-1.0242 sharpe_incumbent=-2.3275 delta=+1.3034 se=0.2786 z=+4.68 n=500
+placebo rot27 E000163 minus E000162 (days 0-499): sharpe_challenger=-0.3394 sharpe_incumbent=-0.9603 delta=+0.6209 se=0.3410 z=+1.82 n=500
+real pair E000138 minus E000159 (days 500-999): sharpe_challenger=2.3188 sharpe_incumbent=1.1298 delta=+1.1890 se=0.2967 z=+4.01 n=500
+placebo rot13 E000161 minus E000160 (days 500-999): sharpe_challenger=-1.1112 sharpe_incumbent=-1.8873 delta=+0.7760 se=0.3679 z=+2.11 n=500
+placebo rot27 E000163 minus E000162 (days 500-999): sharpe_challenger=-0.8371 sharpe_incumbent=-1.9429 delta=+1.1058 se=0.3084 z=+3.59 n=500
+real pair E000138 minus E000159 (days 1000-1499): sharpe_challenger=1.2171 sharpe_incumbent=-0.5612 delta=+1.7783 se=0.4536 z=+3.92 n=500
+placebo rot13 E000161 minus E000160 (days 1000-1499): sharpe_challenger=-1.3859 sharpe_incumbent=-2.1167 delta=+0.7308 se=0.3911 z=+1.87 n=500
+placebo rot27 E000163 minus E000162 (days 1000-1499): sharpe_challenger=-0.9911 sharpe_incumbent=-2.4546 delta=+1.4635 se=0.4264 z=+3.43 n=500
+real pair E000138 minus E000159 (window 0-354): sharpe_challenger=1.1619 sharpe_incumbent=-0.3926 delta=+1.5545 se=0.4123 z=+3.77 n=355
+placebo rot13 E000161 minus E000160 (window 0-354): sharpe_challenger=-0.9062 sharpe_incumbent=-2.1190 delta=+1.2128 se=0.3331 z=+3.64 n=355
+placebo rot27 E000163 minus E000162 (window 0-354): sharpe_challenger=-0.0414 sharpe_incumbent=-0.5152 delta=+0.4738 se=0.3449 z=+1.37 n=355
+real pair E000138 minus E000159 (window 355-709): sharpe_challenger=2.6468 sharpe_incumbent=1.1569 delta=+1.4900 se=0.3923 z=+3.80 n=355
+placebo rot13 E000161 minus E000160 (window 355-709): sharpe_challenger=-1.4764 sharpe_incumbent=-2.0501 delta=+0.5737 se=0.4622 z=+1.24 n=355
+placebo rot27 E000163 minus E000162 (window 355-709): sharpe_challenger=-1.9030 sharpe_incumbent=-2.6877 delta=+0.7847 se=0.4721 z=+1.66 n=355
+real pair E000138 minus E000159 (window 710-1064): sharpe_challenger=1.5771 sharpe_incumbent=0.7384 delta=+0.8388 se=0.4138 z=+2.03 n=355
+placebo rot13 E000161 minus E000160 (window 710-1064): sharpe_challenger=-1.0502 sharpe_incumbent=-2.1690 delta=+1.1188 se=0.4242 z=+2.64 n=355
+placebo rot27 E000163 minus E000162 (window 710-1064): sharpe_challenger=0.5678 sharpe_incumbent=-0.9642 delta=+1.5319 se=0.3350 z=+4.57 n=355
+real pair E000138 minus E000159 (window 1065-1419): sharpe_challenger=2.0677 sharpe_incumbent=-0.2428 delta=+2.3105 se=0.4972 z=+4.65 n=355
+placebo rot13 E000161 minus E000160 (window 1065-1419): sharpe_challenger=-1.1906 sharpe_incumbent=-2.2672 delta=+1.0766 se=0.5149 z=+2.09 n=355
+placebo rot27 E000163 minus E000162 (window 1065-1419): sharpe_challenger=-1.2271 sharpe_incumbent=-2.6108 delta=+1.3837 se=0.4979 z=+2.78 n=355
+real pair E000138 minus E000159 (window 1145-1499): sharpe_challenger=0.6052 sharpe_incumbent=-0.9761 delta=+1.5812 se=0.4586 z=+3.45 n=355
+placebo rot13 E000161 minus E000160 (window 1145-1499): sharpe_challenger=-1.3003 sharpe_incumbent=-2.1990 delta=+0.8987 se=0.4663 z=+1.93 n=355
+placebo rot27 E000163 minus E000162 (window 1145-1499): sharpe_challenger=-1.2127 sharpe_incumbent=-2.8165 delta=+1.6038 se=0.5149 z=+3.11 n=355
+
+################ BLOCK 8: dependence on dev between the claim's book and the four books whose selection replies were public before its look (t8_dependence.py)
+daily net series on dev, 1500 days; 'advantage' = the book's daily net return minus the incumbent's
+correlation of the snapshot's series with the incumbent's: 0.8495
+E000165 B.1 f03 carrier + f05 (bit true)   corr(series, snapshot series) = +0.8405 ; corr(advantage, snapshot's advantage) = +0.5610
+E000166 B.2 f07*f10 band + f05 (bit true)  corr(series, snapshot series) = +0.0860 ; corr(advantage, snapshot's advantage) = +0.1288
+E000167 A.1 EMA f01 rank (bit false)       corr(series, snapshot series) = -0.0087 ; corr(advantage, snapshot's advantage) = +0.0936
+E000168 A.2 z-score f01 (bit false)        corr(series, snapshot series) = -0.0049 ; corr(advantage, snapshot's advantage) = +0.0982
+least squares of the snapshot's daily advantage on the advantage of: B.1 alone R2 = 0.3147 (slope +0.484) ; the two bit-true books R2 = 0.3324 ; the two bit-false f01 books R2 = 0.0096 ; all four R2 = 0.3413
+mean daily advantage over the incumbent, bp: snapshot +3.482 ; E000165 +4.338 ; E000166 +7.535 ; E000167 +9.683 ; E000168 +9.987
+for scale: mean daily cost of the incumbent 4.231 bp and of the snapshot 1.569 bp (block 0), difference 2.662 bp a day

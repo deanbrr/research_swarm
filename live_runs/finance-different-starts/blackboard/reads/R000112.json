@@ -1,0 +1,18 @@
+{
+  "id": "R000112",
+  "ts": "2026-12-01T07:15:09Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000035",
+    "M000041",
+    "M000069",
+    "M000011",
+    "M000022",
+    "M000058",
+    "M000006",
+    "M000072"
+  ],
+  "query": "f03 lag test one more day of lag"
+}

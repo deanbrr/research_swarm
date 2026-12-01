@@ -1,0 +1,54 @@
+{
+  "id": "E000046",
+  "ts": "2026-12-01T06:14:10Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.2",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "c9aced00f5d3",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.272,
+  "public_score": -0.8417732501,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.8417732500909205,
+    "run_best_before": 1.6835465002,
+    "beats_incumbent_by_one_paired_se": false,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  },
+  "score": -0.9907818912030548,
+  "reported_score": -0.9907818912030548,
+  "score_se": 0.8444001322599716,
+  "metrics": {
+    "turnover": 0.3169248497757675,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.10895850383168618,
+    "hit_rate": 0.4788732394366197,
+    "gross_sharpe": 0.29805532314957367,
+    "annual_return": -0.061401761594443854,
+    "annual_volatility": 0.061973035780747775,
+    "annual_cost": 0.07986506214349341,
+    "n_days": 355.0
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 0.272,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

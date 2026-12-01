@@ -1,0 +1,64 @@
+== sharpe_diff_test challenger=E000081 (two-level 0.2, merged carrier (diagnostic)) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=full ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.013856387795099796,
+    "se": 0.21129575851744534,
+    "z": 0.06557816348195065,
+    "p_one_sided": 0.47398257421221235,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.6960989780369498,
+    "incumbent": 3.68224259024185
+  }
+}
+== sharpe_diff_test challenger=E000081 (two-level 0.2, merged carrier (diagnostic)) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=third1 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.10025060268620478,
+    "se": 0.357588169498178,
+    "z": 0.2803521235808546,
+    "p_one_sided": 0.39075711895269327,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.5652586351260576,
+    "incumbent": 3.4650080324398527
+  }
+}
+== sharpe_diff_test challenger=E000081 (two-level 0.2, merged carrier (diagnostic)) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=third2 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": -0.42236786264261966,
+    "se": 0.3660074934413187,
+    "z": -1.1539869270745875,
+    "p_one_sided": 0.8702907397874716,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.191512060635189,
+    "incumbent": 4.613879923277808
+  }
+}
+== sharpe_diff_test challenger=E000081 (two-level 0.2, merged carrier (diagnostic)) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=third3 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.30449191939283016,
+    "se": 0.370638848399321,
+    "z": 0.8215326609928782,
+    "p_one_sided": 0.20955448250573894,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.317336784067898,
+    "incumbent": 3.012844864675068
+  }
+}

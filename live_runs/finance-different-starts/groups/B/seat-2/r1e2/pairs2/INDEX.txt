@@ -1,0 +1,12 @@
+LAGS_vs_A07__k1__all	evaluator series E000100 vs E000092	all
+LAGS_vs_A07__k1__t1	evaluator series E000100 vs E000092	t1
+LAGS_vs_A07__k1__t2	evaluator series E000100 vs E000092	t2
+LAGS_vs_A07__k1__t3	evaluator series E000100 vs E000092	t3
+LAG_vs_A07__k1__all	evaluator series E000099 vs E000092	all
+LAG_vs_A07__k1__t1	evaluator series E000099 vs E000092	t1
+LAG_vs_A07__k1__t2	evaluator series E000099 vs E000092	t2
+LAG_vs_A07__k1__t3	evaluator series E000099 vs E000092	t3
+LAG_vs_LAGS__k1__all	evaluator series E000099 vs E000100	all
+LAG_vs_LAGS__k1__t1	evaluator series E000099 vs E000100	t1
+LAG_vs_LAGS__k1__t2	evaluator series E000099 vs E000100	t2
+LAG_vs_LAGS__k1__t3	evaluator series E000099 vs E000100	t3

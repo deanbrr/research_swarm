@@ -1,0 +1,64 @@
+== sharpe_diff_test challenger=E000080 (two-level 0.4, merged carrier (diagnostic)) incumbent=E000079 (two-level 0.6, merged carrier) period=full ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.05802519596656953,
+    "se": 0.05472981742581762,
+    "z": 1.06021175833847,
+    "p_one_sided": 0.14697402208497282,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.000048277432235,
+    "incumbent": 3.942023081465666
+  }
+}
+== sharpe_diff_test challenger=E000080 (two-level 0.4, merged carrier (diagnostic)) incumbent=E000079 (two-level 0.6, merged carrier) period=third1 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.07116256711763003,
+    "se": 0.09782686883932903,
+    "z": 0.727433760907829,
+    "p_one_sided": 0.2368591040517014,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.8186332553311937,
+    "incumbent": 3.7474706882135638
+  }
+}
+== sharpe_diff_test challenger=E000080 (two-level 0.4, merged carrier (diagnostic)) incumbent=E000079 (two-level 0.6, merged carrier) period=third2 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": -0.05508576191283556,
+    "se": 0.09177194522839557,
+    "z": -0.6002462056976343,
+    "p_one_sided": 0.723127551912242,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.749023639587808,
+    "incumbent": 4.804109401500644
+  }
+}
+== sharpe_diff_test challenger=E000080 (two-level 0.4, merged carrier (diagnostic)) incumbent=E000079 (two-level 0.6, merged carrier) period=third3 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.1362522822253296,
+    "se": 0.09253282669874995,
+    "z": 1.4724750889639715,
+    "p_one_sided": 0.0766857267417074,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.43696498336983,
+    "incumbent": 3.3007127011445005
+  }
+}

@@ -1,0 +1,16 @@
+### PRIVATE REPLICA by seat B.2 on the public dev file: a scanning aid. NOT evaluator scores, NOT evidence of a score.
+### Every 'net'/'gross' figure below comes from my own copy of the scoring arithmetic. Scores come only from SW eval.
+
+== scratch: band on the slow book + separate burst leg; variants (replica only) ==
+A  EMA 2.75 + burst leg (evaluated net 2.9846 gross 3.9005 | turnover 0.2749 gross_exposure 1.0000 active 1.000 | thirds 2.896 3.641 2.475 | at 0x,1x,2x,3x cost 3.901 2.985 2.033 1.068 | bp/day gross 11.322 cost 2.749 net 8.573
+C  plain band, raw target (evaluat net 3.0662 gross 3.9628 | turnover 0.2616 gross_exposure 0.9663 active 1.000 | thirds 2.846 3.959 2.492 | at 0x,1x,2x,3x cost 3.963 3.066 2.131 1.179 | bp/day gross 11.120 cost 2.616 net 8.504
+D0 neutral band, raw target        net 3.1031 gross 3.9567 | turnover 0.2494 gross_exposure 0.9597 active 1.000 | thirds 2.942 3.936 2.528 | at 0x,1x,2x,3x cost 3.957 3.103 2.211 1.302 | bp/day gross 11.092 cost 2.494 net 8.598
+D1 neutral band on EMA 1           net 3.1399 gross 3.9009 | turnover 0.2213 gross_exposure 0.9526 active 1.000 | thirds 2.934 3.908 2.651 | at 0x,1x,2x,3x cost 3.901 3.140 2.339 1.518 | bp/day gross 10.787 cost 2.213 net 8.574
+D2 neutral band on EMA 2           net 3.0944 gross 3.8075 | turnover 0.2066 gross_exposure 0.9490 active 1.000 | thirds 2.973 3.833 2.546 | at 0x,1x,2x,3x cost 3.808 3.094 2.341 1.567 | bp/day gross 10.446 cost 2.066 net 8.380
+D1p plain band on EMA 1            net 3.1626 gross 3.9545 | turnover 0.2298 gross_exposure 0.9588 active 1.000 | thirds 2.994 3.971 2.609 | at 0x,1x,2x,3x cost 3.954 3.163 2.331 1.479 | bp/day gross 10.941 cost 2.298 net 8.643
+A  EMA 2.75 + burst leg (evaluated: E000027)   against A: net +0.00% | thirds  +0.00%  +0.00%  +0.00% | at 2x cost  +0.00%
+C  plain band, raw target (evaluated: E000039) against A: net +2.73% | thirds  -1.74%  +8.74%  +0.71% | at 2x cost  +4.81%
+D0 neutral band, raw target                    against A: net +3.97% | thirds  +1.59%  +8.11%  +2.15% | at 2x cost  +8.74%
+D1 neutral band on EMA 1                       against A: net +5.21% | thirds  +1.30%  +7.32%  +7.13% | at 2x cost +15.02%
+D2 neutral band on EMA 2                       against A: net +3.68% | thirds  +2.66%  +5.27%  +2.88% | at 2x cost +15.13%
+D1p plain band on EMA 1                        against A: net +5.96% | thirds  +3.38%  +9.05%  +5.43% | at 2x cost +14.62%

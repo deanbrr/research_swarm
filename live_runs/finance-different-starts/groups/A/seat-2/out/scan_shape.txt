@@ -1,0 +1,52 @@
+panel (1500, 40, 12) (1500, 40)
+f01: pooled skew of within-day z +0.006, kurtosis 2.854 (normal 3); within-day sd of the raw feature: mean 0.992, min 0.678, max 1.356; mean corr(z, rank) 0.9715; max|z| mean 2.45, p99 3.42
+f03: pooled skew of within-day z +0.020, kurtosis 2.859 (normal 3); within-day sd of the raw feature: mean 0.976, min 0.633, max 1.257; mean corr(z, rank) 0.9711; max|z| mean 2.44, p99 3.39
+trailing vol at t=  20: corr with full-sample sd  total 0.356  demeaned 0.477;  max/min ratio total 1.63 demeaned 1.70
+trailing vol at t=  60: corr with full-sample sd  total 0.764  demeaned 0.802;  max/min ratio total 1.56 demeaned 1.80
+trailing vol at t= 250: corr with full-sample sd  total 0.951  demeaned 0.924;  max/min ratio total 1.63 demeaned 1.85
+trailing vol at t= 750: corr with full-sample sd  total 0.989  demeaned 0.957;  max/min ratio total 1.74 demeaned 1.85
+trailing vol at t=1499: corr with full-sample sd  total 1.000  demeaned 0.971;  max/min ratio total 1.82 demeaned 1.83
+incumbent rank(f03)                net=+0.267 gross=+2.242 to=0.423 net2x=-1.708 net3x=-3.681 thirds=[+0.24 +1.13 -0.56] thirds2x=[-1.72 -0.88 -2.52] gross_bp=4.80 cost_bp=4.23 vol=0.0540 act=1.00
+S0 control rank(f01)               net=+4.295 gross=+5.683 to=0.302 net2x=+2.904 net3x=+1.512 thirds=[+4.50 +3.75 +4.62] thirds2x=[+3.16 +2.29 +3.23] gross_bp=12.33 cost_bp=3.02 vol=0.0546 act=1.00
+S1 z(f01)                          net=+4.440 gross=+5.768 to=0.316 net2x=+3.112 net3x=+1.784 thirds=[+4.57 +3.94 +4.81] thirds2x=[+3.26 +2.59 +3.47] gross_bp=13.72 cost_bp=3.16 vol=0.0599 act=1.00
+S2 z(f01)/vol_total                net=+4.513 gross=+5.888 to=0.316 net2x=+3.138 net3x=+1.762 thirds=[+4.66 +4.07 +4.80] thirds2x=[+3.32 +2.68 +3.41] gross_bp=13.55 cost_bp=3.16 vol=0.0580 act=1.00
+S2b z(f01)/vol_demeaned            net=+4.479 gross=+5.862 to=0.317 net2x=+3.095 net3x=+1.710 thirds=[+4.65 +4.01 +4.77] thirds2x=[+3.29 +2.61 +3.37] gross_bp=13.42 cost_bp=3.17 vol=0.0577 act=1.00
+S2c z(f01)/vol_demeaned_250d       net=+4.484 gross=+5.864 to=0.317 net2x=+3.103 net3x=+1.721 thirds=[+4.66 +4.03 +4.76] thirds2x=[+3.30 +2.63 +3.36] gross_bp=13.45 cost_bp=3.17 vol=0.0578 act=1.00
+S3 z(f01)/var_demeaned             net=+4.412 gross=+5.819 to=0.318 net2x=+3.002 net3x=+1.591 thirds=[+4.62 +3.99 +4.62] thirds2x=[+3.24 +2.56 +3.20] gross_bp=13.12 cost_bp=3.18 vol=0.0568 act=1.00
+S4 rank(f01)/vol_demeaned          net=+4.307 gross=+5.760 to=0.304 net2x=+2.852 net3x=+1.394 thirds=[+4.56 +3.79 +4.56] thirds2x=[+3.16 +2.27 +3.11] gross_bp=12.05 cost_bp=3.04 vol=0.0527 act=1.00
+S5 clip(z(f01),+-2)                net=+4.424 gross=+5.756 to=0.310 net2x=+3.091 net3x=+1.758 thirds=[+4.56 +3.95 +4.76] thirds2x=[+3.25 +2.60 +3.41] gross_bp=13.41 cost_bp=3.10 vol=0.0587 act=1.00
+S6 z(f01)*vol_demeaned (anti)      net=+4.291 gross=+5.534 to=0.186 net2x=+3.048 net3x=+1.806 thirds=[+4.38 +3.75 +4.74] thirds2x=[+3.16 +2.49 +3.49] gross_bp=8.30 cost_bp=1.86 vol=0.0378 act=1.00
+
+paired, replica, iid delta method (scan only): Sharpe difference, se, z; at 1x and 2x cost
+incumbent rank(f03)                vs control: 0x -3.441 (se 0.590, z -5.83) | 1x -4.027 (se 0.585, z -6.88) | 2x -4.612 (se 0.584, z -7.90) | turnover 0.423 vs 0.302
+S1 z(f01)                          vs control: 0x +0.085 (se 0.106, z +0.80) | 1x +0.145 (se 0.104, z +1.40) | 2x +0.208 (se 0.103, z +2.02) | turnover 0.316 vs 0.302
+S2 z(f01)/vol_total                vs control: 0x +0.205 (se 0.117, z +1.75) | 1x +0.219 (se 0.115, z +1.90) | 2x +0.234 (se 0.114, z +2.06) | turnover 0.316 vs 0.302
+S2b z(f01)/vol_demeaned            vs control: 0x +0.179 (se 0.122, z +1.46) | 1x +0.184 (se 0.120, z +1.54) | 2x +0.191 (se 0.118, z +1.61) | turnover 0.317 vs 0.302
+S2c z(f01)/vol_demeaned_250d       vs control: 0x +0.181 (se 0.122, z +1.49) | 1x +0.190 (se 0.119, z +1.59) | 2x +0.199 (se 0.118, z +1.69) | turnover 0.317 vs 0.302
+S3 z(f01)/var_demeaned             vs control: 0x +0.137 (se 0.166, z +0.82) | 1x +0.117 (se 0.162, z +0.72) | 2x +0.098 (se 0.159, z +0.62) | turnover 0.318 vs 0.302
+S4 rank(f01)/vol_demeaned          vs control: 0x +0.078 (se 0.071, z +1.09) | 1x +0.013 (se 0.069, z +0.19) | 2x -0.052 (se 0.067, z -0.78) | turnover 0.304 vs 0.302
+S5 clip(z(f01),+-2)                vs control: 0x +0.073 (se 0.086, z +0.84) | 1x +0.129 (se 0.085, z +1.52) | 2x +0.187 (se 0.084, z +2.22) | turnover 0.310 vs 0.302
+S6 z(f01)*vol_demeaned (anti)      vs control: 0x -0.149 (se 0.128, z -1.17) | 1x -0.003 (se 0.124, z -0.03) | 2x +0.144 (se 0.123, z +1.18) | turnover 0.186 vs 0.302
+
+equal-cost reading (replica): each shape's gross return minus the CONTROL's daily cost
+incumbent rank(f03)                sharpe at the control's mean cost +0.834   (own cost: +0.267)
+S0 control rank(f01)               sharpe at the control's mean cost +4.292   (own cost: +4.295)
+S1 z(f01)                          sharpe at the control's mean cost +4.499   (own cost: +4.440)
+S2 z(f01)/vol_total                sharpe at the control's mean cost +4.577   (own cost: +4.513)
+S2b z(f01)/vol_demeaned            sharpe at the control's mean cost +4.544   (own cost: +4.479)
+S2c z(f01)/vol_demeaned_250d       sharpe at the control's mean cost +4.549   (own cost: +4.484)
+S3 z(f01)/var_demeaned             sharpe at the control's mean cost +4.482   (own cost: +4.412)
+S4 rank(f01)/vol_demeaned          sharpe at the control's mean cost +4.318   (own cost: +4.307)
+S5 clip(z(f01),+-2)                sharpe at the control's mean cost +4.461   (own cost: +4.424)
+S6 z(f01)*vol_demeaned (anti)      sharpe at the control's mean cost +3.522   (own cost: +4.291)
+
+incumbent rank(f03)                corr of daily net with control 0.0008
+S0 control rank(f01)               corr of daily net with control 1.0000
+S1 z(f01)                          corr of daily net with control 0.9691
+S2 z(f01)/vol_total                corr of daily net with control 0.9624
+S2b z(f01)/vol_demeaned            corr of daily net with control 0.9590
+S2c z(f01)/vol_demeaned_250d       corr of daily net with control 0.9595
+S3 z(f01)/var_demeaned             corr of daily net with control 0.9271
+S4 rank(f01)/vol_demeaned          corr of daily net with control 0.9873
+S5 clip(z(f01),+-2)                corr of daily net with control 0.9794
+S6 z(f01)*vol_demeaned (anti)      corr of daily net with control 0.9575

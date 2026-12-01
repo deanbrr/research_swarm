@@ -1,0 +1,14 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+A  gross1 EMA2+overlay             turnover 0.259 active_fraction 1.00 mean_gross 1.00
+B1 fixed0.7 EMA2+overlay           turnover 0.205 active_fraction 1.00 mean_gross 0.72
+C  gross1 band-slow+overlay        turnover 0.216 active_fraction 1.00 mean_gross 0.96
+D  gross1 one band incl bursts     turnover 0.166 active_fraction 1.00 mean_gross 0.94
+B2 fixed0.7 one band incl bursts   turnover 0.139 active_fraction 0.99 mean_gross 0.68
+B1 vs A  (sizing only)                   relative gain  +2.4%  z(1500d)  2.7  corr 0.9832  halves  +2.7%  +2.2%  thirds  +2.2%  +1.9%  +3.2%  z(355d) 1.3
+C  vs A  (band on slow only)             relative gain  +1.6%  z(1500d)  1.8  corr 0.9915  halves  +1.8%  +1.4%  thirds  +2.5%  +0.7%  +1.6%  z(355d) 0.9
+D  vs C  (unifying the band over bursts) relative gain  +1.4%  z(1500d)  1.6  corr 0.9910  halves  +0.3%  +2.6%  thirds  +0.9%  +0.4%  +3.1%  z(355d) 0.8
+D  vs A  (band, all of it)               relative gain  +3.1%  z(1500d)  2.8  corr 0.9871  halves  +2.1%  +4.0%  thirds  +3.4%  +1.1%  +4.8%  z(355d) 1.3
+B2 vs D  (sizing on top of the band)     relative gain  +2.7%  z(1500d)  2.9  corr 0.9828  halves  +3.4%  +2.0%  thirds  +1.6%  +3.5%  +3.0%  z(355d) 1.4
+B2 vs A  (both)                          relative gain  +5.9%  z(1500d)  4.2  corr 0.9765  halves  +5.6%  +6.2%  thirds  +5.1%  +4.7%  +7.9%  z(355d) 2.0

@@ -1,0 +1,41 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+daily factor-return ACF (se 0.026):
+f01    mean +0.0607 sd 0.1760 t 13.4 | L1:-0.015 L2:+0.006 L3:-0.003 L5:-0.018 L10:+0.003 L21:-0.093
+f03    mean +0.0261 sd 0.1713 t 5.9 | L1:-0.015 L2:-0.011 L3:-0.033 L5:+0.016 L10:-0.015 L21:+0.021
+f05    mean +0.0228 sd 0.1691 t 5.1 | L1:-0.005 L2:-0.012 L3:+0.008 L5:+0.009 L10:-0.014 L21:-0.017
+f7f10  mean +0.0342 sd 0.1912 t 6.9 | L1:+0.009 L2:+0.044 L3:-0.002 L5:-0.021 L10:-0.065 L21:+0.030
+
+variance ratio of k-day block means vs iid expectation (1.0 = iid; >1 persistent slope variation):
+f00     1.07  1.06  1.16  0.80  0.88  1.34  1.79
+f01     1.09  1.11  0.94  0.70  0.68  0.51  0.41
+f02     1.12  1.20  1.28  1.31  1.25  1.94  3.29
+f03     0.96  0.84  0.83  0.79  0.73  0.57  0.88
+f04     0.95  0.96  0.91  1.15  1.35  1.23  0.12
+f05     1.02  1.01  0.91  0.77  0.97  1.20  0.16
+f06     1.07  1.08  1.08  1.32  1.40  1.28  1.31
+f07     1.10  1.16  1.14  1.10  1.44  0.87  0.57
+f08     1.00  1.03  0.97  1.08  1.53  1.31  1.15
+f09     1.05  1.08  1.12  1.05  1.19  1.01  0.82
+f10     1.10  1.15  1.19  1.29  0.97  0.60  1.20
+f11     1.06  1.21  1.40  1.72  1.91  2.00  1.08
+f7f10   1.07  1.08  0.95  0.72  0.73  0.75  0.63
+  (block lengths 5 10 21 42 63 125 250; under iid the ratio has sd about sqrt(2/(nblocks-1)): 0.08 0.12 0.17 0.24 0.30 0.43 0.63)
+
+'factor momentum': corr of daily factor return with its own trailing-k mean (k days ending yesterday)
+f01    w5:-0.020 w21:-0.024 w63:-0.028 w125:-0.025 w250:-0.073
+f03    w5:-0.044 w21:-0.017 w63:+0.005 w125:-0.013 w250:+0.005
+f05    w5:-0.009 w21:-0.030 w63:-0.017 w125:-0.054 w250:-0.070
+f7f10  w5:+0.024 w21:-0.005 w63:-0.031 w125:-0.047 w250:-0.046
+corr matrix of daily factor returns:
+[[ 1.     0.033 -0.023  0.028]
+ [ 0.033  1.     0.018  0.023]
+ [-0.023  0.018  1.    -0.026]
+ [ 0.028  0.023 -0.026  1.   ]]
+
+proportional book gross pnl ACF: L1:-0.043 L2:+0.009 L3:-0.020 L5:+0.031 L10:-0.034 L21:-0.036
+slow book gross pnl ACF:        L1:-0.010 L2:-0.035 L3:-0.019 L5:+0.047 L10:-0.036 L21:-0.064
+slow book: corr(trailing 21-day mean pnl, next pnl) = -0.013
+slow book: corr(trailing 63-day mean pnl, next pnl) = -0.045
+slow book: corr(trailing 125-day mean pnl, next pnl) = -0.031

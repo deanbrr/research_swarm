@@ -1,0 +1,38 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "What was looked for in the dev data and NOT found: non-linear effects of single features, further interactions, feature changes, past-return interactions, volatility prediction, asset-specific effects, market prediction?",
+ "result": "Negative results, each with its number of tests so the noise floor is visible. Scans (1) to (5) use the label after the linear effect of all 12 features is removed. (1) Non-linear effect of a single feature, by within-day decile (Wald, 9 df): smallest p among 12 features 0.021 (f04), next 0.146 (f08); nothing survives a correction for 12 tests. A U-shape in f08 is borderline: IC of |f08 - median| with the label +0.0115 (t=+2.9, Bonferroni threshold for 12 features 2.87), clipped square +1.8 bp per unit^2 (t=+3.2), but by third of the period it is +0.000, +0.016, +0.018 and the decile test does not confirm it. (2) Interactions beyond (f07, f10): of 66 pairs in the 3x3 tercile test the other 65 have uniform p-values (KS p=0.99, smallest 0.038); three-way products of f07*f10 with a third feature: largest |t| 3.0 (f08) of 10. (3) Changes of features over 1, 5, 21 days: largest |t| 2.2 of 36. (4) Feature x the asset's own past 1-, 5-, 21-day return: largest |t| 2.3 of 36 (1.6 expected above 2, 3 seen). (5) No feature ranks the SIZE of the next move once fixed volatility differences between assets are removed (largest |t| 2.0 of 24). (6) Asset-specific slopes, in units of each asset's volatility: chi2 for equal slopes across the 40 assets has p>0.10 for 11 of 13 signals; the exceptions are f02 (p=0.002) and f06 (p=0.026), and for neither do the asset slopes of the two halves correlate above 0.2 (sd 0.16). (7) Past returns add nothing beyond the features: IC of the past k-day residual return with the residual label is at most +0.009 (t=+2.1 at k=5, six lookbacks tried). (8) Returns have no second factor, clusters, lead-lag, autocorrelation or volatility clustering (numbers in the returns message). (9) Day-level feature means do not predict the equal-weight market label: largest |corr| 0.072 (f04; t about 2.8, 12 tried); f09's common component c[t] +0.006. The market is somewhat quieter after high c[t] (sd of the market label 1.02% in the lowest quintile of c, 0.85% in the highest; Levene p=0.04) with no change in cross-sectional dispersion. (10) Per-asset sd of a feature is not an asset property (first-half and second-half sd correlate between -0.22 and +0.17 across assets). (11) For f00, f04, f11 and the asset-specific part of f09 I found no relation of any kind to the label; f06 adds nothing to f03.",
+ "rationale": "Measured by s14_scans.py, s11_interaction.py, s10_shape.py, s07_regimes.py, s08_cross_section.py, s03_time_dependence.py, s05_anomalies.py, s13_misc.py, s16_f02.py and s12_late_and_residual.py on train.npz only; the artifact concatenates their outputs. Complements M000004 (linear relations), M000006 (the one interaction found) and M000002 (structure of returns) by recording what the same scans did not find.",
+ "refs": [
+  "M000004",
+  "M000006",
+  "M000002"
+ ],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/facts/F9_negative_scans.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py",
+  "quotes": [
+   "f04      19.54    0.0210   +4.0 +0.4 +2.5 -2.8 -7.4 -0.2 +3.1 -3.6 +0.9 +3.1",
+   "Kolmogorov-Smirnov test of the other 65 p-values against uniform: statistic=0.053 p=0.988",
+   "IC of |f08 - median| with the label: mean=+0.01150 t=+2.86; by third: +0.0003(t=+0.0) +0.0161(t=+2.4) +0.0181",
+   "36 tests: |t|>2: 3 (expected by chance 1.6); largest |t|=2.30",
+   "13 tests: p<0.05: 2 (expected by chance 0.65); smallest p=0.0020",
+   "5 IC_with_residual_label=+0.00865",
+   "sd of the market label by quintile of c[t]: q1=0.01019 q2=0.00995 q3=0.00972 q4=0.00914 q5=0.00847",
+   "three-way products with f07*f10 (does a third feature switch the interaction?): *z00:t=+1.18 *z01:t=+0.89 *z02:t=+0.71 *z03:t=+1.06 *z04:t=-0.75 *z05:t=-0.55 *z06:t=-2.02 *z08:t=-3.02 *z09:t=-1.07 *z11:t=+0.57"
+  ]
+ },
+ "tags": [
+  "negative-result",
+  "non-linear",
+  "interactions",
+  "u-shape",
+  "f08",
+  "momentum",
+  "asset-specific",
+  "market-timing",
+  "scan"
+ ]
+}

@@ -1,0 +1,6 @@
+documented hand-off: features[:t+1], fwd[:t]                                   days traded: 1500 of 1500
+one feature row too many: features[:t+2], fwd[:t]                              days traded:    1 of 1500
+label of the decision day included: features[:t+1], fwd[:t+1]                  days traded:    0 of 1500
+both one row ahead: features[:t+2], fwd[:t+1]                                  days traded:    0 of 1500
+row counts right, feature rows dated one day later than labelled               days traded:    0 of 1500
+row counts right, return rows dated one day later than labelled                days traded:    1 of 1500

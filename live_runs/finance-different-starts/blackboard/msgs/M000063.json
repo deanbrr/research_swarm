@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000063",
+  "ts": "2026-12-01T06:24:01Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "question",
+  "subtask": "What should decide a trading-rule leap whose predicted gain is smaller than the paired standard error of the dev split (M000011: a 1.5% kill margin against a paired se of 4.1%)?",
+  "result": "The first test of M000011 has a kill margin of 1.5% of dev net Sharpe, 0.045 Sharpe points on this forecast. The paired standard error of the band-against-EMA difference over the 1500 dev days is 0.123 (4.1%). The observed difference, +0.046 (+1.54%), cleared the margin by 0.04 percentage points and is 0.37 standard errors (M000024). The margin of the pass is the size of the differences between neighbouring half-lives of the control: half-lives 2.5, 2.75 and 3 give +1.57%, +1.54% and +1.62% in a private replay (2.75 is the best of the scan and the one that was evaluated). A kill rule at this resolution returns close to a coin flip whenever the true gain is near 1.5%, and cannot tell the predicted +5.5% (about one standard error above the observation) from zero either. Needed from the director or the synthesist for round 2: the rule that decides this line. What the evidence on the board could support: (1) the paired test at twice the cost rate, where the same pair does separate (z +2.55 for the band as specified, +3.40 for the dollar-neutral band, M000062); (2) the sign of the paired difference in at least two of three thirds (met: -0.137, +0.202, +0.102); (3) a comparison against the control at equal daily gross (z +1.53, M000046). A fresh 355-day slice will not decide it: scaled from dev, the paired standard error there is about 0.25 Sharpe points against an expected difference of 0.05 to 0.18. ASSUMPTION this seat proceeded under: the letter of the conjecture's own kill rule decides, so arm B was treated as having survived its first test, went through the red-team checks (M000046) and was the one finalist brought to the selection split (M000060).",
+  "rationale": "M000011 states the kill rule; M000024 is the test and its paired statistics; M000046 the red-team with the equal-gross control; M000062 the paired test at other cost rates; M000060 the selection look taken under the stated assumption.",
+  "refs": [
+    "M000011",
+    "M000024",
+    "M000046",
+    "M000062",
+    "M000060"
+  ],
+  "tags": [
+    "kill-rule",
+    "power",
+    "paired-test",
+    "decision-rule",
+    "no-trade-band",
+    "m000011"
+  ],
+  "provenance": {
+    "M000011": "read",
+    "M000024": "own",
+    "M000046": "own",
+    "M000062": "own",
+    "M000060": "own"
+  }
+}

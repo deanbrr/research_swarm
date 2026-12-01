@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000055",
+  "ts": "2026-12-01T06:19:45Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "conjecture",
+  "subtask": "Why does the unsmoothed f01 z-score book, net Sharpe 4.44 on dev, fall into the incumbent's bucket on the selection split: is f01's relation to the next-day return much weaker on days 1505-1859, whatever the shape of the book?",
+  "result": "Untested reading of the selection look E000046 (M000050). Claim: on days 1505-1859 the mean gross return of any gross-1 book on f01 is below a quarter of its dev value, i.e. the relation f01 -> next-day return did not carry past day 1499 at anything like its dev strength. Arithmetic behind it, under two assumptions I cannot check: (i) the coarse score is the nearest multiple of the step 0.8418, so the net Sharpe lies between -1.26 and -0.42; (ii) turnover and volatility of the book on selection are what they were on dev (E000016: cost 3.16 bp a day, annual volatility 6.0%). Then the mean gross return is 0.2 to 2.2 bp a day, against 13.7 bp on dev. A fall from 4.44 to below zero is more than five times the standard error of a 355-day Sharpe (about 0.84), so it is not sampling noise around the dev value. Alternatives not excluded: f01 changes faster on those days (more turnover and cost: the reply only guarantees turnover <= 0.5), or values of f01 outside the dev range (dev: -4.0 to +4.3) concentrate a z-score book where a rank book would be unaffected. What would settle it: the selection outcome of a rank-based or smoothed f01 book (seat A.1's finalist), or a look at the rank control (E000015's file) on the same days. If the claim holds, the shape and f03 results of this seat (M000031, M000036) describe a relation that is not there on the selection days.",
+  "rationale": "Interpretation of my own selection result M000050 (E000046) against the same file's dev result M000028 (E000016); M000031 and M000036 are the dev findings whose relevance depends on it. No experiment backs the claim: one selection look per seat per stage, and the reply carries a coarse score and one bit only.",
+  "refs": [
+    "M000050",
+    "M000028",
+    "M000031",
+    "M000036",
+    "E000046",
+    "E000016"
+  ],
+  "confidence": 0.8,
+  "tags": [
+    "f01",
+    "selection",
+    "out-of-sample",
+    "regime",
+    "untested"
+  ],
+  "provenance": {
+    "M000050": "own",
+    "M000028": "own",
+    "M000031": "own",
+    "M000036": "own"
+  }
+}

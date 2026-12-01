@@ -1,0 +1,210 @@
+#### from out/s06_f05_bursts.txt (written by s06_f05_bursts.py) ####
+== s06 burst days of f05 (public dev split) ==
+
+-- the cross-sectional sd of f05 per day is bimodal --
+histogram of the daily cross-sectional sd of f05: [0,0.6):0 [0.6,0.8):70 [0.8,1.0):711 [1.0,1.2):604 [1.2,1.5):31 [1.5,2):0 [2,3):0 [3,4):0 [4,6):0 [6,8):6 [8,10):39 [10,12):37 [12,14):2
+burst day := cross-sectional sd of f05 > 3. burst days: 84 of 1500 (0.0560); largest sd on a non-burst day: 1.355; smallest sd on a burst day: 7.148
+sd of f05 on burst days: mean=9.895 min=7.148 median=9.847 max=13.458
+sd of f05 on other days: mean=0.985 min=0.646 median=0.984 max=1.355
+shape within the day after dividing by the day's sd: burst days excess kurtosis=-0.232 skew=-0.014; other days excess kurtosis=-0.131 skew=-0.010
+share of all f05 cells with |value| > 3 that fall on burst days: 0.9460
+share of the total sum of squares of f05 that falls on burst days: 0.8561
+
+-- when do burst days occur? --
+burst day indices: 34 58 65 82 103 105 109 116 120 123 133 173 238 264 271 275 300 312 363 371 380 381 409 414 420 421 443 457 483 508 531 564 576 603 608 631 655 671 701 709 714 719 732 751 762 799 825 830 853 859 917 919 961 973 978 1015 1023 1043 1057 1098 1125 1175 1204 1206 1282 1291 1298 1313 1320 1326 1338 1347 1349 1353 1355 1359 1374 1375 1413 1419 1421 1427 1468 1469
+gaps between consecutive burst days: mean=17.29 median=12.0 min=1 max=76 (geometric with p=0.0560 has mean 17.86, median 12.0)
+consecutive burst days (gap = 1): 4 pairs; expected if independent: 4.70
+burst days per 250-day block: 13 16 14 12 9 20
+autocorrelation of the burst indicator: lag1=-0.0089 lag2=+0.0163 lag3=-0.0468 lag5=+0.0161 lag10=-0.0093 lag21=-0.0097 (95% band +/-0.0506)
+burst days by day_index mod 5:  0:16 1:16 2:10 3:24 4:18
+burst days by day_index mod 21: 0:4 1:4 2:4 3:3 4:3 5:3 6:7 7:6 8:1 9:4 10:3 11:4 12:4 13:2 14:4 15:6 16:6 17:1 18:5 19:5 20:5
+
+-- can a burst day be anticipated from the day before? (values on day t-1 before burst day t vs before other days) --
+sd of f05 on the previous day: before a burst day mean=1.373; before other days mean=1.491
+|market return| realised on the day before: before burst mean=0.00754; before other days mean=0.00759
+f09 common component on the previous day: before burst mean=+0.0942; before other days mean=+0.1234 (sd of c = 0.831)
+day-level means of the other features on burst days vs other days (cross-sectional mean and sd):
+  f00: xs mean burst=+0.0037 other=-0.0146 t=+1.27; xs sd burst=0.9549 other=0.9634 t=-0.81
+  f01: xs mean burst=+0.0025 other=-0.0290 t=+1.66; xs sd burst=0.9830 other=0.9921 t=-0.78
+  f02: xs mean burst=-0.0319 other=-0.0190 t=-0.66; xs sd burst=0.9745 other=0.9715 t=+0.23
+  f03: xs mean burst=-0.0081 other=-0.0084 t=+0.02; xs sd burst=0.9664 other=0.9767 t=-0.86
+  f04: xs mean burst=+0.0090 other=-0.0018 t=+0.64; xs sd burst=0.9919 other=0.9777 t=+1.08
+  f05: xs mean burst=+0.1690 other=+0.0087 t=+1.02; xs sd burst=9.8951 other=0.9852 t=+70.04
+  f06: xs mean burst=-0.0086 other=-0.0020 t=-0.43; xs sd burst=0.9819 other=0.9898 t=-0.67
+  f07: xs mean burst=-0.0518 other=-0.0279 t=-1.38; xs sd burst=0.9898 other=0.9770 t=+1.09
+  f08: xs mean burst=+0.0074 other=+0.0069 t=+0.03; xs sd burst=0.9569 other=0.9627 t=-0.31
+  f09: xs mean burst=+0.0682 other=+0.1241 t=-0.57; xs sd burst=0.4286 other=0.4267 t=+0.36
+  f10: xs mean burst=+0.0815 other=+0.0425 t=+1.93; xs sd burst=0.9921 other=0.9807 t=+0.91
+  f11: xs mean burst=+0.0117 other=+0.0064 t=+0.30; xs sd burst=0.9631 other=0.9815 t=-1.44
+
+-- the label on burst days --
+cross-sectional sd of the label: burst days mean=0.01909; other days mean=0.01834; t=+2.33
+market (equal-weight) label: burst days mean_bp=+7.90 sd=0.01095; other days mean_bp=-1.21 sd=0.00943
+cross-sectional sd of the return realised ON the day (fwd_returns[t-1]): burst days mean=0.01772; other days mean=0.01842
+
+-- how the label relates to f05 on burst days and on other days --
+Spearman IC with the label: burst days mean=+0.2632 sd=0.1477 t=+16.33 share>0=0.952 min=-0.025
+Spearman IC with the label: other days mean=+0.0236 sd=0.1607 t=+5.53 share>0=0.564
+Pearson IC with the label:  burst days mean=+0.2520 t=+16.55; other days mean=+0.0227 t=+5.37
+pooled slope of the market-demeaned label on f05, burst days: +4.907 bp per unit (day-clustered se 0.287, t=+17.08); R2=0.06418; sd of fitted part=48.88 bp vs sd of label=192.96 bp
+pooled slope of the market-demeaned label on f05, other days: +3.921 bp per unit (day-clustered se 0.791, t=+4.95); R2=0.00044; sd of fitted part=3.89 bp vs sd of label=185.89 bp
+slope by sub-period on burst days (bp per unit): days0-499:+4.77(n=29) days500-999:+5.50(n=26) days1000-1499:+4.50(n=29)
+Spearman IC on burst days by sub-period: days0-499:+0.2471(n=29) days500-999:+0.2969(n=26) days1000-1499:+0.2490(n=29)
+
+-- horizon: Spearman IC of f05[t] with fwd_returns[t+h], for burst days t and for other days t --
+h      burst_mean   burst_t   other_mean   other_t
+h= -5     +0.0215     +1.37      +0.0016     +0.38
+h= -3     -0.0045     -0.26      +0.0019     +0.44
+h= -2     +0.0340     +1.83      +0.0003     +0.08
+h= -1     -0.0210     -1.31      +0.0077     +1.83
+h= +0     +0.2632    +16.33      +0.0236     +5.53
+h= +1     +0.0164     +0.96      +0.0072     +1.71
+h= +2     +0.0006     +0.04      -0.0073     -1.68
+h= +3     +0.0346     +1.86      +0.0075     +1.80
+h= +5     +0.0203     +1.33      -0.0011     -0.26
+h=+10     +0.0179     +1.08      +0.0059     +1.41
+-- after the first day: Spearman IC of f05[t] on burst days t with the SUM of fwd_returns[t+1 .. t+H] (the label itself, h=0, excluded) --
+H=1:+0.0164(t=+0.96,n=84) H=2:+0.0085(t=+0.49,n=84) H=5:+0.0300(t=+1.53,n=84) H=10:+0.0276(t=+1.52,n=84) H=21:+0.0319(t=+1.69,n=84)
+-- the day before: Spearman IC of f05[t] on burst days t with the return realised over day t (fwd_returns[t-1]) and over the 5 days up to t --
+realised over day t: -0.0210 (t=-1.31); over the 5 days up to t: +0.0079 (t=+0.45)
+
+-- the other features on burst days: Spearman IC with the label --
+feat   burst_mean(t)       other_mean(t)
+f00 +0.0251(+1.46) -0.0008(-0.18)
+f01 +0.0465(+2.78) +0.0590(+14.00)
+f02 +0.0221(+1.16) +0.0020(+0.47)
+f03 -0.0005(-0.03) +0.0261(+6.15)
+f04 -0.0024(-0.14) -0.0006(-0.14)
+f05 +0.2632(+16.33) +0.0236(+5.53)
+f06 -0.0104(-0.61) +0.0133(+3.14)
+f07 +0.0085(+0.46) -0.0032(-0.75)
+f08 +0.0259(+1.50) +0.0009(+0.21)
+f09 -0.0273(-1.54) +0.0017(+0.41)
+f10 +0.0275(+1.60) -0.0027(-0.62)
+f11 -0.0139(-0.76) -0.0013(-0.31)
+
+-- how much of f05's total cross-sectional covariance with the label is earned on burst days --
+sum over days of sum_i f05c[t,i]*label[t,i]: burst days share = 0.8823 of the total, from 0.0560 of the days
+sum over days of the daily Spearman IC of f05: burst days share = 0.3980 of the total, from 0.0560 of the days
+
+#### from out/s05_anomalies.txt (written by s05_anomalies.py) ####
+== s05 anatomy of f05, f08, f09 (public dev split) ==
+
+######## f05 ########
+-- pooled quantiles of f05 --
+p0.1=-21.469 p1=-9.062 p5=-1.925 p25=-0.712 p50=+0.016 p75=+0.726 p95=+1.937 p99=+9.656 p99.9=+20.953
+share of cells with |f05| > 3: 0.0457; > 5: 0.0350; > 10: 0.0185; > 20: 0.00260
+std of cells with |f05| <= 3: 1.0051; std of cells with |f05| > 3: 11.1280
+-- are the large values concentrated in particular days or particular assets? --
+cells with |f05| > 5: 2101; expected per day if spread evenly = 1.40
+days by number of such cells: 0:1416 1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:1 17:0 18:2 19:4 20:2 21:7 22:1 23:10 24:10 25:8 26:9 27:8 28:8 29:7 30:4 31:1 32:0 33:2
+Poisson/binomial expectation for the same counts: 0:360.5 1:523.2 2:370.2 3:170.2 4:57.1 5:14.9 6:3.2 7:0.6 8:0.1 9:0.0 10:0.0 11:0.0 12:0.0 13:0.0 14:0.0 15:0.0 16:0.0 17:0.0 18:0.0 19:0.0 20:0.0 21:0.0 22:0.0 23:0.0 24:0.0 25:0.0 26:0.0 27:0.0 28:0.0 29:0.0 30:0.0 31:0.0 32:0.0 33:0.0
+per asset count of such cells: min=43 median=52 max=63 (binomial sd about 7.1 around 52.5)
+lag-1 autocorrelation of the indicator |f05|>5 within asset (mean over assets): -0.0007
+lag-1 autocorrelation of the daily count of such cells: -0.0064
+-- scale mixture test: lag-1 autocorrelation of |f05| within asset, and kurtosis by asset --
+mean over assets of lag-1 autocorr of |f05|: -0.0035
+cross-sectional sd of f05 per day: p05=0.803 p50=0.994 p95=8.427 max=13.458
+-- label (market-demeaned, bp) by signed bucket of f05: is the relation linear into the tails? --
+bucket              n     mean_f05   mean_label_bp   se_bp   label_bp_per_unit_f05
+(  -inf, -10.0]     536    -15.120        -69.89    8.42        +4.62
+( -10.0,  -5.0]     494     -7.243        -34.86    8.04        +4.81
+(  -5.0,  -3.0]     336     -3.886        -29.05    8.99        +7.48
+(  -3.0,  -2.0]    1362     -2.334        -13.77    5.21        +5.90
+(  -2.0,  -1.0]    7860     -1.377         -3.32    2.13        +2.41
+(  -1.0,  +0.0]   19052     -0.462         -1.42    1.35        +3.07
+(  +0.0,  +1.0]   19717     +0.461         +0.91    1.32        +1.98
+(  +1.0,  +2.0]    7882     +1.392         +4.65    2.07        +3.34
+(  +2.0,  +3.0]    1384     +2.342        +12.32    4.86        +5.26
+(  +3.0,  +5.0]     306     +3.890        +14.84   10.89        +3.81
+(  +5.0, +10.0]     496     +7.360        +29.38    9.08        +3.99
+( +10.0,  +inf]     575    +15.120        +79.02    7.86        +5.23
+-- pooled OLS slope of the market-demeaned label on f05 (bp per unit), by region of |f05| --
+|f05|<=3    : n= 57257 slope=+3.707 bp per unit, se=0.773, t=+4.80
+3<|f05|<=10 : n=  1633 slope=+4.501 bp per unit, se=0.729, t=+6.17
+|f05|>10    : n=  1110 slope=+4.904 bp per unit, se=0.363, t=+13.49
+all         : n= 60000 slope=+4.664 bp per unit, se=0.295, t=+15.82
+-- daily Spearman IC of f05 with the label, split by whether the day holds a large value --
+days with no |f05|>5 cell: n=1416 mean_IC=+0.02362 t=+5.53
+days with at least one:    n=84 mean_IC=+0.26315 t=+16.33
+-- daily Pearson IC of f05 with the label after clipping f05 at +/-c --
+clip at 1: mean Pearson IC=+0.03021 t=+7.07
+clip at 2: mean Pearson IC=+0.03274 t=+7.70
+clip at 3: mean Pearson IC=+0.03367 t=+7.92
+clip at 5: mean Pearson IC=+0.03419 t=+8.02
+clip at 10: mean Pearson IC=+0.03499 t=+8.17
+clip at inf: mean Pearson IC=+0.03553 t=+8.27
+-- daily cross-sectional regression slope of the label on f05 (bp per unit of f05), mean over days --
+mean daily slope=+4.172 bp per unit, t=+5.44
+days with xs sd of f05 <= 1.5: n=1416 mean xs covariance(f05, label)=+3.855 bp, t=+4.96; mean Spearman IC=+0.02362
+days with xs sd of f05 in (1.5, 3]: n=0 mean xs covariance(f05, label)=+nan bp, t=+nan; mean Spearman IC=+nan
+days with xs sd of f05 > 3: n=84 mean xs covariance(f05, label)=+487.013 bp, t=+15.25; mean Spearman IC=+0.26315
+
+######## f08 ########
+p0.1=-4.215 p1=-2.482 p5=-1.528 p25=-0.579 p50=+0.002 p75=+0.584 p95=+1.559 p99=+2.553 p99.9=+4.387
+share of cells with |f08| > 3: 0.0101 (normal with sd 1: 0.0027); > 5: 0.00103; > 8: 0.000133
+cells with |f08| > 4: 173
+days by number of such cells: 0:1334 1:159 2:7
+what happens around a large value (same asset): mean |f08| the day before, on the day, the day after:
+  day-1: 1.936   day0: 5.165   day+1: 3.113   (unconditional mean |f08| = 0.739)
+  share where the next day's value has the same sign: 1.000; mean of next/current ratio: +0.602
+  share where the previous day's value has the same sign: 0.757; mean of previous/current ratio: +0.339
+AR(1) innovation e[t] = f08[t] - 0.6*f08[t-1]: sd=0.7904 excess_kurtosis=+7.88 max_abs=11.87
+-- label (market-demeaned, bp) by signed bucket of f08 --
+( -inf, -4.0] n=    80 mean_f08= -5.045 mean_label_bp=  +1.81 se_bp=21.83
+( -4.0, -2.0] n=  1236 mean_f08= -2.530 mean_label_bp= +17.40 se_bp=5.29
+( -2.0, -1.0] n=  6359 mean_f08= -1.360 mean_label_bp=  +0.66 se_bp=2.29
+( -1.0, +0.0] n= 22270 mean_f08= -0.440 mean_label_bp=  -2.06 se_bp=1.26
+( +0.0, +1.0] n= 22185 mean_f08= +0.438 mean_label_bp=  -1.00 se_bp=1.24
+( +1.0, +2.0] n=  6446 mean_f08= +1.363 mean_label_bp=  +5.27 se_bp=2.31
+( +2.0, +4.0] n=  1331 mean_f08= +2.547 mean_label_bp=  +7.36 se_bp=5.20
+( +4.0, +inf] n=    93 mean_f08= +5.268 mean_label_bp= -17.23 se_bp=22.68
+
+######## f09 ########
+common component c[t] = cross-sectional mean of f09: mean=+0.1210 sd=0.8313 min=-2.748 max=+2.802
+idiosyncratic part f09 - c[t]: pooled sd=0.4296; per-asset lag-1 autocorr (mean over assets)=+0.0087
+c[t] mean by 100-day block: +0.27 +0.20 +0.17 -0.68 -0.12 -0.25 +0.20 -0.28 -0.54 -0.11 +1.39 +0.35 -0.15 +0.83 +0.53
+c[t] sd by 100-day block:   0.61 0.58 0.58 0.64 0.91 0.53 0.75 0.52 0.52 0.92 0.66 0.59 0.57 0.51 0.71
+c[t] autocorrelation: lag1=+0.933 lag2=+0.879 lag5=+0.721 lag10=+0.513 lag21=+0.288 lag42=+0.279 lag63=+0.206 lag126=-0.058 lag252=+0.028
+AR(1) with the lag-1 value would give: lag1=+0.933 lag2=+0.871 lag5=+0.708 lag10=+0.502 lag21=+0.235 lag42=+0.055 lag63=+0.013 lag126=+0.000 lag252=+0.000
+-- relation of c[t] to the market (equal-weight return) and to cross-sectional dispersion --
+corr(c[t], market return realised over day t = mean fwd_returns[t-1]) = -0.0004
+corr(c[t], next-day market return = mean fwd_returns[t])            = +0.0056  (se about 0.0258)
+corr(c[t], |next-day market return|)                                = -0.0734
+corr(c[t], next-day cross-sectional sd of returns)                  = -0.0090
+corr(c[t] - c[t-1], market return realised over day t)              = -0.0183
+corr(c[t], sum of the last 5 realised market returns)             = +0.0076
+corr(c[t], sd of the last 5 realised market returns)              = -0.1192
+corr(c[t], sum of the last 21 realised market returns)             = +0.0221
+corr(c[t], sd of the last 21 realised market returns)              = -0.1754
+corr(c[t], sum of the last 63 realised market returns)             = +0.1723
+corr(c[t], sd of the last 63 realised market returns)              = -0.1899
+-- does the level of c[t] change how the other features rank the label? mean Spearman IC by tercile of c[t] --
+terciles of c[t]: low <= -0.226 < mid <= +0.471 < high; n = 500, 500, 500
+feat   IC_low(t)        IC_mid(t)        IC_high(t)       t_of_(high - low)
+f00 +0.0070( +1.0) -0.0041( -0.6) -0.0009( -0.1)    -0.78
+f01 +0.0534( +7.6) +0.0542( +7.6) +0.0674( +9.5)    +1.40
+f02 +0.0043( +0.6) +0.0052( +0.7) -0.0001( -0.0)    -0.42
+f03 +0.0287( +3.9) +0.0360( +4.9) +0.0092( +1.3)    -1.93
+f04 -0.0000( -0.0) +0.0064( +0.9) -0.0085( -1.2)    -0.85
+f05 +0.0335( +4.3) +0.0419( +5.7) +0.0356( +4.8)    +0.19
+f06 +0.0197( +2.8) +0.0178( +2.5) -0.0015( -0.2)    -2.09
+f07 +0.0063( +0.9) -0.0092( -1.3) -0.0048( -0.7)    -1.08
+f08 +0.0045( +0.6) +0.0024( +0.3) -0.0001( -0.0)    -0.47
+f09 -0.0041( -0.6) +0.0039( +0.6) +0.0004( +0.1)    +0.46
+f10 -0.0003( -0.0) -0.0011( -0.2) -0.0016( -0.2)    -0.13
+f11 -0.0052( -0.7) +0.0087( +1.2) -0.0097( -1.3)    -0.43
+-- same, by sign of c[t] - median and by sign of the 21-day change of c --
+feat   corr(IC[t], c[t])   t
+f00 -0.0385 -1.49
+f01 +0.0652 +2.53
+f02 +0.0058 +0.23
+f03 -0.0467 -1.81
+f04 -0.0187 -0.72
+f05 +0.0014 +0.06
+f06 -0.0523 -2.03
+f07 -0.0182 -0.70
+f08 +0.0003 +0.01
+f09 +0.0162 +0.63
+f10 +0.0212 +0.82
+f11 -0.0292 -1.13

@@ -1,0 +1,32 @@
+== s06 replayed arms re-priced at multiples of the cost rate (daily series written to series/x<arm>_k<multiple>.json) ==
+A   armA_ema.py (E000027): 0x replay 3.900545 evaluator 3.900545 | 1x replay 2.984577 evaluator 2.984577 | 2x replay 2.033414 evaluator 2.033414 | 3x replay 1.068405 evaluator 1.068405
+B   armB_band.py (E000029): 0x replay 3.687033 evaluator 3.687033 | 1x replay 3.030686 evaluator 3.030686 | 2x replay 2.364247 evaluator 2.364247 | 3x replay 1.690883 evaluator 1.690883
+C   armC_band_overlay.py (E000039): 0x replay 3.962822 evaluator 3.962822 | 1x replay 3.066194 evaluator 3.066194 | 2x replay 2.131130 evaluator 2.131130 | 3x replay 1.179231 evaluator 1.179231
+Bn  armB_band_neutral.py (E000044): 0x replay 3.684232 evaluator 3.684232 | 1x replay 3.079264 evaluator 3.079264 | 2x replay 2.464557 evaluator 2.464557 | 3x replay 1.842961 evaluator 1.842961
+-- SW stats sharpe_diff_test on the re-priced replayed series (periods_per_year 252, method ewc) --
+B one band vs A best EMA at 0x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":-0.21358293205846854,"se":0.12326449411168361,"z":-1.7327206313356711,"p_one_sided":0.9554635175916516,"df":52.0,"n":1500,"challenger":3.688263109057406,"incumbent":3.901846041115874}}
+C band on slow + burst leg vs A at 0x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.06229715852996545,"se":0.09724190362880615,"z":0.6406410837838745,"p_one_sided":0.26228458877702276,"df":52.0,"n":1500,"challenger":3.96414319964584,"incumbent":3.901846041115874}}
+Bn dollar-neutral band vs A at 0x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":-0.21638492153012384,"se":0.12055559482211102,"z":-1.7948973819872591,"p_one_sided":0.9607584578805262,"df":52.0,"n":1500,"challenger":3.6854611195857503,"incumbent":3.901846041115874}}
+B vs C at 0x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":-0.275880090588434,"se":0.07425075865553431,"z":-3.7155188119801275,"p_one_sided":0.9997517447626955,"df":52.0,"n":1500,"challenger":3.688263109057406,"incumbent":3.96414319964584}}
+B one band vs A best EMA at 2x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.330944091363596,"se":0.12998572380887727,"z":2.546003373802766,"p_one_sided":0.006949389194638679,"df":52.0,"n":1500,"challenger":2.3650357907332147,"incumbent":2.0340916993696188}}
+C band on slow + burst leg vs A at 2x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.09774921033129792,"se":0.09590953562227977,"z":1.019181353523213,"p_one_sided":0.15641769618087104,"df":52.0,"n":1500,"challenger":2.1318409097009168,"incumbent":2.0340916993696188}}
+Bn dollar-neutral band vs A at 2x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.4312868373659503,"se":0.12697666186837525,"z":3.396583521883925,"p_one_sided":0.0006574532624907771,"df":52.0,"n":1500,"challenger":2.465378536735569,"incumbent":2.0340916993696188}}
+B vs C at 2x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.23319488103229807,"se":0.0854072099312144,"z":2.7303887016109005,"p_one_sided":0.004307723477526026,"df":52.0,"n":1500,"challenger":2.3650357907332147,"incumbent":2.1318409097009168}}
+B one band vs A best EMA at 3x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.6226850691917533,"se":0.14323040579339458,"z":4.347436326403746,"p_one_sided":3.2155461340385625e-05,"df":52.0,"n":1500,"challenger":1.6914465266462937,"incumbent":1.0687614574545405}}
+C band on slow + burst leg vs A at 3x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.11086289463123651,"se":0.09532092183416924,"z":1.1630489141104383,"p_one_sided":0.12505959629563504,"df":52.0,"n":1500,"challenger":1.179624352085777,"incumbent":1.0687614574545405}}
+Bn dollar-neutral band vs A at 3x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.774813873943941,"se":0.14061222292800463,"z":5.510288208306444,"p_one_sided":5.645095725173013e-07,"df":52.0,"n":1500,"challenger":1.8435753313984815,"incumbent":1.0687614574545405}}
+B vs C at 3x cost | {"function":"sharpe_diff_test","result":{"statistic":"sharpe_diff","delta":0.5118221745605167,"se":0.1052175679753159,"z":4.864417458124393,"p_one_sided":5.523343621988301e-06,"df":52.0,"n":1500,"challenger":1.6914465266462937,"incumbent":1.179624352085777}}
+
+-- the same tests, one compact line each (delta, se, z, one-sided p copied from the JSON lines above) --
+B one band vs A best EMA at 0x cost            delta -0.2136 se 0.1233 z -1.73 p 0.9555
+C band on slow + burst leg vs A at 0x cost     delta +0.0623 se 0.0972 z +0.64 p 0.2623
+Bn dollar-neutral band vs A at 0x cost         delta -0.2164 se 0.1206 z -1.79 p 0.9608
+B vs C at 0x cost                              delta -0.2759 se 0.0743 z -3.72 p 0.9998
+B one band vs A best EMA at 2x cost            delta +0.3309 se 0.1300 z +2.55 p 0.0069
+C band on slow + burst leg vs A at 2x cost     delta +0.0977 se 0.0959 z +1.02 p 0.1564
+Bn dollar-neutral band vs A at 2x cost         delta +0.4313 se 0.1270 z +3.40 p 0.0007
+B vs C at 2x cost                              delta +0.2332 se 0.0854 z +2.73 p 0.0043
+B one band vs A best EMA at 3x cost            delta +0.6227 se 0.1432 z +4.35 p 0.0000
+C band on slow + burst leg vs A at 3x cost     delta +0.1109 se 0.0953 z +1.16 p 0.1251
+Bn dollar-neutral band vs A at 3x cost         delta +0.7748 se 0.1406 z +5.51 p 0.0000
+B vs C at 3x cost                              delta +0.5118 se 0.1052 z +4.86 p 0.0000

@@ -1,0 +1,26 @@
+{
+  "posted": "M000097",
+  "kind": "result",
+  "evidence": {
+    "eval_id": "E000085",
+    "split": "train",
+    "cand_id": "cb3ddd3672d3",
+    "valid": true,
+    "score": 3.714758613421098,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.26169162305377036,
+      "gross_exposure": 0.9103392944120502,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.027023083799878944,
+      "hit_rate": 0.5866666666666667,
+      "gross_sharpe": 4.752252215331731,
+      "annual_return": 0.2212281402404393,
+      "annual_volatility": 0.0595538400371861,
+      "annual_cost": 0.06594628900955014,
+      "n_days": 1500.0
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,82 @@
+D_vs_A__k0__all	replayed series of E000083 vs E000082 re-priced at 0x	all
+D_vs_A__k0__t1	replayed series of E000083 vs E000082 re-priced at 0x	t1
+D_vs_A__k0__t2	replayed series of E000083 vs E000082 re-priced at 0x	t2
+D_vs_A__k0__t3	replayed series of E000083 vs E000082 re-priced at 0x	t3
+D_vs_A__k1__all	evaluator series E000083 vs E000082	all
+D_vs_A__k1__t1	evaluator series E000083 vs E000082	t1
+D_vs_A__k1__t2	evaluator series E000083 vs E000082	t2
+D_vs_A__k1__t3	evaluator series E000083 vs E000082	t3
+D_vs_A__k2__all	replayed series of E000083 vs E000082 re-priced at 2x	all
+D_vs_A__k2__t1	replayed series of E000083 vs E000082 re-priced at 2x	t1
+D_vs_A__k2__t2	replayed series of E000083 vs E000082 re-priced at 2x	t2
+D_vs_A__k2__t3	replayed series of E000083 vs E000082 re-priced at 2x	t3
+D_vs_A__k3__all	replayed series of E000083 vs E000082 re-priced at 3x	all
+D_vs_A__k3__t1	replayed series of E000083 vs E000082 re-priced at 3x	t1
+D_vs_A__k3__t2	replayed series of E000083 vs E000082 re-priced at 3x	t2
+D_vs_A__k3__t3	replayed series of E000083 vs E000082 re-priced at 3x	t3
+D_vs_AsD__k0__all	replayed series of E000083 vs E000085 re-priced at 0x	all
+D_vs_AsD__k0__t1	replayed series of E000083 vs E000085 re-priced at 0x	t1
+D_vs_AsD__k0__t2	replayed series of E000083 vs E000085 re-priced at 0x	t2
+D_vs_AsD__k0__t3	replayed series of E000083 vs E000085 re-priced at 0x	t3
+D_vs_AsD__k1__all	evaluator series E000083 vs E000085	all
+D_vs_AsD__k1__t1	evaluator series E000083 vs E000085	t1
+D_vs_AsD__k1__t2	evaluator series E000083 vs E000085	t2
+D_vs_AsD__k1__t3	evaluator series E000083 vs E000085	t3
+D_vs_AsD__k2__all	replayed series of E000083 vs E000085 re-priced at 2x	all
+D_vs_AsD__k2__t1	replayed series of E000083 vs E000085 re-priced at 2x	t1
+D_vs_AsD__k2__t2	replayed series of E000083 vs E000085 re-priced at 2x	t2
+D_vs_AsD__k2__t3	replayed series of E000083 vs E000085 re-priced at 2x	t3
+D_vs_AsD__k3__all	replayed series of E000083 vs E000085 re-priced at 3x	all
+D_vs_AsD__k3__t1	replayed series of E000083 vs E000085 re-priced at 3x	t1
+D_vs_AsD__k3__t2	replayed series of E000083 vs E000085 re-priced at 3x	t2
+D_vs_AsD__k3__t3	replayed series of E000083 vs E000085 re-priced at 3x	t3
+D07_vs_AsD07__k0__all	replayed series of E000088 vs E000089 re-priced at 0x	all
+D07_vs_AsD07__k0__t1	replayed series of E000088 vs E000089 re-priced at 0x	t1
+D07_vs_AsD07__k0__t2	replayed series of E000088 vs E000089 re-priced at 0x	t2
+D07_vs_AsD07__k0__t3	replayed series of E000088 vs E000089 re-priced at 0x	t3
+D07_vs_AsD07__k1__all	evaluator series E000088 vs E000089	all
+D07_vs_AsD07__k1__t1	evaluator series E000088 vs E000089	t1
+D07_vs_AsD07__k1__t2	evaluator series E000088 vs E000089	t2
+D07_vs_AsD07__k1__t3	evaluator series E000088 vs E000089	t3
+D07_vs_AsD07__k2__all	replayed series of E000088 vs E000089 re-priced at 2x	all
+D07_vs_AsD07__k2__t1	replayed series of E000088 vs E000089 re-priced at 2x	t1
+D07_vs_AsD07__k2__t2	replayed series of E000088 vs E000089 re-priced at 2x	t2
+D07_vs_AsD07__k2__t3	replayed series of E000088 vs E000089 re-priced at 2x	t3
+D07_vs_AsD07__k3__all	replayed series of E000088 vs E000089 re-priced at 3x	all
+D07_vs_AsD07__k3__t1	replayed series of E000088 vs E000089 re-priced at 3x	t1
+D07_vs_AsD07__k3__t2	replayed series of E000088 vs E000089 re-priced at 3x	t2
+D07_vs_AsD07__k3__t3	replayed series of E000088 vs E000089 re-priced at 3x	t3
+AsD_vs_A__k1__all	evaluator series E000085 vs E000082	all
+AsD_vs_A__k1__t1	evaluator series E000085 vs E000082	t1
+AsD_vs_A__k1__t2	evaluator series E000085 vs E000082	t2
+AsD_vs_A__k1__t3	evaluator series E000085 vs E000082	t3
+D07_vs_D__k1__all	evaluator series E000088 vs E000083	all
+D07_vs_D__k1__t1	evaluator series E000088 vs E000083	t1
+D07_vs_D__k1__t2	evaluator series E000088 vs E000083	t2
+D07_vs_D__k1__t3	evaluator series E000088 vs E000083	t3
+A_vs_A150__k1__all	evaluator series E000082 vs E000086	all
+A_vs_A400__k1__all	evaluator series E000082 vs E000087	all
+A_vs_P__k1__all	evaluator series E000082 vs E000027	all
+A_vs_P__k1__t1	evaluator series E000082 vs E000027	t1
+A_vs_P__k1__t2	evaluator series E000082 vs E000027	t2
+A_vs_P__k1__t3	evaluator series E000082 vs E000027	t3
+A07_vs_A__k1__all	evaluator series E000092 vs E000082	all
+A07_vs_A__k1__t1	evaluator series E000092 vs E000082	t1
+A07_vs_A__k1__t2	evaluator series E000092 vs E000082	t2
+A07_vs_A__k1__t3	evaluator series E000092 vs E000082	t3
+D07_vs_A07__k0__all	replayed series of E000088 vs E000092 re-priced at 0x	all
+D07_vs_A07__k0__t1	replayed series of E000088 vs E000092 re-priced at 0x	t1
+D07_vs_A07__k0__t2	replayed series of E000088 vs E000092 re-priced at 0x	t2
+D07_vs_A07__k0__t3	replayed series of E000088 vs E000092 re-priced at 0x	t3
+D07_vs_A07__k1__all	evaluator series E000088 vs E000092	all
+D07_vs_A07__k1__t1	evaluator series E000088 vs E000092	t1
+D07_vs_A07__k1__t2	evaluator series E000088 vs E000092	t2
+D07_vs_A07__k1__t3	evaluator series E000088 vs E000092	t3
+D07_vs_A07__k2__all	replayed series of E000088 vs E000092 re-priced at 2x	all
+D07_vs_A07__k2__t1	replayed series of E000088 vs E000092 re-priced at 2x	t1
+D07_vs_A07__k2__t2	replayed series of E000088 vs E000092 re-priced at 2x	t2
+D07_vs_A07__k2__t3	replayed series of E000088 vs E000092 re-priced at 2x	t3
+D07_vs_A07__k3__all	replayed series of E000088 vs E000092 re-priced at 3x	all
+D07_vs_A07__k3__t1	replayed series of E000088 vs E000092 re-priced at 3x	t1
+D07_vs_A07__k3__t2	replayed series of E000088 vs E000092 re-priced at 3x	t2
+D07_vs_A07__k3__t3	replayed series of E000088 vs E000092 re-priced at 3x	t3

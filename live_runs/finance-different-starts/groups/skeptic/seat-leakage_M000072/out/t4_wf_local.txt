@@ -1,0 +1,16 @@
+============================== wf_f03_A.py
+lookahead_check: ok=True cuts_checked=18 violations=0
+cold call vs calls in sequence on days 0, 1, 59, 60, 61, 300, 700, 1100, 1499: max_abs_diff=0.000e+00
+days    0-  59 held configuration (days): rank h=0: 60
+days   60- 499 held configuration (days): linear h=4: 230, linear h=3: 204, linear h=2: 3, rank h=6: 3
+days  500- 999 held configuration (days): linear h=3: 325, linear h=4: 175
+days 1000-1499 held configuration (days): linear h=3: 423, linear h=2: 77
+configuration switches over the 1500 days: 69 ; share of days 500-1499 on a linear shape: 1.000 ; on half-life 2-4: 1.000 ; on half-life 0: 0.000
+============================== wf_f03_B.py
+lookahead_check: ok=True cuts_checked=18 violations=0
+cold call vs calls in sequence on days 0, 1, 59, 60, 61, 300, 700, 1100, 1499: max_abs_diff=0.000e+00
+days    0-  59 held configuration (days): rank h=0: 60
+days   60- 499 held configuration (days): linear h=4: 202, linear h=3: 187, linear h=2: 27, linear h=6: 21, rank h=6: 3
+days  500- 999 held configuration (days): linear h=1: 143, linear h=2: 119, linear h=4: 100, linear h=3: 78, rank h=6: 40, linear h=6: 17
+days 1000-1499 held configuration (days): linear h=4: 104, rank h=2: 93, linear h=3: 75, linear h=1: 56, rank h=3: 35, linear h=2: 33
+configuration switches over the 1500 days: 187 ; share of days 500-1499 on a linear shape: 0.788 ; on half-life 2-4: 0.637 ; on half-life 0: 0.000

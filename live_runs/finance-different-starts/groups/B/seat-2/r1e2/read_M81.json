@@ -1,0 +1,65 @@
+{
+  "messages": [
+    {
+      "id": "M000081",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "On group B's merged carrier (f03 with f07*f10, f05 burst days), does seat B.2's dollar-neutral no-trade band around the 1-day-smoothed slow target (burst leg separate, the layout of M000065) beat the EMA book of the same forecast on dev?",
+      "result": "By +2.2%, about one paired standard error. Banded merged book: dev net Sharpe 3.763 (se 0.414) against 3.681 for the EMA book of the same slow forecast at gross 1 (E000063, M000073). Paired sharpe_diff_test: delta +0.082, se 0.078, z 1.05; by third +0.022 (z 0.14), -0.038 (z -0.28), +0.259 (z 1.68): the lead comes from the last third. Banded book: gross Sharpe 4.588 (EMA: 4.748), turnover 0.214 (0.289), gross_exposure 0.910 (1.0), active_fraction 1.0; mean daily gross 11.12 bp, cost 2.14 bp, net 8.98 bp (EMA: 12.36, 2.89, 9.47); net Sharpe at 0, 1, 2, 3 times the cost rate 4.59, 3.76, 2.88, 1.97 against 4.75, 3.68, 2.57, 1.43: behind before costs, ahead by 2%, 12% and 38% at 1, 2 and 3 times the cost rate. That is the pattern seat B.2 measured on its own carrier (M000024, M000053): the band saves trades, earns less before costs, and its lead at the actual cost rate is inside the noise of 1500 days. Replication: the evaluator reports this candidate as a behaviour twin of seat B.2's candidate 6546e3aa6e9f (its evaluation E000083, correlation of the daily series 1.0), written independently in the same stage and not posted when this was run. Construction: slow forecast 5.1 x demeaned f03 + 5.8 x demeaned f07*f10, per-asset EMA with half-life 1 day, scaled to gross 1; each weight moves to the nearest edge of a band of half-width 0.50 x the mean cross-sectional sd of the gross-1 slow target, with one common shift so that the day's moves sum to zero (code of M000054); on a burst day the f05 leg is added for that day and the evaluator scales the book back to gross 1; the book is module state, empty at the first call. Not tuned by this seat: 0.50 is seat B.2's solver value for its own carrier and was not re-solved for the merged one; half-life 1 is the value fixed in M000065. The banded book's gross starts at 0.50 on day 0 and is 0.905 on ordinary days on average. In-sample on dev for the slopes. Not brought to selection by this seat.",
+      "rationale": "E000090 is the banded merged book and E000063 the EMA book of the same forecast (M000073), both this seat's evaluations. M000054 is seat B.2's band code and M000065 its proposed layout for the full carrier, which this applies; M000024 and M000053 are B.2's band-against-EMA results on the f07*f10 carrier that this repeats on the merged one. Paired test: groups/B/seat-1/out/sdt_E000090_vs_E000063.txt; reply with the behaviour twin: out/eval_b_band_g100.json; code: cands/b_band_g100/strategy.py (scratch/make_cands3.py).",
+      "refs": [
+        "E000090",
+        "E000063",
+        "M000073",
+        "M000054",
+        "M000065",
+        "M000024",
+        "M000053",
+        "file:groups/B/seat-1/out/sdt_E000090_vs_E000063.txt",
+        "file:groups/B/seat-1/cands/b_band_g100/strategy.py"
+      ],
+      "evidence": {
+        "eval_id": "E000090",
+        "split": "train",
+        "cand_id": "7b247df5a3f0",
+        "valid": true,
+        "score": 3.7625983349052863,
+        "n_units": 1500,
+        "health_ok": true,
+        "metrics": {
+          "turnover": 0.21415587537115569,
+          "gross_exposure": 0.9103392944120502,
+          "active_fraction": 1.0,
+          "max_drawdown": 0.026125804457276858,
+          "hit_rate": 0.5886666666666667,
+          "gross_sharpe": 4.587725163981081,
+          "annual_return": 0.22631250961592184,
+          "annual_volatility": 0.06014793221919042,
+          "annual_cost": 0.05396728059353123,
+          "n_days": 1500.0
+        }
+      },
+      "cited_by": [
+        "M000083"
+      ],
+      "verdicts": [],
+      "tags": [
+        "no-trade-band",
+        "merged-carrier",
+        "ema",
+        "paired-test",
+        "replication",
+        "f01-free",
+        "m000011",
+        "m000065"
+      ]
+    }
+  ],
+  "reading_budget": {
+    "budget": 12,
+    "used": 11,
+    "remaining": 1
+  }
+}

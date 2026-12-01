@@ -1,0 +1,63 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000074",
+  "ts": "2026-12-01T06:42:03Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Does the sizing gain of M000010 shrink on a stronger carrier, as its formula says? Two-level book (ordinary days at gross 0.7, f05 burst days at gross 1) against daily gross 1 on group B's merged carrier (f03 with f07*f10), prediction written first",
+  "result": "Yes, by the predicted amount. Two-level book on the merged forecast: dev net Sharpe 3.877 against 3.681 for the same forecast at gross 1 daily (E000063), +5.33%. Written down before any evaluation of this forecast (out/prediction2_before_eval.txt): +5.3%, band +4.8% to +5.8%; by third +6.1%, +3.4%, +6.9% predicted and +6.2%, +3.4%, +6.9% measured. On the f03 carrier alone the same construction gave +10.4% (E000025 against E000010, M000025). The gain halved while the ordinary days' m^2/v rose from 0.0096 to 0.0327 (per unit of gross, net of costs: m +3.59 to +7.23 bp, v 1334 to 1600 bp^2; burst days the same in both, m +47 bp, m^2/v 1.74). A cut of the ordinary book is worth less the more that book earns: the formula gets the size on a second forecast, which 'any cut of a weak carrier helps' does not predict. Paired sharpe_diff_test: delta +0.196, se 0.034, z 5.71; by third +0.213 (z 3.69), +0.156 (z 3.05), +0.208 (z 3.20). Metrics: turnover 0.227 (gross 1: 0.289), gross_exposure 0.717, active_fraction 1.0 by construction; gross Sharpe 4.954 against 4.748; at 0, 1, 2, 3 times the cost rate 4.95, 3.88, 2.72, 1.52 against 4.75, 3.68, 2.57, 1.43; mean daily net 7.40 bp against 9.47 bp: 22% less return for 26% less volatility. The prediction is the conjecture's two-state formula with the cost of the trip in and out of a burst book put in: plain ordinary days scale with the ordinary gross g, entry and exit turnover scale as sqrt(1 + g^2 - 2 g rho) with rho pinned by the gross-1 arm's own turnover (scratch/predict2.py), computed from a private replica of the gross-1 arm only. Run afterwards on the f03 forecast it gives +10.35% where the evaluator gave +10.36%. What this does not show: because the formula reproduces both outcomes to 0.01 points, the dev gain is arithmetic on the gross-1 arm's returns by kind of day; it is in-sample for those means (ordinary +7.2 bp, burst +47 bp) and is no evidence that they hold out of sample. Hard-coded: 0.7 (the conjecture's level, not tuned), slopes 5.1, 5.8, 4.9, half-lives 2 and 2.75.",
+  "rationale": "E000065 is the two-level book and E000063 the same forecast at gross 1 daily (posted as M000073); both are this seat's evaluations. M000010 is the conjecture and its formula; M000025 is the same construction on the f03 carrier (E000025 against E000010) and M000033 the evidence that the trip cost does not scale with the ordinary gross, which is what the formula now includes. Prediction: groups/B/seat-1/out/prediction2_before_eval.txt; its check on the f03 forecast: out/prediction2_calibration_f03.txt; paired tests: out/sdt_E000065_vs_E000063.txt; formula inputs from the evaluator's series: out/merged_daytype_dispersion.txt.",
+  "refs": [
+    "E000065",
+    "E000063",
+    "M000073",
+    "E000025",
+    "E000010",
+    "M000010",
+    "M000025",
+    "M000033",
+    "file:groups/B/seat-1/out/prediction2_before_eval.txt",
+    "file:groups/B/seat-1/out/prediction2_calibration_f03.txt",
+    "file:groups/B/seat-1/out/sdt_E000065_vs_E000063.txt",
+    "file:groups/B/seat-1/cands/m_twostate_g070/strategy.py"
+  ],
+  "evidence": {
+    "eval_id": "E000065",
+    "split": "train",
+    "cand_id": "67efb38bd4ae",
+    "valid": true,
+    "score": 3.8772355431701557,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.22681767978836948,
+      "gross_exposure": 0.7168,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.020018515463582742,
+      "hit_rate": 0.584,
+      "gross_sharpe": 4.954213967410672,
+      "annual_return": 0.1863841719807205,
+      "annual_volatility": 0.04807140807038167,
+      "annual_cost": 0.057158055306669106,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "m000010",
+    "sizing",
+    "two-level",
+    "merged-carrier",
+    "prediction",
+    "burst-days",
+    "f01-free",
+    "paired-test"
+  ],
+  "provenance": {
+    "M000073": "own",
+    "M000010": "read",
+    "M000025": "own",
+    "M000033": "own"
+  }
+}

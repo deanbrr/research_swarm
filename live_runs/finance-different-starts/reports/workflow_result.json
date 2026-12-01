@@ -1,0 +1,185 @@
+{
+  "ok": true,
+  "run": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1",
+  "problem": {
+    "name": "finance-signal",
+    "domain": "finance",
+    "regime": "statistical"
+  },
+  "scale": {
+    "preset": "smoke",
+    "groups": 2,
+    "seats": 2,
+    "stages": 2,
+    "rounds_planned": 1
+  },
+  "rounds_run": 1,
+  "stop_reason": "completed the planned 1 round(s)",
+  "champion": {
+    "cand_id": "67efb38bd4ae",
+    "is_baseline": false,
+    "snapshot": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/candidates/67efb38bd4ae"
+  },
+  "releases": 1,
+  "rounds": [
+    {
+      "round": 1,
+      "groups": [
+        {
+          "group": "A",
+          "title": "The slow signal f01: what a conventional book on it is worth after costs",
+          "seats": 2,
+          "long_shot": false,
+          "owner_hypothesis": false,
+          "does_without": "",
+          "forecast": 0.5
+        },
+        {
+          "group": "B",
+          "title": "Long shot: the event book as a control problem (day-level sizing, M000010; no-trade band, M000011), without f01",
+          "seats": 2,
+          "long_shot": true,
+          "owner_hypothesis": false,
+          "does_without": "f01, the feature the scout ranked first on dev (M000004: mean daily IC +0.058, t=+14.3), in any form: raw, smoothed, ranked, or inside a fitted combination",
+          "forecast": 0.15
+        }
+      ],
+      "messages_posted": 96,
+      "seat_verdicts": {
+        "viable": 2,
+        "partial": 2,
+        "empty": 0
+      },
+      "mechanical": {
+        "checked": 95,
+        "verified": 20,
+        "refuted": 0
+      },
+      "skeptic_verdicts": [
+        {
+          "target": "M000091",
+          "lens": "leakage",
+          "verdict": "verified"
+        },
+        {
+          "target": "M000072",
+          "lens": "leakage",
+          "verdict": "verified"
+        }
+      ],
+      "digest": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/context/digest-r1.md",
+      "digest_summary": "1. The round 1 digest is written and posted as M000138. It cites 103 of the round's 137 messages, all of which were read in full. It runs to about 1,530 words of text plus 136 message-id citations, slightly over the 1,500-word guide.\n2. Standing: the baseline ed42f8a4f1e8 is still the incumbent (dev 0.2671, coarse selection -0.8418) and no gate has been run. Seven selection looks were taken; all re-ran identically and none gained on the placebo split. None of the 28 verdicts is a refutation.\n3. Challengers by coarse selection score, no tie: (1) M000091, group B, 2.5253 (dev 3.8772): EMA of f03 and f07*f10 plus f05 on burst days, ordinary days at gross 0.7. (2) M000072, group A, 0.8418 (dev 1.7619): z-score of a 3-day EMA of f03. Both have the bit true and passed the mechanical check, health gates and a leakage attack.\n4. The three f01-holding books taken to selection missed the bit (0.0, 0.0, -0.8418) after leading the incumbent on dev by +4.0 to +5.0. On dev, smoothing f03 saves cost, not return, and a label-rotated copy of the group A finalist's construction still beats the incumbent's. Two-level sizing is +0.196 (se 0.034) on the merged carrier; the no-trade band's lead is +0.008 (se 0.071) after a level control; f03 and f07*f10 fade in the last 250 dev days.\n5. Counts: 12 tier-A candidates (7 with a selection look), 14 fact lines, 8 dead ends, 3 conflicts, 10 open items, 4 withdrawn entries (1 superseded message and 3 corrected statements; nothing was refuted). Two choices of mine: the six scout facts verified by source-check are labelled B* rather than tier A, and the digest message carries only its 32 most load-bearing references because of the board's limit.",
+      "conflicts": [
+        "M000005 vs M000134: is f05's burst relation over after one day (next-day IC +0.016, t +1.0) or does it linger (by slope, days t+1 to t+10 carry 44% of the day-0 slope, t +1.93, overlapping windows ignored)? Decided by a dev evaluation of a burst leg held 2 to 10 days against the one-day leg, paired on the evaluator's series.",
+        "M000133 vs M000100: is f03's relation linear (Wald test on raw f03 decile means does not reject a line, p 0.50) or carried by the extreme names (EMA3 z-score: slope +0.87 (se 1.71) for |z| < 1 against +5.42 (se 0.84) outside, cells treated as independent)? Decided by the inner-outer slope difference re-estimated with day-clustered standard errors.",
+        "M000082 vs M000092: the learned-slope rule beat the incumbent in three of three synthetic f01 breaks on dev, yet missed the selection bit. Decided by a break variant that starts with f03's learned slope near zero (as at the end of dev: b3 +0.57 bp), or by the same file on a slice whose 250-day window lies wholly after day 1504."
+      ],
+      "shared_gaps": [
+        "No construction choice (shape, half-life, sizing, band, learned slopes) has a held-out measurement; each selection look scored a whole book once, in 0.84 buckets. Named by 4 seats (A.1, A.2, B.1, B.2; both groups). Check: a host-run paired test on one fresh slice of a finalist against its own control file (for sizing, cands/m_twostate_g070 against cands/m_armA_norm, M000096).",
+        "Whether f03, the carrier of both finalists, still predicts after day 1499: a bucket cannot separate its signal from the cost saving, and it faded in the last 250 dev days. Named by 3 seats (A.1, B.1, B.2; both groups). Check: the finalist against its label-rotated twin (same trades, no information; the construction of M000131) on a fresh slice.",
+        "Held-out turnover is unobserved, because selection replies return only 'health ok': one finalist needs f03's ordering to stay as persistent as on dev, the other needs bursts to stay near 5.6% of days. Named by 2 seats (A.1, B.1; both groups) and 1 reviewer (of M000072). Check: the host's turnover and active_fraction for each finalist on the slice it scores.",
+        "That f05[t] is known and tradable at the close of day t. Named by 1 seat (B.2) and 1 reviewer (of M000091). Check: none inside the run; PROBLEM.md asserts it and the evaluator does not model execution, so only the problem owner can confirm the timestamp.",
+        "Each finalist's selection look depends on earlier looks at the same 355 days (dev R2 0.949 for M000091; correlation 0.84 for M000072, whose 'f03 only' form was chosen after four published replies). Named by both leakage reviewers (M000130, M000131); this one comes from their verdict texts, not the pooled caveat list. Check: a fresh slice.",
+        "f03 beyond the dev range (largest within-day z about 3.6): what a linear book does there and what the relation is. Named by 2 seats (A.1, A.2; group A only). Check: the normal-score twin of the finalist (M000099, immune to out-of-range values) beside the z-score file on a fresh slice.",
+        "What 'equal size' means when a trading rule changes the book's gross: the band's dev lead is +0.068, +0.048 or +0.008 depending on the control (M000094, M000097, M000109). Named by 2 seats (B.1, B.2; group B only). Check: one dev evaluation of the band with its target gross raised to the EMA book's level.",
+        "The placebo split, which seats cannot run. Named by 2 seats (A.1, B.2; both groups). Already closed on the board: the host ran it on all seven looked candidates and none gained (z -1.38 to +0.70; M000110-M000114, M000116, M000117).",
+        "Cold start on real held-out history. Named by 2 seats (A.2, B.2; both groups). Partly answered on the board: both files came back valid and health ok on the selection split (M000092, M000060); the host's active_fraction there would show the first days.",
+        "Paired tests at cost rates other than 1x on the evaluator's own series. Named by 2 seats (A.1, A.2; group A only). Already answered on the board: replay-and-reprice reproduces the evaluator's Sharpe at every multiple to 6.7e-16 (groups/A/seat-1/reprice.py, M000084; also M000062)."
+      ],
+      "lines": {
+        "summary": "round 1 (alike = how closely two seats' candidates move together unit by unit on the dev split once what each shares with the incumbent is taken out; 0.8 or more counts as one line). first drafts: 4 seats, -0.02 to 0.90 alike (mean 0.18), 3 distinct lines [A.1 A.2; B.1; B.2], the closest two lines 0.17 alike. end of round: 4 seats, 0.04 to 0.83 alike (mean 0.26), 3 distinct lines [B.1 B.2; A.1; A.2], the closest two lines 0.31 alike.",
+        "measured": true,
+        "first_drafts_seats": 4,
+        "first_drafts_lines": 3,
+        "first_drafts_alike": 0.179476,
+        "first_drafts_one_idea": false,
+        "end_seats": 4,
+        "end_lines": 3,
+        "end_alike": 0.257612,
+        "end_one_idea": false
+      },
+      "gate": {
+        "round": 1,
+        "decision": "released",
+        "challenger": "67efb38bd4ae",
+        "delta": 3.715449280670808,
+        "se": 0.7440688630239185,
+        "z": 4.993421261536343,
+        "note": ""
+      },
+      "champion": "67efb38bd4ae"
+    }
+  ],
+  "certificate": null,
+  "replication": null,
+  "redteam": [],
+  "digest": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/context/digest-r1.md",
+  "scouting": {
+    "mode": "deep",
+    "web": false,
+    "shares": [
+      {
+        "round": 1,
+        "share": "data",
+        "mode": "single pass",
+        "scout": "scout.1",
+        "researchers": 1,
+        "messages": 9,
+        "summary": "Nine `fact` messages posted (round 1), all on the public dev file only; the host verified every quote, and a re-run of the driver after posting reproduced all nine evidence bundles byte for byte. I ran no evaluations and used no web tools (the share needed none; they were listed as available but I never loaded them).\n\n1. The panel is clean and simple (M000001, M000002). There are no missing, duplicate, stale or impossible values, and features are stored at float16 precision. Returns have one market factor, fat tails (Student-t about 6.5 df), and no clusters, autocorrelation or volatility clust"
+      }
+    ]
+  },
+  "leaps": [
+    {
+      "round": 1,
+      "posted": 2,
+      "ideas": [
+        {
+          "id": "M000010",
+          "title": "Never normalise the book to gross 1: forecast-proportional weights at one fixed scale, ordinary-day gross near 0.7",
+          "method": "Invert (the shared assumption 'gross 1 every day', and mean return or IC as the proxy for Sharpe)",
+          "confidence": 0.15
+        },
+        {
+          "id": "M000011",
+          "title": "One no-trade band for the whole target, burst days included: the trading rule as a scalar proportional-cost control prob",
+          "method": "Transplant (inventory and cash-balance theory, singular stochastic control with proportional costs)",
+          "confidence": 0.12
+        }
+      ]
+    }
+  ],
+  "panel": null,
+  "owner_hypothesis": null,
+  "vault": "sealed",
+  "charters_planned": null,
+  "files": {
+    "report": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/reports/REPORT.md",
+    "certificate": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/reports/certificate.json",
+    "method_card": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/reports/method_card.md",
+    "blackboard": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/blackboard/msgs",
+    "ledger": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/ledger"
+  },
+  "output_tokens": {
+    "total": 2734914,
+    "by_kind": {
+      "host": 0,
+      "scout": 0,
+      "direct": 480542,
+      "explore": 1499347,
+      "verify": 569196,
+      "consolidate": 185006,
+      "gate": 823,
+      "certify": 0
+    },
+    "exploration_share": 0.55,
+    "note": "exploration_share = share of output tokens spent exploring (scouts + seats); the rest is direction, verification, consolidation, gating. Read from the session token meter between phases, so anything else running in the session at the same time is included."
+  },
+  "warnings": [],
+  "usage": {
+    "subagent_tokens": 5987392,
+    "agent_count": 20,
+    "duration_ms": 17240614,
+    "note": "Two launches of the same run. The first (workflow wf_2c049e06-bcd, first launch) ran the preflight and the scout and stopped when the synthesist and director failed on a network error (DNS ENOTFOUND): 4 sessions, 494,404 tokens, 3,625,700 ms. The resume replayed the preflight and the scout from cache (no tokens) and ran 16 sessions: 5,492,988 tokens, 13,614,914 ms. The figures above are the sums."
+  }
+}

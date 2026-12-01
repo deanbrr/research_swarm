@@ -1,0 +1,21 @@
+{
+  "posted": "M000082",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/A/seat-2/facts/A2_s2_break_tests.txt",
+    "artifact_sha256": "a6d0c9eee54c83a94dfbf121fd5b14d118bd98a9240c75662efa511d2f649363",
+    "quotes": [
+      "days 750-1104: incumbent rank(f03) +0.4524 | z(EMA3 f03), no f01 in it +1.7519",
+      "days 750-1104: fixed z(EMA3 f01) after the break, seeds 1/2/3: +0.0485 / -1.0372 / +0.6021",
+      "days 750-1104: learned slopes MEMORY 250 after the break, seeds 1/2/3: +1.3629 / +1.0851 / +1.7405",
+      "days 750-1104, learned MEMORY 250 minus incumbent: +0.9104 (se 0.5781, z +1.575) | +0.6327 (se 0.5447, z +1.162) | +1.2881 (se 0.5456, z +2.361",
+      "days 750-1104, learned MEMORY 250 minus z(EMA3 f03): -0.3890 (se 0.3214, z -1.211) | -0.6668 (se 0.4116, z -1.620) | -0.0114 (se 0.5050, z -0.023",
+      "days 1000-1499: fixed z(EMA3 f01) after the break, seeds 1/2/3: -0.9057 / -1.2087 / -1.2695",
+      "days 1000-1499: learned slopes MEMORY 250 after the break, seeds 1/2/3: +0.8225 / +1.2031 / +1.2803",
+      "days 1000-1499, learned MEMORY 250 minus z(EMA3 f03): -0.3947 (se 0.1926, z -2.049) | -0.0140 (se 0.3128, z -0.045) | +0.0632 (se 0.3810, z +0.166"
+    ],
+    "quotes_verified": true,
+    "command": "for each of cands/c11_z_ema3_f01.py, c12_learned_ema3_m125.py, c13_learned_ema3_m250.py and seed 1, 2, 3: python groups/A/seat-2/mk_break.py <cand> <variant> 750 <seed>; SW eval the variant on train; bash groups/A/seat-2/paired2.sh <eval> <eval> <label> 750:1105 1000:1500 for each pair; python groups/A/seat-2/prebreak_check.py > out/prebreak_equality.txt; python groups/A/seat-2/mk_facts_s2.py"
+  },
+  "warnings": []
+}

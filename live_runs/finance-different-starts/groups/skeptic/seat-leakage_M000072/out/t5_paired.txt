@@ -1,0 +1,38 @@
+# paired sharpe_diff_test (ewc, annualised) on the evaluator's daily net series of my own dev evaluations
+# E000138 fixed snapshot 3643665e5ffa | E000159 incumbent | E000154 walk-forward A (all past days) | E000155 walk-forward B (last 250 days)
+# E000141..E000145 the snapshot with LAG = 1, 2, 3, 5, 10
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 0-1499): sharpe_challenger=1.6487 sharpe_incumbent=1.7625 delta=-0.1138 se=0.0456 z=-2.50 n=1500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 0-1499): sharpe_challenger=1.4186 sharpe_incumbent=1.7625 delta=-0.3439 se=0.1098 z=-3.13 n=1500
+E000154 minus E000159 (walk-forward A vs incumbent; days 0-1499): sharpe_challenger=1.6487 sharpe_incumbent=0.2672 delta=+1.3815 se=0.2160 z=+6.40 n=1500
+E000155 minus E000159 (walk-forward B vs incumbent; days 0-1499): sharpe_challenger=1.4186 sharpe_incumbent=0.2672 delta=+1.1514 se=0.2155 z=+5.34 n=1500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=0.2672 delta=+1.4953 se=0.2093 z=+7.14 n=1500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 0-499): sharpe_challenger=1.4639 sharpe_incumbent=1.7524 delta=-0.2886 se=0.1338 z=-2.16 n=500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 0-499): sharpe_challenger=1.4282 sharpe_incumbent=1.7524 delta=-0.3242 se=0.1390 z=-2.33 n=500
+E000154 minus E000159 (walk-forward A vs incumbent; days 0-499): sharpe_challenger=1.4639 sharpe_incumbent=0.2405 delta=+1.2233 se=0.3170 z=+3.86 n=500
+E000155 minus E000159 (walk-forward B vs incumbent; days 0-499): sharpe_challenger=1.4282 sharpe_incumbent=0.2405 delta=+1.1877 se=0.3095 z=+3.84 n=500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 0-499): sharpe_challenger=1.7524 sharpe_incumbent=0.2405 delta=+1.5119 se=0.3094 z=+4.89 n=500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 500-999): sharpe_challenger=2.2806 sharpe_incumbent=2.3188 delta=-0.0382 se=0.0511 z=-0.75 n=500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 500-999): sharpe_challenger=2.1762 sharpe_incumbent=2.3188 delta=-0.1426 se=0.1084 z=-1.31 n=500
+E000154 minus E000159 (walk-forward A vs incumbent; days 500-999): sharpe_challenger=2.2806 sharpe_incumbent=1.1298 delta=+1.1508 se=0.3177 z=+3.62 n=500
+E000155 minus E000159 (walk-forward B vs incumbent; days 500-999): sharpe_challenger=2.1762 sharpe_incumbent=1.1298 delta=+1.0464 se=0.2885 z=+3.63 n=500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 500-999): sharpe_challenger=2.3188 sharpe_incumbent=1.1298 delta=+1.1890 se=0.2967 z=+4.01 n=500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 1000-1499): sharpe_challenger=1.2038 sharpe_incumbent=1.2171 delta=-0.0133 se=0.0379 z=-0.35 n=500
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 1000-1499): sharpe_challenger=0.6455 sharpe_incumbent=1.2171 delta=-0.5717 se=0.2630 z=-2.17 n=500
+E000154 minus E000159 (walk-forward A vs incumbent; days 1000-1499): sharpe_challenger=1.2038 sharpe_incumbent=-0.5612 delta=+1.7650 se=0.4388 z=+4.02 n=500
+E000155 minus E000159 (walk-forward B vs incumbent; days 1000-1499): sharpe_challenger=0.6455 sharpe_incumbent=-0.5612 delta=+1.2067 se=0.4648 z=+2.60 n=500
+E000138 minus E000159 (fixed snapshot vs incumbent; days 1000-1499): sharpe_challenger=1.2171 sharpe_incumbent=-0.5612 delta=+1.7783 se=0.4536 z=+3.92 n=500
+E000154 minus E000138 (walk-forward A vs fixed snapshot; days 500-1499): sharpe_challenger=1.7404 sharpe_incumbent=1.7675 delta=-0.0271 se=0.0333 z=-0.82 n=1000
+E000155 minus E000138 (walk-forward B vs fixed snapshot; days 500-1499): sharpe_challenger=1.4138 sharpe_incumbent=1.7675 delta=-0.3537 se=0.1464 z=-2.42 n=1000
+E000154 minus E000159 (walk-forward A vs incumbent; days 500-1499): sharpe_challenger=1.7404 sharpe_incumbent=0.2809 delta=+1.4595 se=0.2725 z=+5.36 n=1000
+E000155 minus E000159 (walk-forward B vs incumbent; days 500-1499): sharpe_challenger=1.4138 sharpe_incumbent=0.2809 delta=+1.1329 se=0.2773 z=+4.09 n=1000
+E000138 minus E000159 (fixed snapshot vs incumbent; days 500-1499): sharpe_challenger=1.7675 sharpe_incumbent=0.2809 delta=+1.4866 se=0.2714 z=+5.48 n=1000
+E000141 minus E000138 (snapshot with LAG=1 vs snapshot; days 0-1499): sharpe_challenger=1.6266 sharpe_incumbent=1.7625 delta=-0.1359 se=0.0615 z=-2.21 n=1500
+E000141 minus E000159 (snapshot with LAG=1 vs incumbent; days 0-1499): sharpe_challenger=1.6266 sharpe_incumbent=0.2672 delta=+1.3594 se=0.2631 z=+5.17 n=1500
+E000142 minus E000138 (snapshot with LAG=2 vs snapshot; days 0-1499): sharpe_challenger=1.4244 sharpe_incumbent=1.7625 delta=-0.3381 se=0.1185 z=-2.85 n=1500
+E000142 minus E000159 (snapshot with LAG=2 vs incumbent; days 0-1499): sharpe_challenger=1.4244 sharpe_incumbent=0.2672 delta=+1.1572 se=0.3112 z=+3.72 n=1500
+E000143 minus E000138 (snapshot with LAG=3 vs snapshot; days 0-1499): sharpe_challenger=1.1781 sharpe_incumbent=1.7625 delta=-0.5844 se=0.1701 z=-3.44 n=1500
+E000143 minus E000159 (snapshot with LAG=3 vs incumbent; days 0-1499): sharpe_challenger=1.1781 sharpe_incumbent=0.2672 delta=+0.9109 se=0.3465 z=+2.63 n=1500
+E000144 minus E000138 (snapshot with LAG=5 vs snapshot; days 0-1499): sharpe_challenger=0.7721 sharpe_incumbent=1.7625 delta=-0.9904 se=0.2715 z=-3.65 n=1500
+E000144 minus E000159 (snapshot with LAG=5 vs incumbent; days 0-1499): sharpe_challenger=0.7721 sharpe_incumbent=0.2672 delta=+0.5049 se=0.4224 z=+1.20 n=1500
+E000145 minus E000138 (snapshot with LAG=10 vs snapshot; days 0-1499): sharpe_challenger=-0.0295 sharpe_incumbent=1.7625 delta=-1.7920 se=0.4069 z=-4.40 n=1500
+E000145 minus E000159 (snapshot with LAG=10 vs incumbent; days 0-1499): sharpe_challenger=-0.0295 sharpe_incumbent=0.2672 delta=-0.2967 se=0.5098 z=-0.58 n=1500

@@ -1,0 +1,54 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000076",
+  "ts": "2026-12-01T06:43:11Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "fact",
+  "subtask": "How concentrated is a linear (z-score) book on f03 next to the incumbent's rank book on the dev days, and what would one out-of-range value of f03 do to a day's linear book?",
+  "result": "Weights only, no return used: each candidate's positions() called day by day on the public dev file, then the evaluator's normalisation (mean removed, gross capped at 1). Rank books (the incumbent, and rank on EMA(f03) half-life 3, E000032) hold the same 40 weight sizes every day: largest absolute weight 0.0488, four largest together 0.1900, inverse sum of squared weights 30.02. Linear on EMA(f03), half-life 3 (E000054, the file of the selection look M000072): largest absolute weight per day mean 0.0769, median 0.0753, 99th percentile 0.1124, maximum 0.1204; four largest together mean 0.2527, maximum 0.3737; inverse sum of squared weights mean 25.87, minimum 19.04. The unsmoothed linear book (E000053) is the same: largest weight mean 0.0765, maximum 0.1271. So on dev the linear book puts about 1.6 times the rank book's weight on its largest name on an average day and 2.5 times on its most concentrated day, and it never leaves the range that f03's dev values allow: the largest within-day z-score of f03 in the 60,000 dev cells is 3.617 (103 cells above 3, 5 above 3.5, none above 4). Outside that range the two shapes part. Arithmetic on the weight formula, no data: with 39 values at standard normal quantiles and one value at k standard deviations, the linear book gives that one asset a weight of 0.1116 at k = 4, 0.1577 at k = 6, 0.2343 at k = 10 and 0.3597 at k = 20; a rank book gives it 0.0488 whatever k. The dev split therefore cannot show how the linear book behaves if f03 takes values beyond about 3.6 standard deviations on held-out days; the selection reply says only that the file was valid and inside both hard limits there. Not tested: a clipped or winsorised linear shape (it would change nothing on dev, where no value is that large).",
+  "rationale": "Computed by groups/A/seat-1/concentration.py from the candidate files of E000054 (M000068), E000053 (M000067), E000032 (M000032) and the incumbent; no evaluation is involved. M000072 is the selection look of the linear file, M000055 the conjecture of seat A.2 that raised out-of-range values for a z-score book on f01.",
+  "refs": [
+    "M000068",
+    "M000067",
+    "M000032",
+    "M000072",
+    "M000055",
+    "E000054",
+    "E000053",
+    "E000032"
+  ],
+  "evidence": {
+    "artifact": "groups/A/seat-1/out/s2_concentration.txt",
+    "artifact_sha256": "bfa2a75fd7b594314072ae39866999a665f44879e1496e26de7e39e3e84e671c",
+    "quotes": [
+      "largest_abs_weight_per_day: mean=0.0769 median=0.0753 p99=0.1124 max=0.1204",
+      "sum_of_4_largest_abs_weights_per_day: mean=0.2527 p99=0.3191 max=0.3737",
+      "inverse_sum_of_squared_weights_per_day: mean=25.87 min=19.04",
+      "largest_abs_weight_per_day: mean=0.0765 median=0.0753 p99=0.1133 max=0.1271",
+      "largest |within-day z-score| over all 60000 cells = 3.617; cells with |z| above 3: 103; above 3.5: 5; above 4: 0",
+      "k=10.0: weight_of_extreme_asset=0.2343",
+      "k= 4.0: weight_of_extreme_asset=0.1116",
+      "largest_abs_weight_per_day: mean=0.0488 median=0.0488 p99=0.0488 max=0.0488"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/A/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python concentration.py > out/s2_concentration.txt"
+  },
+  "tags": [
+    "f03",
+    "shape",
+    "z-score",
+    "rank",
+    "concentration",
+    "robustness",
+    "out-of-range"
+  ],
+  "provenance": {
+    "M000068": "own",
+    "M000067": "own",
+    "M000032": "own",
+    "M000072": "own",
+    "M000055": "read"
+  }
+}

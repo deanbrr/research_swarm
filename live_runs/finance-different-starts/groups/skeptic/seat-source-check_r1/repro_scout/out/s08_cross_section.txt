@@ -1,0 +1,95 @@
+== s08 dependence across assets and across features (public dev split) ==
+
+-- asset returns: correlation matrix of the 40 assets over 1500 days --
+pairwise correlations (780 pairs): mean=+0.1966 sd=0.0590 min=+0.0511 p05=+0.0998 p50=+0.1949 p95=+0.3020 max=+0.3802
+sampling sd of one correlation of this size over 1500 days: about 0.0248
+largest eigenvalues of the correlation matrix: 8.951 1.080 1.057 1.040 1.023 0.994 0.975 0.955
+share of variance: PC1=0.2238 PC2=0.0270 PC3=0.0264; Marchenko-Pastur upper edge for pure noise with N/T=0.0267: 1.353
+beta to the equal-weight market: min=0.654 p25=0.887 median=1.017 p75=1.123 max=1.282 sd=0.159
+correlation across assets of beta estimated on days 0-749 and on days 750-1499: +0.8291
+correlation across assets between beta and total volatility: +0.3748
+residual (idiosyncratic) daily volatility after the market: min=0.01370 median=0.01826 max=0.02511
+pairwise correlations of market residuals: mean=-0.0248 sd=0.0272 min=-0.1109 max=+0.0524 (pure-noise sd about 0.0258; mean forced to about -0.0256 by removing the market)
+largest eigenvalues of the residual correlation matrix: 1.362 1.334 1.282 1.260 1.250 1.227  (Marchenko-Pastur upper edge 1.353)
+asset pairs with |residual correlation| > 0.103 (4 sd): 2; pairs: A06-A16:-0.111 A12-A22:-0.109
+-- lead-lag across assets: does one asset's return lead another's? --
+lag-1 cross-correlations corr(r_i[t], r_j[t+1]) over all 1600 ordered pairs: mean=-0.0022 sd=0.0247 max_abs=0.1120 (pure-noise sd 0.0258; expected max |.| of 1600 about 0.0883)
+corr(market[t], market[t+1]) = -0.0118
+the same on market-demeaned returns: mean=-0.0000 sd=0.0255 max_abs=0.1108; number of the 1600 with |.| > 0.0775 (3 sd): 6 (expected by chance 4.3)
+six largest |lag-1 cross-correlations| (leader -> follower: full period; days 0-749; days 750-1499): A15->A07:-0.111;-0.079;-0.142 A20->A22:+0.092;+0.062;+0.123 A18->A36:+0.087;+0.115;+0.058 A18->A22:-0.086;-0.014;-0.158 A24->A08:+0.083;+0.082;+0.085 A06->A04:+0.079;+0.071;+0.087
+correlation across the 1600 ordered pairs between the lag-1 cross-correlation in days 0-749 and in days 750-1499: +0.0122 (sd under no lead-lag structure 0.0250)
+
+-- features: mean over days of the cross-sectional Pearson correlation between pairs of features --
+        f00    f01    f02    f03    f04    f05    f06    f07    f08    f09    f10    f11 
+f00   +1.000 +0.028 +0.004 -0.002 +0.005 -0.002 +0.012 +0.001 -0.005 +0.003 +0.009 +0.012
+f01   +0.028 +1.000 -0.001 -0.011 -0.001 +0.003 -0.025 -0.009 -0.007 -0.006 +0.004 -0.033
+f02   +0.004 -0.001 +1.000 +0.014 -0.001 +0.003 +0.010 +0.013 -0.001 -0.011 +0.021 -0.008
+f03   -0.002 -0.011 +0.014 +1.000 -0.000 -0.002 +0.701 +0.006 -0.004 -0.002 +0.007 -0.001
+f04   +0.005 -0.001 -0.001 -0.000 +1.000 -0.008 -0.001 +0.004 -0.005 -0.002 +0.001 +0.006
+f05   -0.002 +0.003 +0.003 -0.002 -0.008 +1.000 -0.000 -0.001 -0.000 -0.007 +0.001 +0.007
+f06   +0.012 -0.025 +0.010 +0.701 -0.001 -0.000 +1.000 +0.011 -0.005 -0.004 -0.003 +0.002
+f07   +0.001 -0.009 +0.013 +0.006 +0.004 -0.001 +0.011 +1.000 -0.005 -0.002 +0.042 +0.009
+f08   -0.005 -0.007 -0.001 -0.004 -0.005 -0.000 -0.005 -0.005 +1.000 -0.003 +0.001 -0.001
+f09   +0.003 -0.006 -0.011 -0.002 -0.002 -0.007 -0.004 -0.002 -0.003 +1.000 +0.010 -0.001
+f10   +0.009 +0.004 +0.021 +0.007 +0.001 +0.001 -0.003 +0.042 +0.001 +0.010 +1.000 +0.013
+f11   +0.012 -0.033 -0.008 -0.001 +0.006 +0.007 +0.002 +0.009 -0.001 -0.001 +0.013 +1.000
+largest |mean cross-sectional correlation| pairs (t from 30 blocks of 50 days): f03-f06:+0.7013(t=+131.0) f07-f10:+0.0424(t=+2.4) f01-f11:-0.0328(t=-2.1) f00-f01:+0.0276(t=+1.8) f01-f06:-0.0254(t=-1.6) f02-f10:+0.0209(t=+2.2)
+-- features: correlation between pairs of time series of cross-sectional means --
+largest |corr| pairs of cross-sectional means: f03-f06:+0.719 f00-f03:-0.172 f00-f09:+0.164 f01-f09:+0.154 f10-f11:+0.147 f01-f02:-0.126
+
+-- joint relation to the label: pooled regression of the market-demeaned label (bp) on all 12 cross-sectionally demeaned features --
+feat   slope_bp_per_unit   day_clustered_se   t      sd_of_feature_xs   bp_per_one_xs_sd
+f00            -0.242              0.807   -0.30          0.968            -0.23
+f01           +10.831              0.781  +13.86          0.998           +10.81
+f02            +1.128              0.788   +1.43          0.978            +1.10
+f03            +5.052              1.091   +4.63          0.982            +4.96
+f04            +0.461              0.793   +0.58          0.985            +0.45
+f05            +4.740              0.272  +17.43          2.547           +12.07
+f06            -0.578              1.079   -0.54          0.995            -0.58
+f07            -0.702              0.771   -0.91          0.983            -0.69
+f08            -0.151              0.789   -0.19          0.976            -0.15
+f09            +0.605              1.728   +0.35          0.430            +0.26
+f10            -0.171              0.808   -0.21          0.987            -0.17
+f11            -0.802              0.792   -1.01          0.986            -0.79
+in-sample R2 of the 12-feature pooled regression on the market-demeaned label: 0.00829; sd of fitted part=16.96 bp; sd of label=186.30 bp
+daily Spearman IC of the in-sample fitted combination with the label: mean=+0.0804 t=+18.86
+-- the same regression fitted separately on each third of the period (slopes in bp per unit) --
+feat   days0-499   days500-999   days1000-1499
+f00      +0.789      -0.611      -0.835
+f01     +11.334      +9.531     +11.809
+f02      +1.478      +2.081      -0.163
+f03      +5.363      +5.911      +3.779
+f04      +0.687      +0.238      +0.478
+f05      +4.588      +5.325      +4.361
+f06      -0.833      +1.312      -2.158
+f07      -0.802      -1.898      +0.536
+f08      -2.001      +1.461      +0.080
+f09      -1.055      +2.044      +0.989
+f10      -1.283      +0.704      -0.026
+f11      -0.167      -0.734      -1.669
+
+-- heteroskedasticity across assets: does a feature move the label in return units or in units of the asset's own volatility? --
+per-asset time-series slope of the market-demeaned label on the feature (bp per unit), then across the 40 assets:
+f01: mean slope=+10.793 sd across assets=5.736 mean se=4.752; chi2 for equal slopes=54.1 on 39 df (p=0.054); Spearman corr(slope, idiosyncratic vol)=+0.305 (p=0.056)
+f03: mean slope=+4.526 sd across assets=5.043 mean se=4.874; chi2 for equal slopes=38.3 on 39 df (p=0.504); Spearman corr(slope, idiosyncratic vol)=+0.126 (p=0.438)
+f05: mean slope=+4.750 sd across assets=2.076 mean se=1.871; chi2 for equal slopes=47.2 on 39 df (p=0.172); Spearman corr(slope, idiosyncratic vol)=+0.436 (p=0.005)
+f06: mean slope=+2.706 sd across assets=6.090 mean se=4.784; chi2 for equal slopes=58.9 on 39 df (p=0.021); Spearman corr(slope, idiosyncratic vol)=+0.130 (p=0.424)
+daily Spearman IC of feature with the label divided by the asset's full-sample idiosyncratic volatility (vs plain label):
+f01: IC with vol-scaled label=+0.05840 (t=+14.26); IC with plain label=+0.05831 (t=+14.26)
+f03: IC with vol-scaled label=+0.02448 (t=+5.93); IC with plain label=+0.02461 (t=+5.93)
+f05: IC with vol-scaled label=+0.03835 (t=+8.85); IC with plain label=+0.03703 (t=+8.48)
+f06: IC with vol-scaled label=+0.01146 (t=+2.80); IC with plain label=+0.01201 (t=+2.92)
+relation between each feature's per-asset time mean and the asset's volatility / mean return across the 40 assets (Spearman):
+f00: corr(asset mean of feature, asset vol)=-0.037; corr(asset mean of feature, asset mean demeaned return)=+0.046; corr(asset sd of feature, asset vol)=-0.240
+f01: corr(asset mean of feature, asset vol)=-0.270; corr(asset mean of feature, asset mean demeaned return)=+0.516; corr(asset sd of feature, asset vol)=+0.354
+f02: corr(asset mean of feature, asset vol)=+0.108; corr(asset mean of feature, asset mean demeaned return)=+0.154; corr(asset sd of feature, asset vol)=+0.017
+f03: corr(asset mean of feature, asset vol)=+0.080; corr(asset mean of feature, asset mean demeaned return)=+0.066; corr(asset sd of feature, asset vol)=-0.479
+f04: corr(asset mean of feature, asset vol)=+0.132; corr(asset mean of feature, asset mean demeaned return)=+0.012; corr(asset sd of feature, asset vol)=+0.149
+f05: corr(asset mean of feature, asset vol)=-0.047; corr(asset mean of feature, asset mean demeaned return)=+0.215; corr(asset sd of feature, asset vol)=-0.006
+f06: corr(asset mean of feature, asset vol)=-0.069; corr(asset mean of feature, asset mean demeaned return)=-0.148; corr(asset sd of feature, asset vol)=-0.062
+f07: corr(asset mean of feature, asset vol)=+0.095; corr(asset mean of feature, asset mean demeaned return)=+0.118; corr(asset sd of feature, asset vol)=+0.081
+f08: corr(asset mean of feature, asset vol)=+0.171; corr(asset mean of feature, asset mean demeaned return)=+0.145; corr(asset sd of feature, asset vol)=+0.247
+f09: corr(asset mean of feature, asset vol)=-0.178; corr(asset mean of feature, asset mean demeaned return)=+0.128; corr(asset sd of feature, asset vol)=+0.046
+f10: corr(asset mean of feature, asset vol)=+0.172; corr(asset mean of feature, asset mean demeaned return)=-0.021; corr(asset sd of feature, asset vol)=+0.461
+f11: corr(asset mean of feature, asset vol)=-0.200; corr(asset mean of feature, asset mean demeaned return)=-0.066; corr(asset sd of feature, asset vol)=-0.028
+reference: with 40 assets a Spearman correlation has sd 0.160 under independence

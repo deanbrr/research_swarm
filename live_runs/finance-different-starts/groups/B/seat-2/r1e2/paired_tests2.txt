@@ -1,0 +1,13 @@
+== paired sharpe_diff_test (SW stats, ewc, periods_per_year 252) of the lag audit, evaluator series, actual cost rate ==
+LAGS_vs_A07  period all (evaluator series E000100 vs E000092): delta -0.1475 se 0.0549 z -2.69 p_one_sided 0.9952 | challenger 3.7450 incumbent 3.8925
+LAGS_vs_A07  period t1  (evaluator series E000100 vs E000092): delta -0.0864 se 0.0999 z -0.87 p_one_sided 0.8024 | challenger 3.6362 incumbent 3.7226
+LAGS_vs_A07  period t2  (evaluator series E000100 vs E000092): delta -0.3112 se 0.0799 z -3.89 p_one_sided 0.9997 | challenger 4.4287 incumbent 4.7400
+LAGS_vs_A07  period t3  (evaluator series E000100 vs E000092): delta -0.0617 se 0.0913 z -0.68 p_one_sided 0.7474 | challenger 3.1847 incumbent 3.2464
+LAG_vs_A07   period all (evaluator series E000099 vs E000092): delta -1.6860 se 0.2490 z -6.77 p_one_sided 1.0000 | challenger 2.2066 incumbent 3.8925
+LAG_vs_A07   period t1  (evaluator series E000099 vs E000092): delta -1.4448 se 0.4938 z -2.93 p_one_sided 0.9964 | challenger 2.2778 incumbent 3.7226
+LAG_vs_A07   period t2  (evaluator series E000099 vs E000092): delta -2.1683 se 0.3400 z -6.38 p_one_sided 1.0000 | challenger 2.5717 incumbent 4.7400
+LAG_vs_A07   period t3  (evaluator series E000099 vs E000092): delta -1.4548 se 0.4394 z -3.31 p_one_sided 0.9986 | challenger 1.7916 incumbent 3.2464
+LAG_vs_LAGS  period all (evaluator series E000099 vs E000100): delta -1.5384 se 0.2238 z -6.87 p_one_sided 1.0000 | challenger 2.2066 incumbent 3.7450
+LAG_vs_LAGS  period t1  (evaluator series E000099 vs E000100): delta -1.3583 se 0.4655 z -2.92 p_one_sided 0.9963 | challenger 2.2778 incumbent 3.6362
+LAG_vs_LAGS  period t2  (evaluator series E000099 vs E000100): delta -1.8571 se 0.3484 z -5.33 p_one_sided 1.0000 | challenger 2.5717 incumbent 4.4287
+LAG_vs_LAGS  period t3  (evaluator series E000099 vs E000100): delta -1.3931 se 0.4035 z -3.45 p_one_sided 0.9990 | challenger 1.7916 incumbent 3.1847

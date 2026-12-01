@@ -1,0 +1,32 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+daily forecast dispersion sum|S|: mean 385.9 sd 42.4 CV 0.110 ; lag-1 autocorr 0.969
+unit-gross slow book gross pnl (bp) by quintile of the day's dispersion (ordinary days):
+  q1 disp 328: pnl  14.0 (se 2.4)  theory ~ proportional: 13.7
+  q2 disp 363: pnl  10.8 (se 2.3)  theory ~ proportional: 15.2
+  q3 disp 385: pnl  18.3 (se 2.1)  theory ~ proportional: 16.1
+  q4 disp 408: pnl  18.2 (se 2.2)  theory ~ proportional: 17.0
+  q5 disp 445: pnl  19.2 (se 2.3)  theory ~ proportional: 18.6
+
+daily unit gross + proportional blend (REF)                            net  6.471 gross   7.44 to 0.259 act 1.00 mean gross 1.00
+normalise by trailing 60-day mean dispersion (level ~1)                net  6.541 gross   7.51 to 0.250 act 1.00 mean gross 0.96
+fixed scale, mean ordinary gross 0.95, blend                           net  6.576 gross   7.54 to 0.245 act 1.00 mean gross 0.93
+fixed scale, mean ordinary gross 0.90, blend                           net  6.594 gross   7.55 to 0.238 act 1.00 mean gross 0.90
+fixed scale, mean ordinary gross 0.80, blend                           net  6.621 gross   7.58 to 0.221 act 1.00 mean gross 0.81
+fixed scale, mean ordinary gross 0.70, blend                           net  6.627 gross   7.57 to 0.204 act 1.00 mean gross 0.72
+fixed scale, mean ordinary gross 0.65, blend                           net  6.617 gross   7.56 to 0.196 act 0.98 mean gross 0.67
+fixed scale, mean ordinary gross 0.60, blend                           net  6.596 gross   7.53 to 0.187 act 0.94 mean gross 0.62
+fixed scale 0.90, keep slow legs + overlay fills cap                   net  6.422 gross   7.13 to 0.162 act 1.00 mean gross 0.90
+fixed scale 0.80, keep slow legs + overlay fills cap                   net  6.561 gross   7.34 to 0.167 act 1.00 mean gross 0.81
+fixed scale 0.70, keep slow legs + overlay fills cap                   net  6.613 gross   7.44 to 0.167 act 1.00 mean gross 0.72
+fixed scale 0.60, keep slow legs + overlay fills cap                   net  6.603 gross   7.46 to 0.163 act 0.94 mean gross 0.62
+fixed scale 0.80, keep slow legs + 0.50 of cap-filling overlay         net  6.414 gross   7.10 to 0.137 act 1.00 mean gross 0.80
+fixed scale 0.80, keep slow legs + 0.75 of cap-filling overlay         net  6.504 gross   7.25 to 0.152 act 1.00 mean gross 0.81
+fixed scale 0.70, keep slow legs + 0.50 of cap-filling overlay         net  6.492 gross   7.22 to 0.129 act 1.00 mean gross 0.70
+fixed scale 0.70, keep slow legs + 0.75 of cap-filling overlay         net  6.579 gross   7.37 to 0.148 act 1.00 mean gross 0.71
+gross ~ dispersion^0.0, mean ~0.7                                      net  6.536 gross   7.49 to 0.204 act 1.00 mean gross 0.72
+gross ~ dispersion^0.5, mean ~0.7                                      net  6.595 gross   7.54 to 0.203 act 1.00 mean gross 0.72
+gross ~ dispersion^1.0, mean ~0.7                                      net  6.627 gross   7.57 to 0.204 act 1.00 mean gross 0.72
+gross ~ dispersion^1.5, mean ~0.7                                      net  6.633 gross   7.58 to 0.206 act 0.97 mean gross 0.72
+gross ~ dispersion^2.0, mean ~0.7                                      net  6.615 gross   7.57 to 0.208 act 0.93 mean gross 0.72

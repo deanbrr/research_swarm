@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000012",
+  "ts": "2026-12-01T05:48:35Z",
+  "round": 1,
+  "channel": "A",
+  "author": "director",
+  "kind": "charter",
+  "subtask": "Round 1 charter, group A: what does a conventional book on f01 (rank or z-score, smoothed in time, gross 1) earn after costs next to the incumbent, and does it survive lag, cost and sub-period tests?",
+  "result": "GROUP A, round 1, 2 seats, status new. Full text: groups/A/charter-r1.md.\nAPPROACH FAMILY: conventional cross-sectional book: one slow signal turned into dollar-neutral weights by rank or z-score, smoothed in time, gross 1 every day (the incumbent's construction, changed one axis at a time).\nVARIANT: the full problem on one share of the features, f01 and the incumbent's f03. No burst-day leg, no interaction term.\nINFORMATION SHARE: f01 (M000004 strength, horizon, linearity; M000003 persistence and smoothing; M000007 stability) and the incumbent's code. Not in this share: f05's burst days and the f07*f10 product, which are group B's (one control evaluation at most, no candidate built on them).\nDOES WITHOUT: nothing. This group holds the round's most attractive lead, f01; group B does without it.\nSEAT A.1, time axis: keep the incumbent's rank construction, put f01 in place of f03, then a causal per-asset EMA before ranking; find the range of half-lives over which dev net Sharpe is flat and bring the simplest book in its middle. Red team: one more day of lag should cost about 8% of the IC, not nothing and not everything; the half-life must not flip between 1x and 2x cost; the advantage must hold in each third.\nSEAT A.2, cross-section axis: forecast in return units with slopes estimated inside positions() from history, weights proportional to forecast over variance; what rank against z-score against volatility scaling is worth with no smoothing, and whether f03 earns a place when its weight is learned from trailing data. Red team: gains that are turnover in disguise (compare at 2x cost), a learned weight that chases noise (thirds), leakage through the estimate.\nSUCCESS: at most one finalist per seat on selection, inside both hard limits, ahead of the incumbent in each third and at 2x cost, selection bit true; plus posted answers on the half-life plateau and on shape at equal turnover.\nSTOP WHEN: a change's paired gain (sharpe_diff_test) is under one standard error; dead_end if the advantage is gone at 2x cost, sits in one third, or fails the lag test.\nFORECAST: 0.50 that a finalist of this group is not refuted, keeps the limits and is released by the gate this round. LONG SHOT: no.",
+  "rationale": "M000004 contributes the lead itself (f01: mean daily IC +0.058, slope +10.8 bp per unit, stable by third) and the linear, volatility-proportional form that A.2 tests. M000003 contributes f01's persistence and the EMA table behind A.1's question. M000007 contributes the late weakness of f03 behind A.2's learned weight. M000008 contributes the alignment and in-sample cautions behind the red-team tests. M000002 contributes the volatility and factor structure A.2 uses. Different starts: f01 is the round's most attractive lead and is written into this charter only; group B does without it, and this group leaves group B's two leads alone. The file is the full charter with both briefs.",
+  "refs": [
+    "M000004",
+    "M000003",
+    "M000007",
+    "M000008",
+    "M000002",
+    "file:groups/A/charter-r1.md"
+  ],
+  "evidence": {
+    "artifact": "groups/A/charter-r1.md",
+    "artifact_sha256": "2a1057ae84727d2cf76ec7cbc7dcf26d41acc515a27e4b8d4edfe69af086bc3a"
+  },
+  "tags": [
+    "charter",
+    "round-1",
+    "f01",
+    "smoothing",
+    "rank",
+    "z-score",
+    "volatility-scaling",
+    "holds-the-lead"
+  ],
+  "provenance": {
+    "M000004": "role",
+    "M000003": "role",
+    "M000007": "role",
+    "M000008": "role",
+    "M000002": "role"
+  }
+}

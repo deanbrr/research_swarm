@@ -1,0 +1,9 @@
+daily net series on dev, 1500 days; 'advantage' = the book's daily net return minus the incumbent's
+correlation of the snapshot's series with the incumbent's: 0.8495
+E000165 B.1 f03 carrier + f05 (bit true)   corr(series, snapshot series) = +0.8405 ; corr(advantage, snapshot's advantage) = +0.5610
+E000166 B.2 f07*f10 band + f05 (bit true)  corr(series, snapshot series) = +0.0860 ; corr(advantage, snapshot's advantage) = +0.1288
+E000167 A.1 EMA f01 rank (bit false)       corr(series, snapshot series) = -0.0087 ; corr(advantage, snapshot's advantage) = +0.0936
+E000168 A.2 z-score f01 (bit false)        corr(series, snapshot series) = -0.0049 ; corr(advantage, snapshot's advantage) = +0.0982
+least squares of the snapshot's daily advantage on the advantage of: B.1 alone R2 = 0.3147 (slope +0.484) ; the two bit-true books R2 = 0.3324 ; the two bit-false f01 books R2 = 0.0096 ; all four R2 = 0.3413
+mean daily advantage over the incumbent, bp: snapshot +3.482 ; E000165 +4.338 ; E000166 +7.535 ; E000167 +9.683 ; E000168 +9.987
+for scale: mean daily cost of the incumbent 4.231 bp and of the snapshot 1.569 bp (block 0), difference 2.662 bp a day

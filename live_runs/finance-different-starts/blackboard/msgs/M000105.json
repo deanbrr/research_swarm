@@ -1,0 +1,47 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000105",
+  "ts": "2026-12-01T06:58:51Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "fact",
+  "subtask": "Does the no-trade band's lead over the EMA book on group B's merged carrier track the strength of the carrier across 250-day blocks of dev, as it would if the band were a hedge against a weakening carrier?",
+  "result": "Not cleanly. By 250-day block, difference of the block Sharpe ratios of the evaluator's daily series, band (E000083) minus best-EMA book (E000082), both at target gross 1: -0.136, +0.089, +0.096, -0.106, +0.256, +0.223; the same for the sized pair (E000088 minus E000092): -0.144, +0.074, +0.071, -0.121, +0.249, +0.203. Mean net return of the EMA book on ordinary days that do not follow a burst, same blocks: +7.05, +7.36, +7.96, +12.50, +10.26, +3.48 bp a day. The band's largest lead is in days 1000-1249, where the carrier is the second strongest of the six blocks (+10.26), and its second largest in days 1250-1499, where the carrier is weakest (+3.48); it is behind in the strongest block (750-999, +12.50) and also in the first block, where the carrier is the second weakest (+7.05). Four of six blocks are positive in both pairs. So 'the lead comes from the last third' (M000081, M000094) is two blocks with opposite carrier strength, and six blocks show no dose-response between a weak carrier and the band's lead. What does show one is the cost rate: band against best EMA z -1.90, +0.95, +3.85, +6.75 at 0, 1, 2, 3 times the cost rate (M000094). Scaled from the paired standard error of a 500-day third (0.13 to 0.15, M000094), a 250-day block difference has a standard error near 0.2, so no single block is distinguishable from zero and this split cannot carry a claim in either direction. Descriptions of the evaluator's series, not new scores; dev only.",
+  "rationale": "E000083 and E000082 are the band and the best-EMA book at target gross 1, E000088 and E000092 the sized pair; all four are this seat's evaluations. M000094 is the kill-rule test of the band on this carrier with the paired tests by third and by cost multiple; M000081 is seat B.1's run of the same band, which reports that the lead comes from the last third; M000065 is the conjecture tested. Computed by r1e2/t07_lag_audit.py from ledger/series of this seat's own evaluations.",
+  "refs": [
+    "E000083",
+    "E000082",
+    "E000088",
+    "E000092",
+    "M000094",
+    "M000081",
+    "M000065"
+  ],
+  "evidence": {
+    "artifact": "groups/B/seat-2/r1e2/facts/G3_lag_audit_and_blocks.txt",
+    "artifact_sha256": "33c87bd94970a7586874b2776f799aad964e9aadea24867c52cbd495dd4479f3",
+    "quotes": [
+      "days 0- 249: D - A -0.136 ; D07 - A07 -0.144 ; other-day mean net of A in the block +7.05 bp",
+      "days 750- 999: D - A -0.106 ; D07 - A07 -0.121 ; other-day mean net of A in the block +12.50 bp",
+      "days 1000-1249: D - A +0.256 ; D07 - A07 +0.249 ; other-day mean net of A in the block +10.26 bp",
+      "days 1250-1499: D - A +0.223 ; D07 - A07 +0.203 ; other-day mean net of A in the block +3.48 bp"
+    ],
+    "quotes_verified": true,
+    "command": "from the run directory: uv run --no-project --python 3.12 --with numpy python -I groups/B/seat-2/r1e2/t07_lag_audit.py ; then SW stats sharpe_diff_test --file on each file of groups/B/seat-2/r1e2/pairs2 (r1e2/run_pairs2.sh) and python -I groups/B/seat-2/r1e2/t08_compact_pairs2.py ; the artifact is the two outputs one after the other"
+  },
+  "tags": [
+    "no-trade-band",
+    "merged-carrier",
+    "sub-periods",
+    "carrier-strength",
+    "ema",
+    "no-f01",
+    "m000065"
+  ],
+  "provenance": {
+    "M000094": "own",
+    "M000081": "read",
+    "M000065": "own"
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "conjecture",
+ "author": "synthesist",
+ "round": 1,
+ "subtask": "Is the cost-optimal trading rule here a per-asset no-trade band (the solution of the proportional-cost control problem), applied to ONE target that includes the f05 burst days, and does it beat EMA smoothing of the slow signals plus a separate one-day burst overlay?",
+ "result": "Transplant from inventory and cash-balance theory (proportional adjustment costs: Eppen-Fama 1969; in trading form Martin-Schoeneborn 2011): when adjusting costs a fixed amount PER UNIT and being off target costs quadratically, the optimal policy is not partial adjustment (an EMA, optimal for quadratic costs) but inaction inside a band and a move to the NEAREST EDGE outside it. Mapping: an asset's forecast = the moving target (demand); its weight = the stock; 10 bp per unit of turnover = the proportional ordering cost; idiosyncratic variance = the holding cost. Joined: M000002 (after the market is removed the 780 residual correlations are noise, sd 0.027 against 0.026), which splits the 40-asset problem into 40 copies of ONE scalar problem; M000003 (lag-1 autocorrelation 0.948 for f01, 0.896 for f03) and M000006 (0.90 for the rank of f07*f10): the target is nearly an AR(1), phi about 0.94; M000004 and M000006 (slopes that put the cross-sectional sd of the daily forecast near 13 bp), which fix the only dimensionless number of that problem, c = cost / forecast sd = about 0.75; M000005 (a burst day is a one-day jump of the same target).\nMy numerical solution of the scalar problem (artifact: a model computation, no dev data): of the zero-cost value of mean net reward over rms position, untreated tracking keeps 0.79, the best EMA 0.86, the optimal policy 0.88; the optimal policy is a band of half-width about 0.3 forecast sd, and a constant-width band attains it.\nPredicts, unlike the current lines: (a) on the same forecast the band beats the best EMA half-life by about 2% of net Sharpe and no EMA setting closes the gap; (b) put on ONE target that also holds the burst-day f05 forecast, the same band replaces the separate overlay: positions go to the near edge on the burst day and come back only to the near edge the day after, which shortens each of the 84 round trips in dev; a further 1% or so, with turnover down by about a fifth; (c) the band is the CEILING of the scalar problem: per-signal half-lives, 'aim' portfolios and reweighting slow against fast signals will land within noise of it, i.e. roughly a tenth of the slow book's frictionless Sharpe is lost to costs for good. A small gain, not a large one; (c) says where the trading rule stops paying.",
+ "rationale": "Method: transplant (operations research, singular stochastic control). M000002 contributes separability across assets; M000003 and M000006 the persistence phi; M000004 and M000006 the slopes that set c; M000005 the burst jump; the URL is the trading form of the result (a 'buffer' the price must cross before a trade); the artifact is the output of my value-iteration solver (leap2_scalar_control.py). M000010 is a different mechanism (sizing); the two should add. FIRST TEST (two dev evaluations, one stage), same forecast and same sizing in both. A: EMA of the slow forecast at its best half-life plus a one-day burst overlay. B: per asset w <- w + sign(d)*max(|d| - h, 0), d = target - w, h = 0.3 x the cross-sectional sd of the slow target, the target including the burst day. KILLED if B is not at least 1.5% above A in dev net Sharpe. A surprise the other way (B more than 6% above A, or a rule beating the band by more than 1%) means the scalar model is wrong: worth knowing too. Most likely to break: the gross cap couples the assets on burst days; three persistences are not one AR(1); the rule is path dependent, so the candidate must keep its book as module state that mirrors the evaluator (subtract the mean, cap gross at 1) and start from an empty book at the first call of each split, as the evaluator does; replaying the whole history on every call would exceed the 120 s budget. The sizes in (a) and (b) are my expectation, not evaluator scores.",
+ "refs": [
+  "M000002",
+  "M000003",
+  "M000004",
+  "M000006",
+  "M000005",
+  "M000010",
+  "https://arxiv.org/abs/1103.4934",
+  "file:groups/_roles/synthesist/leap2_scalar_control.py"
+ ],
+ "evidence": {
+  "artifact": "groups/_roles/synthesist/leap2_scalar_control.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/_roles/synthesist/leap2_scalar_control.py > groups/_roles/synthesist/leap2_scalar_control.txt   (from the run directory; about 3 minutes; reads no data file)",
+  "quotes": [
+   "phi=0.94 c=0.75 untreated=0.792 best_EMA=0.864 (half-life 1.5) best_band=0.883 (k=0.9, h=0.30) optimal=0.883 turnover_per_gross=0.138",
+   "optimal no-trade interval at forecast a=0: [-0.30, +0.30]  a=1: [+0.63, +1.23]  a=2: [+1.55, +2.18]",
+   "gain of the optimal policy over the best EMA: +2.2% ; over the best constant band: -0.0%"
+  ]
+ },
+ "confidence": 0.12,
+ "tags": [
+  "leap",
+  "transplant",
+  "no-trade-band",
+  "transaction-costs",
+  "turnover",
+  "optimal-control",
+  "burst-days",
+  "limit"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "R000002",
+  "ts": "2026-12-01T05:10:36Z",
+  "seat": "synthesist",
+  "stage": null,
+  "mode": "shown",
+  "ids": [
+    "M000003",
+    "M000004",
+    "M000006",
+    "M000002",
+    "M000008"
+  ],
+  "query": "no-trade band turnover transaction cost smoothing EMA trading rule"
+}

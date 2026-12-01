@@ -1,0 +1,18 @@
+== E000010: evaluator daily net returns (bp) by kind of day and by third of the dev period ==
+carrier days (ordinary, not after a burst)   all n=1336 mean=+4.34 t=+4.36 sum=+5801 | third1 n=444 mean=+3.72 t=+2.24 sum=+1651 | third2 n=448 mean=+6.17 t=+3.52 sum=+2763 | third3 n=444 mean=+3.12 t=+1.78 sum=+1387
+burst days                                   all n=84 mean=+46.45 t=+12.04 sum=+3902 | third1 n=29 mean=+46.53 t=+7.11 sum=+1349 | third2 n=26 mean=+53.52 t=+7.80 sum=+1391 | third3 n=29 mean=+40.03 t=+6.02 sum=+1161
+day after a burst                            all n=80 mean=-9.03 t=-2.20 sum=-722 | third1 n=27 mean=-16.36 t=-2.10 sum=-442 | third2 n=26 mean=-2.77 t=-0.42 sum=-72 | third3 n=27 mean=-7.73 t=-1.12 sum=-209
+burst event (burst day + day after)          all n=164 mean=+19.39 t=+5.46 sum=+3179 | third1 n=56 mean=+16.21 t=+2.47 sum=+908 | third2 n=52 mean=+25.37 t=+4.14 sum=+1319 | third3 n=56 mean=+17.00 t=+2.96 sum=+952
+share of the total net return earned on burst events: 0.354 (on 0.109 of the days)
+== E000011: evaluator daily net returns (bp) by kind of day and by third of the dev period ==
+carrier days (ordinary, not after a burst)   all n=1336 mean=+3.01 t=+4.29 sum=+4022 | third1 n=444 mean=+2.58 t=+2.27 sum=+1144 | third2 n=448 mean=+4.40 t=+3.54 sum=+1970 | third3 n=444 mean=+2.04 t=+1.61 sum=+908
+burst days                                   all n=84 mean=+48.09 t=+12.44 sum=+4040 | third1 n=29 mean=+48.23 t=+7.38 sum=+1399 | third2 n=26 mean=+55.23 t=+8.02 sum=+1436 | third3 n=29 mean=+41.56 t=+6.24 sum=+1205
+day after a burst                            all n=80 mean=-8.70 t=-3.02 sum=-696 | third1 n=27 mean=-13.38 t=-2.53 sum=-361 | third2 n=26 mean=-4.58 t=-0.99 sum=-119 | third3 n=27 mean=-7.99 t=-1.60 sum=-216
+burst event (burst day + day after)          all n=164 mean=+20.39 t=+6.20 sum=+3343 | third1 n=56 mean=+18.52 t=+3.14 sum=+1037 | third2 n=52 mean=+25.32 t=+4.32 sum=+1317 | third3 n=56 mean=+17.67 t=+3.31 sum=+989
+share of the total net return earned on burst events: 0.454 (on 0.109 of the days)
+== E000025: evaluator daily net returns (bp) by kind of day and by third of the dev period ==
+carrier days (ordinary, not after a burst)   all n=1336 mean=+3.04 t=+4.36 sum=+4060 | third1 n=444 mean=+2.60 t=+2.24 sum=+1156 | third2 n=448 mean=+4.32 t=+3.52 sum=+1934 | third3 n=444 mean=+2.19 t=+1.78 sum=+971
+burst days                                   all n=84 mean=+48.14 t=+12.46 sum=+4044 | third1 n=29 mean=+48.15 t=+7.37 sum=+1396 | third2 n=26 mean=+55.27 t=+8.03 sum=+1437 | third3 n=29 mean=+41.75 t=+6.27 sum=+1211
+day after a burst                            all n=80 mean=-8.53 t=-2.96 sum=-683 | third1 n=27 mean=-13.67 t=-2.51 sum=-369 | third2 n=26 mean=-4.11 t=-0.89 sum=-107 | third3 n=27 mean=-7.66 t=-1.58 sum=-207
+burst event (burst day + day after)          all n=164 mean=+20.50 t=+6.24 sum=+3361 | third1 n=56 mean=+18.34 t=+3.08 sum=+1027 | third2 n=52 mean=+25.58 t=+4.38 sum=+1330 | third3 n=56 mean=+17.93 t=+3.38 sum=+1004
+share of the total net return earned on burst events: 0.453 (on 0.109 of the days)

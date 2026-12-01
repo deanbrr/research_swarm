@@ -1,0 +1,85 @@
+{
+  "id": "E000040",
+  "ts": "2026-12-01T06:10:15Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "B.2",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "d15beb450727",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.346,
+  "public_score": 2.9435741518509446,
+  "score_se": 0.41455592331748425,
+  "public_metrics": {
+    "turnover": 0.23398597108877486,
+    "gross_exposure": 0.952788385503569,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.055961762860607084,
+    "hit_rate": 0.5813333333333334,
+    "gross_sharpe": 3.766568830304241,
+    "annual_return": 0.20506851373501225,
+    "annual_volatility": 0.06966650172752176,
+    "annual_cost": 0.05896446471437126,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.07199,
+    "max_abs_unit_difference": 0.029360770551638063
+  },
+  "score": 2.9435741518509446,
+  "reported_score": 2.943574151850945,
+  "metrics": {
+    "turnover": 0.23398597108877486,
+    "gross_exposure": 0.952788385503569,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.055961762860607084,
+    "hit_rate": 0.5813333333333334,
+    "gross_sharpe": 3.766568830304241,
+    "annual_return": 0.20506851373501225,
+    "annual_volatility": 0.06966650172752176,
+    "annual_cost": 0.05896446471437126,
+    "n_days": 1500.0
+  },
+  "diagnostics": {
+    "net_sharpe": 2.943574151850945,
+    "gross_sharpe": 3.766568830304241,
+    "mean_daily_gross_bp": 10.477499144816804,
+    "mean_daily_cost_bp": 2.3398597108877484,
+    "mean_daily_net_bp": 8.137639433929058,
+    "breakeven_cost_bp": 44.77832194837704,
+    "net_sharpe_at_cost_multiple": {
+      "0": 3.766568830304241,
+      "1": 2.943574151850945,
+      "2": 2.1050276680451065,
+      "3": 1.2570069674542292
+    },
+    "net_sharpe_by_third": [
+      2.7380346526063684,
+      3.8127486726661757,
+      2.369890407557609
+    ],
+    "share_of_net_return_from_best_5_days": 0.07423799471099761,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 0.2
+  },
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 0.346,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

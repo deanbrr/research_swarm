@@ -1,0 +1,365 @@
+{
+  "evals": [
+    {
+      "id": "E000010",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "16429bb08d1d",
+      "valid": true,
+      "public_score": 2.5164331116152745,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000011",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "923eb638f682",
+      "valid": true,
+      "public_score": 2.740117264594333,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000023",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "6312bfc6f54d",
+      "valid": true,
+      "public_score": 2.842478709295859,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000024",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "aac296707ec4",
+      "valid": true,
+      "public_score": 2.576306351153796,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000025",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "93b506b6e05f",
+      "valid": true,
+      "public_score": 2.777102262020615,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000026",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "67cc8cfa8388",
+      "valid": true,
+      "public_score": 2.5164331116152745,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000028",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "738676e7099d",
+      "valid": true,
+      "public_score": 3.083714382107178,
+      "health": {
+        "ok": false,
+        "violations": [
+          {
+            "metric": "active_fraction",
+            "value": 0.056,
+            "rule": ">= 0.8",
+            "hard": true,
+            "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+          }
+        ]
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000030",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "1805b8a82658",
+      "valid": true,
+      "public_score": 3.0440278826194214,
+      "health": {
+        "ok": false,
+        "violations": [
+          {
+            "metric": "active_fraction",
+            "value": 0.056,
+            "rule": ">= 0.8",
+            "hard": true,
+            "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+          }
+        ]
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000031",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "fc08660e3bb9",
+      "valid": true,
+      "public_score": 2.8533487353440865,
+      "health": {
+        "ok": false,
+        "violations": [
+          {
+            "metric": "active_fraction",
+            "value": 0.056,
+            "rule": ">= 0.8",
+            "hard": true,
+            "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+          }
+        ]
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000045",
+      "round": 1,
+      "stage": "r1e1",
+      "seat": "B.1",
+      "split": "selection",
+      "cand_id": "923eb638f682",
+      "valid": true,
+      "public_score": 1.6835465002,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000063",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "014324214b9f",
+      "valid": true,
+      "public_score": 3.6810149714078517,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000065",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "67efb38bd4ae",
+      "valid": true,
+      "public_score": 3.8772355431701557,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000067",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "4257aceafd65",
+      "valid": true,
+      "public_score": 3.9025669836937857,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000079",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "9a6d3c7e37b1",
+      "valid": true,
+      "public_score": 3.940708854697531,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000080",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "5a9e6db69c1a",
+      "valid": true,
+      "public_score": 3.9987147057074153,
+      "health": {
+        "ok": false,
+        "violations": [
+          {
+            "metric": "active_fraction",
+            "value": 0.056,
+            "rule": ">= 0.8",
+            "hard": true,
+            "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+          }
+        ]
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000081",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "958ec17cb317",
+      "valid": true,
+      "public_score": 3.694866739636965,
+      "health": {
+        "ok": false,
+        "violations": [
+          {
+            "metric": "active_fraction",
+            "value": 0.056,
+            "rule": ">= 0.8",
+            "hard": true,
+            "why": "a strategy may not win by not trading: at least half of the permitted gross exposure must be deployed on at least 80% of days"
+          }
+        ]
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000090",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "7b247df5a3f0",
+      "valid": true,
+      "public_score": 3.7625983349052863,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000091",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "77e63423544e",
+      "valid": true,
+      "public_score": 3.945359889020653,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000093",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "selection",
+      "cand_id": "67efb38bd4ae",
+      "valid": true,
+      "public_score": 2.5253197503,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    },
+    {
+      "id": "E000098",
+      "round": 1,
+      "stage": "r1e2",
+      "seat": "B.1",
+      "split": "train",
+      "cand_id": "2d03b2e36e59",
+      "valid": true,
+      "public_score": 3.7406564575625003,
+      "health": {
+        "ok": true,
+        "violations": []
+      },
+      "purpose": "explore",
+      "error": null
+    }
+  ],
+  "count": 20
+}

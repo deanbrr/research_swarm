@@ -1,0 +1,31 @@
+c11_z_ema3_f01.py                  net=+4.963 gross=+5.424 to=0.109 net2x=+4.501 net3x=+4.039 thirds=[+5.26 +4.29 +5.31] thirds2x=[+4.81 +3.81 +4.85] gross_bp=12.88 cost_bp=1.09 vol=0.0599 act=1.00  | max|w - vectorised| = 2.78e-17
+   1500 sequential calls 0.04s; cold out-of-order calls at 15 days: max|difference| = 0.00e+00; gross min 1.000000 max 1.000000; |sum w| max 1.67e-16
+   long history: cold first call at t=1505 vs call in sequence: max|difference| = 0.00e+00; at t=1510: 0.00e+00; cold call at t=3299: finite=True gross=1.000000
+   one call at t about 3250: 0.00 ms -> 1800 such calls about 0.0s (budget 120s)
+c12_learned_ema3_m125.py           net=+5.197 gross=+5.736 to=0.127 net2x=+4.658 net3x=+4.118 thirds=[+5.30 +5.06 +5.25] thirds2x=[+4.79 +4.45 +4.74] gross_bp=13.58 cost_bp=1.27 vol=0.0597 act=1.00  | max|w - vectorised| = 3.68e-16
+   1500 sequential calls 1.43s; cold out-of-order calls at 15 days: max|difference| = 0.00e+00; gross min 1.000000 max 1.000000; |sum w| max 1.18e-16
+   t=  20 slopes in file (bp) +21.7860 +13.9416 | independent OLS, feature rows 0..19 with return rows 0..19: +21.7860 +13.9416 | wrong pairing (features one row later) +20.9064 +14.4219
+   t= 125 slopes in file (bp) +13.3362 +5.6979 | independent OLS, feature rows 0..124 with return rows 0..124: +13.3362 +5.6979 | wrong pairing (features one row later) +13.6145 +6.1857
+   t= 250 slopes in file (bp) +12.2369 +3.7463 | independent OLS, feature rows 125..249 with return rows 125..249: +12.2369 +3.7463 | wrong pairing (features one row later) +12.4805 +3.6664
+   t= 600 slopes in file (bp) +11.9589 +7.4514 | independent OLS, feature rows 475..599 with return rows 475..599: +11.9589 +7.4514 | wrong pairing (features one row later) +12.7417 +7.8953
+   t=1499 slopes in file (bp) +13.8335 -0.3173 | independent OLS, feature rows 1374..1498 with return rows 1374..1498: +13.8335 -0.3173 | wrong pairing (features one row later) +13.6774 -0.3778
+   long history: cold first call at t=1505 vs call in sequence: max|difference| = 0.00e+00; at t=1510: 0.00e+00; cold call at t=3299: finite=True gross=1.000000
+   one call at t about 3250: 0.81 ms -> 1800 such calls about 1.5s (budget 120s)
+c13_learned_ema3_m250.py           net=+5.311 gross=+5.830 to=0.123 net2x=+4.791 net3x=+4.271 thirds=[+5.48 +5.24 +5.22] thirds2x=[+4.99 +4.65 +4.74] gross_bp=13.87 cost_bp=1.23 vol=0.0599 act=1.00  | max|w - vectorised| = 2.39e-16
+   1500 sequential calls 4.20s; cold out-of-order calls at 15 days: max|difference| = 0.00e+00; gross min 1.000000 max 1.000000; |sum w| max 9.71e-17
+   t=  20 slopes in file (bp) +21.7860 +13.9416 | independent OLS, feature rows 0..19 with return rows 0..19: +21.7860 +13.9416 | wrong pairing (features one row later) +20.9064 +14.4219
+   t= 125 slopes in file (bp) +13.3362 +5.6979 | independent OLS, feature rows 0..124 with return rows 0..124: +13.3362 +5.6979 | wrong pairing (features one row later) +13.6145 +6.1857
+   t= 250 slopes in file (bp) +12.7007 +4.6703 | independent OLS, feature rows 0..249 with return rows 0..249: +12.7007 +4.6703 | wrong pairing (features one row later) +12.9396 +4.8725
+   t= 600 slopes in file (bp) +10.1666 +7.3386 | independent OLS, feature rows 350..599 with return rows 350..599: +10.1666 +7.3386 | wrong pairing (features one row later) +10.6730 +7.1516
+   t=1499 slopes in file (bp) +12.1022 +0.5676 | independent OLS, feature rows 1249..1498 with return rows 1249..1498: +12.1022 +0.5676 | wrong pairing (features one row later) +12.1423 +0.6814
+   long history: cold first call at t=1505 vs call in sequence: max|difference| = 0.00e+00; at t=1510: 0.00e+00; cold call at t=3299: finite=True gross=1.000000
+   one call at t about 3250: 3.30 ms -> 1800 such calls about 5.9s (budget 120s)
+c11_z_ema3_f01_break750_s1.py                0.7s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 2.78e-17 | replica net D..D+354 +0.05, D+250..end -0.91, turnover after D 0.111
+c12_learned_ema3_m125_break750_s1.py         2.2s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 1.48e-14 | replica net D..D+354 +0.23, D+250..end +0.11, turnover after D 0.175
+c13_learned_ema3_m250_break750_s1.py         5.0s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 1.13e-15 | replica net D..D+354 +1.36, D+250..end +0.82, turnover after D 0.153
+c11_z_ema3_f01_break750_s2.py                0.8s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 2.78e-17 | replica net D..D+354 -1.04, D+250..end -1.21, turnover after D 0.110
+c12_learned_ema3_m125_break750_s2.py         2.2s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 1.66e-14 | replica net D..D+354 +0.90, D+250..end +0.52, turnover after D 0.177
+c13_learned_ema3_m250_break750_s2.py         4.8s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 1.17e-15 | replica net D..D+354 +1.09, D+250..end +1.20, turnover after D 0.152
+c11_z_ema3_f01_break750_s3.py                0.8s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 4.16e-17 | replica net D..D+354 +0.60, D+250..end -1.27, turnover after D 0.111
+c12_learned_ema3_m125_break750_s3.py         2.2s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 3.76e-15 | replica net D..D+354 +1.19, D+250..end +1.05, turnover after D 0.161
+c13_learned_ema3_m250_break750_s3.py         4.9s | before day 750: max|w - base file| = 0.00e+00 | all days: max|w - vectorised broken-panel book| = 8.88e-16 | replica net D..D+354 +1.74, D+250..end +1.28, turnover after D 0.144

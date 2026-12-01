@@ -1,0 +1,10 @@
+{
+  "id": "S000017",
+  "ts": "2026-12-01T07:10:10Z",
+  "event": "host_command",
+  "command": "diversity",
+  "role": "host",
+  "seat": "host",
+  "granted": true,
+  "auth": "host_key"
+}

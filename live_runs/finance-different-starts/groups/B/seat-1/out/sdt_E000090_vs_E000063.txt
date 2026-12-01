@@ -1,0 +1,64 @@
+== sharpe_diff_test challenger=E000090 (banded merged book as it is) incumbent=E000063 (EMA merged book, gross 1 daily) period=full ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.08161057155671862,
+    "se": 0.07789465653633362,
+    "z": 1.0477043636318202,
+    "p_one_sided": 0.14981015645444645,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.763853161798569,
+    "incumbent": 3.68224259024185
+  }
+}
+== sharpe_diff_test challenger=E000090 (banded merged book as it is) incumbent=E000063 (EMA merged book, gross 1 daily) period=third1 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.02212831974417874,
+    "se": 0.16362671911491072,
+    "z": 0.13523659133346436,
+    "p_one_sided": 0.44675390175833113,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.4871363521840313,
+    "incumbent": 3.4650080324398527
+  }
+}
+== sharpe_diff_test challenger=E000090 (banded merged book as it is) incumbent=E000063 (EMA merged book, gross 1 daily) period=third2 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": -0.03772707334121732,
+    "se": 0.13319319750287287,
+    "z": -0.2832507519042298,
+    "p_one_sided": 0.6103415205639628,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.576152849936591,
+    "incumbent": 4.613879923277808
+  }
+}
+== sharpe_diff_test challenger=E000090 (banded merged book as it is) incumbent=E000063 (EMA merged book, gross 1 daily) period=third3 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.25868824456867345,
+    "se": 0.15405566292003198,
+    "z": 1.679186857953769,
+    "p_one_sided": 0.05278641636576821,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.2715331092437414,
+    "incumbent": 3.012844864675068
+  }
+}

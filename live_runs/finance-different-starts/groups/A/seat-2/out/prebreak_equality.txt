@@ -1,0 +1,9 @@
+fixed z(EMA3 f01): base E000064 vs break variant E000069 (seed 1): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+fixed z(EMA3 f01): base E000064 vs break variant E000073 (seed 2): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+fixed z(EMA3 f01): base E000064 vs break variant E000076 (seed 3): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+learned memory 125: base E000066 vs break variant E000070 (seed 1): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+learned memory 125: base E000066 vs break variant E000074 (seed 2): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+learned memory 125: base E000066 vs break variant E000077 (seed 3): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+learned memory 250: base E000068 vs break variant E000072 (seed 1): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+learned memory 250: base E000068 vs break variant E000075 (seed 2): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750
+learned memory 250: base E000068 vs break variant E000078 (seed 3): max|difference| of the daily net return on days 0-749 = 0.0e+00; days 750-1499 that differ: 750 of 750

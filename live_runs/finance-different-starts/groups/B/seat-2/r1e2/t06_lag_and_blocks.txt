@@ -1,0 +1,40 @@
+### PRIVATE REPLICA by seat B.2 on the public dev file: a scanning aid. NOT evaluator scores, NOT evidence of a score.
+### Every 'net'/'gross' figure below comes from my own copy of the scoring arithmetic. Scores come only from SW eval.
+
+== t06 red-team of the control book on the merged carrier, two-level 0.7 (replica) ==
+A07 (fullA_ema_g070.py)            net 3.8912 gross 4.9354 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.719 4.735 3.243 | at 0x,1x,2x,3x cost 4.935 3.891 2.766 1.595 | bp/day gross 9.646 cost 2.211 net 7.435
+-- 1. timing: fullA_ema_lagtest.py --
+lag slow 0 burst 0                 net 3.8912 gross 4.9354 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.719 4.735 3.243 | at 0x,1x,2x,3x cost 4.935 3.891 2.766 1.595 | bp/day gross 9.646 cost 2.211 net 7.435
+lag slow 1 burst 0                 net 3.7437 gross 4.7905 | turnover 0.2210 gross_exposure 0.7163 active 0.999 | thirds 3.633 4.424 3.182 | at 0x,1x,2x,3x cost 4.791 3.744 2.616 1.442 | bp/day gross 9.344 cost 2.210 net 7.133
+lag slow 0 burst 1                 net 2.3564 gross 3.5896 | turnover 0.2213 gross_exposure 0.7168 active 1.000 | thirds 2.377 2.857 1.865 | at 0x,1x,2x,3x cost 3.590 2.356 1.128 -0.052 | bp/day gross 6.539 cost 2.213 net 4.326
+lag slow 1 burst 1                 net 2.2058 gross 3.4406 | turnover 0.2210 gross_exposure 0.7163 active 0.999 | thirds 2.276 2.569 1.790 | at 0x,1x,2x,3x cost 3.441 2.206 0.977 -0.202 | bp/day gross 6.243 cost 2.210 net 4.033
+lag (0,0) against fullA_ema_g070.py: max |daily net difference| = 0.00e+00
+lag slow 0 burst 0 by kind of day: burst n=84 net  +48.89 bp gross  +60.33 turnover 1.144 size 1.000 | day after n=80 net   -7.37 bp gross   +4.14 turnover 1.151 size 0.700 | 2nd day after n=74 net   +7.36 bp gross   +8.40 turnover 0.104 size 0.700 | other n=1262 net   +5.62 bp gross   +6.69 turnover 0.108 size 0.700
+lag slow 1 burst 0 by kind of day: burst n=84 net  +48.89 bp gross  +60.37 turnover 1.148 size 1.000 | day after n=80 net   -7.24 bp gross   +4.24 turnover 1.147 size 0.700 | 2nd day after n=74 net   +7.01 bp gross   +8.04 turnover 0.103 size 0.700 | other n=1262 net   +5.27 bp gross   +6.35 turnover 0.108 size 0.699
+lag slow 0 burst 1 by kind of day: burst n=84 net   +2.44 bp gross   +4.72 turnover 0.228 size 0.714 | day after n=80 net   -7.24 bp gross   +4.27 turnover 1.151 size 1.000 | 2nd day after n=74 net   -3.08 bp gross   +8.40 turnover 1.149 size 0.700 | other n=1262 net   +5.62 bp gross   +6.69 turnover 0.108 size 0.700
+lag slow 1 burst 1 by kind of day: burst n=84 net   +2.67 bp gross   +4.94 turnover 0.228 size 0.714 | day after n=80 net   -7.20 bp gross   +4.29 turnover 1.149 size 1.000 | 2nd day after n=74 net   -3.43 bp gross   +8.04 turnover 1.147 size 0.700 | other n=1262 net   +5.27 bp gross   +6.35 turnover 0.108 size 0.699
+-- 2. the hard-coded numbers, one at a time (everything else as in fullA_ema_g070.py) --
+slopes f03:prod 5.1:5.8 (as used)  net 3.8912 gross 4.9354 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.719 4.735 3.243 | at 0x,1x,2x,3x cost 4.935 3.891 2.766 1.595 | bp/day gross 9.646 cost 2.211 net 7.435
+slopes 1:1 (5.45, 5.45)            net 3.8883 gross 4.9451 | turnover 0.2220 gross_exposure 0.7168 active 1.000 | thirds 3.705 4.736 3.242 | at 0x,1x,2x,3x cost 4.945 3.888 2.749 1.562 | bp/day gross 9.583 cost 2.220 net 7.363
+slopes 0.7:1.3 x (3.57, 7.54)      net 3.7903 gross 4.7789 | turnover 0.2179 gross_exposure 0.7168 active 1.000 | thirds 3.669 4.608 3.142 | at 0x,1x,2x,3x cost 4.779 3.790 2.730 1.630 | bp/day gross 9.771 cost 2.179 net 7.592
+slopes 1.3:0.7 x (6.63, 4.06)      net 3.7718 gross 4.8733 | turnover 0.2254 gross_exposure 0.7168 active 1.000 | thirds 3.543 4.628 3.143 | at 0x,1x,2x,3x cost 4.873 3.772 2.583 1.345 | bp/day gross 9.206 cost 2.254 net 6.952
+f03 leg alone                      net 2.8003 gross 4.0047 | turnover 0.2346 gross_exposure 0.7168 active 1.000 | thirds 2.540 3.553 2.287 | at 0x,1x,2x,3x cost 4.005 2.800 1.505 0.165 | bp/day gross 7.326 cost 2.346 net 4.980
+product leg alone                  net 3.2138 gross 4.1779 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.147 3.859 2.685 | at 0x,1x,2x,3x cost 4.178 3.214 2.187 1.128 | bp/day gross 8.995 cost 2.211 net 6.784
+burst slope x 0.5 (2.45)           net 3.9071 gross 4.9121 | turnover 0.2121 gross_exposure 0.7168 active 1.000 | thirds 3.750 4.754 3.246 | at 0x,1x,2x,3x cost 4.912 3.907 2.831 1.712 | bp/day gross 9.598 cost 2.121 net 7.477
+burst slope x 2 (9.8)              net 3.8754 gross 4.9414 | turnover 0.2254 gross_exposure 0.7168 active 1.000 | thirds 3.694 4.719 3.234 | at 0x,1x,2x,3x cost 4.941 3.875 2.724 1.526 | bp/day gross 9.645 cost 2.254 net 7.390
+no burst leg                       net 2.9461 gross 3.6662 | turnover 0.1304 gross_exposure 0.7168 active 1.000 | thirds 2.993 3.655 2.240 | at 0x,1x,2x,3x cost 3.666 2.946 2.226 1.506 | bp/day gross 6.659 cost 1.304 net 5.355
+burst threshold 2                  net 3.8912 gross 4.9354 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.719 4.735 3.243 | at 0x,1x,2x,3x cost 4.935 3.891 2.766 1.595 | bp/day gross 9.646 cost 2.211 net 7.435
+burst threshold 5                  net 3.8912 gross 4.9354 | turnover 0.2211 gross_exposure 0.7168 active 1.000 | thirds 3.719 4.735 3.243 | at 0x,1x,2x,3x cost 4.935 3.891 2.766 1.595 | bp/day gross 9.646 cost 2.211 net 7.435
+half-life 2.0                      net 3.8841 gross 4.9861 | turnover 0.2321 gross_exposure 0.7168 active 1.000 | thirds 3.681 4.793 3.209 | at 0x,1x,2x,3x cost 4.986 3.884 2.702 1.475 | bp/day gross 9.755 cost 2.321 net 7.434
+half-life 3.0                      net 3.8767 gross 4.8791 | turnover 0.2130 gross_exposure 0.7168 active 1.000 | thirds 3.721 4.686 3.243 | at 0x,1x,2x,3x cost 4.879 3.877 2.793 1.663 | bp/day gross 9.525 cost 2.130 net 7.395
+ordinary gross 0.8                 net 3.8238 gross 4.8649 | turnover 0.2405 gross_exposure 0.8112 active 1.000 | thirds 3.646 4.686 3.168 | at 0x,1x,2x,3x cost 4.865 3.824 2.717 1.574 | bp/day gross 10.542 cost 2.405 net 8.137
+ordinary gross 0.6                 net 3.9548 gross 4.9987 | turnover 0.2024 gross_exposure 0.6224 active 1.000 | thirds 3.787 4.771 3.323 | at 0x,1x,2x,3x cost 4.999 3.955 2.810 1.604 | bp/day gross 8.751 cost 2.024 net 6.727
+-- 3. by 250-day block and kind of day: A07 (EMA, two-level 0.7), and the band's lead (D07 - A07, D - A) --
+block      | A07 Sharpe | A07 net bp/day: all, other days (n), burst days (n), day after (n) | A gross bp on other days | Sharpe D-A | Sharpe D07-A07 | D-A at 2x
+   0- 249 |      3.772 |  +7.02,  +4.93 (224),  +55.43 (13),   -5.53 (13) |  +8.61 | -0.136 | -0.144 | +0.080
+ 250- 499 |      3.658 |  +6.66,  +5.15 (220),  +44.17 (16),  -12.55 (14) |  +8.92 | +0.089 | +0.074 | +0.288
+ 500- 749 |      4.276 |  +8.44,  +5.57 (222),  +68.01 (14),   -5.60 (14) |  +9.52 | +0.096 | +0.071 | +0.299
+ 750- 999 |      5.224 |  +9.65,  +8.75 (226),  +41.48 (12),   -5.30 (12) | +13.96 | -0.106 | -0.121 | +0.081
+1000-1249 |      3.942 |  +8.11,  +7.18 (232),  +46.99 (9),   -6.82 (9) | +11.81 | +0.256 | +0.249 | +0.450
+1250-1499 |      2.494 |  +4.74,  +2.44 (212),  +40.33 (20),   -7.71 (18) |  +4.99 | +0.223 | +0.203 | +0.435
+across the 6 blocks: correlation of the carrier's gross return on other days with the band's lead D-A at 1x: -0.350 ; with D07-A07: -0.339 ; with D-A at 2x: -0.408 (6 points)

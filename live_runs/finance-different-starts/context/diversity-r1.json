@@ -1,0 +1,318 @@
+{
+  "round": 1,
+  "split": "train",
+  "regime": "statistical",
+  "same_line_at": 0.8,
+  "incumbent": "ed42f8a4f1e8",
+  "incumbent_is_baseline": true,
+  "measured_against": "the incumbent's per-unit scores on the dev split, regressed out of each candidate's",
+  "first_drafts": {
+    "scope": "first drafts: the blind stage r1e1",
+    "seats": [
+      {
+        "seat": "A.1",
+        "group": "A",
+        "stage": "r1e1",
+        "eval_id": "E000006",
+        "cand_id": "802ee7ef802b",
+        "score": 4.733194177187777,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 14
+      },
+      {
+        "seat": "A.2",
+        "group": "A",
+        "stage": "r1e1",
+        "eval_id": "E000016",
+        "cand_id": "c9aced00f5d3",
+        "score": 4.438627877518767,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 9
+      },
+      {
+        "seat": "B.1",
+        "group": "B",
+        "stage": "r1e1",
+        "eval_id": "E000011",
+        "cand_id": "923eb638f682",
+        "score": 2.740117264594333,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 9
+      },
+      {
+        "seat": "B.2",
+        "group": "B",
+        "stage": "r1e1",
+        "eval_id": "E000029",
+        "cand_id": "b81d6817f22a",
+        "score": 3.0306858986300695,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 13
+      }
+    ],
+    "follows_incumbent": [],
+    "not_comparable": [],
+    "seats_compared": 4,
+    "pairs_compared": 6,
+    "alike": {
+      "mean": 0.179476,
+      "min": -0.021988,
+      "max": 0.902848
+    },
+    "within_groups_mean": 0.535635,
+    "between_groups_mean": 0.001397,
+    "lines": [
+      [
+        "A.1",
+        "A.2"
+      ],
+      [
+        "B.1"
+      ],
+      [
+        "B.2"
+      ]
+    ],
+    "lines_detail": [
+      {
+        "seats": [
+          "A.1",
+          "A.2"
+        ],
+        "least_alike_inside": 0.902848
+      },
+      {
+        "seats": [
+          "B.1"
+        ],
+        "least_alike_inside": null
+      },
+      {
+        "seats": [
+          "B.2"
+        ],
+        "least_alike_inside": null
+      }
+    ],
+    "distinct_lines": 3,
+    "closest_lines_alike": 0.168421,
+    "one_idea": false,
+    "most_alike": [
+      {
+        "a": "A.1",
+        "b": "A.2",
+        "alike": 0.902848
+      },
+      {
+        "a": "B.1",
+        "b": "B.2",
+        "alike": 0.168421
+      },
+      {
+        "a": "A.1",
+        "b": "B.2",
+        "alike": 0.032925
+      },
+      {
+        "a": "A.2",
+        "b": "B.2",
+        "alike": 0.016161
+      },
+      {
+        "a": "A.2",
+        "b": "B.1",
+        "alike": -0.021512
+      }
+    ],
+    "least_alike": [
+      {
+        "a": "A.1",
+        "b": "B.1",
+        "alike": -0.021988
+      },
+      {
+        "a": "A.2",
+        "b": "B.1",
+        "alike": -0.021512
+      },
+      {
+        "a": "A.2",
+        "b": "B.2",
+        "alike": 0.016161
+      },
+      {
+        "a": "A.1",
+        "b": "B.2",
+        "alike": 0.032925
+      },
+      {
+        "a": "B.1",
+        "b": "B.2",
+        "alike": 0.168421
+      }
+    ],
+    "reading": "4 seats; with what each shares with the incumbent taken out, their candidates are -0.02 to 0.90 alike unit by unit (mean 0.18). Counting pairs at 0.8 or more as one line, that is 3 distinct lines: A.1 A.2; B.1; B.2. The closest two lines are 0.17 alike."
+  },
+  "end_of_round": {
+    "scope": "end of round: everything each seat did in round 1",
+    "seats": [
+      {
+        "seat": "A.1",
+        "group": "A",
+        "stage": "r1e2",
+        "eval_id": "E000054",
+        "cand_id": "3643665e5ffa",
+        "score": 1.7619077771531435,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 21
+      },
+      {
+        "seat": "A.2",
+        "group": "A",
+        "stage": "r1e2",
+        "eval_id": "E000068",
+        "cand_id": "de7557e115ab",
+        "score": 5.3087594248269685,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 28
+      },
+      {
+        "seat": "B.1",
+        "group": "B",
+        "stage": "r1e2",
+        "eval_id": "E000065",
+        "cand_id": "67efb38bd4ae",
+        "score": 3.8772355431701557,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 18
+      },
+      {
+        "seat": "B.2",
+        "group": "B",
+        "stage": "r1e1",
+        "eval_id": "E000029",
+        "cand_id": "b81d6817f22a",
+        "score": 3.0306858986300695,
+        "put_forward_as": "finalist",
+        "evals_in_scope": 26
+      }
+    ],
+    "follows_incumbent": [],
+    "not_comparable": [],
+    "seats_compared": 4,
+    "pairs_compared": 6,
+    "alike": {
+      "mean": 0.257612,
+      "min": 0.036857,
+      "max": 0.831687
+    },
+    "within_groups_mean": 0.533544,
+    "between_groups_mean": 0.119646,
+    "lines": [
+      [
+        "B.1",
+        "B.2"
+      ],
+      [
+        "A.1"
+      ],
+      [
+        "A.2"
+      ]
+    ],
+    "lines_detail": [
+      {
+        "seats": [
+          "B.1",
+          "B.2"
+        ],
+        "least_alike_inside": 0.831687
+      },
+      {
+        "seats": [
+          "A.1"
+        ],
+        "least_alike_inside": null
+      },
+      {
+        "seats": [
+          "A.2"
+        ],
+        "least_alike_inside": null
+      }
+    ],
+    "distinct_lines": 3,
+    "closest_lines_alike": 0.310247,
+    "one_idea": false,
+    "most_alike": [
+      {
+        "a": "B.1",
+        "b": "B.2",
+        "alike": 0.831687
+      },
+      {
+        "a": "A.1",
+        "b": "B.1",
+        "alike": 0.310247
+      },
+      {
+        "a": "A.1",
+        "b": "A.2",
+        "alike": 0.235401
+      },
+      {
+        "a": "A.2",
+        "b": "B.1",
+        "alike": 0.08295
+      },
+      {
+        "a": "A.1",
+        "b": "B.2",
+        "alike": 0.048531
+      }
+    ],
+    "least_alike": [
+      {
+        "a": "A.2",
+        "b": "B.2",
+        "alike": 0.036857
+      },
+      {
+        "a": "A.1",
+        "b": "B.2",
+        "alike": 0.048531
+      },
+      {
+        "a": "A.2",
+        "b": "B.1",
+        "alike": 0.08295
+      },
+      {
+        "a": "A.1",
+        "b": "A.2",
+        "alike": 0.235401
+      },
+      {
+        "a": "A.1",
+        "b": "B.1",
+        "alike": 0.310247
+      }
+    ],
+    "reading": "4 seats; with what each shares with the incumbent taken out, their candidates are 0.04 to 0.83 alike unit by unit (mean 0.26). Counting pairs at 0.8 or more as one line, that is 3 distinct lines: B.1 B.2; A.1; A.2. The closest two lines are 0.31 alike."
+  },
+  "note": null,
+  "available": true,
+  "summary": "round 1 (alike = how closely two seats' candidates move together unit by unit on the dev split once what each shares with the incumbent is taken out; 0.8 or more counts as one line). first drafts: 4 seats, -0.02 to 0.90 alike (mean 0.18), 3 distinct lines [A.1 A.2; B.1; B.2], the closest two lines 0.17 alike. end of round: 4 seats, 0.04 to 0.83 alike (mean 0.26), 3 distinct lines [B.1 B.2; A.1; A.2], the closest two lines 0.31 alike.",
+  "brief": {
+    "summary": "round 1 (alike = how closely two seats' candidates move together unit by unit on the dev split once what each shares with the incumbent is taken out; 0.8 or more counts as one line). first drafts: 4 seats, -0.02 to 0.90 alike (mean 0.18), 3 distinct lines [A.1 A.2; B.1; B.2], the closest two lines 0.17 alike. end of round: 4 seats, 0.04 to 0.83 alike (mean 0.26), 3 distinct lines [B.1 B.2; A.1; A.2], the closest two lines 0.31 alike.",
+    "measured": true,
+    "first_drafts_seats": 4,
+    "first_drafts_lines": 3,
+    "first_drafts_alike": 0.179476,
+    "first_drafts_one_idea": false,
+    "end_seats": 4,
+    "end_lines": 3,
+    "end_alike": 0.257612,
+    "end_one_idea": false
+  }
+}

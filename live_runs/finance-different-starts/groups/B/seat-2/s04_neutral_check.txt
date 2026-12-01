@@ -1,0 +1,17 @@
+### PRIVATE REPLICA by seat B.2 on the public dev file: a scanning aid. NOT evaluator scores, NOT evidence of a score.
+### Every 'net'/'gross' figure below comes from my own copy of the scoring arithmetic. Scores come only from SW eval.
+
+A EMA 2.75                         net 2.9846 gross 3.9005 | turnover 0.2749 gross_exposure 1.0000 active 1.000 | thirds 2.896 3.641 2.475 | at 0x,1x,2x,3x cost 3.901 2.985 2.033 1.068 | bp/day gross 11.322 cost 2.749 net 8.573
+B band 0.50                        net 3.0307 gross 3.6870 | turnover 0.1802 gross_exposure 0.9386 active 1.000 | thirds 2.759 3.843 2.577 | at 0x,1x,2x,3x cost 3.687 3.031 2.364 1.691 | bp/day gross 9.910 cost 1.802 net 8.107
+C band on slow + burst leg         net 3.0662 gross 3.9628 | turnover 0.2616 gross_exposure 0.9663 active 1.000 | thirds 2.846 3.959 2.492 | at 0x,1x,2x,3x cost 3.963 3.066 2.131 1.179 | bp/day gross 11.120 cost 2.616 net 8.504
+Bn dollar-neutral band 0.50        net 3.0793 gross 3.6842 | turnover 0.1661 gross_exposure 0.9318 active 1.000 | thirds 2.877 3.880 2.573 | at 0x,1x,2x,3x cost 3.684 3.079 2.465 1.843 | bp/day gross 9.879 cost 1.661 net 8.218
+dollar-neutral band, state check: max |_book - evaluator-normalised weights| = 5.551e-17 ; turnover implied by the state 0.166123766681 ; turnover of the arithmetic 0.166123766681
+dollar-neutral band: largest |sum of the day's band moves| is removed by construction; smallest gross after day 0 = 0.5490 ; days with gross below 0.5: 0
+dollar-neutral band, cold start at day 1000: L1 distance to the book started at day 0 after k days: k=0:0.4885 k=5:0.2071 k=10:0.0701 k=20:0.0237 k=40:0.0006 k=80:0.0000 ; gross on the first 3 days: 0.526 0.626 0.690
+band as specified, cold start at day 1000: gross on the first 3 days: 0.570 0.673 0.727
+
+== sub-periods (replica): net Sharpe by 250-day block, and at twice the cost rate ==
+A EMA 2.75                     1x:  2.780  3.019  3.007  4.225  2.873  2.021 | 2x:  1.852  1.909  1.966  3.343  2.203  0.851
+B band 0.50                    1x:  2.853  2.656  2.974  4.643  2.665  2.497 | 2x:  2.214  1.867  2.217  4.000  2.183  1.721
+C band on slow + burst leg     1x:  2.710  2.987  3.308  4.560  2.649  2.323 | 2x:  1.803  1.896  2.266  3.682  2.003  1.172
+Bn dollar-neutral band 0.50    1x:  2.993  2.750  3.050  4.641  2.617  2.545 | 2x:  2.410  2.015  2.351  4.051  2.180  1.820

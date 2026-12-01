@@ -1,0 +1,18 @@
+{
+  "id": "R000125",
+  "ts": "2026-12-01T07:34:03Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000130",
+    "M000110",
+    "M000111",
+    "M000112",
+    "M000113",
+    "M000114",
+    "M000116",
+    "M000117"
+  ],
+  "query": "f03 smoothed z-score selection"
+}

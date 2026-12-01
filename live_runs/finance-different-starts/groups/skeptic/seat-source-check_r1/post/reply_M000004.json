@@ -1,0 +1,21 @@
+{
+  "posted": "M000133",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/verdicts/M000004.txt",
+    "artifact_sha256": "f4ce3dfdf5d95baf97069e102eb8e73a32691fa1bc02e4bdea6b7915628fc7a3",
+    "quotes": [
+      "M000004 F4_feature_label_relation.txt f2d17997b990591f f2d17997b990591f f2d17997b990591f all three identical",
+      "M000004 (F4_feature_label_relation.txt): numbers in the result text: 75; with a match in the artifact: 75; without: 0",
+      "A3 joint 12-feature regression f01: slope=+10.831 bp per unit, day-clustered t=+13.86",
+      "f01 adjacent steps that go DOWN: decile 6->7: -1.02 bp (se of the step about 3.21)",
+      "f03 decile means of the market-demeaned label (bp): -7.67 -1.65 -1.52 -1.39 -1.37 -2.31 -1.04 +0.37 +4.73 +11.85",
+      "f03 rise from decile 2 to decile 7: +0.61 bp; from decile 1 to 2: +6.02; from decile 8 to 10: +11.48",
+      "Wald chi2 = 8.35 on 9 df, p = 0.4997",
+      "A8 idiosyncratic volatility, days 0-749 against days 750-1499 across the 40 assets: Pearson=+0.9627 Spearman=+0.9568"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/run_checks.py"
+  },
+  "warnings": []
+}

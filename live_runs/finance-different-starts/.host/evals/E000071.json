@@ -1,0 +1,55 @@
+{
+  "id": "E000071",
+  "ts": "2026-12-01T06:40:42Z",
+  "round": 1,
+  "stage": "r1e2",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "3643665e5ffa",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.286,
+  "note": "finalist A.1 r1e2 (f01-free): weights linear in causal EMA(f03), half-life 3 days, gross 1; fixed in the notebook before the look; passed lag, cost and thirds tests on dev (E000054, E000055)",
+  "public_score": 0.8417732501,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.8417732500909205,
+    "run_best_before": 1.6835465002,
+    "beats_incumbent_by_one_paired_se": true,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  },
+  "score": 0.754589810814279,
+  "reported_score": 0.7545898108142792,
+  "score_se": 0.8498130324320138,
+  "metrics": {
+    "turnover": 0.15661523309671777,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.07908993077329786,
+    "hit_rate": 0.5295774647887324,
+    "gross_sharpe": 1.3597341542776191,
+    "annual_return": 0.04913883107567134,
+    "annual_volatility": 0.06511992392614677,
+    "annual_cost": 0.03946703874037288,
+    "n_days": 355.0
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 0.286,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

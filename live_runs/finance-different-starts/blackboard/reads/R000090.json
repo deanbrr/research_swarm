@@ -1,0 +1,11 @@
+{
+  "id": "R000090",
+  "ts": "2026-12-01T07:08:10Z",
+  "seat": "B.2",
+  "stage": "r1e2",
+  "mode": "shown",
+  "ids": [
+    "M000026"
+  ],
+  "query": "timing lag"
+}

@@ -1,6 +1,6 @@
 # Live runs
 
-Run folders from the live tests of the kit, kept as records. Five are normal run directories;
+Run folders from the live tests of the kit, kept as records. Six are normal run directories;
 `toy-ladder-independent-agents` holds eight small ones (one per agent) and
 `trend-following-question-problem` is a problem folder, not a run. Commands that only read the
 board work on a run folder. From this folder, for example:
@@ -22,6 +22,7 @@ digests), `groups/<group>/charter-r<n>.md` (what each group was asked to do), `b
 | folder | what it is | start with |
 |---|---|---|
 | `finance-two-rounds` | The bundled trading example, two rounds, then certified. Round 1's best idea leaned on the planted trap and was stopped at the gate; round 2, after the director's redirect, was released. | `reports/REPORT.md`, `reports/certificate.json`, `context/digest-r2.md` |
+| `finance-different-starts` | The same problem's first round again on a fresh run, with the different-starts rule: group A held the unconfirmed lead (`f01`, the feature behind the planted trap) and group B worked without it. Three distinct lines among the four first drafts; the gate released group B's finalist on its first fresh slice. Not certified: the vault is still sealed. | `reports/REPORT.md` (how different the lines were), `context/diversity-r1.json`, `groups/B/charter-r1.md` |
 | `finance-research-and-plan` | The same problem on a fresh run with deep research switched on, stopped after the plan. 72 sourced notes, two long-shot hypotheses, six charters. No exploration was run. | `groups/C/charter-r1.md` (the long shot), `groups/D/charter-r1.md` (the band rule from distant fields), the `conjecture` messages |
 | `trend-following-question` | A question no program can score: does a trend-following allocation improve a stock and bond portfolio? Three groups, three challengers, a ballot of fifteen, three judges. | `reports/FINDINGS.md`, `reports/REPORT.md`, `reports/panel.json` |
 | `trend-following-question-problem` | The two files that framed that question (`contract.json`, `PROBLEM.md`): a template for your own unscored questions. | `PROBLEM.md` |
@@ -41,4 +42,5 @@ Two of these runs did web research: `finance-research-and-plan` and `trend-follo
 The papers, pages and data sets their agents downloaded are other people's work and are not in
 the repository either. From those agents' working folders only their own notebooks and scripts
 are kept, so the scripts that read a downloaded file will not run from a clone. The sources
-themselves are cited in the messages on the blackboard.
+themselves are cited in the messages on the blackboard. In `finance-different-starts` web
+research was off, but the synthesist still ran three web searches; it downloaded nothing.

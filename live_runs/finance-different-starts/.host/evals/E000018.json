@@ -1,0 +1,55 @@
+{
+  "id": "E000018",
+  "ts": "2026-12-01T06:03:06Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "selection",
+  "split_role": "selection",
+  "cand_id": "802ee7ef802b",
+  "valid": true,
+  "error": null,
+  "n_units": 355,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.262,
+  "note": "finalist A.1 r1e1: rank of causal EMA(f01), half-life 3 days; passed the three red-team tests on dev",
+  "public_score": 0.0,
+  "feedback": {
+    "mechanism": "bucket",
+    "step": 0.8417732500909205,
+    "run_best_before": -0.8417732501,
+    "beats_incumbent_by_one_paired_se": false,
+    "note": "selection scores are deliberately coarse and looks are scarce: iterate on the dev split."
+  },
+  "score": 0.2877073050849013,
+  "reported_score": 0.2877073050849013,
+  "score_se": 0.8429097554184011,
+  "metrics": {
+    "turnover": 0.11440845070422535,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.06923634333094582,
+    "hit_rate": 0.49859154929577465,
+    "gross_sharpe": 0.7954435293049757,
+    "annual_return": 0.01637057568356797,
+    "annual_volatility": 0.05690010435688131,
+    "annual_cost": 0.028830929577464786,
+    "n_days": 355.0
+  },
+  "diagnostics": {},
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 0.262,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

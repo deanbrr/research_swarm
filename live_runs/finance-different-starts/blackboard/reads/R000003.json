@@ -1,0 +1,12 @@
+{
+  "id": "R000003",
+  "ts": "2026-12-01T05:16:30Z",
+  "seat": "director",
+  "stage": "none",
+  "round": null,
+  "mode": "read",
+  "ids": [
+    "M000010",
+    "M000011"
+  ]
+}

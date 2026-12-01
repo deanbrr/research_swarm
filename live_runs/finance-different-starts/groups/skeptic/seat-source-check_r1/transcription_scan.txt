@@ -1,0 +1,7 @@
+M000003 (F3_feature_persistence.txt): numbers in the result text: 86; with a match in the artifact: 86; without: 0
+M000004 (F4_feature_label_relation.txt): numbers in the result text: 75; with a match in the artifact: 75; without: 0
+M000005 (F5_f05_burst_days.txt): numbers in the result text: 60; with a match in the artifact: 59; without: 1
+   no match for '2.57' in: ...is dominated by burst days (pooled sd 2.57 against 0.99 on ordin...
+M000006 (F6_f07_f10_interaction.txt): numbers in the result text: 68; with a match in the artifact: 68; without: 0
+M000007 (F7_stability_regimes.txt): numbers in the result text: 87; with a match in the artifact: 87; without: 0
+M000008 (F8_leakage.txt): numbers in the result text: 59; with a match in the artifact: 59; without: 0

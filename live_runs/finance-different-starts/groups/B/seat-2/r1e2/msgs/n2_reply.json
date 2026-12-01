@@ -1,0 +1,26 @@
+{
+  "posted": "M000094",
+  "kind": "dead_end",
+  "evidence": {
+    "eval_id": "E000083",
+    "split": "train",
+    "cand_id": "6546e3aa6e9f",
+    "valid": true,
+    "score": 3.7625983349052863,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.21415587537115569,
+      "gross_exposure": 0.9103392944120502,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.026125804457276858,
+      "hit_rate": 0.5886666666666667,
+      "gross_sharpe": 4.587725163981081,
+      "annual_return": 0.22631250961592184,
+      "annual_volatility": 0.06014793221919042,
+      "annual_cost": 0.05396728059353123,
+      "n_days": 1500.0
+    }
+  },
+  "warnings": []
+}

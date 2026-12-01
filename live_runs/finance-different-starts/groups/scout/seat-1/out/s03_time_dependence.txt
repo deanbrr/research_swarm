@@ -1,0 +1,103 @@
+== s03 dependence over time (public dev split) ==
+
+-- features: per-asset time-series autocorrelation, mean over the 40 assets --
+feat lag   1 lag   2 lag   5 lag  10 lag  21 lag  63 lag 126   sd_across_assets_lag1   implied_AR1_half_life_days
+f00   +0.976  +0.953  +0.886  +0.786  +0.600  +0.202  -0.008        0.006             28.8
+f01   +0.948  +0.899  +0.765  +0.583  +0.315  -0.008  -0.029        0.006             13.0
+f02   +0.797  +0.634  +0.324  +0.102  -0.002  -0.012  -0.008        0.016              3.1
+f03   +0.896  +0.801  +0.573  +0.336  +0.100  -0.003  -0.022        0.011              6.3
+f04   +0.006  +0.003  +0.003  -0.002  +0.005  -0.004  +0.003        0.023              0.1
+f05   +0.007  -0.003  +0.006  +0.005  +0.001  -0.007  -0.006        0.023              0.1
+f06   +0.898  +0.807  +0.577  +0.328  +0.084  -0.015  -0.017        0.010              6.5
+f07   +0.966  +0.934  +0.843  +0.710  +0.484  +0.124  -0.014        0.008             20.0
+f08   +0.600  +0.364  +0.082  +0.002  -0.017  -0.016  -0.012        0.020              1.4
+f09   +0.738  +0.695  +0.570  +0.406  +0.227  +0.161  -0.047        0.009              2.3
+f10   +0.967  +0.934  +0.843  +0.708  +0.481  +0.087  -0.076        0.007             20.4
+f11   +0.926  +0.859  +0.675  +0.454  +0.188  -0.001  -0.002        0.008              9.1
+
+-- features: autocorrelation of the cross-sectional MEAN per day (the common component) --
+feat lag   1 lag   2 lag   5 lag  10 lag  21 lag  63 lag 126
+f00   +0.976  +0.954  +0.893  +0.810  +0.661  +0.248  +0.211
+f01   +0.953  +0.910  +0.798  +0.657  +0.459  -0.005  -0.051
+f02   +0.819  +0.661  +0.359  +0.090  +0.010  +0.047  -0.044
+f03   +0.888  +0.783  +0.531  +0.259  -0.059  -0.085  -0.007
+f04   -0.026  +0.025  +0.001  -0.002  +0.002  +0.016  -0.023
+f05   +0.007  -0.035  -0.024  +0.049  -0.004  -0.013  -0.009
+f06   +0.894  +0.791  +0.525  +0.228  -0.093  -0.033  -0.040
+f07   +0.971  +0.943  +0.859  +0.729  +0.498  -0.029  +0.082
+f08   +0.631  +0.395  +0.052  -0.051  -0.120  +0.007  -0.044
+f09   +0.933  +0.879  +0.721  +0.513  +0.288  +0.206  -0.058
+f10   +0.970  +0.940  +0.848  +0.718  +0.473  +0.063  -0.025
+f11   +0.939  +0.883  +0.730  +0.542  +0.298  -0.169  +0.082
+
+-- features: Spearman correlation between the cross-sectional ranks of day t and day t+lag (mean over days) --
+feat lag   1 lag   2 lag   5 lag  10 lag  21 lag  63 lag 126
+f00   +0.970  +0.946  +0.881  +0.784  +0.610  +0.245  +0.042
+f01   +0.936  +0.884  +0.749  +0.573  +0.320  +0.016  -0.003
+f02   +0.771  +0.609  +0.315  +0.102  +0.004  -0.011  -0.002
+f03   +0.878  +0.780  +0.556  +0.330  +0.112  +0.011  -0.010
+f04   +0.009  +0.006  +0.004  +0.001  +0.003  -0.007  +0.004
+f05   +0.001  -0.001  +0.007  +0.003  +0.003  +0.002  -0.001
+f06   +0.880  +0.786  +0.561  +0.325  +0.092  -0.002  -0.002
+f07   +0.957  +0.923  +0.831  +0.703  +0.496  +0.169  +0.028
+f08   +0.590  +0.358  +0.083  +0.004  -0.009  -0.016  -0.011
+f09   +0.007  +0.005  +0.010  +0.006  +0.000  -0.005  -0.006
+f10   +0.959  +0.925  +0.835  +0.709  +0.503  +0.140  -0.024
+f11   +0.911  +0.840  +0.656  +0.446  +0.197  +0.022  +0.017
+
+-- features: day-to-day L1 change of the demeaned unit-gross rank vector of each feature --
+   v[t] = (rank - mean rank) / sum|rank - mean rank| ; stat = mean over days of sum_i |v[t,i] - v[t-1,i]|
+   (same construction as the incumbent's weights; 0 = identical ordering, about 1.4 = unrelated ordering)
+f00: mean_L1_change_per_day=0.2018 median=0.1975 p05=0.1450 p95=0.2700
+f01: mean_L1_change_per_day=0.3012 median=0.2950 p05=0.2200 p95=0.4050
+f02: mean_L1_change_per_day=0.5902 median=0.5850 p05=0.4450 p95=0.7550
+f03: mean_L1_change_per_day=0.4227 median=0.4150 p05=0.3100 p95=0.5600
+f04: mean_L1_change_per_day=1.3244 median=1.3300 p05=1.1050 p95=1.5350
+f05: mean_L1_change_per_day=1.3304 median=1.3350 p05=1.1100 p95=1.5400
+f06: mean_L1_change_per_day=0.4191 median=0.4150 p05=0.3050 p95=0.5500
+f07: mean_L1_change_per_day=0.2447 median=0.2400 p05=0.1750 p95=0.3300
+f08: mean_L1_change_per_day=0.7889 median=0.7850 p05=0.6000 p95=0.9955
+f09: mean_L1_change_per_day=1.3269 median=1.3300 p05=1.0875 p95=1.5500
+f10: mean_L1_change_per_day=0.2393 median=0.2350 p05=0.1725 p95=0.3200
+f11: mean_L1_change_per_day=0.3573 median=0.3500 p05=0.2650 p95=0.4750
+
+-- features: same L1 change after an exponential moving average of the feature (per asset, causal) --
+   halflife h days: ema[t] = a*x[t] + (1-a)*ema[t-1], a = 1 - 0.5**(1/h); then rank vector as above
+feat  raw    hl  2 hl  5 hl 10 hl 21 hl 42
+f00  0.202 0.091 0.060 0.044 0.031 0.022
+f01  0.301 0.136 0.090 0.066 0.047 0.034
+f02  0.590 0.266 0.175 0.128 0.091 0.065
+f03  0.423 0.190 0.125 0.091 0.065 0.046
+f04  1.324 0.703 0.472 0.343 0.240 0.165
+f05  1.330 0.606 0.359 0.232 0.150 0.104
+f06  0.419 0.189 0.126 0.092 0.065 0.045
+f07  0.245 0.109 0.072 0.052 0.036 0.026
+f08  0.789 0.366 0.243 0.179 0.127 0.091
+f09  1.327 0.701 0.468 0.339 0.239 0.166
+f10  0.239 0.108 0.072 0.052 0.036 0.025
+f11  0.357 0.162 0.108 0.078 0.055 0.038
+
+-- returns: autocorrelation --
+white-noise 95% band for one series of 1500 days: +/-0.0506; for the mean over 40 independent series: +/-0.0080
+equal-weight market return ACF:        lag1=-0.0118 lag2=-0.0044 lag3=+0.0003 lag4=-0.0312 lag5=+0.0134 lag10=-0.0645 lag21=+0.0367
+raw asset returns, mean ACF over assets: lag1=+0.0036 lag2=+0.0085 lag3=+0.0062 lag4=-0.0038 lag5=+0.0072 lag10=-0.0157 lag21=+0.0061
+market-demeaned asset returns, mean ACF: lag1=+0.0068 lag2=+0.0117 lag3=+0.0071 lag4=+0.0028 lag5=+0.0067 lag10=-0.0019 lag21=-0.0019
+abs market-demeaned returns, mean ACF:   lag1=-0.0033 lag2=-0.0045 lag3=+0.0021 lag4=+0.0070 lag5=-0.0060 lag10=-0.0071 lag21=+0.0013
+abs market return ACF:                   lag1=+0.0089 lag2=-0.0034 lag3=+0.0167 lag4=-0.0217 lag5=+0.0565 lag10=-0.0093 lag21=+0.0009
+cross-sectional dispersion ACF:          lag1=+0.0001 lag2=-0.0030 lag3=+0.0049 lag4=+0.0520 lag5=-0.0127 lag10=+0.0110 lag21=+0.0036
+
+-- returns: does the past return of an asset rank the next day's return across assets? --
+   signal[t] = sum of the last k realised daily returns (through the close of day t); label = fwd_returns[t]
+   daily cross-sectional Spearman IC; mean, standard error (iid days), t
+past   1-day return: mean_IC=+0.00925 se=0.00417 t=+2.22 n_days=1499
+past   2-day return: mean_IC=+0.01363 se=0.00405 t=+3.36 n_days=1498
+past   5-day return: mean_IC=+0.01834 se=0.00414 t=+4.43 n_days=1495
+past  10-day return: mean_IC=+0.01636 se=0.00416 t=+3.93 n_days=1490
+past  21-day return: mean_IC=+0.00852 se=0.00420 t=+2.03 n_days=1479
+past  63-day return: mean_IC=+0.00513 se=0.00419 t=+1.23 n_days=1437
+past 126-day return: mean_IC=+0.00836 se=0.00430 t=+1.94 n_days=1374
+past 252-day return: mean_IC=+0.00737 se=0.00454 t=+1.62 n_days=1248
+
+-- returns: does past realised volatility rank next-day return or next-day |return|? --
+past 21-day vol vs next return: mean_IC=+0.00113 t=+0.27; vs next |demeaned return|: mean_IC=+0.09082 t=+21.66
+past 63-day vol vs next return: mean_IC=-0.00425 t=-1.01; vs next |demeaned return|: mean_IC=+0.12218 t=+29.89

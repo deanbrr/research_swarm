@@ -1,0 +1,21 @@
+{
+  "posted": "M000100",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/A/seat-2/facts/A2_s2_shape_controls.txt",
+    "artifact_sha256": "7bd80e42a6d2d02103f5037ce2f93a1bebc3f65bf4c92b572a32d623c884e06c",
+    "quotes": [
+      "EMA3 f03 least-squares slope through zero on cells with |z| < 1: +0.87 bp per unit z (se 1.71, n=40645",
+      "EMA3 f03 least-squares slope through zero on cells with |z| >= 1: +5.42 bp per unit z (se 0.84, n=19355",
+      "EMA3 f03 bin z in [+0.0, +0.5): n=11343 mean z=+0.25 mean return= -3.50 bp (se 1.78) slope=-14.13 bp per unit z",
+      "EMA3 f03 bin z in [+1.0, +1.5): n= 5588 mean z=+1.22 mean return= +9.04 bp (se 2.48) slope= +7.39 bp per unit z",
+      "EMA3 f03 bin z in [-9.0, -2.0): n= 1240 mean z=-2.33 mean return=-12.95 bp (se 5.16) slope= +5.56 bp per unit z",
+      "EMA3 f01 least-squares slope through zero on cells with |z| < 1: +8.21 bp per unit z (se 1.71, n=40497",
+      "EMA3 f01 least-squares slope through zero on cells with |z| >= 1: +10.79 bp per unit z (se 0.86, n=19503",
+      "EMA3 f03: largest |z| in the 60000 dev cells 3.643; cells with |z| > 3: 112"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python groups/A/seat-2/mk_facts_s2c.py"
+  },
+  "warnings": []
+}

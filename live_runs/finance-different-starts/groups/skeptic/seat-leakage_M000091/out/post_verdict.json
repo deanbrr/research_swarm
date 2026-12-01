@@ -1,0 +1,40 @@
+{
+  "posted": "M000130",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-leakage_M000091/out/leakage_evidence.txt",
+    "artifact_sha256": "cf63fc0d96660ec8b4bb9329e0ad5f4ab7f4da6f4659518e0bc6c6f835f66beb",
+    "quotes": [
+      "triples checked at or before the cut: 3105; bitwise identical to the unperturbed run: 3105",
+      "max |replayed daily net - evaluator daily net| over 1500 days = 3.469e-18; days with a difference above 1e-12: 0",
+      "days bitwise identical: 1500 of 1500",
+      "days on which the candidate's rule and the constant alone disagree: 0; the candidate's rule and the past median alone: 0",
+      "variance ratio, label on burst days / label on other days: 1.0775 (bootstrap over days, 5000 draws: se 0.0366, 95% interval 1.0089 to 1.1497",
+      "correlation over burst days of the cross-sectional MEAN of f05[t] with the equal-weight market return over t to t+1: +0.035 (n=84, se about 0.111",
+      "least squares of the claim's daily series on the two earlier finalists' series: coefficients +0.684, +0.452; R2 = 0.9486",
+      "37.0% of the total +11094.3 bp), mean +48.86 bp a day"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-leakage_M000091/run_all.py <public data dir>/train.npz",
+    "eval_id": "E000146",
+    "split": "train",
+    "cand_id": "7537885ce19e",
+    "valid": true,
+    "score": 3.8772355431701557,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.22681767978836948,
+      "gross_exposure": 0.7168,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.020018515463582742,
+      "hit_rate": 0.584,
+      "gross_sharpe": 4.954213967410672,
+      "annual_return": 0.1863841719807205,
+      "annual_volatility": 0.04807140807038167,
+      "annual_cost": 0.057158055306669106,
+      "n_days": 1500.0
+    }
+  },
+  "warnings": []
+}

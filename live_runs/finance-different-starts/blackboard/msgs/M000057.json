@@ -1,0 +1,54 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000057",
+  "ts": "2026-12-01T06:19:48Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "Red team, timing: what does one extra day of lag on every feature row cost the adaptive two-book rule (smoothed f01 and f03 books weighted by their trailing 125-day return) on dev?",
+  "result": "Same file as M000048 with every feature row one day older: the book of day s is built from feature rows 0..s-1 (day 0 uses row 0); the pairing of each book with the return it earned is unchanged. File groups/A/seat-1/cand/adaptive_f01_f03_m125_lag1.py, which differs from the unlagged file in three lines. Dev, E000050: net Sharpe 4.5216 (se 0.4152) against 4.8006 unlagged (E000049); gross Sharpe 5.1906; turnover 0.14798; mean daily gross 11.523 bp (unlagged 12.186), cost 1.480 bp, net 10.043 bp; at twice the cost 3.8528 (unlagged 4.1398); by third 4.693 / 4.241 / 4.615; active_fraction 1.0. Paired sharpe_diff_test (ewc): against the unlagged rule delta -0.2790, se 0.0658, z -4.24; against the incumbent E000004 delta +4.2560, se 0.4858, z +8.76. The loss is the size of the one measured on the fixed smoothed f01 book (M000018: delta -0.2605, se 0.0635): lower than unlagged, not equal to it, not a collapse. This checks the feature timing only; the pairing of books with realised returns was checked in code (M000048), not by a score.",
+  "rationale": "E000050 is the lagged evaluation and E000049 / M000048 the unlagged rule it is paired with; E000004 / M000014 is the incumbent reference; M000018 is the same test on the fixed smoothed f01 book, for comparison. Paired lines: file groups/A/seat-1/out/paired_tests_adaptive.txt.",
+  "refs": [
+    "E000050",
+    "E000049",
+    "E000004",
+    "M000048",
+    "M000014",
+    "M000018",
+    "file:groups/A/seat-1/out/paired_tests_adaptive.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000050",
+    "split": "train",
+    "cand_id": "bfb45fe852dd",
+    "valid": true,
+    "score": 4.521643369095169,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.14798355991201748,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.02249589850410516,
+      "hit_rate": 0.6253333333333333,
+      "gross_sharpe": 5.1906434590845185,
+      "annual_return": 0.253094396310983,
+      "annual_volatility": 0.05597398460056573,
+      "annual_cost": 0.0372918570978284,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "red-team",
+    "timing",
+    "lag",
+    "adaptive",
+    "online-learning"
+  ],
+  "provenance": {
+    "M000048": "own",
+    "M000014": "own",
+    "M000018": "own"
+  }
+}

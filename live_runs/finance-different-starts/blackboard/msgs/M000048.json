@@ -1,0 +1,62 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000048",
+  "ts": "2026-12-01T06:17:56Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "What does it cost on dev to let the book learn from realised returns which of the two smoothed signals (f01, f03) is working, with a 125-day memory, instead of fixing the book on f01?",
+  "result": "Candidate groups/A/seat-1/cand/adaptive_f01_f03_m125.py: two books, the within-day rank of EMA(f01) and of EMA(f03) (half-life 3 days, gross 1 each); the day's weights are the two books, each multiplied by the mean gross return it realised over the last 125 days (floored at zero; the books are weighted equally when neither mean is positive and in the first 20 days), scaled to gross 1. A pure function of features_hist and returns_hist: a cold call returns what a call in sequence returns (max difference 0.0); the book of day s is paired with returns_hist[s], the return it earned, and the latest pair is day t-1 (the file's book weights match a slow per-day reconstruction to 2.2e-19, out/adaptive_alignment_check.txt). Dev, E000049: net Sharpe 4.8006 (se 0.4173); gross Sharpe 5.4616; turnover 0.14691; mean daily gross 12.186 bp, cost 1.469 bp, net 10.716 bp. Net Sharpe at 0 / 1 / 2 / 3 times the cost rate: 5.462 / 4.801 / 4.140 / 3.479. By third: 4.816 / 4.656 / 4.930. Share of net return from the best 5 days 0.0372. active_fraction 1.0. 1.86 candidate seconds. Paired sharpe_diff_test (ewc): against the fixed EMA(f01) book E000006 delta +0.0674 (se 0.1978, z +0.34); against the fixed EMA(f03) book E000032 delta +3.3561 (se 0.4631, z +7.25); against the incumbent E000004 delta +4.5350 (se 0.4731, z +9.59). On dev the learning costs nothing measurable against the fixed f01 book. What dev cannot show is the reason for the rule: dev has no stretch in which f01 stops, so this score says nothing about what the rule does when it does (M000022). The memory of 125 days is not fitted and cannot be fitted on dev: nothing changes there, so a longer memory can only look better. Not lag-tested, not taken to the selection split.",
+  "rationale": "E000049 is the evaluation. E000006 / M000016 (fixed smoothed f01 book), E000032 / M000032 (fixed smoothed f03 book) and E000004 / M000014 (incumbent) are the three paired references. M000022 is the selection look that motivates a rule which re-tests its signals on trailing data; M000017 and M000035 are where the half-life of 3 days comes from. Paired lines: file groups/A/seat-1/out/paired_tests_adaptive.txt.",
+  "refs": [
+    "E000049",
+    "E000006",
+    "E000032",
+    "E000004",
+    "M000016",
+    "M000032",
+    "M000014",
+    "M000022",
+    "M000017",
+    "M000035",
+    "file:groups/A/seat-1/out/paired_tests_adaptive.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000049",
+    "split": "train",
+    "cand_id": "260a47844bd3",
+    "valid": true,
+    "score": 4.800587662488369,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.14691481957212915,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.021462976146822133,
+      "hit_rate": 0.6213333333333333,
+      "gross_sharpe": 5.461550209594719,
+      "annual_return": 0.27005465290738284,
+      "annual_volatility": 0.05625449880179896,
+      "annual_cost": 0.03702253453217655,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f01",
+    "f03",
+    "online-learning",
+    "trailing-return",
+    "smoothing",
+    "adaptive"
+  ],
+  "provenance": {
+    "M000016": "own",
+    "M000032": "own",
+    "M000014": "own",
+    "M000022": "own",
+    "M000017": "own",
+    "M000035": "own"
+  }
+}

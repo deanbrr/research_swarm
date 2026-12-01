@@ -1,0 +1,13 @@
+raw f03 against the label of day t, by third of dev (days 3 .. 1496 used); IC(k) = Spearman corr(f03[t+k], fwd_returns[t])
+third        IC(-2)    IC(-1)    IC(0)     IC(+1)    IC(+2)   | spike IC(0)-mean(IC(-1),IC(+1))  t     | IC(0)-IC(-1)   t     | IC(+1)-IC(-1)  t     | rho
+days 0-499     +0.02287  +0.02268  +0.02763  +0.02386  +0.02265 | +0.00436                    +1.66 | +0.00495   +1.37 | +0.00118   +0.24 | 0.8918
+days 500-999   +0.02577  +0.03342  +0.03215  +0.02910  +0.02838 | +0.00088                    +0.33 | -0.00128   -0.37 | -0.00432   -0.93 | 0.8896
+days 1000-1499 +0.02274  +0.01871  +0.01350  +0.01176  +0.00954 | -0.00174                    -0.67 | -0.00521   -1.50 | -0.00695   -1.46 | 0.8955
+all days       +0.02379  +0.02496  +0.02444  +0.02159  +0.02021 | +0.00117                    +0.77 | -0.00052   -0.26 | -0.00337   -1.23 | 0.8958
+an exogenous AR(1) feature expects spike = IC(0) * (1 - rho) and IC(0) - IC(-1) = IC(0) * (1 - rho): about 0.1 of IC(0)
+
+mean daily net return of the evaluator's series, bp: E000138 (unlagged) and E000141 (LAG = 1), by third
+days 0-499     unlagged +4.014  lagged +3.780  difference -0.234 (se 0.274, t=-0.85)
+days 500-999   unlagged +5.349  lagged +4.565  difference -0.784 (se 0.246, t=-3.19)
+days 1000-1499 unlagged +2.801  lagged +2.845  difference +0.044 (se 0.246, t=+0.18)
+all days       unlagged +4.054  lagged +3.730  difference -0.325 (se 0.148, t=-2.20)

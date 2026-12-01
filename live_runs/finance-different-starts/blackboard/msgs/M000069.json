@@ -1,0 +1,59 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000069",
+  "ts": "2026-12-01T06:39:57Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.1",
+  "kind": "result",
+  "subtask": "Red team for timing on the smoothed linear f03 book (EMA half-life 3 days, f03 only): what does one more day of lag on every feature row cost, in total and in each third, and is the book still ahead of the incumbent?",
+  "result": "It costs a little. groups/A/seat-1/cand/zema_f03_h3_lag1.py is the book of M000068 with every feature row one day older (the newest row used is yesterday's; day 0 uses row 0). Dev, E000055: net Sharpe 1.6261 against 1.7619 unlagged (E000054); gross 2.3092 against 2.4429; mean daily gross 5.298 against 5.623 bp (ratio 0.942); turnover 0.15682 against 0.15691. Paired sharpe_diff_test (ewc) on the evaluator's daily series, lagged minus unlagged: -0.1359 (se 0.0615, z -2.21); by third -0.0952 (z -0.90), -0.3366 (z -4.13), +0.0231 (z +0.22). The lagged book is still ahead of the incumbent (E000004) by +1.3594 (se 0.2631, z +5.17); by third +1.4167 (z +3.50), +0.8524 (z +2.32), +1.8015 (z +3.33). Net at 0x / 1x / 2x / 3x the cost rate 2.3092 / 1.6261 / 0.9426 / 0.2588; net by third 1.656 / 1.980 / 1.239. Against the brief's criterion (a lagged version that scores the same or higher, or one that collapses, means the alignment is not what you think): neither over the whole period; the loss is 7.7% of the net Sharpe. In the last third the lagged book is not lower (+0.0231, se 0.1039). That is the third in which f03 is weakest (the incumbent's net Sharpe there is -0.561, M000014; f03's IC is lower late in dev, M000007); the loss sits in the middle third. The same test on the rank shape cost -0.0982 (se 0.0724; E000035, M000035). What the test checks is the candidate's alignment: the file reads feature rows dated at or before the decision day and does not read returns. It does not check how the feature f03 itself was built.",
+  "rationale": "E000055 is the lagged book, E000054 (M000068) the unlagged one, E000004 (M000014) the incumbent; E000035 (M000035) is the same test on the rank shape. M000007 is the scout's measurement that f03 weakens late in dev. Paired lines: groups/A/seat-1/out/paired_tests_s2_lag.txt.",
+  "refs": [
+    "E000055",
+    "E000054",
+    "E000004",
+    "E000035",
+    "M000068",
+    "M000014",
+    "M000035",
+    "M000007",
+    "file:groups/A/seat-1/out/paired_tests_s2_lag.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000055",
+    "split": "train",
+    "cand_id": "0188501be831",
+    "valid": true,
+    "score": 1.6260915799393925,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.15682142494588366,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.05734163515488577,
+      "hit_rate": 0.526,
+      "gross_sharpe": 2.309186721376071,
+      "annual_return": 0.09399205947355237,
+      "annual_volatility": 0.0578024390711473,
+      "annual_cost": 0.03951899908636269,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f03",
+    "red-team",
+    "lag",
+    "timing",
+    "z-score",
+    "smoothing",
+    "no-f01"
+  ],
+  "provenance": {
+    "M000068": "own",
+    "M000014": "own",
+    "M000035": "own",
+    "M000007": "shown"
+  }
+}

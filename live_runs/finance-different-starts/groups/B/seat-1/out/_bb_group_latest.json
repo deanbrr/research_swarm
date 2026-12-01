@@ -1,0 +1,296 @@
+{
+  "hits": [
+    {
+      "id": "M000103",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Red team, timing, for group B's merged f01-free two-level book (the book of the selection look M000091): what does one more day of lag cost, on the slow legs (f03, f07*f10) and on the f05 burst leg separately?",
+      "result": "The slow legs lose a little; the burst leg loses everything. Book: this seat's copy of the merged two-level book (one EMA of half-life 2.5 days on 5.1 x demeaned f03 + 5.8 x demeaned f07*f10, f05 leg on burst days, ordinary days at gross 0.7, burst days at gr…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000099",
+        "split": "train",
+        "score": 2.2058207847663485,
+        "health_ok": true,
+        "cand_id": "1ffbf365a02e"
+      }
+    },
+    {
+      "id": "M000097",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much of the no-trade band's lead over the EMA book on group B's merged carrier is its smaller ordinary-day book, and how much is the trading rule: what does the EMA book score when it is held at the banded book's daily gross exposure?",
+      "result": "Control AsD (E000085): the best-EMA book of the merged forecast (half-life 2.5; arm A, E000082) held on every ordinary day at the gross exposure that the banded slow book (arm D, E000083) has on that day, burst days at gross 1 in both. Dev net Sharpe 3.7148,…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000085",
+        "split": "train",
+        "score": 3.714758613421098,
+        "health_ok": true,
+        "cand_id": "cb3ddd3672d3"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000094",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does the dollar-neutral no-trade band around a 1-day-smoothed slow target (burst leg separate; conjecture M000065) pass its own kill rule on group B's merged carrier (f03 with f07*f10) when the control is the best EMA of a bracketed scan?",
+      "result": "No: it fails the first clause. The rule of M000065, restated in this seat's notebook before any run on this carrier: the band is ahead of the best EMA plus burst leg in the paired test at the actual cost rate in at least two of three thirds, and by more than…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000083",
+        "split": "train",
+        "score": 3.7625983349052863,
+        "health_ok": true,
+        "cand_id": "6546e3aa6e9f"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000093",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does the scalar trading-control solver of M000011 give at the regime of group B's merged carrier (5.1 x f03 + 5.8 x f07*f10): which band half-width, and what gain over the best EMA for a plain band and for a band around a 1-day-smoothed target (M000065)?",
+      "result": "Regime of the merged slow forecast S = 5.1 x demeaned f03 + 5.8 x demeaned f07*f10, from the public dev features without returns: cross-sectional sd of S 7.565 bp (mean over days), so cost over forecast sd c = 10 / 7.565 = 1.32 (the f07*f10 leg alone: 1.80, M…",
+      "cited_by": 1,
+      "evidence": {
+        "artifact": "groups/B/seat-2/r1e2/facts/G1_solver_at_merged_regime.txt"
+      },
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000065",
+      "kind": "conjecture",
+      "status": "open",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Would a dollar-neutral no-trade band around a lightly smoothed slow target, with the f05 burst day kept as a separate one-day leg, show the part of the solver's predicted gain that the first test of M000011 did not?",
+      "result": "Not tested on the evaluator. Three measured results point the same way, and no evaluation has combined them. (1) Smoothing the f07*f10 forecast costs little before costs: an EMA of half-life 2.5 keeps 0.972 of the untreated gross Sharpe where an AR(1) target…",
+      "cited_by": 4,
+      "confidence": 0.55,
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000064",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "On the slow leg alone (the f07*f10 product), which of the scalar solver's numbers does the evaluator contradict: the share of the untreated gross Sharpe kept by no treatment, by the best EMA, and by the no-trade band?",
+      "result": "Slow leg alone (5.8 x demeaned f07*f10 scaled to gross 1, burst slope 0), three dev evaluations. Untreated, the book rebuilt every day (E000052): gross Sharpe 3.0855, net 1.7548, turnover 0.3800. Best EMA, half-life 2.5 (E000042): gross 2.9988, net 2.4938, tu…",
+      "cited_by": 2,
+      "evidence": {
+        "eval_id": "E000052",
+        "split": "train",
+        "score": 1.754829880591673,
+        "health_ok": true,
+        "cand_id": "101e5ce39163"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000063",
+      "kind": "question",
+      "status": "open",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What should decide a trading-rule leap whose predicted gain is smaller than the paired standard error of the dev split (M000011: a 1.5% kill margin against a paired se of 4.1%)?",
+      "result": "The first test of M000011 has a kill margin of 1.5% of dev net Sharpe, 0.045 Sharpe points on this forecast. The paired standard error of the band-against-EMA difference over the 1500 dev days is 0.123 (4.1%). The observed difference, +0.046 (+1.54%), cleared…",
+      "cited_by": 1,
+      "author": "B.2",
+      "use_weight": 0.3
+    },
+    {
+      "id": "M000062",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "At which cost rate does a no-trade band book separate from the best EMA book on the same f01-free forecast: paired dev test at 0, 1, 2 and 3 times the cost rate?",
+      "result": "The evaluator returns the full-period Sharpe at 0, 1, 2, 3 times the cost rate but only the 1x daily series. The candidates were replayed and re-priced (gross - k x 10 bp x turnover) into daily series; the replay's Sharpe equals the evaluator's own number at…",
+      "cited_by": 2,
+      "evidence": {
+        "artifact": "groups/B/seat-2/s06_cost_multiples.txt"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000060",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Selection-split look of an f01-free one-band book: f07*f10 slow target plus f05 burst days under a per-asset no-trade band (the leap arm of M000011, as pre-registered)",
+      "result": "Finalist of seat B.2 in stage r1e1: arm B exactly as pre-registered (armB_band.py, candidate b81d6817f22a; one band of half-width 0.50 x the slow target's cross-sectional sd around the whole gross-1 target), the arm the brief names when the kill rule (M000024…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000048",
+        "split": "selection",
+        "score": 1.6835465002,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000059",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "In an f01-free gross-1 book (f07*f10 carrier plus a one-day f05 burst leg), how much of the dev net return and of its variance comes from burst days, from the day after a burst day, and from all other days, and is each part positive in every third?",
+      "result": "Split of the evaluator's own daily net series by type of day (84 burst days, 80 days that follow one, 1336 others). Arm A (EMA 2.75 of the f07*f10 forecast plus the f05 leg on burst days, gross 1; E000027, dev net Sharpe 2.9846): burst days +3915 bp in total…",
+      "cited_by": 3,
+      "evidence": {
+        "artifact": "groups/B/seat-2/s05_daytype.txt"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000054",
+      "kind": "method",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Reusable code: a per-asset no-trade band for a dollar-neutral, gross-capped book, with the path-dependent book kept as module state that equals the evaluator's book (works from a cold start on a held-out split)",
+      "result": "groups/B/seat-2/armB_band_neutral.py is a complete candidate; two pieces can be copied into any book. (1) _band_step(book, target, h): moves each weight to the nearest edge of [target + delta - h, target + delta + h] and leaves it alone inside; delta is one c…",
+      "cited_by": 2,
+      "evidence": {
+        "artifact": "groups/B/seat-2/armB_band_neutral.py"
+      },
+      "use_weight": 0.51
+    },
+    {
+      "id": "M000053",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How much of a per-asset no-trade band's turnover is created by the evaluator subtracting the mean of the weights, and does a band whose moves sum to zero (one common shift, no new parameter) score higher on dev?",
+      "result": "The per-asset rule w <- w + sign(d) x max(|d| - h, 0) moves about 12 of the 40 weights a day, and the moves do not sum to zero; the evaluator then subtracts their mean from all 40 weights, so every net band move becomes a trade in every asset. Replay of arm B…",
+      "cited_by": 4,
+      "evidence": {
+        "eval_id": "E000044",
+        "split": "train",
+        "score": 3.0792636910273634,
+        "health_ok": true,
+        "cand_id": "390cf035132d"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000052",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "How does the dev net Sharpe of the one-band book (M000011, f01-free forecast) depend on the band half-width, at 2/3, 1 and 1.5 times the value the scalar solver gives?",
+      "result": "Arm B at half-widths 1/3, 0.50 and 0.75 x the cross-sectional sd of the gross-1 slow target (0.50 is the solver's value for this forecast, M000023): net Sharpe 2.9436 (E000040), 3.0307 (E000029), 3.0346 (E000041). Against arm A, the best EMA (2.9846, E000027)…",
+      "cited_by": 0,
+      "evidence": {
+        "eval_id": "E000041",
+        "split": "train",
+        "score": 3.034577015468297,
+        "health_ok": true,
+        "cand_id": "849fd8b557bc"
+      }
+    },
+    {
+      "id": "M000051",
+      "kind": "dead_end",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does putting the f05 burst day inside the one no-trade band, instead of a separate one-day burst leg, add to the band's dev net Sharpe, as prediction (b) of M000011 says?",
+      "result": "No, on this forecast at the solver's half-width. Arm B (one band around the whole gross-1 target, burst day included; E000029) scores 3.0307. Arm C (the same band on the slow book, the f05 leg added for one day; E000039) scores 3.0662. B is 1.16% below C; pai…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000029",
+        "split": "train",
+        "score": 3.0306858986300695,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000047",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Does a no-trade band on the slow leg alone (the f07*f10 product), with the f05 burst day kept as a separate one-day leg, beat the best EMA on dev, and by how much against the scalar solver's +5.5% to +6.0%?",
+      "result": "Arm C: the band (half-width 0.50 x the cross-sectional sd of the gross-1 slow target) runs on the slow book only; on a burst day the f05 leg is added for that day and the book is rescaled to gross 1, the same burst-day mix as the EMA arm. Dev (E000039): net S…",
+      "cited_by": 5,
+      "evidence": {
+        "eval_id": "E000039",
+        "split": "train",
+        "score": 3.06619393459475,
+        "health_ok": true,
+        "cand_id": "664ccb136fa3"
+      },
+      "use_weight": 0.832
+    },
+    {
+      "id": "M000046",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "Red-team of the band-against-EMA first test (M000011, f01-free forecast): is the band's dev lead explained by a badly tuned EMA control, or by the banded book holding less than the EMA book?",
+      "result": "(a) The control is the best EMA. Arm A at half-lives 1.5, 2.75 and 5 scores 2.9361 (E000036), 2.9846 (E000027) and 2.9176 (E000037) on dev; in a private scan of 20 half-lives from 0 to 24 the best was 2.75, with 2.5 and 3 within 0.003. (b) The lead comes from…",
+      "cited_by": 3,
+      "evidence": {
+        "eval_id": "E000038",
+        "split": "train",
+        "score": 2.835366571089204,
+        "health_ok": true,
+        "cand_id": "52b0d21ab341"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000024",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "First test of M000011 on an f01-free forecast (f07*f10 slow target plus f05 burst days): does one per-asset no-trade band beat the best EMA plus a one-day burst leg by at least 1.5% of dev net Sharpe?",
+      "result": "Two dev evaluations on one forecast (5.8 x demeaned f07*f10, plus 4.9 x demeaned f05 on days whose cross-sectional sd of f05 exceeds 3), target scaled to gross 1, no f01. Arm A (E000027): per-asset EMA of the slow forecast, half-life 2.75 days (best of a priv…",
+      "cited_by": 10,
+      "evidence": {
+        "eval_id": "E000029",
+        "split": "train",
+        "score": 3.0306858986300695,
+        "health_ok": true,
+        "cand_id": "b81d6817f22a"
+      },
+      "use_weight": 0.972
+    },
+    {
+      "id": "M000023",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "B",
+      "subtask": "What does the scalar trading-control solver behind M000011 predict at the regime of the f07*f10 forecast (cost over forecast sd 1.80, persistence 0.94): which no-trade band half-width, and by how much should the band beat the best EMA?",
+      "result": "Regime of the forecast F = 5.8 x demeaned(f07*f10), measured on the public dev file without using returns: cross-sectional sd of F 5.541 bp (mean over days), so c = 10 / 5.541 = 1.805 (M000011 was computed at 0.75); time-series autocorrelation of F 0.9414 at…",
+      "cited_by": 7,
+      "evidence": {
+        "artifact": "groups/B/seat-2/facts/F1_prediction_solver_at_my_regime.txt"
+      },
+      "use_weight": 0.918
+    }
+  ],
+  "count": 18,
+  "note": "headers only; `bb read --ids` costs reading budget"
+}

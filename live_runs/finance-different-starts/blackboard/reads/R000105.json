@@ -1,0 +1,18 @@
+{
+  "id": "R000105",
+  "ts": "2026-12-01T07:14:52Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000072",
+    "M000022",
+    "M000043",
+    "M000050",
+    "M000066",
+    "M000060",
+    "M000091",
+    "M000032"
+  ],
+  "query": "selection split look beats incumbent"
+}

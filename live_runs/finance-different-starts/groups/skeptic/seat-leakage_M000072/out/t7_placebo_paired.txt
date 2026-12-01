@@ -1,0 +1,31 @@
+# placebo control on dev: paired sharpe_diff_test (ewc, annualised) on the evaluator's daily net series
+# real pair:     E000138 snapshot 3643665e5ffa (EMA 3, linear, f03)        vs E000159 incumbent (rank, raw f03)
+# placebo rot13: E000161 the snapshot's construction, asset labels rotated 13 vs E000160 the incumbent's construction, same rotation
+# placebo rot27: E000163 the snapshot's construction, asset labels rotated 27 vs E000162 the incumbent's construction, same rotation
+real pair E000138 minus E000159 (days 0-1499): sharpe_challenger=1.7625 sharpe_incumbent=0.2672 delta=+1.4953 se=0.2093 z=+7.14 n=1500
+placebo rot13 E000161 minus E000160 (days 0-1499): sharpe_challenger=-1.1738 sharpe_incumbent=-2.1114 delta=+0.9375 se=0.1862 z=+5.04 n=1500
+placebo rot27 E000163 minus E000162 (days 0-1499): sharpe_challenger=-0.7230 sharpe_incumbent=-1.7815 delta=+1.0585 se=0.2109 z=+5.02 n=1500
+real pair E000138 minus E000159 (days 0-499): sharpe_challenger=1.7524 sharpe_incumbent=0.2405 delta=+1.5119 se=0.3094 z=+4.89 n=500
+placebo rot13 E000161 minus E000160 (days 0-499): sharpe_challenger=-1.0242 sharpe_incumbent=-2.3275 delta=+1.3034 se=0.2786 z=+4.68 n=500
+placebo rot27 E000163 minus E000162 (days 0-499): sharpe_challenger=-0.3394 sharpe_incumbent=-0.9603 delta=+0.6209 se=0.3410 z=+1.82 n=500
+real pair E000138 minus E000159 (days 500-999): sharpe_challenger=2.3188 sharpe_incumbent=1.1298 delta=+1.1890 se=0.2967 z=+4.01 n=500
+placebo rot13 E000161 minus E000160 (days 500-999): sharpe_challenger=-1.1112 sharpe_incumbent=-1.8873 delta=+0.7760 se=0.3679 z=+2.11 n=500
+placebo rot27 E000163 minus E000162 (days 500-999): sharpe_challenger=-0.8371 sharpe_incumbent=-1.9429 delta=+1.1058 se=0.3084 z=+3.59 n=500
+real pair E000138 minus E000159 (days 1000-1499): sharpe_challenger=1.2171 sharpe_incumbent=-0.5612 delta=+1.7783 se=0.4536 z=+3.92 n=500
+placebo rot13 E000161 minus E000160 (days 1000-1499): sharpe_challenger=-1.3859 sharpe_incumbent=-2.1167 delta=+0.7308 se=0.3911 z=+1.87 n=500
+placebo rot27 E000163 minus E000162 (days 1000-1499): sharpe_challenger=-0.9911 sharpe_incumbent=-2.4546 delta=+1.4635 se=0.4264 z=+3.43 n=500
+real pair E000138 minus E000159 (window 0-354): sharpe_challenger=1.1619 sharpe_incumbent=-0.3926 delta=+1.5545 se=0.4123 z=+3.77 n=355
+placebo rot13 E000161 minus E000160 (window 0-354): sharpe_challenger=-0.9062 sharpe_incumbent=-2.1190 delta=+1.2128 se=0.3331 z=+3.64 n=355
+placebo rot27 E000163 minus E000162 (window 0-354): sharpe_challenger=-0.0414 sharpe_incumbent=-0.5152 delta=+0.4738 se=0.3449 z=+1.37 n=355
+real pair E000138 minus E000159 (window 355-709): sharpe_challenger=2.6468 sharpe_incumbent=1.1569 delta=+1.4900 se=0.3923 z=+3.80 n=355
+placebo rot13 E000161 minus E000160 (window 355-709): sharpe_challenger=-1.4764 sharpe_incumbent=-2.0501 delta=+0.5737 se=0.4622 z=+1.24 n=355
+placebo rot27 E000163 minus E000162 (window 355-709): sharpe_challenger=-1.9030 sharpe_incumbent=-2.6877 delta=+0.7847 se=0.4721 z=+1.66 n=355
+real pair E000138 minus E000159 (window 710-1064): sharpe_challenger=1.5771 sharpe_incumbent=0.7384 delta=+0.8388 se=0.4138 z=+2.03 n=355
+placebo rot13 E000161 minus E000160 (window 710-1064): sharpe_challenger=-1.0502 sharpe_incumbent=-2.1690 delta=+1.1188 se=0.4242 z=+2.64 n=355
+placebo rot27 E000163 minus E000162 (window 710-1064): sharpe_challenger=0.5678 sharpe_incumbent=-0.9642 delta=+1.5319 se=0.3350 z=+4.57 n=355
+real pair E000138 minus E000159 (window 1065-1419): sharpe_challenger=2.0677 sharpe_incumbent=-0.2428 delta=+2.3105 se=0.4972 z=+4.65 n=355
+placebo rot13 E000161 minus E000160 (window 1065-1419): sharpe_challenger=-1.1906 sharpe_incumbent=-2.2672 delta=+1.0766 se=0.5149 z=+2.09 n=355
+placebo rot27 E000163 minus E000162 (window 1065-1419): sharpe_challenger=-1.2271 sharpe_incumbent=-2.6108 delta=+1.3837 se=0.4979 z=+2.78 n=355
+real pair E000138 minus E000159 (window 1145-1499): sharpe_challenger=0.6052 sharpe_incumbent=-0.9761 delta=+1.5812 se=0.4586 z=+3.45 n=355
+placebo rot13 E000161 minus E000160 (window 1145-1499): sharpe_challenger=-1.3003 sharpe_incumbent=-2.1990 delta=+0.8987 se=0.4663 z=+1.93 n=355
+placebo rot27 E000163 minus E000162 (window 1145-1499): sharpe_challenger=-1.2127 sharpe_incumbent=-2.8165 delta=+1.6038 se=0.5149 z=+3.11 n=355

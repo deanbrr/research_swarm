@@ -1,0 +1,83 @@
+{
+  "id": "E000152",
+  "ts": "2026-12-01T07:22:35Z",
+  "round": 1,
+  "stage": "r1verify",
+  "seat": "skeptic.leakage.M000091",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "e0c89c474e20",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.83,
+  "public_score": 3.85775264897126,
+  "score_se": 0.4038873364188848,
+  "public_metrics": {
+    "turnover": 0.22669685154929164,
+    "gross_exposure": 0.7168,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.01922933582694264,
+    "hit_rate": 0.58,
+    "gross_sharpe": 4.934800749505071,
+    "annual_return": 0.1854230324306158,
+    "annual_volatility": 0.048065039234711504,
+    "annual_cost": 0.057127606590421494,
+    "n_days": 1500.0
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "8a3491c0bdaf",
+      "eval_id": "E000147",
+      "correlation": 0.99917,
+      "seat": "skeptic.leakage.M000091"
+    },
+    {
+      "cand_id": "7537885ce19e",
+      "eval_id": "E000146",
+      "correlation": 0.99917,
+      "seat": "skeptic.leakage.M000091"
+    },
+    {
+      "cand_id": "67efb38bd4ae",
+      "eval_id": "E000139",
+      "correlation": 0.99917,
+      "seat": "skeptic.leakage.M000091"
+    }
+  ],
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.53828,
+    "max_abs_unit_difference": 0.017340088558479873
+  },
+  "diagnostics": {
+    "net_sharpe": 3.85775264897126,
+    "gross_sharpe": 4.934800749505071,
+    "mean_daily_gross_bp": 9.62502535797767,
+    "mean_daily_cost_bp": 2.2669685154929162,
+    "mean_daily_net_bp": 7.358056842484754,
+    "breakeven_cost_bp": 42.45769313600219,
+    "net_sharpe_at_cost_multiple": {
+      "0": 4.934800749505071,
+      "1": 3.85775264897126,
+      "2": 2.700244273493388,
+      "3": 1.4978875054157155
+    },
+    "net_sharpe_by_third": [
+      3.6663288147604867,
+      4.745412167643636,
+      3.1947984636438127
+    ],
+    "share_of_net_return_from_best_5_days": 0.05275742579888353,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 2.69
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/ledger/series/E000152.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

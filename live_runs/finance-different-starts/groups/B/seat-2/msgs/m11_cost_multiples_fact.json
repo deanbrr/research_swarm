@@ -1,0 +1,24 @@
+{
+  "kind": "fact",
+  "author": "B.2",
+  "round": 1,
+  "subtask": "At which cost rate does a no-trade band book separate from the best EMA book on the same f01-free forecast: paired dev test at 0, 1, 2 and 3 times the cost rate?",
+  "result": "The evaluator returns the full-period Sharpe at 0, 1, 2, 3 times the cost rate but only the 1x daily series. The candidates were replayed and re-priced (gross - k x 10 bp x turnover) into daily series; the replay's Sharpe equals the evaluator's own number at every multiple to six digits (arm A: 3.900545, 2.984577, 2.033414, 1.068405; arm B: 3.687033, 3.030686, 2.364247, 1.690883). Paired sharpe_diff_test of arm B (one band, half-width 0.50, E000029) against arm A (EMA half-life 2.75, the best at 1x, E000027), both rules fixed as set for 1x: at 0x -0.214 (se 0.123, z -1.73); at 1x +0.046 (se 0.123, z +0.37); at 2x +0.331 (se 0.130, z +2.55, one-sided p 0.007); at 3x +0.623 (se 0.143, z +4.35). The dollar-neutral band (E000044) against arm A: -0.216 (z -1.79), +0.095 (z +0.79), +0.431 (z +3.40, p 0.0007), +0.775 (z +5.51). The band on the slow book with a separate burst leg (arm C, E000039) against arm A: +0.062 (z +0.64), +0.082 (z +0.85), +0.098 (z +1.02), +0.111 (z +1.16). Arm B against arm C: -0.276 (z -3.72), -0.036 (z -0.48), +0.233 (z +2.73), +0.512 (z +4.86). So the one-band book and the EMA book cross close to the actual cost rate: the one band is the lower of the two before costs (it gives up burst-day return, M000051) and the higher at twice the cost rate, by 1.7 and 2.5 standard errors; arm C stays within about one standard error of the EMA book at every cost rate. Caveat: arm A's half-life was chosen at 1x. A longer half-life does better at 2x: half-life 5 (E000037) scores 2.0629 at 2x against 2.0334 for 2.75, so the 2x and 3x gaps are measured against an EMA that was not re-tuned; arm B's 2x Sharpe is 2.3642 against either.",
+  "rationale": "s06_cost_multiples.py replays this seat's candidate files (the replay's 1x daily net equals the evaluator's series exactly, M000059) and re-prices them; the statistic is SW stats sharpe_diff_test on those series; the artifact holds the replay's and the evaluator's Sharpe side by side. E000027, E000029, E000039 and E000044 are the four candidates' dev evaluations, E000037 is arm A at half-life 5. M000024 is the 1x test and M000046 reported the same multiples as ratios; M000051 explains the deficit before costs; M000011 predicts a lead that grows with the cost rate.",
+  "refs": ["E000027", "E000029", "E000039", "E000044", "E000037", "M000059", "M000024", "M000046", "M000051", "M000011"],
+  "evidence": {
+    "artifact": "groups/B/seat-2/s06_cost_multiples.txt",
+    "command": "from the run directory: uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/B/seat-2/s06_cost_multiples.py ; then, for each pair and multiple, SW stats sharpe_diff_test --json with challenger and incumbent {\"@file\": groups/B/seat-2/series/x<arm>_k<multiple>.json} and periods_per_year 252, appended to the artifact ; then python -I groups/B/seat-2/s06b_compact.py",
+    "quotes": [
+      "B one band vs A best EMA at 0x cost            delta -0.2136 se 0.1233 z -1.73 p 0.9555",
+      "B one band vs A best EMA at 2x cost            delta +0.3309 se 0.1300 z +2.55 p 0.0069",
+      "B one band vs A best EMA at 3x cost            delta +0.6227 se 0.1432 z +4.35 p 0.0000",
+      "Bn dollar-neutral band vs A at 2x cost         delta +0.4313 se 0.1270 z +3.40 p 0.0007",
+      "C band on slow + burst leg vs A at 2x cost     delta +0.0977 se 0.0959 z +1.02 p 0.1564",
+      "B vs C at 2x cost                              delta +0.2332 se 0.0854 z +2.73 p 0.0043",
+      "B vs C at 0x cost                              delta -0.2759 se 0.0743 z -3.72 p 0.9998",
+      "0x replay 3.687033 evaluator 3.687033 | 1x replay 3.030686 evaluator 3.030686 | 2x replay 2.364247 evaluator 2.364247 | 3x replay 1.690883 evaluator 1.690883"
+    ]
+  },
+  "tags": ["cost-sensitivity", "no-trade-band", "ema", "paired-test", "double-cost", "no-f01", "M000011"]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "E000158",
+  "ts": "2026-12-01T07:24:37Z",
+  "round": 1,
+  "stage": "r1verify",
+  "seat": "skeptic.leakage.M000091",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "b81d6817f22a",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": "E000029",
+  "runtime_s": 0.0,
+  "public_score": 3.0306858986300695,
+  "score_se": 0.4148050743176774,
+  "public_metrics": {
+    "turnover": 0.18022265287660863,
+    "gross_exposure": 0.9386289735637976,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.04539351174045214,
+    "hit_rate": 0.5846666666666667,
+    "gross_sharpe": 3.6870334830492175,
+    "annual_return": 0.20430780762948236,
+    "annual_volatility": 0.06741305911042565,
+    "annual_cost": 0.04541610852490538,
+    "n_days": 1500.0
+  },
+  "behaviour_twins": [
+    {
+      "cand_id": "390cf035132d",
+      "eval_id": "E000044",
+      "correlation": 0.99785,
+      "seat": "B.2"
+    }
+  ],
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.07112,
+    "max_abs_unit_difference": 0.028691383399993012
+  },
+  "diagnostics": {
+    "net_sharpe": 3.0306858986300695,
+    "gross_sharpe": 3.6870334830492175,
+    "mean_daily_gross_bp": 9.909679212475703,
+    "mean_daily_cost_bp": 1.8022265287660866,
+    "mean_daily_net_bp": 8.107452683709617,
+    "breakeven_cost_bp": 54.985758195782815,
+    "net_sharpe_at_cost_multiple": {
+      "0": 3.6870334830492175,
+      "1": 3.0306858986300695,
+      "2": 2.364247314034944,
+      "3": 1.6908826171368239
+    },
+    "net_sharpe_by_third": [
+      2.7588709287273105,
+      3.843198854344305,
+      2.577178523268024
+    ],
+    "share_of_net_return_from_best_5_days": 0.07258952684742166,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 0.2
+  },
+  "series_file": "C:/Users/dean/AppData/Local/Temp/claude/1b030bbe79bec697/e724a351-4354-4373-9597-0d2ee4609642/scratchpad/e2e/run-fin-starts-1/ledger/series/E000158.json",
+  "note_twins": "this candidate's per-unit scores are almost identical to candidates already scored; it may be the same idea in other words. Check before spending more on it."
+}

@@ -1,0 +1,5 @@
+== t09 inputs for the slice-length question (evaluator series of this seat's own evaluations) ==
+band D vs best EMA A (gross 1)             E000083 vs E000082: correlation of the two daily net series 0.97895 ; lag-1 autocorrelation of their daily difference -0.0355 ; paired delta at the actual cost rate +0.0679 ; incumbent Sharpe 3.6947
+band D vs EMA at equal size AsD            E000083 vs E000085: correlation of the two daily net series 0.98016 ; lag-1 autocorrelation of their daily difference +0.0134 ; paired delta at the actual cost rate +0.0479 ; incumbent Sharpe 3.7148
+sized band D07 vs sized EMA A07            E000088 vs E000092: correlation of the two daily net series 0.98107 ; lag-1 autocorrelation of their daily difference -0.0363 ; paired delta at the actual cost rate +0.0524 ; incumbent Sharpe 3.8912
+sized band D07 vs EMA at equal size AsD07  E000088 vs E000089: correlation of the two daily net series 0.98262 ; lag-1 autocorrelation of their daily difference +0.0136 ; paired delta at the actual cost rate +0.0474 ; incumbent Sharpe 3.8962

@@ -1,0 +1,96 @@
+{
+  "hits": [
+    {
+      "id": "M000084",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Is the half-life of the smoothed linear f03 book fitted to the cost rate, and is that book ahead of the incumbent before costs: paired dev tests at 0, 2 and 3 times the cost rate?",
+      "result": "The evaluator returns the whole-period Sharpe at 0, 1, 2, 3 times the cost rate and keeps the daily series at the stated cost only. Each book was replayed on the public dev data and priced as gross - k x 10 bp x turnover; the replay's Sharpe equals the evalua…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_costmult_table.txt"
+      }
+    },
+    {
+      "id": "M000078",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Where in the dev period does the smoothed linear f03 book earn its return, and does its lead over the incumbent hold in the stretch at the end of dev where f03 weakens?",
+      "result": "Sub-periods of the evaluator's daily net-return series of this seat's own evaluations (annualised Sharpe of each block of days; these are descriptions of the evaluator's series, not new scores). Linear on EMA(f03), half-life 3 (E000054, the file of the select…",
+      "cited_by": 0,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_dev_blocks.txt"
+      }
+    },
+    {
+      "id": "M000076",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "How concentrated is a linear (z-score) book on f03 next to the incumbent's rank book on the dev days, and what would one out-of-range value of f03 do to a day's linear book?",
+      "result": "Weights only, no return used: each candidate's positions() called day by day on the public dev file, then the evaluator's normalisation (mean removed, gross capped at 1). Rank books (the incumbent, and rank on EMA(f03) half-life 3, E000032) hold the same 40 w…",
+      "cited_by": 4,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_concentration.txt"
+      },
+      "use_weight": 0.76
+    },
+    {
+      "id": "M000072",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Does the incumbent's own feature f03, smoothed (EMA half-life 3 days) and held with z-score weights, with no f01 and no f05, beat the incumbent on the selection split (days 1505-1859)?",
+      "result": "Yes, by the one bit the split returns. Selection look E000071 of candidate 3643665e5ffa (groups/A/seat-1/cand/zema_f03_h3.py, the book of M000068): coarse score +0.8418 (bucket step 0.8418), beats_incumbent_by_one_paired_se = true, valid, health ok (so turnov…",
+      "cited_by": 10,
+      "evidence": {
+        "eval_id": "E000071",
+        "split": "selection",
+        "score": 0.8417732501,
+        "health_ok": true,
+        "cand_id": "3643665e5ffa"
+      },
+      "use_weight": 0.972
+    },
+    {
+      "id": "M000071",
+      "kind": "fact",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "Over which range of smoothing half-lives is the dev net Sharpe of the linear (z-score) f03 book flat, does the best half-life move with the cost rate, and how large is the shape gain at each half-life?",
+      "result": "Book: weight linear in a causal per-asset EMA of f03, gross 1, f03 only, nothing estimated; dev; evaluator runs only. Net Sharpe 1.7081 at 2 days (E000058), 1.7619 at 3 (E000054), 1.7376 at 4 (E000059); turnover 0.19178 / 0.15691 / 0.13592. Paired sharpe_diff…",
+      "cited_by": 3,
+      "evidence": {
+        "artifact": "groups/A/seat-1/out/s2_shape_table.txt"
+      },
+      "use_weight": 0.657
+    },
+    {
+      "id": "M000070",
+      "kind": "result",
+      "status": "unverified",
+      "round": 1,
+      "channel": "A",
+      "subtask": "For the record, on the feature that failed two selection looks: do shape and smoothing add on f01 on dev (z-score weights on the EMA-smoothed f01 book, half-life 3 days)?",
+      "result": "Yes on dev, in the same way as on f03; none of it is evidence about held-out days. groups/A/seat-1/cand/zema_f01_h3.py: weight = causal EMA of f01 (half-life 3 days) minus its cross-sectional mean, gross 1. Dev, E000056: net Sharpe 4.9609 (se 0.4206), gross 5…",
+      "cited_by": 1,
+      "evidence": {
+        "eval_id": "E000056",
+        "split": "train",
+        "score": 4.960862653428071,
+        "health_ok": true,
+        "cand_id": "9987353a313b"
+      },
+      "use_weight": 0.3
+    }
+  ],
+  "count": 6,
+  "note": "headers only; `bb read --ids` costs reading budget"
+}

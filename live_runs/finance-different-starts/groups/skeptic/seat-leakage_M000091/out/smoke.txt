@@ -1,0 +1,19 @@
+v0_orig            ran 1500 days in   0.9 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+v1_lag1_all        ran 1500 days in   1.0 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+v2_lag1_burst      ran 1500 days in   0.9 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+v3_noburst         ran 1500 days in   0.7 s; all finite: True; gross exposure min 0.700 mean 0.7000 max 0.700
+v3b_noburst_lag1   ran 1500 days in   0.7 s; all finite: True; gross exposure min 0.700 mean 0.7000 max 0.700
+v4_causal_thr      ran 1500 days in   0.9 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+v5_walkforward     ran 1500 days in   1.8 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+v6_third1_slopes   ran 1500 days in   0.8 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+v7_probe_pit       ran 1500 days in   2.3 s; all finite: True; gross exposure min 0.700 mean 0.7168 max 1.000
+
+v4_causal_thr  vs v0: days bitwise identical 1500 of 1500
+v7_probe_pit   vs v0: days bitwise identical 1500 of 1500
+v1_lag1_all[t] vs v0[t-1], t >= 1: days bitwise identical 1499 of 1499
+v3b[t] vs v3[t-1], t >= 1: days bitwise identical 1499 of 1499
+v5_walkforward vs v0: days bitwise identical among days 0..249: 250 of 250; among days 250..1499: 0 of 1250
+v5_walkforward     vs v0: mean daily correlation of the weight vectors 0.9990 (min 0.9834); days 500..1499: 0.9993
+v6_third1_slopes   vs v0: mean daily correlation of the weight vectors 0.9997 (min 0.9989); days 500..1499: 0.9997
+v2_lag1_burst      vs v0: mean daily correlation of the weight vectors 0.9075 (min -0.2012); days 500..1499: 0.9096
+v3_noburst         vs v0: mean daily correlation of the weight vectors 0.9529 (min -0.1966); days 500..1499: 0.9543

@@ -1,0 +1,493 @@
+#### from out/s02_distributions.txt (written by s02_distributions.py) ####
+== s02 distributions (public dev split, T=1500, N=40) ==
+
+-- pooled distribution of each feature (60000 cells) --
+feat      mean      std       min       p01       p50       p99       max     skew  exkurt
+f00   -0.0135    0.9793   -3.5723   -2.3418   -0.0040   +2.1836   +3.9668   -0.045    -0.05
+f01   -0.0272    1.0117   -4.0039   -2.3906   -0.0175   +2.3496   +4.3203   -0.019    -0.00
+f02   -0.0197    0.9916   -4.0938   -2.3281   -0.0162   +2.3105   +4.2031   +0.004    -0.01
+f03   -0.0084    0.9925   -3.6504   -2.3027   -0.0140   +2.3047   +3.9062   +0.008    -0.02
+f04   -0.0012    0.9976   -3.9453   -2.3047   -0.0027   +2.3535   +4.2305   +0.032    +0.00
+f05   +0.0177    2.5743  -36.1562   -9.0625   +0.0156   +9.6564  +34.1875   +0.077   +35.00
+f06   -0.0024    1.0061   -4.1953   -2.3711   -0.0027   +2.3086   +4.3242   -0.020    -0.05
+f07   -0.0292    0.9968   -4.4961   -2.3594   -0.0367   +2.3008   +4.2969   +0.043    +0.19
+f08   +0.0069    0.9892   -9.6719   -2.4824   +0.0022   +2.5527  +12.3984   +0.116    +3.91
+f09   +0.1210    0.9357   -3.4492   -2.0938   +0.1286   +2.3066   +3.7168   -0.021    +0.06
+f10   +0.0447    1.0000   -4.2852   -2.2266   +0.0381   +2.4590   +4.0781   +0.070    +0.03
+f11   +0.0067    1.0001   -3.8613   -2.2988   +0.0053   +2.3633   +4.3711   +0.019    -0.03
+
+-- tails: cells further than k robust sigmas (1.4826*MAD) from the pooled median --
+feat   robust_sigma   n>5sig   n>8sig  n>12sig   largest_abs_robust_z
+f00        0.98392        0        0        0         4.04
+f01        1.01069        0        0        0         4.29
+f02        0.99407        0        0        0         4.24
+f03        0.99195        0        0        0         3.95
+f04        0.99076        0        0        0         4.27
+f05        1.06634     2018     1347      692        33.92
+f06        1.01161        0        0        0         4.28
+f07        0.98900        0        0        0         4.51
+f08        0.86184      122       18        2        14.38
+f09        0.93558        0        0        0         3.84
+f10        0.99906        0        0        0         4.33
+f11        0.99894        0        0        0         4.37
+
+-- quantisation: smallest positive gap between sorted distinct float32 values and decimals test --
+f00: distinct=12969 min_gap=0.000000 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f01: distinct=12956 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f02: distinct=12978 min_gap=0.000000 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f03: distinct=12967 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f04: distinct=12998 min_gap=0.000000 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f05: distinct=14833 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f06: distinct=12903 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f07: distinct=13050 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f08: distinct=13759 min_gap=0.000000 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f09: distinct=13050 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f10: distinct=12929 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+f11: distinct=13028 min_gap=0.000001 median_gap=0.000244 all_values_are_multiples_of_10^-d_for_smallest_d=None
+
+-- variance decomposition of each feature: share of pooled variance explained by --
+   asset fixed effect (time-mean per asset), day fixed effect (cross-sectional mean per day), residual
+feat   asset_FE   day_FE   residual
+f00    0.0494   0.0223    0.9283
+f01    0.0256   0.0268    0.9476
+f02    0.0050   0.0276    0.9674
+f03    0.0111   0.0218    0.9671
+f04    0.0006   0.0244    0.9750
+f05    0.0009   0.0212    0.9778
+f06    0.0126   0.0214    0.9660
+f07    0.0352   0.0266    0.9381
+f08    0.0020   0.0262    0.9718
+f09    0.0001   0.7892    0.2107
+f10    0.0552   0.0259    0.9188
+f11    0.0199   0.0281    0.9521
+
+-- per-day cross-section: is each feature standardised across assets within the day? --
+feat   mean_of_xs_mean  sd_of_xs_mean  mean_of_xs_std  sd_of_xs_std  min_xs_std  max_xs_std
+f00         -0.0135         0.1462          0.9630        0.1014      0.6979      1.2832
+f01         -0.0272         0.1656          0.9916        0.1140      0.6780      1.3559
+f02         -0.0197         0.1647          0.9716        0.1100      0.6647      1.3175
+f03         -0.0084         0.1464          0.9761        0.1038      0.6328      1.2571
+f04         -0.0012         0.1559          0.9785        0.1166      0.6304      1.4204
+f05         +0.0177         0.3750          1.4841        2.0697      0.6461     13.4575
+f06         -0.0024         0.1472          0.9894        0.1087      0.6776      1.3751
+f07         -0.0292         0.1627          0.9777        0.1059      0.6525      1.2745
+f08         +0.0069         0.1601          0.9624        0.1632      0.5323      2.1677
+f09         +0.1210         0.8313          0.4268        0.0489      0.2478      0.5916
+f10         +0.0447         0.1610          0.9813        0.1057      0.6482      1.2519
+f11         +0.0067         0.1676          0.9805        0.1032      0.6269      1.2688
+
+-- per-asset time-mean and time-std of each feature: spread across the 40 assets --
+feat   min_asset_mean  max_asset_mean  min_asset_std  max_asset_std
+f00        -0.5545         +0.3801         0.6386         1.2143
+f01        -0.3638         +0.3740         0.8645         1.1798
+f02        -0.1902         +0.1271         0.9111         1.1201
+f03        -0.2974         +0.1746         0.8651         1.0747
+f04        -0.0414         +0.0459         0.9450         1.0412
+f05        -0.1738         +0.2065         2.1143         2.9833
+f06        -0.3463         +0.1839         0.8955         1.0936
+f07        -0.4695         +0.3496         0.7357         1.2054
+f08        -0.0761         +0.1169         0.8968         1.1640
+f09        +0.0972         +0.1416         0.9118         0.9567
+f10        -0.4604         +0.4404         0.7634         1.1670
+f11        -0.3257         +0.3900         0.8667         1.1575
+
+-- returns: pooled distribution --
+mean=-0.000070 std=0.020922 min=-0.144210 p0.1=-0.089385 p1=-0.053005 p50=+0.000112 p99=+0.052414 p99.9=+0.083416 max=+0.162903
+skew=-0.0494 excess_kurtosis=+1.9177
+|return - mean| > 3 pooled sd: observed=576 expected_if_normal=161.99
+|return - mean| > 4 pooled sd: observed=146 expected_if_normal=3.80
+|return - mean| > 5 pooled sd: observed=45 expected_if_normal=0.03
+|return - mean| > 6 pooled sd: observed=15 expected_if_normal=0.00
+|return - mean| > 8 pooled sd: observed=0 expected_if_normal=0.00
+annualised pooled volatility = 0.3321; mean daily return in bp = -0.695
+
+-- returns: per-asset mean (bp/day), volatility (daily), skew, excess kurtosis --
+asset  mean_bp   t_mean   daily_vol    skew  exkurt      min      max
+A00  +11.556    +2.11     0.02119  +0.045   +0.59  -0.0773  +0.0919
+A01   +3.931    +0.70     0.02165  -0.035   +1.61  -0.1248  +0.0957
+A02   -0.268    -0.06     0.01815  -0.121   +2.71  -0.0971  +0.1236
+A03   -1.680    -0.37     0.01746  +0.001   +0.45  -0.0658  +0.0560
+A04  -12.748    -2.07     0.02388  -0.150   +1.53  -0.1442  +0.1150
+A05   +9.733    +2.13     0.01772  +0.111   +2.70  -0.1080  +0.1122
+A06  +11.830    +2.17     0.02107  -0.117   +1.39  -0.0869  +0.0841
+A07   -2.643    -0.54     0.01902  -0.161   +2.01  -0.0844  +0.1145
+A08   -4.573    -0.87     0.02045  +0.014   +0.84  -0.0846  +0.0898
+A09   -3.013    -0.62     0.01889  -0.186   +0.96  -0.0774  +0.0675
+A10   -1.927    -0.44     0.01711  +0.019   +1.14  -0.0693  +0.0998
+A11   -7.393    -1.25     0.02299  -0.342   +1.02  -0.1158  +0.0717
+A12   +0.142    +0.03     0.01984  -0.337   +3.94  -0.1299  +0.1027
+A13   +3.174    +0.54     0.02284  -0.164   +1.43  -0.1245  +0.0865
+A14   -2.993    -0.47     0.02455  -0.216   +1.76  -0.1336  +0.1225
+A15   +1.360    +0.27     0.01984  -0.061   +0.97  -0.0797  +0.1001
+A16   +1.032    +0.14     0.02792  +0.202   +1.64  -0.1054  +0.1629
+A17   -2.587    -0.55     0.01815  -0.083   +0.68  -0.0926  +0.0693
+A18   -9.699    -1.58     0.02378  -0.060   +2.79  -0.1418  +0.1265
+A19   -7.763    -1.36     0.02203  +0.047   +0.88  -0.1033  +0.0986
+A20   +5.633    +1.32     0.01650  -0.038   +0.87  -0.0586  +0.0625
+A21   -7.291    -1.58     0.01790  -0.171   +0.60  -0.0884  +0.0562
+A22  -11.858    -1.91     0.02399  -0.248   +1.41  -0.1357  +0.0842
+A23  +14.398    +2.44     0.02285  -0.007   +1.25  -0.1073  +0.0984
+A24  -10.990    -1.88     0.02258  -0.184   +1.33  -0.0967  +0.1099
+A25   +0.220    +0.05     0.01850  +0.137   +1.09  -0.0691  +0.1048
+A26   -4.211    -0.94     0.01730  +0.045   +1.49  -0.0718  +0.0935
+A27   -4.116    -0.72     0.02220  -0.373   +2.24  -0.1371  +0.0729
+A28   -1.840    -0.37     0.01951  +0.038   +1.29  -0.0753  +0.1084
+A29   -1.794    -0.32     0.02181  -0.275   +1.56  -0.1327  +0.0753
+A30   +7.545    +1.26     0.02321  -0.027   +1.70  -0.1183  +0.1116
+A31   -2.559    -0.65     0.01517  +0.005   +1.26  -0.0683  +0.0748
+A32   -0.741    -0.11     0.02555  +0.167   +1.19  -0.1106  +0.1281
+A33   +1.108    +0.16     0.02604  +0.329   +2.44  -0.0983  +0.1453
+A34   +1.106    +0.20     0.02178  +0.123   +2.04  -0.1184  +0.1237
+A35   +2.312    +0.54     0.01657  -0.081   +0.45  -0.0697  +0.0683
+A36   -5.476    -1.18     0.01796  +0.019   +0.46  -0.0702  +0.0846
+A37   -1.676    -0.38     0.01699  -0.139   +0.56  -0.0687  +0.0624
+A38   -1.831    -0.32     0.02189  +0.187   +0.98  -0.0845  +0.0901
+A39   +8.772    +1.59     0.02131  -0.154   +2.10  -0.1182  +0.1077
+per-asset daily vol: min=0.01517 median=0.02113 max=0.02792 ratio_max_min=1.84
+per-asset mean return bp/day: min=-12.748 median=-1.737 max=+14.398 cross-asset sd=6.301; sampling sd expected from noise alone=5.346
+
+-- returns: per-day cross-section --
+equal-weight (market) daily return: mean_bp=-0.695 sd=0.00952 skew=-0.137 exkurt=+0.06
+cross-sectional sd of returns per day: mean=0.01838 sd=0.00304 min=0.01134 max=0.03085
+share of pooled return variance that is the day fixed effect (market) = 0.2071
+share of pooled return variance that is the asset fixed effect (mean return) = 0.00091
+
+#### from out/s03_time_dependence.txt (written by s03_time_dependence.py) ####
+== s03 dependence over time (public dev split) ==
+
+-- features: per-asset time-series autocorrelation, mean over the 40 assets --
+feat lag   1 lag   2 lag   5 lag  10 lag  21 lag  63 lag 126   sd_across_assets_lag1   implied_AR1_half_life_days
+f00   +0.976  +0.953  +0.886  +0.786  +0.600  +0.202  -0.008        0.006             28.8
+f01   +0.948  +0.899  +0.765  +0.583  +0.315  -0.008  -0.029        0.006             13.0
+f02   +0.797  +0.634  +0.324  +0.102  -0.002  -0.012  -0.008        0.016              3.1
+f03   +0.896  +0.801  +0.573  +0.336  +0.100  -0.003  -0.022        0.011              6.3
+f04   +0.006  +0.003  +0.003  -0.002  +0.005  -0.004  +0.003        0.023              0.1
+f05   +0.007  -0.003  +0.006  +0.005  +0.001  -0.007  -0.006        0.023              0.1
+f06   +0.898  +0.807  +0.577  +0.328  +0.084  -0.015  -0.017        0.010              6.5
+f07   +0.966  +0.934  +0.843  +0.710  +0.484  +0.124  -0.014        0.008             20.0
+f08   +0.600  +0.364  +0.082  +0.002  -0.017  -0.016  -0.012        0.020              1.4
+f09   +0.738  +0.695  +0.570  +0.406  +0.227  +0.161  -0.047        0.009              2.3
+f10   +0.967  +0.934  +0.843  +0.708  +0.481  +0.087  -0.076        0.007             20.4
+f11   +0.926  +0.859  +0.675  +0.454  +0.188  -0.001  -0.002        0.008              9.1
+
+-- features: autocorrelation of the cross-sectional MEAN per day (the common component) --
+feat lag   1 lag   2 lag   5 lag  10 lag  21 lag  63 lag 126
+f00   +0.976  +0.954  +0.893  +0.810  +0.661  +0.248  +0.211
+f01   +0.953  +0.910  +0.798  +0.657  +0.459  -0.005  -0.051
+f02   +0.819  +0.661  +0.359  +0.090  +0.010  +0.047  -0.044
+f03   +0.888  +0.783  +0.531  +0.259  -0.059  -0.085  -0.007
+f04   -0.026  +0.025  +0.001  -0.002  +0.002  +0.016  -0.023
+f05   +0.007  -0.035  -0.024  +0.049  -0.004  -0.013  -0.009
+f06   +0.894  +0.791  +0.525  +0.228  -0.093  -0.033  -0.040
+f07   +0.971  +0.943  +0.859  +0.729  +0.498  -0.029  +0.082
+f08   +0.631  +0.395  +0.052  -0.051  -0.120  +0.007  -0.044
+f09   +0.933  +0.879  +0.721  +0.513  +0.288  +0.206  -0.058
+f10   +0.970  +0.940  +0.848  +0.718  +0.473  +0.063  -0.025
+f11   +0.939  +0.883  +0.730  +0.542  +0.298  -0.169  +0.082
+
+-- features: Spearman correlation between the cross-sectional ranks of day t and day t+lag (mean over days) --
+feat lag   1 lag   2 lag   5 lag  10 lag  21 lag  63 lag 126
+f00   +0.970  +0.946  +0.881  +0.784  +0.610  +0.245  +0.042
+f01   +0.936  +0.884  +0.749  +0.573  +0.320  +0.016  -0.003
+f02   +0.771  +0.609  +0.315  +0.102  +0.004  -0.011  -0.002
+f03   +0.878  +0.780  +0.556  +0.330  +0.112  +0.011  -0.010
+f04   +0.009  +0.006  +0.004  +0.001  +0.003  -0.007  +0.004
+f05   +0.001  -0.001  +0.007  +0.003  +0.003  +0.002  -0.001
+f06   +0.880  +0.786  +0.561  +0.325  +0.092  -0.002  -0.002
+f07   +0.957  +0.923  +0.831  +0.703  +0.496  +0.169  +0.028
+f08   +0.590  +0.358  +0.083  +0.004  -0.009  -0.016  -0.011
+f09   +0.007  +0.005  +0.010  +0.006  +0.000  -0.005  -0.006
+f10   +0.959  +0.925  +0.835  +0.709  +0.503  +0.140  -0.024
+f11   +0.911  +0.840  +0.656  +0.446  +0.197  +0.022  +0.017
+
+-- features: day-to-day L1 change of the demeaned unit-gross rank vector of each feature --
+   v[t] = (rank - mean rank) / sum|rank - mean rank| ; stat = mean over days of sum_i |v[t,i] - v[t-1,i]|
+   (same construction as the incumbent's weights; 0 = identical ordering, about 1.4 = unrelated ordering)
+f00: mean_L1_change_per_day=0.2018 median=0.1975 p05=0.1450 p95=0.2700
+f01: mean_L1_change_per_day=0.3012 median=0.2950 p05=0.2200 p95=0.4050
+f02: mean_L1_change_per_day=0.5902 median=0.5850 p05=0.4450 p95=0.7550
+f03: mean_L1_change_per_day=0.4227 median=0.4150 p05=0.3100 p95=0.5600
+f04: mean_L1_change_per_day=1.3244 median=1.3300 p05=1.1050 p95=1.5350
+f05: mean_L1_change_per_day=1.3304 median=1.3350 p05=1.1100 p95=1.5400
+f06: mean_L1_change_per_day=0.4191 median=0.4150 p05=0.3050 p95=0.5500
+f07: mean_L1_change_per_day=0.2447 median=0.2400 p05=0.1750 p95=0.3300
+f08: mean_L1_change_per_day=0.7889 median=0.7850 p05=0.6000 p95=0.9955
+f09: mean_L1_change_per_day=1.3269 median=1.3300 p05=1.0875 p95=1.5500
+f10: mean_L1_change_per_day=0.2393 median=0.2350 p05=0.1725 p95=0.3200
+f11: mean_L1_change_per_day=0.3573 median=0.3500 p05=0.2650 p95=0.4750
+
+-- features: same L1 change after an exponential moving average of the feature (per asset, causal) --
+   halflife h days: ema[t] = a*x[t] + (1-a)*ema[t-1], a = 1 - 0.5**(1/h); then rank vector as above
+feat  raw    hl  2 hl  5 hl 10 hl 21 hl 42
+f00  0.202 0.091 0.060 0.044 0.031 0.022
+f01  0.301 0.136 0.090 0.066 0.047 0.034
+f02  0.590 0.266 0.175 0.128 0.091 0.065
+f03  0.423 0.190 0.125 0.091 0.065 0.046
+f04  1.324 0.703 0.472 0.343 0.240 0.165
+f05  1.330 0.606 0.359 0.232 0.150 0.104
+f06  0.419 0.189 0.126 0.092 0.065 0.045
+f07  0.245 0.109 0.072 0.052 0.036 0.026
+f08  0.789 0.366 0.243 0.179 0.127 0.091
+f09  1.327 0.701 0.468 0.339 0.239 0.166
+f10  0.239 0.108 0.072 0.052 0.036 0.025
+f11  0.357 0.162 0.108 0.078 0.055 0.038
+
+-- returns: autocorrelation --
+white-noise 95% band for one series of 1500 days: +/-0.0506; for the mean over 40 independent series: +/-0.0080
+equal-weight market return ACF:        lag1=-0.0118 lag2=-0.0044 lag3=+0.0003 lag4=-0.0312 lag5=+0.0134 lag10=-0.0645 lag21=+0.0367
+raw asset returns, mean ACF over assets: lag1=+0.0036 lag2=+0.0085 lag3=+0.0062 lag4=-0.0038 lag5=+0.0072 lag10=-0.0157 lag21=+0.0061
+market-demeaned asset returns, mean ACF: lag1=+0.0068 lag2=+0.0117 lag3=+0.0071 lag4=+0.0028 lag5=+0.0067 lag10=-0.0019 lag21=-0.0019
+abs market-demeaned returns, mean ACF:   lag1=-0.0033 lag2=-0.0045 lag3=+0.0021 lag4=+0.0070 lag5=-0.0060 lag10=-0.0071 lag21=+0.0013
+abs market return ACF:                   lag1=+0.0089 lag2=-0.0034 lag3=+0.0167 lag4=-0.0217 lag5=+0.0565 lag10=-0.0093 lag21=+0.0009
+cross-sectional dispersion ACF:          lag1=+0.0001 lag2=-0.0030 lag3=+0.0049 lag4=+0.0520 lag5=-0.0127 lag10=+0.0110 lag21=+0.0036
+
+-- returns: does the past return of an asset rank the next day's return across assets? --
+   signal[t] = sum of the last k realised daily returns (through the close of day t); label = fwd_returns[t]
+   daily cross-sectional Spearman IC; mean, standard error (iid days), t
+past   1-day return: mean_IC=+0.00925 se=0.00417 t=+2.22 n_days=1499
+past   2-day return: mean_IC=+0.01363 se=0.00405 t=+3.36 n_days=1498
+past   5-day return: mean_IC=+0.01834 se=0.00414 t=+4.43 n_days=1495
+past  10-day return: mean_IC=+0.01636 se=0.00416 t=+3.93 n_days=1490
+past  21-day return: mean_IC=+0.00852 se=0.00420 t=+2.03 n_days=1479
+past  63-day return: mean_IC=+0.00513 se=0.00419 t=+1.23 n_days=1437
+past 126-day return: mean_IC=+0.00836 se=0.00430 t=+1.94 n_days=1374
+past 252-day return: mean_IC=+0.00737 se=0.00454 t=+1.62 n_days=1248
+
+-- returns: does past realised volatility rank next-day return or next-day |return|? --
+past 21-day vol vs next return: mean_IC=+0.00113 t=+0.27; vs next |demeaned return|: mean_IC=+0.09082 t=+21.66
+past 63-day vol vs next return: mean_IC=-0.00425 t=-1.01; vs next |demeaned return|: mean_IC=+0.12218 t=+29.89
+
+#### from out/s08_cross_section.txt (written by s08_cross_section.py) ####
+== s08 dependence across assets and across features (public dev split) ==
+
+-- asset returns: correlation matrix of the 40 assets over 1500 days --
+pairwise correlations (780 pairs): mean=+0.1966 sd=0.0590 min=+0.0511 p05=+0.0998 p50=+0.1949 p95=+0.3020 max=+0.3802
+sampling sd of one correlation of this size over 1500 days: about 0.0248
+largest eigenvalues of the correlation matrix: 8.951 1.080 1.057 1.040 1.023 0.994 0.975 0.955
+share of variance: PC1=0.2238 PC2=0.0270 PC3=0.0264; Marchenko-Pastur upper edge for pure noise with N/T=0.0267: 1.353
+beta to the equal-weight market: min=0.654 p25=0.887 median=1.017 p75=1.123 max=1.282 sd=0.159
+correlation across assets of beta estimated on days 0-749 and on days 750-1499: +0.8291
+correlation across assets between beta and total volatility: +0.3748
+residual (idiosyncratic) daily volatility after the market: min=0.01370 median=0.01826 max=0.02511
+pairwise correlations of market residuals: mean=-0.0248 sd=0.0272 min=-0.1109 max=+0.0524 (pure-noise sd about 0.0258; mean forced to about -0.0256 by removing the market)
+largest eigenvalues of the residual correlation matrix: 1.362 1.334 1.282 1.260 1.250 1.227  (Marchenko-Pastur upper edge 1.353)
+asset pairs with |residual correlation| > 0.103 (4 sd): 2; pairs: A06-A16:-0.111 A12-A22:-0.109
+-- lead-lag across assets: does one asset's return lead another's? --
+lag-1 cross-correlations corr(r_i[t], r_j[t+1]) over all 1600 ordered pairs: mean=-0.0022 sd=0.0247 max_abs=0.1120 (pure-noise sd 0.0258; expected max |.| of 1600 about 0.0883)
+corr(market[t], market[t+1]) = -0.0118
+the same on market-demeaned returns: mean=-0.0000 sd=0.0255 max_abs=0.1108; number of the 1600 with |.| > 0.0775 (3 sd): 6 (expected by chance 4.3)
+six largest |lag-1 cross-correlations| (leader -> follower: full period; days 0-749; days 750-1499): A15->A07:-0.111;-0.079;-0.142 A20->A22:+0.092;+0.062;+0.123 A18->A36:+0.087;+0.115;+0.058 A18->A22:-0.086;-0.014;-0.158 A24->A08:+0.083;+0.082;+0.085 A06->A04:+0.079;+0.071;+0.087
+correlation across the 1600 ordered pairs between the lag-1 cross-correlation in days 0-749 and in days 750-1499: +0.0122 (sd under no lead-lag structure 0.0250)
+
+-- features: mean over days of the cross-sectional Pearson correlation between pairs of features --
+        f00    f01    f02    f03    f04    f05    f06    f07    f08    f09    f10    f11 
+f00   +1.000 +0.028 +0.004 -0.002 +0.005 -0.002 +0.012 +0.001 -0.005 +0.003 +0.009 +0.012
+f01   +0.028 +1.000 -0.001 -0.011 -0.001 +0.003 -0.025 -0.009 -0.007 -0.006 +0.004 -0.033
+f02   +0.004 -0.001 +1.000 +0.014 -0.001 +0.003 +0.010 +0.013 -0.001 -0.011 +0.021 -0.008
+f03   -0.002 -0.011 +0.014 +1.000 -0.000 -0.002 +0.701 +0.006 -0.004 -0.002 +0.007 -0.001
+f04   +0.005 -0.001 -0.001 -0.000 +1.000 -0.008 -0.001 +0.004 -0.005 -0.002 +0.001 +0.006
+f05   -0.002 +0.003 +0.003 -0.002 -0.008 +1.000 -0.000 -0.001 -0.000 -0.007 +0.001 +0.007
+f06   +0.012 -0.025 +0.010 +0.701 -0.001 -0.000 +1.000 +0.011 -0.005 -0.004 -0.003 +0.002
+f07   +0.001 -0.009 +0.013 +0.006 +0.004 -0.001 +0.011 +1.000 -0.005 -0.002 +0.042 +0.009
+f08   -0.005 -0.007 -0.001 -0.004 -0.005 -0.000 -0.005 -0.005 +1.000 -0.003 +0.001 -0.001
+f09   +0.003 -0.006 -0.011 -0.002 -0.002 -0.007 -0.004 -0.002 -0.003 +1.000 +0.010 -0.001
+f10   +0.009 +0.004 +0.021 +0.007 +0.001 +0.001 -0.003 +0.042 +0.001 +0.010 +1.000 +0.013
+f11   +0.012 -0.033 -0.008 -0.001 +0.006 +0.007 +0.002 +0.009 -0.001 -0.001 +0.013 +1.000
+largest |mean cross-sectional correlation| pairs (t from 30 blocks of 50 days): f03-f06:+0.7013(t=+131.0) f07-f10:+0.0424(t=+2.4) f01-f11:-0.0328(t=-2.1) f00-f01:+0.0276(t=+1.8) f01-f06:-0.0254(t=-1.6) f02-f10:+0.0209(t=+2.2)
+-- features: correlation between pairs of time series of cross-sectional means --
+largest |corr| pairs of cross-sectional means: f03-f06:+0.719 f00-f03:-0.172 f00-f09:+0.164 f01-f09:+0.154 f10-f11:+0.147 f01-f02:-0.126
+
+-- joint relation to the label: pooled regression of the market-demeaned label (bp) on all 12 cross-sectionally demeaned features --
+feat   slope_bp_per_unit   day_clustered_se   t      sd_of_feature_xs   bp_per_one_xs_sd
+f00            -0.242              0.807   -0.30          0.968            -0.23
+f01           +10.831              0.781  +13.86          0.998           +10.81
+f02            +1.128              0.788   +1.43          0.978            +1.10
+f03            +5.052              1.091   +4.63          0.982            +4.96
+f04            +0.461              0.793   +0.58          0.985            +0.45
+f05            +4.740              0.272  +17.43          2.547           +12.07
+f06            -0.578              1.079   -0.54          0.995            -0.58
+f07            -0.702              0.771   -0.91          0.983            -0.69
+f08            -0.151              0.789   -0.19          0.976            -0.15
+f09            +0.605              1.728   +0.35          0.430            +0.26
+f10            -0.171              0.808   -0.21          0.987            -0.17
+f11            -0.802              0.792   -1.01          0.986            -0.79
+in-sample R2 of the 12-feature pooled regression on the market-demeaned label: 0.00829; sd of fitted part=16.96 bp; sd of label=186.30 bp
+daily Spearman IC of the in-sample fitted combination with the label: mean=+0.0804 t=+18.86
+-- the same regression fitted separately on each third of the period (slopes in bp per unit) --
+feat   days0-499   days500-999   days1000-1499
+f00      +0.789      -0.611      -0.835
+f01     +11.334      +9.531     +11.809
+f02      +1.478      +2.081      -0.163
+f03      +5.363      +5.911      +3.779
+f04      +0.687      +0.238      +0.478
+f05      +4.588      +5.325      +4.361
+f06      -0.833      +1.312      -2.158
+f07      -0.802      -1.898      +0.536
+f08      -2.001      +1.461      +0.080
+f09      -1.055      +2.044      +0.989
+f10      -1.283      +0.704      -0.026
+f11      -0.167      -0.734      -1.669
+
+-- heteroskedasticity across assets: does a feature move the label in return units or in units of the asset's own volatility? --
+per-asset time-series slope of the market-demeaned label on the feature (bp per unit), then across the 40 assets:
+f01: mean slope=+10.793 sd across assets=5.736 mean se=4.752; chi2 for equal slopes=54.1 on 39 df (p=0.054); Spearman corr(slope, idiosyncratic vol)=+0.305 (p=0.056)
+f03: mean slope=+4.526 sd across assets=5.043 mean se=4.874; chi2 for equal slopes=38.3 on 39 df (p=0.504); Spearman corr(slope, idiosyncratic vol)=+0.126 (p=0.438)
+f05: mean slope=+4.750 sd across assets=2.076 mean se=1.871; chi2 for equal slopes=47.2 on 39 df (p=0.172); Spearman corr(slope, idiosyncratic vol)=+0.436 (p=0.005)
+f06: mean slope=+2.706 sd across assets=6.090 mean se=4.784; chi2 for equal slopes=58.9 on 39 df (p=0.021); Spearman corr(slope, idiosyncratic vol)=+0.130 (p=0.424)
+daily Spearman IC of feature with the label divided by the asset's full-sample idiosyncratic volatility (vs plain label):
+f01: IC with vol-scaled label=+0.05840 (t=+14.26); IC with plain label=+0.05831 (t=+14.26)
+f03: IC with vol-scaled label=+0.02448 (t=+5.93); IC with plain label=+0.02461 (t=+5.93)
+f05: IC with vol-scaled label=+0.03835 (t=+8.85); IC with plain label=+0.03703 (t=+8.48)
+f06: IC with vol-scaled label=+0.01146 (t=+2.80); IC with plain label=+0.01201 (t=+2.92)
+relation between each feature's per-asset time mean and the asset's volatility / mean return across the 40 assets (Spearman):
+f00: corr(asset mean of feature, asset vol)=-0.037; corr(asset mean of feature, asset mean demeaned return)=+0.046; corr(asset sd of feature, asset vol)=-0.240
+f01: corr(asset mean of feature, asset vol)=-0.270; corr(asset mean of feature, asset mean demeaned return)=+0.516; corr(asset sd of feature, asset vol)=+0.354
+f02: corr(asset mean of feature, asset vol)=+0.108; corr(asset mean of feature, asset mean demeaned return)=+0.154; corr(asset sd of feature, asset vol)=+0.017
+f03: corr(asset mean of feature, asset vol)=+0.080; corr(asset mean of feature, asset mean demeaned return)=+0.066; corr(asset sd of feature, asset vol)=-0.479
+f04: corr(asset mean of feature, asset vol)=+0.132; corr(asset mean of feature, asset mean demeaned return)=+0.012; corr(asset sd of feature, asset vol)=+0.149
+f05: corr(asset mean of feature, asset vol)=-0.047; corr(asset mean of feature, asset mean demeaned return)=+0.215; corr(asset sd of feature, asset vol)=-0.006
+f06: corr(asset mean of feature, asset vol)=-0.069; corr(asset mean of feature, asset mean demeaned return)=-0.148; corr(asset sd of feature, asset vol)=-0.062
+f07: corr(asset mean of feature, asset vol)=+0.095; corr(asset mean of feature, asset mean demeaned return)=+0.118; corr(asset sd of feature, asset vol)=+0.081
+f08: corr(asset mean of feature, asset vol)=+0.171; corr(asset mean of feature, asset mean demeaned return)=+0.145; corr(asset sd of feature, asset vol)=+0.247
+f09: corr(asset mean of feature, asset vol)=-0.178; corr(asset mean of feature, asset mean demeaned return)=+0.128; corr(asset sd of feature, asset vol)=+0.046
+f10: corr(asset mean of feature, asset vol)=+0.172; corr(asset mean of feature, asset mean demeaned return)=-0.021; corr(asset sd of feature, asset vol)=+0.461
+f11: corr(asset mean of feature, asset vol)=-0.200; corr(asset mean of feature, asset mean demeaned return)=-0.066; corr(asset sd of feature, asset vol)=-0.028
+reference: with 40 assets a Spearman correlation has sd 0.160 under independence
+
+#### from out/s13_misc.txt (written by s13_misc.py) ####
+== s13 remaining checks (public dev split) ==
+
+-- storage precision --
+f00: every value survives a round trip through float16 unchanged: True
+f01: every value survives a round trip through float16 unchanged: True
+f02: every value survives a round trip through float16 unchanged: True
+f03: every value survives a round trip through float16 unchanged: True
+f04: every value survives a round trip through float16 unchanged: True
+f05: every value survives a round trip through float16 unchanged: True
+f06: every value survives a round trip through float16 unchanged: True
+f07: every value survives a round trip through float16 unchanged: True
+f08: every value survives a round trip through float16 unchanged: True
+f09: every value survives a round trip through float16 unchanged: True
+f10: every value survives a round trip through float16 unchanged: True
+f11: every value survives a round trip through float16 unchanged: True
+fwd_returns: every value survives a round trip through float16 unchanged: False
+float16 carries 11 significant bits: the spacing between representable values is 0.00049 near 0.5-1, 0.00098 near 1-2, 0.0020 near 2-4, 0.031 near 32-64
+
+-- ties within a day (two assets with exactly the same feature value on the same day) --
+f00: tied values=130 in 60000 cells; days with at least one tie=126 of 1500
+f01: tied values=131 in 60000 cells; days with at least one tie=128 of 1500
+f02: tied values=140 in 60000 cells; days with at least one tie=135 of 1500
+f03: tied values=101 in 60000 cells; days with at least one tie=98 of 1500
+f04: tied values=126 in 60000 cells; days with at least one tie=120 of 1500
+f05: tied values=109 in 60000 cells; days with at least one tie=106 of 1500
+f06: tied values=134 in 60000 cells; days with at least one tie=130 of 1500
+f07: tied values=135 in 60000 cells; days with at least one tie=132 of 1500
+f08: tied values=142 in 60000 cells; days with at least one tie=137 of 1500
+f09: tied values=377 in 60000 cells; days with at least one tie=325 of 1500
+f10: tied values=131 in 60000 cells; days with at least one tie=127 of 1500
+f11: tied values=139 in 60000 cells; days with at least one tie=135 of 1500
+
+-- tails of the label once each asset is standardised by its own full-sample sd --
+pooled excess kurtosis of standardised returns=+1.433; skew=-0.056
+|z| > 3: observed=488 expected_if_normal=161.99
+|z| > 4: observed=111 expected_if_normal=3.80
+|z| > 5: observed=39 expected_if_normal=0.03
+|z| > 6: observed=8 expected_if_normal=0.00
+market-demeaned and standardised: excess kurtosis=+2.115; |z|>4: 158 (normal 3.8); |z|>5: 51
+Student-t fitted to the market-demeaned standardised label: degrees of freedom=6.45 scale=0.831
+days by number of |z|>4 cells: 0:1346 1:150 2:4; per asset: min=0 max=8
+market label: excess kurtosis=+0.059; largest |z|=3.89
+
+-- do day-level feature means say anything about the market (equal-weight) label of that day? --
+corr(cross-sectional mean of feature[t], market label[t]); se about 0.026
+f00:-0.014 f01:-0.007 f02:-0.019 f03:-0.047 f04:+0.072 f05:+0.032 f06:-0.014 f07:-0.015 f08:+0.020 f09:+0.006 f10:-0.019 f11:-0.003
+f05 on burst days only: corr(mean f05, market label)=+0.035 (n=84, se about 0.109); slope=+2.68 bp per unit of mean f05
+corr(cross-sectional mean of feature[t], |market label[t]|):
+f00:-0.045 f01:-0.000 f02:-0.022 f03:+0.001 f04:-0.018 f05:+0.024 f06:-0.009 f07:-0.024 f08:+0.033 f09:-0.073 f10:+0.003 f11:+0.026
+
+-- f09's common component c[t] against the size of the market move --
+sd of the market label by quintile of c[t]: q1=0.01019 q2=0.00995 q3=0.00972 q4=0.00914 q5=0.00847
+mean cross-sectional sd of the label by quintile of c[t]: q1=0.01843 q2=0.01840 q3=0.01834 q4=0.01826 q5=0.01847
+Levene test for equal market variance across the quintiles: statistic=2.47 p=0.043
+c[t] distribution: p1=-1.82 p5=-1.20 p25=-0.45 p50=+0.13 p75=+0.67 p95=+1.44 p99=+2.22; skew=-0.02 excess kurtosis=+0.12
+daily change of c: sd=0.300 excess kurtosis=-0.08 largest |change|=1.03
+EMA of c with half-life 5: sd=0.694 min=-1.73 max=+2.07; share of days above +0.5: 0.305; below -0.5: 0.192
+EMA of c with half-life 21: sd=0.551 min=-1.18 max=+1.58; share of days above +0.5: 0.239; below -0.5: 0.142
+EMA of c with half-life 63: sd=0.423 min=-1.18 max=+0.97; share of days above +0.5: 0.180; below -0.5: 0.065
+
+-- per-asset dispersion of each feature against the asset's return volatility (Spearman over 40 assets), by half --
+f00: corr(sd of feature in days 0-749, vol)=-0.321; in days 750-1499=+0.153; corr(sd in first half, sd in second half)=-0.147
+f01: corr(sd of feature in days 0-749, vol)=+0.304; in days 750-1499=+0.052; corr(sd in first half, sd in second half)=-0.074
+f02: corr(sd of feature in days 0-749, vol)=-0.035; in days 750-1499=+0.088; corr(sd in first half, sd in second half)=-0.159
+f03: corr(sd of feature in days 0-749, vol)=-0.277; in days 750-1499=-0.286; corr(sd in first half, sd in second half)=+0.055
+f04: corr(sd of feature in days 0-749, vol)=+0.135; in days 750-1499=+0.151; corr(sd in first half, sd in second half)=-0.115
+f05: corr(sd of feature in days 0-749, vol)=-0.029; in days 750-1499=+0.002; corr(sd in first half, sd in second half)=-0.101
+f06: corr(sd of feature in days 0-749, vol)=+0.159; in days 750-1499=-0.286; corr(sd in first half, sd in second half)=-0.215
+f07: corr(sd of feature in days 0-749, vol)=-0.129; in days 750-1499=+0.313; corr(sd in first half, sd in second half)=+0.038
+f08: corr(sd of feature in days 0-749, vol)=+0.090; in days 750-1499=+0.219; corr(sd in first half, sd in second half)=-0.167
+f09: corr(sd of feature in days 0-749, vol)=-0.007; in days 750-1499=+0.029; corr(sd in first half, sd in second half)=+0.173
+f10: corr(sd of feature in days 0-749, vol)=+0.159; in days 750-1499=+0.509; corr(sd in first half, sd in second half)=-0.175
+f11: corr(sd of feature in days 0-749, vol)=+0.022; in days 750-1499=-0.088; corr(sd in first half, sd in second half)=-0.178
+reference sd under independence: 0.160
+
+#### from out/s12_late_and_residual.txt (written by s12_late_and_residual.py) ####
+== s12 end-of-period weakening, residual momentum, volatility scaling (public dev split) ==
+
+-- (1a) mean daily IC in days 0-1249 against days 1250-1499 (the 250 days next to the held-out data) --
+signal     days0-1249   days1250-1499   t_of_difference   CUSUM_stat   CUSUM_at_day
+f01          +0.0587        +0.0563           -0.22         0.457          839
+f03          +0.0282        +0.0069           -1.88         1.068         1170
+f05          +0.0372        +0.0364           -0.07         0.802          870
+f07*f10      +0.0317        +0.0026           -2.70         1.082         1212
+f03 and f07*f10 are cross-sectionally uncorrelated (mean daily correlation +0.0208); their two t-values combined: -3.24
+caution: the window 1250-1499 was chosen after looking at the 250-day blocks; for every possible split day d (250..1250),
+t of (mean IC after d) - (mean IC before d):
+  f03: most negative t = -2.50 at split day 1190; t at d=750: -1.08; at d=1000: -1.87; at d=1250: -1.88
+  f07*f10: most negative t = -2.92 at split day 1240; t at d=750: -0.98; at d=1000: -1.94; at d=1250: -2.70
+pooled slope of the market-demeaned label on each signal alone (bp per unit, day-clustered t), by period:
+  f01      days 0-1249: +10.642 (t=+12.51) | days 1250-1499: +12.358 (t=+6.33)
+  f03      days 0-1249: +5.144 (t=+6.09) | days 1250-1499: +1.545 (t=+0.81)
+  f05      days 0-1249: +4.858 (t=+15.68) | days 1250-1499: +4.434 (t=+7.83)
+  f07*f10  days 0-1249: +6.408 (t=+7.40) | days 1250-1499: +3.012 (t=+1.58)
+mean of the two daily ICs (f03, f07*f10) by 125-day window: +0.039 +0.020 +0.037 +0.031 +0.022 +0.032 +0.033 +0.037 +0.017 +0.031 +0.008 +0.002
+f09 common component c[t], mean by the same 125-day windows:   +0.11 +0.32 -0.32 -0.24 -0.30 +0.14 -0.41 -0.22 +1.23 +0.06 +0.40 +0.67
+
+-- (1b) time or state? mean daily IC by period (before / from day 1250) and by level of c[t] (at or below / above its 80th percentile) --
+days in each cell: early&c_low=1044 early&c_high=206 late&c_low=156 late&c_high=94
+f01      early&c_low=+0.0551(t=+11.4) early&c_high=+0.0770(t=+6.9) late&c_low=+0.0495(t=+3.9) late&c_high=+0.0676(t=+3.8)
+f03      early&c_low=+0.0305(t=+6.1) early&c_high=+0.0163(t=+1.5) late&c_low=+0.0209(t=+1.6) late&c_high=-0.0164(t=-1.0)
+f05      early&c_low=+0.0382(t=+7.2) early&c_high=+0.0320(t=+3.0) late&c_low=+0.0246(t=+1.8) late&c_high=+0.0560(t=+3.3)
+f07*f10  early&c_low=+0.0319(t=+6.2) early&c_high=+0.0307(t=+2.8) late&c_low=+0.0067(t=+0.5) late&c_high=-0.0042(t=-0.3)
+regression of the daily IC on a constant, the late dummy and the c_high dummy (t):
+  f01      const=+0.0553 late=-0.0069(t=-0.61) c_high=+0.0209(t=+2.01)
+  f03      const=+0.0315 late=-0.0170(t=-1.50) c_high=-0.0200(t=-1.90)
+  f05      const=+0.0366 late=-0.0015(t=-0.13) c_high=+0.0034(t=+0.30)
+  f07*f10  const=+0.0323 late=-0.0283(t=-2.47) c_high=-0.0036(t=-0.34)
+IC of f07*f10 by quintile of c[t]: q1=+0.0371 q2=+0.0214 q3=+0.0335 q4=+0.0224 q5=+0.0198
+pooled regression of the label on f07*f10 and (f07*f10) x c: slope=+5.880 (t=+7.43); interaction=-0.590 (t=-0.74)
+
+-- (2) past returns after the features are accounted for --
+fitted model for the label (bp): f01:+10.903(t=+14.0) f03:+4.506(t=+5.9) f05:+4.723(t=+17.3) f07*f10:+5.742(t=+7.3)
+sd of the fitted part=17.79 bp; sd of the residual=185.45 bp
+signal[t] = sum of the last k realised market-demeaned returns of the asset (known at the close of day t)
+k     IC_with_label(t)       IC_with_fitted_part(t)   IC_with_residual_label(t)
+  1   +0.00925(+2.22)       +0.06232(+14.78)         +0.00363(+0.87)
+  2   +0.01363(+3.36)       +0.08420(+19.85)         +0.00563(+1.39)
+  5   +0.01834(+4.43)       +0.11501(+27.53)         +0.00804(+1.93)
+ 10   +0.01636(+3.93)       +0.13301(+31.73)         +0.00479(+1.15)
+ 21   +0.00852(+2.03)       +0.13868(+33.26)         -0.00329(-0.78)
+ 63   +0.00513(+1.23)       +0.10270(+24.15)         -0.00384(-0.92)
+the same with past RESIDUAL returns (label minus fitted part, which a candidate could rebuild from the history it is given):
+  1 IC_with_residual_label=+0.00309 (t=+0.74)
+  2 IC_with_residual_label=+0.00598 (t=+1.49)
+  5 IC_with_residual_label=+0.00865 (t=+2.10)
+ 10 IC_with_residual_label=+0.00581 (t=+1.40)
+ 21 IC_with_residual_label=-0.00214 (t=-0.50)
+ 63 IC_with_residual_label=-0.00471 (t=-1.11)
+mean over assets of the autocorrelation of the residual label: lag1=+0.0023 lag2=+0.0073 lag3=+0.0023 lag5=+0.0026 lag10=-0.0040 (band for the mean about +/-0.0080)
+
+-- (3) joint test of scaling with asset volatility --
+label on fitted part s and s x (v_i - 1): slope=+0.994 (t=+24.03); extra per unit of v=+1.025 (t=+3.87); ratio=+1.03 (1 = effects proportional to the asset's volatility; 0 = same bp for every asset)
+approximate standard error of the ratio: 0.27; t of (ratio - 1): +0.12
+by half: days 0-749: ratio=+0.63 (t of extra=+1.96) | days 750-1499: ratio=+1.48 (t of extra=+3.37)
+daily Spearman IC of the fitted part with the label and with the label divided by v_i: +0.08756 vs +0.08754; of fitted part x v_i with the label: +0.08711

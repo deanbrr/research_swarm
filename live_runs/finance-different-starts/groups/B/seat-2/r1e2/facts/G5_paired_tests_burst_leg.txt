@@ -1,0 +1,13 @@
+== paired sharpe_diff_test (SW stats, ewc, periods_per_year 252) of the burst leg on the merged carrier, evaluator series, actual cost rate ==
+A_vs_CARRIER period all (evaluator series E000082 vs E000101): delta +0.5922 se 0.1188 z +4.98 p_one_sided 0.0000 | challenger 3.6959 incumbent 3.1037
+A_vs_CARRIER period t1  (evaluator series E000082 vs E000101): delta +0.4167 se 0.1730 z +2.41 p_one_sided 0.0118 | challenger 3.5108 incumbent 3.0941
+A_vs_CARRIER period t2  (evaluator series E000082 vs E000101): delta +0.7315 se 0.2053 z +3.56 p_one_sided 0.0008 | challenger 4.5810 incumbent 3.8495
+A_vs_CARRIER period t3  (evaluator series E000082 vs E000101): delta +0.6151 se 0.2464 z +2.50 p_one_sided 0.0097 | challenger 3.0384 incumbent 2.4233
+A07_vs_CARRIER period all (evaluator series E000092 vs E000101): delta +0.7888 se 0.1359 z +5.80 p_one_sided 0.0000 | challenger 3.8925 incumbent 3.1037
+A07_vs_CARRIER period t1  (evaluator series E000092 vs E000101): delta +0.6285 se 0.1797 z +3.50 p_one_sided 0.0009 | challenger 3.7226 incumbent 3.0941
+A07_vs_CARRIER period t2  (evaluator series E000092 vs E000101): delta +0.8905 se 0.2323 z +3.83 p_one_sided 0.0004 | challenger 4.7400 incumbent 3.8495
+A07_vs_CARRIER period t3  (evaluator series E000092 vs E000101): delta +0.8231 se 0.2974 z +2.77 p_one_sided 0.0052 | challenger 3.2464 incumbent 2.4233
+LAG_vs_CARRIER period all (evaluator series E000099 vs E000101): delta -0.8971 se 0.2082 z -4.31 p_one_sided 1.0000 | challenger 2.2066 incumbent 3.1037
+LAG_vs_CARRIER period t1  (evaluator series E000099 vs E000101): delta -0.8162 se 0.4274 z -1.91 p_one_sided 0.9662 | challenger 2.2778 incumbent 3.0941
+LAG_vs_CARRIER period t2  (evaluator series E000099 vs E000101): delta -1.2778 se 0.2846 z -4.49 p_one_sided 0.9999 | challenger 2.5717 incumbent 3.8495
+LAG_vs_CARRIER period t3  (evaluator series E000099 vs E000101): delta -0.6317 se 0.3279 z -1.93 p_one_sided 0.9673 | challenger 1.7916 incumbent 2.4233

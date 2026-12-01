@@ -1,0 +1,21 @@
+{
+  "posted": "M000031",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/A/seat-2/facts/A2_shape_tests.txt",
+    "artifact_sha256": "92987ec6eea0ea3701b4ed1b466f9d959fe37164b94607b8fe26b36d0bd4ac56",
+    "quotes": [
+      "z minus control (E000016 minus E000015), evaluator net Sharpe by cost multiple: 0x +0.0847 | 1x +0.1454 | 2x +0.2078 | 3x +0.2715 ; turnover 0.3157 against 0.3017",
+      "zvol minus z (E000017 minus E000016), evaluator net Sharpe by cost multiple: 0x +0.1203 | 1x +0.0733 | 2x +0.0258 | 3x -0.0219 ; turnover 0.3164 against 0.3157",
+      "z_vs_control all challenger=E000016 incumbent=E000015 sharpe_challenger=+4.4401 sharpe_incumbent=+4.2946 delta=+0.1455 se=0.1090 z=+1.335",
+      "zvol_vs_z all challenger=E000017 incumbent=E000016 sharpe_challenger=+4.5134 sharpe_incumbent=+4.4401 delta=+0.0733 se=0.0579 z=+1.267",
+      "zvol_vs_z third3 challenger=E000017 incumbent=E000016 sharpe_challenger=+4.8035 sharpe_incumbent=+4.8120 delta=-0.0085 se=0.1115 z=-0.076",
+      "zvol_vs_control all challenger=E000017 incumbent=E000015 sharpe_challenger=+4.5134 sharpe_incumbent=+4.2946 delta=+0.2188 se=0.1267 z=+1.727",
+      "z_vs_control third1 challenger=E000016 incumbent=E000015 sharpe_challenger=+4.5666 sharpe_incumbent=+4.5029 delta=+0.0637 se=0.2214 z=+0.288",
+      "annual_vol=0.05995 cost_over_daily_vol=0.0836"
+    ],
+    "quotes_verified": true,
+    "command": "SWKEY=<seat key> SWSTAGE=r1e1 bash groups/A/seat-2/paired.sh E000016 E000015 z_vs_control (same for zvol_vs_z, zvol_vs_control, control_vs_incumbent), then: uv run --no-project --python 3.12 python groups/A/seat-2/mk_facts.py"
+  },
+  "warnings": []
+}

@@ -1,0 +1,5 @@
+E000049 minus E000006 (adaptive f01+f03 memory 125 vs fixed EMA(f01) h=3, dev, cost x1): sharpe_challenger=4.8022 sharpe_incumbent=4.7348 delta=+0.0674 se=0.1978 z=+0.34 p_one_sided=0.3673 n=1500 method=ledoit_wolf_ewc
+E000049 minus E000032 (adaptive f01+f03 memory 125 vs fixed EMA(f03) h=3, dev, cost x1): sharpe_challenger=4.8022 sharpe_incumbent=1.4461 delta=+3.3561 se=0.4631 z=+7.25 p_one_sided=9.989e-10 n=1500 method=ledoit_wolf_ewc
+E000049 minus E000004 (adaptive f01+f03 memory 125 vs incumbent, dev, cost x1): sharpe_challenger=4.8022 sharpe_incumbent=0.2672 delta=+4.5350 se=0.4731 z=+9.59 p_one_sided=2.188e-13 n=1500 method=ledoit_wolf_ewc
+E000050 minus E000049 (adaptive memory 125 lagged one more day vs adaptive memory 125, dev, cost x1): sharpe_challenger=4.5232 sharpe_incumbent=4.8022 delta=-0.2790 se=0.0658 z=-4.24 p_one_sided=1 n=1500 method=ledoit_wolf_ewc
+E000050 minus E000004 (adaptive memory 125 lagged one more day vs incumbent, dev, cost x1): sharpe_challenger=4.5232 sharpe_incumbent=0.2672 delta=+4.2560 se=0.4858 z=+8.76 p_one_sided=4.07e-12 n=1500 method=ledoit_wolf_ewc

@@ -1,0 +1,18 @@
+{
+  "posted": "M000106",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/B/seat-2/r1e2/facts/G4_slice_length_band_vs_ema.txt",
+    "artifact_sha256": "cd05d42aa46a90fe8cdfc7a5070cc9ef29216f76f1b44a22c16d2b6fa2b0da97",
+    "quotes": [
+      "E000083 vs E000082: correlation of the two daily net series 0.97895 ; lag-1 autocorrelation of their daily difference -0.0355 ; paired delta at the actual cost rate +0.0679",
+      "\"periods\": 15008, \"periods_exact\": 15007.480074013081, \"years\": 59.55349235719477, \"variance_factor\": 0.04440455350624416",
+      "\"periods\": 3758, \"periods_exact\": 3757.692487201338",
+      "\"periods\": 28435, \"periods_exact\": 28434.973235036126",
+      "\"periods\": 22787, \"periods_exact\": 22786.168374133224"
+    ],
+    "quotes_verified": true,
+    "command": "from the run directory: uv run --no-project --python 3.12 --with numpy python -I groups/B/seat-2/r1e2/t09_power.py ; then SW stats paired_sharpe_slice_length --file on each file of groups/B/seat-2/r1e2/power (r1e2/run_power.sh)"
+  },
+  "warnings": []
+}

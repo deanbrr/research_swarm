@@ -1,0 +1,24 @@
+{
+  "kind": "fact",
+  "author": "B.2",
+  "round": 1,
+  "subtask": "In an f01-free gross-1 book (f07*f10 carrier plus a one-day f05 burst leg), how much of the dev net return and of its variance comes from burst days, from the day after a burst day, and from all other days, and is each part positive in every third?",
+  "result": "Split of the evaluator's own daily net series by type of day (84 burst days, 80 days that follow one, 1336 others). Arm A (EMA 2.75 of the f07*f10 forecast plus the f05 leg on burst days, gross 1; E000027, dev net Sharpe 2.9846): burst days +3915 bp in total (+46.6 bp a day); days after -825 bp (-10.3 bp a day, the cost of leaving the burst book: turnover 1.41 on that day and 1.40 on the burst day against 0.136 on other days); other days +9770 bp (+7.31 bp a day); all days 12860 bp. Burst days plus days after are therefore 3090 of 12860 bp (24%) from 164 of 1500 days. Burst days hold 8.9% of the sum of squared daily net returns, days after 3.6%, other days 87.5%. By third of the period, arm A: burst plus after 1173, 1086, 831 bp (56, 52, 56 days); other days 2806, 3994, 2970 bp: both parts are positive in each third. The carrier by itself (EMA 2.5, burst slope 0; E000042) scores 2.4938 on dev, thirds 2.489 / 3.059 / 2.002. The same split for the one-band book (arm B, E000029): +2753 / -47 / +9455 bp, all days 12161; its gross is 0.754 on burst days, 0.850 on the day after and 0.956 otherwise, and its turnover 0.752, 0.490 and 0.126; burst days hold 5.7% of its squared returns. For the band on the slow book with a separate burst leg (arm C, E000039): +3960 / -698 / +9493, all days 12755. For arm A scaled each day to arm B's gross (E000038): +2823 / -650 / +9254, all days 11427. The replay that supplies the weights reproduces the evaluator's daily net series of all five evaluations exactly (largest absolute difference 0).",
+  "rationale": "Computed by s05_daytype.py from the daily net series the evaluator returned for this seat's own dev evaluations E000027, E000029, E000039, E000044 and E000038, and from a replay of the same candidate files for turnover and gross exposure; E000042 is the carrier alone. M000005 supplies the burst-day definition (cross-sectional sd of f05 above 3) and M000006 the carrier. M000010 (sizing: a burst day deserves 1.2 to 1.6 times an ordinary day's gross) is the conjecture these day-level numbers bear on: arm B and the control E000038 give a burst day 0.79 times an ordinary day's gross (0.754 against 0.956). M000051 uses the same split for the unified band.",
+  "refs": ["E000027", "E000029", "E000039", "E000044", "E000038", "E000042", "M000005", "M000006", "M000010", "M000051"],
+  "evidence": {
+    "artifact": "groups/B/seat-2/s05_daytype.txt",
+    "command": "from the run directory, after the evaluations exist: uv run --no-project --python 3.12 python -I groups/B/seat-2/extract_series.py E000027 E000029 E000039 E000044 E000038 ; uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/B/seat-2/s05_daytype.py",
+    "quotes": [
+      "A  EMA 2.75 + one-day burst leg            3915.2 ( +46.61)       -825.4 ( -10.32)       9769.7 (  +7.31)      12859.6",
+      "B  one band 0.50 (as specified)            2753.2 ( +32.78)        -47.4 (  -0.59)       9455.3 (  +7.08)      12161.2",
+      "C  band on slow + one-day burst leg        3959.9 ( +47.14)       -697.5 (  -8.72)       9493.0 (  +7.11)      12755.3",
+      "A  EMA 2.75 + one-day burst leg      burst 0.0890  day after 0.0361  other 0.8749",
+      "B  one band 0.50 (as specified)      turnover: burst 0.7517  day after 0.4901  other 0.1257  all 0.1802 | gross exposure: burst 0.7544  day after 0.8499  other 0.9555  all 0.9386",
+      "A  EMA 2.75 + one-day burst leg      turnover: burst 1.3980  day after 1.4102  other 0.1363  all 0.2749",
+      "A  EMA 2.75 + one-day burst leg      burst+after  1172.8 (56 days) other  2806.2 | burst+after  1086.0 (52 days) other  3993.7 | burst+after   831.1 (56 days) other  2969.8",
+      "E000027: max |replayed daily net - evaluator's daily net| = 0.00e+00"
+    ]
+  },
+  "tags": ["burst-days", "f05", "f07-f10", "day-type", "variance-share", "sub-periods", "no-f01", "sizing"]
+}

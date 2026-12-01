@@ -1,0 +1,45 @@
+### PRIVATE REPLICA of arm A (gross 1 daily) of forecast 'f03 carrier (stage r1e1)' on the public dev file. NOT evaluator scores. ###
+days: total=1500 burst=84 (entered from an ordinary book: 80, after another burst day: 4) after_burst_ordinary=80 plain_ordinary=1336
+arm A replica: gross exposure min=1.0000 max=1.0000; replica net Sharpe of arm A = 2.5164 (ddof 1)
+burst                  n=  84 gross_ret_bp mean= +59.761 sd= 35.286 | cost_bp mean=13.310 turnover mean=1.3310 | net_bp mean= +46.450 sd= 35.152
+ordinary(all)          n=1416 gross_ret_bp mean=  +6.160 sd= 36.384 | cost_bp mean= 2.574 turnover mean=0.2574 | net_bp mean=  +3.586 sd= 36.519
+ordinary:plain         n=1336 gross_ret_bp mean=  +6.261 sd= 36.396 | cost_bp mean= 1.919 turnover mean=0.1919 | net_bp mean=  +4.342 sd= 36.382
+ordinary:after_burst   n=  80 gross_ret_bp mean=  +4.482 sd= 36.142 | cost_bp mean=13.513 turnover mean=1.3513 | net_bp mean=  -9.031 sd= 36.494
+
+formula inputs, net of costs, per unit of gross (bp, bp^2):
+m_ordinary=+3.5863 v_ordinary=1333.67 s2_ordinary=m^2/v=0.00964
+m_burst=+46.4502 v_burst=1235.64 s2_burst=m^2/v=1.74616
+m/(v+m^2): ordinary=0.002663 burst=0.013689
+F0 formula_ratio_burst_to_ordinary_gross=5.140  => with burst days at the cap (gross 1) F0 asks for ordinary gross g*=0.1946
+trip model of F1: arm A mean turnover on a burst day entered from an ordinary book=1.3366 => rho_in=0.1068; on the day after=1.3513 => rho_out=0.0870
+
+predicted net Sharpe and relative gain over arm A (gross 1 daily) by ordinary gross g, burst days at gross 1:
+g      F0_sharpe  F0_gain    F1_sharpe  F1_gain    F1_net_bp(plain/after/burst)
+1.00   2.5164      +0.00%    2.5164      +0.00%    +4.34/-9.03/+46.45
+0.90   2.6008      +3.35%    2.5952      +3.13%    +3.91/-8.82/+47.07
+0.80   2.6980      +7.21%    2.6821      +6.58%    +3.47/-8.67/+47.64
+0.70   2.8099     +11.66%    2.7768     +10.35%    +3.04/-8.56/+48.15
+0.60   2.9378     +16.74%    2.8769     +14.33%    +2.61/-8.52/+48.61
+0.55   3.0075     +19.51%    2.9275     +16.33%    +2.39/-8.52/+48.81
+0.50   3.0803     +22.41%    2.9767     +18.29%    +2.17/-8.54/+49.00
+0.45   3.1550     +25.38%    3.0226     +20.11%    +1.95/-8.59/+49.16
+0.40   3.2295     +28.34%    3.0623     +21.69%    +1.74/-8.65/+49.31
+0.35   3.3004     +31.16%    3.0919     +22.87%    +1.52/-8.73/+49.43
+0.30   3.3627     +33.63%    3.1061     +23.43%    +1.30/-8.84/+49.53
+0.25   3.4089     +35.46%    3.0981     +23.11%    +1.09/-8.97/+49.61
+0.20   3.4295     +36.28%    3.0600     +21.60%    +0.87/-9.13/+49.67
+0.15   3.4131     +35.63%    2.9836     +18.56%    +0.65/-9.31/+49.70
+0.10   3.3486     +33.07%    2.8620     +13.73%    +0.43/-9.51/+49.71
+0.05   3.2278     +28.27%    2.6921      +6.98%    +0.22/-9.74/+49.69
+F0 optimum: g*=0.19 gain=+36.29%   F1 optimum: g*=0.29 gain=+23.45%
+PREDICTION_F1_gain_two_level(0.7)_over_A = +10.35%   (F0: +11.66%)
+F1 by third of the period, g=0.7 against g=1: days0-499:+13.38% days500-999:+6.47% days1000-1499:+13.51%
+F1 by third of the period, g=0.6 against g=1: days0-499:+18.71% days500-999:+8.58% days1000-1499:+19.09%
+F1 predicted difference of Sharpe points, two-level(g) minus arm A: g=0.90:+0.0788 g=0.80:+0.1657 g=0.70:+0.2603 g=0.60:+0.3605 g=0.50:+0.4603 g=0.40:+0.5459 g=0.30:+0.5896 g=0.20:+0.5435
+
+carrier 'f03' (features only, no returns):
+cross-sectional sd of the slow forecast, mean over days: 4.371 bp; of its legs: f03 leg 4.371 bp, f07*f10 leg 4.976 bp
+dispersion sum|slow| on ordinary days: mean=140.480 bp cv=0.1125 min/mean=0.691 max/mean=1.300 p01/mean=0.754 p05/mean=0.798
+concentration 40*sum(w^2) of the unit-gross carrier book on ordinary days: mean=1.556 cv=0.0798
+fixed-K book: gross on an ordinary day = g * sum|slow| / mean; implied active_fraction over all days (burst days at the cap): g=0.90:1.0000 g=0.80:1.0000 g=0.70:0.9967 g=0.65:0.9780 g=0.60:0.9207 g=0.55:0.8080 g=0.50:0.5313
+if expected return per unit gross is proportional to dispersion, sizing by dispersion multiplies the ordinary-day Sharpe by sqrt(1+cv^2) = 1.0063

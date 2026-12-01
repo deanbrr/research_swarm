@@ -1,0 +1,26 @@
+Red-team: the same rules with every feature row lagged one more day
+===================================================================
+
+Seat A.2, round 1, stage r1e1.  No smoothing in time in any book here; gross exposure 1 every day.
+Numbers are copied from `swarm eval` replies and `swarm stats sharpe_diff_test` replies; see mk_facts.py.
+The lagged variant drops today's feature row and pairs feature row s with returns_hist row s+1 (mk_lag.py).
+It holds nothing on day 0 (active_fraction 0.9993).
+
+-- evaluator replies on the dev split (train, days 0-1499), one line per evaluation --
+   candidate z = within-day z-score of f01 (c2_z_f01.py)
+   candidate lagged_z = c2 with every feature row lagged one more day (c6_lag_z_f01.py)
+   candidate two_expanding = z(f01)+a*z(f03), a learned on all past days (c4_two_signal_expanding.py)
+   candidate lagged_two_expanding = c4 with every feature row lagged one more day (c7_lag_two_signal_expanding.py)
+E000016 z: net_sharpe=4.4386 score_se=0.4218 gross_sharpe=5.7656 turnover=0.3157 active_fraction=1.0000 net_at_0x=5.7656 net_at_1x=4.4386 net_at_2x=3.1108 net_at_3x=1.7831 thirds=4.562/3.932/4.807 gross_bp=13.716 cost_bp=3.157 annual_vol=0.05995 cost_over_daily_vol=0.0836 best5_share=0.0423
+E000021 lagged_z: net_sharpe=4.1925 score_se=0.4182 gross_sharpe=5.5287 turnover=0.3155 active_fraction=0.9993 net_at_0x=5.5287 net_at_1x=4.1925 net_at_2x=2.8552 net_at_3x=1.5177 thirds=4.440/3.567/4.554 gross_bp=13.048 cost_bp=3.155 annual_vol=0.05946 cost_over_daily_vol=0.0842 best5_share=0.0452
+E000019 two_expanding: net_sharpe=4.7203 score_se=0.4218 gross_sharpe=6.1434 turnover=0.3413 active_fraction=1.0000 net_at_0x=6.1434 net_at_1x=4.7203 net_at_2x=3.2969 net_at_3x=1.8740 thirds=4.668/4.903/4.600 gross_bp=14.741 cost_bp=3.413 annual_vol=0.06047 cost_over_daily_vol=0.0896 best5_share=0.0407
+E000022 lagged_two_expanding: net_sharpe=4.5442 score_se=0.4185 gross_sharpe=5.9938 turnover=0.3430 active_fraction=0.9993 net_at_0x=5.9938 net_at_1x=4.5442 net_at_2x=3.0946 net_at_3x=1.6462 thirds=4.509/4.743/4.398 gross_bp=14.196 cost_bp=3.430 annual_vol=0.05970 cost_over_daily_vol=0.0912 best5_share=0.0397
+
+-- differences of the evaluator's net Sharpe at 0, 1, 2 and 3 times the cost rate --
+lagged_z minus z (E000021 minus E000016), evaluator net Sharpe by cost multiple: 0x -0.2369 | 1x -0.2461 | 2x -0.2556 | 3x -0.2654 ; turnover 0.3155 against 0.3157
+lagged_two_expanding minus two_expanding (E000022 minus E000019), evaluator net Sharpe by cost multiple: 0x -0.1496 | 1x -0.1761 | 2x -0.2022 | 3x -0.2278 ; turnover 0.3430 against 0.3413
+
+-- paired tests: swarm stats sharpe_diff_test on the evaluator's daily net series (annualised) --
+   part: all = days 0-1499; third1..3 = days 0-499, 500-999, 1000-1499; bNNNN = the 250 days from day NNNN
+z_vs_lagged_z all challenger=E000016 incumbent=E000021 sharpe_challenger=+4.4401 sharpe_incumbent=+4.1939 delta=+0.2462 se=0.1309 z=+1.881 p_one_sided=0.0328 df=52.0 n=1500 method=ledoit_wolf_ewc
+two_expanding_vs_lagged all challenger=E000019 incumbent=E000022 sharpe_challenger=+4.7219 sharpe_incumbent=+4.5457 delta=+0.1762 se=0.1219 z=+1.445 p_one_sided=0.0772 df=52.0 n=1500 method=ledoit_wolf_ewc

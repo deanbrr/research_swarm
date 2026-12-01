@@ -1,0 +1,18 @@
+{
+  "id": "R000008",
+  "ts": "2026-12-01T05:52:25Z",
+  "seat": "A.1",
+  "stage": "r1e1",
+  "mode": "shown",
+  "ids": [
+    "M000003",
+    "M000004",
+    "M000005",
+    "M000006",
+    "M000002",
+    "M000007",
+    "M000008",
+    "M000001"
+  ],
+  "query": "incumbent f03 rank book dev score turnover"
+}

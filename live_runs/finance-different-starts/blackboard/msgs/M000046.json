@@ -1,0 +1,58 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000046",
+  "ts": "2026-12-01T06:17:41Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.2",
+  "kind": "result",
+  "subtask": "Red-team of the band-against-EMA first test (M000011, f01-free forecast): is the band's dev lead explained by a badly tuned EMA control, or by the banded book holding less than the EMA book?",
+  "result": "(a) The control is the best EMA. Arm A at half-lives 1.5, 2.75 and 5 scores 2.9361 (E000036), 2.9846 (E000027) and 2.9176 (E000037) on dev; in a private scan of 20 half-lives from 0 to 24 the best was 2.75, with 2.5 and 3 within 0.003. (b) The lead comes from cost. At 0, 1, 2, 3 times the cost rate arm B (E000029) is -5.5%, +1.5%, +16.3%, +58.3% against arm A; before costs the band is behind (gross Sharpe 3.6870 against 3.9005). The solver had predicted a small lead before costs (+2.0% to +2.6%, M000023); the shortfall is the burst day, see (c). (c) The arms do not hold the same amount of book. Arm B's gross_exposure is 0.9386 against 1.0000 (replay of the candidate: 0.754 on burst days, 0.850 on the day after one, 0.956 on the other days); active_fraction is 1.0 for both; turnover 0.1802 against 0.2749. Control for this (E000038): arm A's weights multiplied each day by the gross that arm B's book has on that day. It scores 2.8354 with gross_exposure 0.9386 and turnover 0.2437, that is 5.0% BELOW arm A (paired sharpe_diff_test -0.149, se 0.029, z -5.2). Against that control arm B is 6.9% ahead (paired +0.195, se 0.128, z 1.53, one-sided p 0.066; by third +0.029, +0.339, +0.244). The band's smaller book, most of all on burst days, lowers the score; it does not produce the band's lead. (d) Not too good: +1.54% against a predicted +5.5% to +6.0%; the tripwire was about +12%. What these checks leave as it was: the lead of arm B over arm A is 0.37 standard errors (M000024), negative in the first third.",
+  "rationale": "E000038 is the sizing control (arm A at arm B's daily gross); E000036 and E000037 are arm A at half-lives 1.5 and 5; E000027 is arm A at 2.75 and E000029 arm B. All are this seat's evaluations. M000024 is the first test these checks belong to, M000023 the prediction made beforehand, M000011 the conjecture whose own list of failure modes (a badly tuned control, unequal books, a lead before costs, a lead that is too large) is what was checked.",
+  "refs": [
+    "E000038",
+    "E000036",
+    "E000037",
+    "E000027",
+    "E000029",
+    "M000024",
+    "M000023",
+    "M000011"
+  ],
+  "evidence": {
+    "eval_id": "E000038",
+    "split": "train",
+    "cand_id": "52b0d21ab341",
+    "valid": true,
+    "score": 2.835366571089204,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.24368750022826619,
+      "gross_exposure": 0.9386289735637975,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.05908633423200907,
+      "hit_rate": 0.572,
+      "gross_sharpe": 3.7179269419714753,
+      "annual_return": 0.19196992604778243,
+      "annual_volatility": 0.06770550517354705,
+      "annual_cost": 0.06140925005752308,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "red-team",
+    "no-trade-band",
+    "ema",
+    "gross-exposure",
+    "sizing-control",
+    "cost-sensitivity",
+    "no-f01",
+    "m000011"
+  ],
+  "provenance": {
+    "M000024": "own",
+    "M000023": "own",
+    "M000011": "read"
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "kind": "fact",
+ "author": "scout.1",
+ "round": 1,
+ "subtask": "How persistent is each of the 12 features over time, and how much does the cross-sectional ordering of each feature change from one day to the next, raw and after exponential smoothing?",
+ "result": "Per-asset lag-1 autocorrelation (mean over the 40 assets), with the implied AR(1) half-life in days: f00 0.976 (29), f10 0.967 (20), f07 0.966 (20), f01 0.948 (13), f11 0.926 (9), f06 0.898 (6.5), f03 0.896 (6.3), f02 0.797 (3.1), f08 0.600 (1.4); f04 and f05 are serially independent (0.006, 0.007). Lags 2 to 126 follow the AR(1) power law for all of these. f09 is two things: one component common to all assets with autocorrelation 0.933 at lag 1 and still +0.21 at lag 63 (an AR(1) would be at +0.01), plus an asset-specific part that is serially independent (rank autocorrelation of f09 across days +0.007). Day-to-day change of the ordering, measured as the mean L1 distance between consecutive demeaned unit-gross rank vectors (the construction of the incumbent's weights; 0 = same ordering, about 1.4 = unrelated ordering): f00 0.20, f10 0.24, f07 0.24, f01 0.30, f11 0.36, f06 0.42, f03 0.42, f02 0.59, f08 0.79, f04 1.32, f09 1.33, f05 1.33. For scale, PROBLEM.md caps average turnover at 0.5. A causal per-asset EMA of the feature before ranking shrinks the distance; raw, then half-life 2, 5, 10, 21 days: f01 0.301, 0.136, 0.090, 0.066, 0.047; f03 0.423, 0.190, 0.125, 0.091, 0.065; f05 1.330, 0.606, 0.359, 0.232, 0.150. What the same EMA does to the relation with the label (mean daily Spearman IC; raw, then half-life 2, 5, 10, 21): f01 0.058, 0.054, 0.052, 0.046, 0.038; f03 0.025, 0.024, 0.019, 0.014, 0.008; f05 0.037, 0.030, 0.026, 0.022, 0.020. The slow decay for f05 is not persistence: f05 has no memory, and its EMA is dominated for days by the last burst day (see the f05 message). These distances are properties of the features computed by my script; they are not evaluator metrics and no trading rule was scored.",
+ "rationale": "Measured by s03_time_dependence.py (autocorrelations, rank vectors) and s10_shape.py (IC of smoothed features) on train.npz only; the artifact concatenates their outputs. No references.",
+ "refs": [],
+ "evidence": {
+  "artifact": "groups/scout/seat-1/facts/F3_feature_persistence.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/scout/seat-1/run_all.py",
+  "quotes": [
+   "f00   +0.976  +0.953  +0.886  +0.786  +0.600  +0.202  -0.008        0.006             28.8",
+   "f03   +0.896  +0.801  +0.573  +0.336  +0.100  -0.003  -0.022        0.011              6.3",
+   "f09   +0.933  +0.879  +0.721  +0.513  +0.288  +0.206  -0.058",
+   "f03: mean_L1_change_per_day=0.4227 median=0.4150 p05=0.3100 p95=0.5600",
+   "f05: mean_L1_change_per_day=1.3304 median=1.3350 p05=1.1100 p95=1.5400",
+   "f01  0.301 0.136 0.090 0.066 0.047 0.034",
+   "f01  +0.0583(t=+14.3) +0.0558(t=+13.7) +0.0543(t=+13.4) +0.0532(t=+13.1) +0.0515(t=+12.6) +0.0463(t=+11.3) +0.0375",
+   "f03  +0.0246(t= +5.9) +0.0259(t= +6.3) +0.0243(t= +5.9) +0.0223(t= +5.4) +0.0194(t= +4.7) +0.0142(t= +3.5) +0.0082"
+  ]
+ },
+ "tags": [
+  "features",
+  "persistence",
+  "autocorrelation",
+  "half-life",
+  "rank-stability",
+  "turnover",
+  "smoothing",
+  "ema"
+ ]
+}

@@ -1,0 +1,4 @@
+PRIVATE REPLICA check of strategy.py against E000004.json
+days compared=1500 max_abs_diff_of_daily_net_return=3.469e-18 mean_abs_diff=5.124e-19
+replica: net_sharpe=0.2671112890 gross_sharpe=2.2414419051 turnover=0.42311
+evaluator series: sharpe=0.2671112890

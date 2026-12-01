@@ -1,0 +1,33 @@
+== paired sharpe_diff_test (SW stats, ewc, periods_per_year 252): the band against the EMA book at a constant ordinary gross equal to the band's mean ==
+arms: D band E000083 (ordinary gross mean 0.905) ; A905 best-EMA book at constant ordinary gross 0.905 E000102 ; D07 sized band E000088 (ordinary mean 0.634) ; A634 best-EMA book at constant ordinary gross 0.634 E000103 ; A best-EMA book at gross 1 E000082 ; AsD the EMA book at D's DAILY gross E000085 ; AsD07 the same for D07 E000089 ; A07 best-EMA book at ordinary gross 0.7 E000092
+1x = the evaluator's own daily net series ; 0x, 2x, 3x = replayed series re-priced (replay == evaluator, r1e2/t12_const_level_check.txt)
+D_vs_A905     cost 0x period all: delta -0.2033 se 0.0718 z -2.83 p_one_sided 0.9967 | challenger 4.5893 incumbent 4.7926
+D_vs_A905     cost 1x period all: delta +0.0083 se 0.0705 z +0.12 p_one_sided 0.4532 | challenger 3.7639 incumbent 3.7555
+D_vs_A905     cost 1x period t1 : delta -0.0879 se 0.1455 z -0.60 p_one_sided 0.7244 | challenger 3.4871 incumbent 3.5750
+D_vs_A905     cost 1x period t2 : delta -0.0574 se 0.1285 z -0.45 p_one_sided 0.6704 | challenger 4.5762 incumbent 4.6335
+D_vs_A905     cost 1x period t3 : delta +0.1734 se 0.1426 z +1.22 p_one_sided 0.1176 | challenger 3.2715 incumbent 3.0982
+D_vs_A905     cost 2x period all: delta +0.2202 se 0.0692 z +3.18 p_one_sided 0.0012 | challenger 2.8841 incumbent 2.6638
+D_vs_A905     cost 2x period t1 : delta +0.1302 se 0.1364 z +0.95 p_one_sided 0.1745 | challenger 2.5316 incumbent 2.4014
+D_vs_A905     cost 2x period t2 : delta +0.1463 se 0.1311 z +1.12 p_one_sided 0.1375 | challenger 3.7335 incumbent 3.5872
+D_vs_A905     cost 2x period t3 : delta +0.3876 se 0.1405 z +2.76 p_one_sided 0.0054 | challenger 2.4235 incumbent 2.0358
+D_vs_A905     cost 3x period all: delta +0.4286 se 0.0680 z +6.30 p_one_sided 0.0000 | challenger 1.9738 incumbent 1.5452
+D07_vs_A634   cost 0x period all: delta -0.1877 se 0.0669 z -2.81 p_one_sided 0.9965 | challenger 4.7927 incumbent 4.9804
+D07_vs_A634   cost 1x period all: delta +0.0095 se 0.0664 z +0.14 p_one_sided 0.4435 | challenger 3.9449 incumbent 3.9354
+D07_vs_A634   cost 1x period t1 : delta -0.0816 se 0.1355 z -0.60 p_one_sided 0.7238 | challenger 3.6867 incumbent 3.7684
+D07_vs_A634   cost 1x period t2 : delta -0.0511 se 0.1208 z -0.42 p_one_sided 0.6621 | challenger 4.7148 incumbent 4.7659
+D07_vs_A634   cost 1x period t3 : delta +0.1655 se 0.1358 z +1.22 p_one_sided 0.1172 | challenger 3.4644 incumbent 3.2989
+D07_vs_A634   cost 2x period all: delta +0.2098 se 0.0655 z +3.20 p_one_sided 0.0012 | challenger 3.0066 incumbent 2.7968
+D07_vs_A634   cost 2x period t1 : delta +0.1210 se 0.1276 z +0.95 p_one_sided 0.1760 | challenger 2.6773 incumbent 2.5563
+D07_vs_A634   cost 2x period t2 : delta +0.1420 se 0.1243 z +1.14 p_one_sided 0.1321 | challenger 3.8323 incumbent 3.6902
+D07_vs_A634   cost 2x period t3 : delta +0.3713 se 0.1349 z +2.75 p_one_sided 0.0054 | challenger 2.5395 incumbent 2.1682
+D07_vs_A634   cost 3x period all: delta +0.4076 se 0.0647 z +6.30 p_one_sided 0.0000 | challenger 2.0108 incumbent 1.6032
+A905_vs_A     cost 1x period all: delta +0.0596 se 0.0093 z +6.43 p_one_sided 0.0000 | challenger 3.7555 incumbent 3.6959
+A905_vs_A     cost 1x period t1 : delta +0.0643 se 0.0154 z +4.16 p_one_sided 0.0002 | challenger 3.5750 incumbent 3.5108
+A905_vs_A     cost 1x period t2 : delta +0.0525 se 0.0136 z +3.86 p_one_sided 0.0004 | challenger 4.6335 incumbent 4.5810
+A905_vs_A     cost 1x period t3 : delta +0.0597 se 0.0176 z +3.39 p_one_sided 0.0012 | challenger 3.0982 incumbent 3.0384
+A905_vs_AsD   cost 1x period all: delta +0.0395 se 0.0197 z +2.00 p_one_sided 0.0253 | challenger 3.7555 incumbent 3.7160
+A905_vs_AsD   cost 1x period t1 : delta +0.0687 se 0.0439 z +1.56 p_one_sided 0.0652 | challenger 3.5750 incumbent 3.5063
+A905_vs_AsD   cost 1x period t2 : delta +0.0322 se 0.0372 z +0.87 p_one_sided 0.1970 | challenger 4.6335 incumbent 4.6013
+A905_vs_AsD   cost 1x period t3 : delta +0.0167 se 0.0269 z +0.62 p_one_sided 0.2703 | challenger 3.0982 incumbent 3.0815
+A634_vs_AsD07 cost 1x period all: delta +0.0379 se 0.0185 z +2.04 p_one_sided 0.0230 | challenger 3.9354 incumbent 3.8975
+A634_vs_A07   cost 1x period all: delta +0.0429 se 0.0107 z +3.99 p_one_sided 0.0001 | challenger 3.9354 incumbent 3.8925

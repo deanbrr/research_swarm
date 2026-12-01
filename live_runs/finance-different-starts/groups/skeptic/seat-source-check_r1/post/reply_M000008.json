@@ -1,0 +1,21 @@
+{
+  "posted": "M000137",
+  "kind": "verdict",
+  "evidence": {
+    "artifact": "groups/skeptic/seat-source-check_r1/verdicts/M000008.txt",
+    "artifact_sha256": "435ba9b5062090463da62bbac6e55f165108da68f45ddf30092fe4f82b67b7ff",
+    "quotes": [
+      "M000008 F8_leakage.txt c3896e8f9bb8595b c3896e8f9bb8595b c3896e8f9bb8595b all three identical",
+      "M000008 (F8_leakage.txt): numbers in the result text: 59; with a match in the artifact: 59; without: 0",
+      "F1 f05: correct pairing IC=+0.0370; wrong A (f[s+1] with r[s])=+0.0061 (t=+1.49); wrong B (f[s-1] with r[s])=+0.0078 (t=+1.89); wrong A keeps 0.16, wrong B keeps 0.21",
+      "F2 pooled12: IC in-sample on all days=+0.0804; in-sample half=+0.0813; fitted on one half, judged on the other=+0.0766; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0125 +0.0119 +0.0117",
+      "F2 pooled_quadratic: IC in-sample on all days=+0.0926; in-sample half=+0.0948; fitted on one half, judged on the other=+0.0756",
+      "F2 pooled_quadratic_clip5: IC in-sample on all days=+0.0904; in-sample half=+0.0934; fitted on one half, judged on the other=+0.0728",
+      "F2 per_asset12: IC in-sample on all days=+0.1130; in-sample half=+0.1386; fitted on one half, judged on the other=+0.0409; placebo in-sample (20 permutations each, my seeds 1, 2, 3)=+0.0782 +0.0790 +0.0795",
+      "F4 1-nearest-neighbour on the 12 standardised features, ALL 1500 days (no sampling, no seed): mean daily Spearman IC with the day in the fitted data=+1.0000; with the day held out=+0.0136 (se 0.0043)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -I groups/skeptic/seat-source-check_r1/run_checks.py"
+  },
+  "warnings": []
+}

@@ -1,0 +1,40 @@
+{
+  "id": "E000007",
+  "ts": "2026-12-01T05:58:54Z",
+  "round": 1,
+  "stage": "r1e1",
+  "seat": "A.1",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "210baf946f57",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.321,
+  "note": "E2 smoothing: rank of causal EMA of f01, half-life 2 days",
+  "public_score": 4.740761052805144,
+  "score_se": 0.41830237579814983,
+  "public_metrics": {
+    "turnover": 0.13654333333333332,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.021498221855723143,
+    "hit_rate": 0.6293333333333333,
+    "gross_sharpe": 5.37417820755102,
+    "annual_return": 0.2588578853967554,
+    "annual_volatility": 0.054602601251878595,
+    "annual_cost": 0.03440892000000001,
+    "n_days": 1500.0
+  },
+  "champion_correlation": {
+    "champion": "ed42f8a4f1e8",
+    "correlation": 0.00412,
+    "max_abs_unit_difference": 0.01862056492612348
+  }
+}

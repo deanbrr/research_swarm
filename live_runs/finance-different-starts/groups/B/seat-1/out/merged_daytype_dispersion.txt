@@ -1,0 +1,27 @@
+== net return (bp per day) by kind of day, from the EVALUATOR's daily series; 84 burst days, 80 days after one, 1336 other days ==
+E000010 A: f03 carrier, gross 1: burst +46.450 (sd 35.15) | day after -9.031 (sd 36.49) | other +4.342 (sd 36.38) | all +5.987 (sd 37.75) | sum of net: burst+after 3179 bp of 8980 (share 0.354)
+   formula inputs of E000010 per unit of gross: m_ordinary=+3.586 v_ordinary=1333.7 m^2/v=0.00964 | m_burst=+46.450 v_burst=1235.6 m^2/v=1.7462 | m/(v+m^2) ratio burst to ordinary=5.140 => ordinary gross asked for=0.1946
+   E000010 by third, other days mean net bp: +3.718 +6.166 +3.125 ; burst+after sum bp: 908 1319 952
+E000025 two-level 0.7, f03 carrier: burst +48.145 (sd 35.20) | day after -8.535 (sd 25.59) | other +3.039 (sd 25.47) | all +4.948 (sd 28.27) | sum of net: burst+after 3361 bp of 7422 (share 0.453)
+E000063 A: merged carrier, gross 1: burst +47.187 (sd 35.81) | day after -7.654 (sd 32.73) | other +8.122 (sd 40.21) | all +9.469 (sd 40.82) | sum of net: burst+after 3351 bp of 14203 (share 0.236)
+   formula inputs of E000063 per unit of gross: m_ordinary=+7.231 v_ordinary=1599.7 m^2/v=0.03269 | m_burst=+47.187 v_burst=1282.5 m^2/v=1.7361 | m/(v+m^2) ratio burst to ordinary=3.072 => ordinary gross asked for=0.3255
+   E000063 by third, other days mean net bp: +7.096 +10.298 +6.953 ; burst+after sum bp: 1095 1284 973
+E000065 two-level 0.7, merged carrier: burst +48.856 (sd 35.78) | day after -7.572 (sd 22.94) | other +5.686 (sd 28.15) | all +7.396 (sd 30.27) | sum of net: burst+after 3498 bp of 11094 (share 0.315)
+E000067 fixed K 0.7, merged carrier: burst +48.662 (sd 35.82) | day after -7.126 (sd 24.62) | other +5.963 (sd 29.15) | all +7.656 (sd 31.13) | sum of net: burst+after 3518 bp of 11484 (share 0.306)
+
+== merged carrier dispersion sum|slow| = sum_i |5.1 x EMA2(dm f03) + 5.8 x EMA2.75(dm f07*f10)| (features only) ==
+ordinary days: n=1416 mean=205.742 sd=30.063 cv=0.1461 min/mean=0.639 p05/mean=0.773 p20/mean=0.873 p95/mean=1.242 max/mean=1.548
+lag-1 autocorrelation of sum|slow| over days: +0.975; lag-5: +0.703; lag-21: +0.120
+sum|slow|[t] / (mean over past ordinary days), ordinary days, by third: third1=0.9976 third2=1.0349 third3=1.0133; share of ordinary days below 0.5/0.7: 0.0148
+the fixed-K 0.7 book falls under active_fraction 0.8 if the whole level of sum|slow| falls by 16.7% (20th percentile of the ratio 0.858)
+
+== does the day's dispersion carry expected return? unit-gross merged carrier book w = slow/sum|slow|, ordinary days ==
+gross return of the unit-gross merged carrier book on ordinary days: mean=+9.516 bp sd=39.83 bp
+slope of that return on relative dispersion d = sum|slow|/mean: +12.33 bp per unit of d (se 7.24, t=+1.70); proportionality (return = c x d) would need a slope of +9.52
+tercile of dispersion low : mean d=0.842 mean gross return=+7.424 bp (se 1.84) sd=40.04 bp n=472
+tercile of dispersion mid : mean d=0.995 mean gross return=+6.734 bp (se 1.75) sd=37.95 bp n=472
+tercile of dispersion high: mean d=1.163 mean gross return=+14.390 bp (se 1.89) sd=40.98 bp n=472
+third1: mean d=0.976 corr(d, gross return)=+0.0396 mean gross return=+8.412 bp
+third2: mean d=1.011 corr(d, gross return)=+0.1232 mean gross return=+11.705 bp
+third3: mean d=1.013 corr(d, gross return)=-0.0110 mean gross return=+8.417 bp
+concentration 40*sum(w^2) of the unit-gross book on ordinary days: mean=1.722; corr with d=+0.160; sd of the book's gross return by tercile of d is in the lines above

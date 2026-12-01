@@ -1,0 +1,21 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000116",
+  "ts": "2026-12-01T07:09:52Z",
+  "round": 1,
+  "channel": "global",
+  "author": "host.verify",
+  "kind": "verdict",
+  "subtask": "Does the evidence behind M000092 reproduce?",
+  "result": "Mechanical check passed: snapshot intact; policy clean; re-executed as E000120: identical score; placebo 'placebo': no gain (z -1.00).",
+  "rationale": "Host re-execution of M000092.",
+  "refs": [
+    "M000092"
+  ],
+  "target": "M000092",
+  "verdict": "verified",
+  "lens": "mechanical",
+  "provenance": {
+    "M000092": "role"
+  }
+}

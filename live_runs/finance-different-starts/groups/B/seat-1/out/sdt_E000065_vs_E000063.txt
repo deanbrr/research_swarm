@@ -1,0 +1,64 @@
+== sharpe_diff_test challenger=E000065 (two-level 0.7, merged carrier) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=full ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.1962860113411667,
+    "se": 0.03435981669755852,
+    "z": 5.712661772002819,
+    "p_one_sided": 2.726438781303056e-07,
+    "df": 52.0,
+    "n": 1500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.878528601583017,
+    "incumbent": 3.68224259024185
+  }
+}
+== sharpe_diff_test challenger=E000065 (two-level 0.7, merged carrier) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=third1 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.21344159809724933,
+    "se": 0.0578238798494164,
+    "z": 3.6912361926091606,
+    "p_one_sided": 0.0005449347004277614,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.678449630537102,
+    "incumbent": 3.4650080324398527
+  }
+}
+== sharpe_diff_test challenger=E000065 (two-level 0.7, merged carrier) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=third2 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.1562154192219008,
+    "se": 0.05127363600855728,
+    "z": 3.046700631798949,
+    "p_one_sided": 0.0026978911862421363,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 4.770095342499709,
+    "incumbent": 4.613879923277808
+  }
+}
+== sharpe_diff_test challenger=E000065 (two-level 0.7, merged carrier) incumbent=E000063 (arm A gross 1 daily, merged carrier) period=third3 ==
+{
+  "function": "sharpe_diff_test",
+  "result": {
+    "statistic": "sharpe_diff",
+    "delta": 0.2078745037518953,
+    "se": 0.06497641583609444,
+    "z": 3.199230075667253,
+    "p_one_sided": 0.001861493064561673,
+    "df": 25.0,
+    "n": 500,
+    "method": "ledoit_wolf_ewc",
+    "challenger": 3.220719368426963,
+    "incumbent": 3.012844864675068
+  }
+}

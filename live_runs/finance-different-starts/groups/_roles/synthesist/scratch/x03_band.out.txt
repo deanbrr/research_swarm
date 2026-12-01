@@ -1,0 +1,27 @@
+### PRIVATE DRY RUN by the synthesist on the public dev file: a thinking aid. NOT evaluator scores, NOT evidence.
+### Every 'net'/'gross' figure below comes from my own replica of the scoring arithmetic with in-sample slopes; only differences between rows mean anything. Scores come only from SW eval.
+
+--- slow target: EMA vs band (band half-width in weight units; mean |w| = 0.025) ---
+EMA hl=1                                           net   5.89 gross   6.71 turnover 0.200 active 1.00 | gross  16.4bp cost  2.0bp sd  38.7bp
+EMA hl=2                                           net   6.01 gross   6.61 turnover 0.144 active 1.00 | gross  16.0bp cost  1.4bp sd  38.5bp
+EMA hl=3                                           net   5.98 gross   6.47 turnover 0.118 active 1.00 | gross  15.6bp cost  1.2bp sd  38.4bp
+band delta=0.002                                   net   5.52 gross   6.66 turnover 0.274 active 1.00 | gross  16.2bp cost  2.7bp sd  38.5bp
+band delta=0.004                                   net   5.72 gross   6.66 turnover 0.225 active 1.00 | gross  16.0bp cost  2.2bp sd  38.2bp
+band delta=0.006                                   net   5.86 gross   6.66 turnover 0.189 active 1.00 | gross  15.9bp cost  1.9bp sd  37.8bp
+band delta=0.008                                   net   5.96 gross   6.65 turnover 0.163 active 1.00 | gross  15.7bp cost  1.6bp sd  37.4bp
+band delta=0.010                                   net   6.02 gross   6.64 turnover 0.142 active 1.00 | gross  15.5bp cost  1.4bp sd  37.0bp
+band delta=0.013                                   net   6.06 gross   6.58 turnover 0.119 active 1.00 | gross  15.0bp cost  1.2bp sd  36.3bp
+band delta=0.016                                   net   6.09 gross   6.55 turnover 0.102 active 1.00 | gross  14.6bp cost  1.0bp sd  35.5bp
+band delta=0.020                                   net   6.08 gross   6.47 turnover 0.084 active 1.00 | gross  14.0bp cost  0.8bp sd  34.4bp
+--- band applied to a lightly smoothed target ---
+EMA hl=1 then band delta=0.004                     net   6.09 gross   6.67 turnover 0.138 active 1.00 | gross  16.0bp cost  1.4bp sd  38.0bp
+EMA hl=1 then band delta=0.006                     net   6.11 gross   6.63 turnover 0.121 active 1.00 | gross  15.7bp cost  1.2bp sd  37.5bp
+EMA hl=1 then band delta=0.008                     net   6.12 gross   6.59 turnover 0.108 active 1.00 | gross  15.4bp cost  1.1bp sd  37.0bp
+EMA hl=2 then band delta=0.004                     net   6.05 gross   6.49 turnover 0.104 active 1.00 | gross  15.4bp cost  1.0bp sd  37.7bp
+EMA hl=2 then band delta=0.006                     net   6.04 gross   6.44 turnover 0.093 active 1.00 | gross  15.1bp cost  0.9bp sd  37.2bp
+EMA hl=2 then band delta=0.008                     net   6.02 gross   6.39 turnover 0.084 active 1.00 | gross  14.8bp cost  0.8bp sd  36.7bp
+--- overscaled target (gross>1 target then cap) + band: lets extremes carry more ---
+band on 1.2x target delta=0.006                    net   5.66 gross   6.66 turnover 0.245 active 1.00 | gross  16.4bp cost  2.5bp sd  39.0bp
+band on 1.2x target delta=0.010                    net   5.84 gross   6.65 turnover 0.197 active 1.00 | gross  16.4bp cost  2.0bp sd  39.1bp
+band on 1.5x target delta=0.006                    net   5.44 gross   6.64 turnover 0.299 active 1.00 | gross  16.6bp cost  3.0bp sd  39.6bp
+band on 1.5x target delta=0.010                    net   5.56 gross   6.64 turnover 0.272 active 1.00 | gross  16.7bp cost  2.7bp sd  40.0bp

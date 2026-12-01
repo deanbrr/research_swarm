@@ -1,0 +1,63 @@
+Seat A.1, round 1, stage r1e1. Dev split (days 0-1499), cost 10 bp per unit of turnover.
+The time-axis change (causal per-asset EMA before ranking) applied to the incumbent's own feature f03.
+Every number in the first block is copied from a `swarm eval` reply (files in groups/A/seat-1/evals/).
+
+E000004 incumbent: rank of raw f03:
+  E000004 net_sharpe=0.2671 score_se=0.4097 gross_sharpe=2.2414 turnover=0.42311 active_fraction=1.000 health_ok=True
+  E000004 mean_daily_gross_bp=4.803 mean_daily_cost_bp=4.231 mean_daily_net_bp=0.572 breakeven_cost_bp=11.35
+  E000004 net_sharpe_at_cost_x0=2.2414 x1=0.2671 x2=-1.7076 x3=-3.6798
+  E000004 net_sharpe_by_third=0.240 / 1.129 / -0.561 share_of_net_return_from_best_5_days=0.6091 max_drawdown=0.1155 correlation_with_incumbent=1.0
+E000033 rank of EMA(f03), half-life 2 days:
+  E000033 net_sharpe=1.4728 score_se=0.4086 gross_sharpe=2.3646 turnover=0.19101 active_fraction=1.000 health_ok=True
+  E000033 mean_daily_gross_bp=5.061 mean_daily_cost_bp=1.910 mean_daily_net_bp=3.151 breakeven_cost_bp=26.50
+  E000033 net_sharpe_at_cost_x0=2.3646 x1=1.4728 x2=0.5801 x3=-0.3130
+  E000033 net_sharpe_by_third=1.280 / 2.072 / 1.057 share_of_net_return_from_best_5_days=0.1199 max_drawdown=0.0723 correlation_with_incumbent=0.90191
+E000032 rank of EMA(f03), half-life 3 days:
+  E000032 net_sharpe=1.4456 score_se=0.4084 gross_sharpe=2.1884 turnover=0.15892 active_fraction=1.000 health_ok=True
+  E000032 mean_daily_gross_bp=4.679 mean_daily_cost_bp=1.589 mean_daily_net_bp=3.090 breakeven_cost_bp=29.45
+  E000032 net_sharpe_at_cost_x0=2.1884 x1=1.4456 x2=0.7023 x3=-0.0412
+  E000032 net_sharpe_by_third=1.264 / 1.968 / 1.088 share_of_net_return_from_best_5_days=0.1260 max_drawdown=0.0580 correlation_with_incumbent=0.85176
+E000034 rank of EMA(f03), half-life 4 days:
+  E000034 net_sharpe=1.4349 score_se=0.4081 gross_sharpe=2.0888 turnover=0.13927 active_fraction=1.000 health_ok=True
+  E000034 mean_daily_gross_bp=4.448 mean_daily_cost_bp=1.393 mean_daily_net_bp=3.056 breakeven_cost_bp=31.94
+  E000034 net_sharpe_at_cost_x0=2.0888 x1=1.4349 x2=0.7809 x3=0.1270
+  E000034 net_sharpe_by_third=1.336 / 1.900 / 1.051 share_of_net_return_from_best_5_days=0.1249 max_drawdown=0.0508 correlation_with_incumbent=0.81261
+E000035 rank of EMA(f03), half-life 3 days, every feature row one day older:
+  E000035 net_sharpe=1.3474 score_se=0.4081 gross_sharpe=2.0922 turnover=0.15883 active_fraction=1.000 health_ok=True
+  E000035 mean_daily_gross_bp=4.461 mean_daily_cost_bp=1.588 mean_daily_net_bp=2.873 breakeven_cost_bp=28.09
+  E000035 net_sharpe_at_cost_x0=2.0922 x1=1.3474 x2=0.6024 x3=-0.1425
+  E000035 net_sharpe_by_third=1.188 / 1.768 / 1.076 share_of_net_return_from_best_5_days=0.1350 max_drawdown=0.0505 correlation_with_incumbent=0.76538
+
+Paired tests on the evaluator's daily net-return series (swarm stats sharpe_diff_test, annualised, ewc):
+  E000033 minus E000004 (EMA(f03) h=2 vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.4733 sharpe_incumbent=0.2672 delta=+1.2061 se=0.1652 z=+7.30 p_one_sided=8.245e-10 n=1500 method=ledoit_wolf_ewc
+  E000032 minus E000004 (EMA(f03) h=3 vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.4461 sharpe_incumbent=0.2672 delta=+1.1789 se=0.2175 z=+5.42 p_one_sided=7.809e-07 n=1500 method=ledoit_wolf_ewc
+  E000034 minus E000004 (EMA(f03) h=4 vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.4354 sharpe_incumbent=0.2672 delta=+1.1682 se=0.2473 z=+4.72 p_one_sided=8.965e-06 n=1500 method=ledoit_wolf_ewc
+  E000032 minus E000033 (EMA(f03) h=3 vs EMA(f03) h=2, dev, cost x1): sharpe_challenger=1.4461 sharpe_incumbent=1.4733 delta=-0.0272 se=0.0816 z=-0.33 p_one_sided=0.6298 n=1500 method=ledoit_wolf_ewc
+  E000034 minus E000032 (EMA(f03) h=4 vs EMA(f03) h=3, dev, cost x1): sharpe_challenger=1.4354 sharpe_incumbent=1.4461 delta=-0.0107 se=0.0575 z=-0.19 p_one_sided=0.5732 n=1500 method=ledoit_wolf_ewc
+  E000034 minus E000033 (EMA(f03) h=4 vs EMA(f03) h=2, dev, cost x1): sharpe_challenger=1.4354 sharpe_incumbent=1.4733 delta=-0.0378 se=0.1225 z=-0.31 p_one_sided=0.6207 n=1500 method=ledoit_wolf_ewc
+  E000035 minus E000032 (EMA(f03) h=3 lagged one more day vs EMA(f03) h=3, dev, cost x1): sharpe_challenger=1.3479 sharpe_incumbent=1.4461 delta=-0.0982 se=0.0724 z=-1.36 p_one_sided=0.9097 n=1500 method=ledoit_wolf_ewc
+  E000035 minus E000004 (EMA(f03) h=3 lagged one more day vs incumbent raw f03, dev, cost x1): sharpe_challenger=1.3479 sharpe_incumbent=0.2672 delta=+1.0807 se=0.2676 z=+4.04 p_one_sided=8.905e-05 n=1500 method=ledoit_wolf_ewc
+  E000006 minus E000032 (EMA(f01) h=3 vs EMA(f03) h=3, dev, cost x1): sharpe_challenger=4.7348 sharpe_incumbent=1.4461 delta=+3.2887 se=0.5777 z=+5.69 p_one_sided=2.925e-07 n=1500 method=ledoit_wolf_ewc
+
+Sub-periods of the same series (out/dev_blocks.txt):
+  Sub-periods of the evaluator's daily net-return series on the dev split (annualised Sharpe = mean / sd(n-1) * sqrt(252)).
+  E000006: n=1500 whole_period_sharpe=4.7332
+  E000006: sharpe_by_250_day_block= +5.33 +4.54 +4.72 +3.60 +4.96 +5.09
+  E000006: sharpe_by_100_day_block= +4.31 +7.06 +4.15 +4.57 +4.73 +5.21 +4.64 +4.66 +4.24 +2.14 +6.42 +4.60 +2.85 +4.71 +6.53
+  E000006: mean_net_bp_by_100_day_block= +11.1 +16.0 +8.9 +9.7 +9.8 +10.7 +10.0 +9.2 +8.3 +4.4 +14.0 +11.0 +6.2 +9.4 +15.2
+  E000006: last_60_days_sharpe=+4.13 last_125_days_sharpe=+5.89 negative_100_day_blocks=0_of_15
+  E000005: n=1500 whole_period_sharpe=4.2932
+  E000005: sharpe_by_250_day_block= +5.08 +3.85 +4.26 +3.19 +4.84 +4.37
+  E000005: sharpe_by_100_day_block= +4.69 +5.82 +3.97 +2.75 +5.16 +5.41 +3.40 +3.77 +3.48 +2.70 +5.84 +4.80 +3.47 +4.25 +4.52
+  E000005: mean_net_bp_by_100_day_block= +11.7 +14.0 +8.4 +5.9 +10.3 +10.9 +7.5 +7.9 +6.8 +5.8 +13.2 +11.3 +6.8 +8.6 +10.7
+  E000005: last_60_days_sharpe=+1.99 last_125_days_sharpe=+4.29 negative_100_day_blocks=0_of_15
+  E000032: n=1500 whole_period_sharpe=1.4456
+  E000032: sharpe_by_250_day_block= +0.79 +1.69 +1.96 +1.97 +2.18 +0.01
+  E000032: sharpe_by_100_day_block= +1.08 -0.05 +1.50 +2.06 +1.59 +3.66 +0.71 +0.98 +1.44 +3.07 +0.12 +4.89 +1.70 -0.67 -0.94
+  E000032: mean_net_bp_by_100_day_block= +2.2 -0.1 +3.2 +4.6 +3.6 +8.6 +1.6 +1.9 +3.4 +5.9 +0.2 +10.9 +3.6 -1.5 -1.8
+  E000032: last_60_days_sharpe=+0.07 last_125_days_sharpe=-0.73 negative_100_day_blocks=3_of_15
+  E000004: n=1500 whole_period_sharpe=0.2671
+  E000004: sharpe_by_250_day_block= -0.09 +0.54 +0.97 +1.29 +0.03 -1.11
+  E000004: sharpe_by_100_day_block= -0.01 -0.14 +0.13 +1.32 -0.10 +2.19 -0.34 +0.73 +1.32 +1.78 -1.84 +2.77 +0.06 -2.49 -1.38
+  E000004: mean_net_bp_by_100_day_block= -0.0 -0.3 +0.3 +2.9 -0.2 +4.8 -0.8 +1.4 +2.8 +3.7 -3.6 +5.9 +0.1 -5.3 -3.1
+  E000004: last_60_days_sharpe=+0.17 last_125_days_sharpe=-1.76 negative_100_day_blocks=7_of_15

@@ -1,0 +1,66 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000077",
+  "ts": "2026-12-01T06:44:00Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "On group B's merged carrier (f03 with f07*f10, f05 burst days), where is the best ordinary-day gross of the two-level book: inside the allowed range, at the active-fraction limit, or below it, and does the Sharpe ratio fall again below the level the trip-cost formula gives (0.43)?",
+  "result": "The maximum is just below the limit, where the formula puts it, and the Sharpe ratio falls below it. Two-level book (ordinary days at a constant gross g, burst days at 1), dev net Sharpe against the same forecast at gross 1 daily (3.681, E000063): g = 0.7: 3.877, +5.33% (E000065); g = 0.6: 3.941, +7.05% (E000079); g = 0.4: 3.999, +8.63% (E000080); g = 0.2: 3.695, +0.38% (E000081). Written down before any evaluation of this forecast (trip-cost formula, out/prediction2_before_eval.txt): +5.3%, +7.0%, +8.55%, +0.3%, with the maximum +8.65% at g = 0.43 and a flat top (0.40 to 0.50 within 0.3 points). The arms at 0.4 and 0.2 are diagnostics: active_fraction 0.056, health not ok by design, never candidates; 0.7 and 0.6 have active_fraction 1.0. Paired sharpe_diff_test: 0.6 over 0.7 +0.063 (se 0.017, z 3.72; by third z 2.32, 1.26, 2.61); 0.4 over 0.6 +0.058 (se 0.055, z 1.06; by third +0.73, -0.60, +1.47); 0.4 over 0.2 +0.304 (se 0.112, z 2.72); 0.2 over gross 1 +0.014 (se 0.211, z 0.07). Three things follow. (1) Inside the allowed range the dev Sharpe still rises all the way down (no interior optimum above 0.5), so prediction (b) of M000010 fails on this forecast as it did on the f03 carrier (M000030); but the best measured level moved up from 0.3 on the f03 carrier (M000033) to 0.4 here, as the formula says for a stronger carrier (0.29 and 0.43). (2) The active-fraction limit now costs little: 0.6 already holds +7.05 of the +8.63 points measured at 0.4, and 0.4 is not distinguishable from 0.6 (z 1.06); on the f03 carrier 0.6 held +13.0 of +22.5 points (M000030, M000033). (3) This is not 'less trading always helps': at g = 0.2 the gain over gross 1 is gone on this forecast (+0.38%, z 0.07), where the same level on the f03 carrier still gave +21% (E000030). Turnover and gross_exposure at 0.7, 0.6, 0.4, 0.2: 0.227, 0.207, 0.171, 0.138 and 0.717, 0.622, 0.434, 0.245. In-sample on dev for the slopes and for the per-day-type means the formula uses; 0.7 remains the pre-registered level, 0.6 was not chosen as a candidate.",
+  "rationale": "E000079 (g = 0.6) is the evidence evaluation; E000065 (0.7, M000074), E000080 (0.4), E000081 (0.2) and E000063 (gross 1, M000073) are the other arms, all this seat's and all one file with a different G_ORD. M000010 is the conjecture whose prediction (b) this tests; M000030 and M000033 are the same scan on the f03 carrier, with E000030 its arm at 0.2. Prediction: groups/B/seat-1/out/prediction2_before_eval.txt; paired tests: out/sdt_E000079_vs_E000065.txt, sdt_E000080_vs_E000079.txt, sdt_E000080_vs_E000081.txt, sdt_E000081_vs_E000063.txt; replies: out/evaluator_replies_summary_r1e2.txt.",
+  "refs": [
+    "E000079",
+    "E000065",
+    "E000080",
+    "E000081",
+    "E000063",
+    "E000030",
+    "M000073",
+    "M000074",
+    "M000010",
+    "M000030",
+    "M000033",
+    "file:groups/B/seat-1/out/prediction2_before_eval.txt",
+    "file:groups/B/seat-1/out/evaluator_replies_summary_r1e2.txt",
+    "file:groups/B/seat-1/out/sdt_E000080_vs_E000079.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000079",
+    "split": "train",
+    "cand_id": "9a6d3c7e37b1",
+    "valid": true,
+    "score": 3.940708854697531,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.20728907569352922,
+      "gross_exposure": 0.6223999999999998,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.01715872754021372,
+      "hit_rate": 0.582,
+      "gross_sharpe": 5.0162157148467585,
+      "annual_return": 0.1686682461167671,
+      "annual_volatility": 0.04280149900333432,
+      "annual_cost": 0.05223684707476937,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "m000010",
+    "sizing",
+    "two-level",
+    "merged-carrier",
+    "optimum",
+    "active-fraction",
+    "red-team",
+    "prediction"
+  ],
+  "provenance": {
+    "M000073": "own",
+    "M000074": "own",
+    "M000010": "read",
+    "M000030": "own",
+    "M000033": "own"
+  }
+}

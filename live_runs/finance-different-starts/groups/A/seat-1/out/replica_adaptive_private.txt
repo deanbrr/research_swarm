@@ -1,0 +1,29 @@
+PRIVATE REPLICA SCAN (seat A.1), part 3. Not scores.
+rule: cand/adaptive_template.py (books on f01 and f03, EMA half-life 3, weight = trailing mean realised return, floored at 0)
+broken panel: f01 of every asset replaced by another asset's f01 path from day 750 on (fixed permutation)
+
+REAL dev panel
+    fixed EMA(f01) h=3 net=+4.733 gross=+5.263 turn=0.1145 x2=+4.203 thirds=[+4.95 +4.18 +5.03] | days0-749=+4.88 days750-1104=+4.56 days1105-1499=+4.61 act=1.000
+    fixed EMA(f03) h=3 net=+1.446 gross=+2.188 turn=0.1589 x2=+0.702 thirds=[+1.26 +1.97 +1.09] | days0-749=+1.51 days750-1104=+1.51 days1105-1499=+1.27 act=1.000
+    adaptive memory=60 net=+4.680 gross=+5.373 turn=0.1560 x2=+3.988 thirds=[+4.80 +4.27 +4.95] | days0-749=+4.85 days750-1104=+4.34 days1105-1499=+4.64 act=1.000 | f01 share of weight at days 100:0.76 400:0.55 749:0.89 780:0.52 810:0.44 840:0.46 875:0.81 935:0.67 1000:0.46 1105:0.74 1300:0.53 1499:0.96
+                         paired vs fixed f01: delta=-0.0530 se=0.2426 z=-0.22
+                         paired vs fixed f03: delta=+3.2357 se=0.4699 z=+6.89
+   adaptive memory=125 net=+4.801 gross=+5.462 turn=0.1469 x2=+4.140 thirds=[+4.82 +4.66 +4.93] | days0-749=+4.95 days750-1104=+4.65 days1105-1499=+4.66 act=1.000 | f01 share of weight at days 100:0.76 400:0.70 749:0.69 780:0.74 810:0.56 840:0.53 875:0.58 935:0.72 1000:0.60 1105:0.88 1300:0.52 1499:1.00
+                         paired vs fixed f01: delta=+0.0674 se=0.1978 z=+0.34
+                         paired vs fixed f03: delta=+3.3561 se=0.4631 z=+7.25
+   adaptive memory=250 net=+4.950 gross=+5.595 turn=0.1436 x2=+4.305 thirds=[+5.04 +4.86 +4.95] | days0-749=+5.14 days750-1104=+4.90 days1105-1499=+4.64 act=1.000 | f01 share of weight at days 100:0.76 400:0.71 749:0.66 780:0.61 810:0.64 840:0.64 875:0.64 935:0.64 1000:0.59 1105:0.73 1300:0.57 1499:0.90
+                         paired vs fixed f01: delta=+0.2168 se=0.1832 z=+1.18
+                         paired vs fixed f03: delta=+3.5055 se=0.4494 z=+7.80
+
+BROKEN panel
+    fixed EMA(f01) h=3 net=+1.803 gross=+2.328 turn=0.1149 x2=+1.278 thirds=[+4.95 +1.04 -0.67] | days0-749=+4.88 days750-1104=-1.04 days1105-1499=-1.61 act=1.000
+    fixed EMA(f03) h=3 net=+1.446 gross=+2.188 turn=0.1589 x2=+0.702 thirds=[+1.26 +1.97 +1.09] | days0-749=+1.51 days750-1104=+1.51 days1105-1499=+1.27 act=1.000
+    adaptive memory=60 net=+3.092 gross=+3.829 turn=0.1650 x2=+2.356 thirds=[+4.80 +3.21 +1.19] | days0-749=+4.85 days750-1104=+1.47 days1105-1499=+1.07 act=1.000 | f01 share of weight at days 100:0.76 400:0.55 749:0.89 780:0.16 810:0.00 840:0.00 875:0.00 935:0.08 1000:0.00 1105:0.60 1300:0.00 1499:0.00
+                         paired vs fixed f01: delta=+1.2896 se=0.4573 z=+2.82
+                         paired vs fixed f03: delta=+1.6472 se=0.4285 z=+3.84
+   adaptive memory=125 net=+2.847 gross=+3.529 turn=0.1531 x2=+2.164 thirds=[+4.82 +3.04 +0.55] | days0-749=+4.95 days750-1104=+0.77 days1105-1499=+0.56 act=1.000 | f01 share of weight at days 100:0.76 400:0.70 749:0.69 780:0.64 810:0.28 840:0.00 875:0.00 935:0.00 1000:0.00 1105:0.78 1300:0.00 1499:1.00
+                         paired vs fixed f01: delta=+1.0442 se=0.4154 z=+2.51
+                         paired vs fixed f03: delta=+1.4017 se=0.4543 z=+3.09
+   adaptive memory=250 net=+3.035 gross=+3.716 turn=0.1512 x2=+2.354 thirds=[+5.04 +2.92 +1.02] | days0-749=+5.14 days750-1104=+0.45 days1105-1499=+1.19 act=1.000 | f01 share of weight at days 100:0.76 400:0.71 749:0.66 780:0.58 810:0.57 840:0.51 875:0.33 935:0.00 1000:0.00 1105:0.13 1300:0.00 1499:0.00
+                         paired vs fixed f01: delta=+1.2324 se=0.4641 z=+2.66
+                         paired vs fixed f03: delta=+1.5900 se=0.4309 z=+3.69

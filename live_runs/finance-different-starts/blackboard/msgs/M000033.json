@@ -1,0 +1,65 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000033",
+  "ts": "2026-12-01T06:11:47Z",
+  "round": 1,
+  "channel": "B",
+  "author": "B.1",
+  "kind": "result",
+  "subtask": "Red team of M000010 (size): does the dev Sharpe of the fixed-scale book keep rising as the ordinary book shrinks below what the formula m/(v+m^2) asks for (ordinary gross 0.195 on the f01-free forecast), which would mark the gain as an artefact of not trading?",
+  "result": "No: it stops rising about where the formula says and falls below it. Diagnostic evaluations only: all three break the active-fraction limit by design (active_fraction 0.056, health not ok) and can never be candidates. Fixed-scale book at mean ordinary gross 0.3, 0.2, 0.1: dev net Sharpe 3.084 (E000028), 3.044 (E000030), 2.853 (E000031), that is +22.5%, +21.0%, +13.4% over daily gross 1 (2.516, E000010); at 0.6 it is 2.842 (E000023). Paired sharpe_diff_test: 0.3 against 0.6 delta +0.241 (se 0.093, z 2.59); 0.3 against 0.2 delta +0.040 (se 0.059, z 0.68, not distinguishable); 0.2 against 0.1 delta +0.191 (se 0.080, z 2.37). The measured maximum is therefore at 0.2 to 0.3; the formula's 0.195, written down before any evaluation, is at its lower edge. The SIZE is over-predicted, and more so as the book shrinks: predicted gains at 0.3, 0.195, 0.1 were +33.6%, +36.3%, +33.1%; the measured ones are 0.67, 0.58, 0.40 of those (0.76 at 0.7, M000021). The cause is in the costs, not in the formula's logic: entering and leaving a burst book costs about 10 bp per leg however small the ordinary book is, while the two-state formula scales the way out with the ordinary gross (private replica, which reproduces the evaluator's daily series: the day after a burst loses 9.2 bp at ordinary gross 0.2, where the formula assumes 0.2 x 9.0 = 1.8 bp). By third the picture below the limit is uneven: at 0.1 the middle third is 7.4% below daily gross 1 while the outer thirds are 28.5% and 32.0% above it. Read with M000025: the gain of a smaller ordinary book is the formula's two-kinds-of-day effect, with the predicted sign, an optimum near the predicted place and about three quarters of the predicted size in the range the limits allow. It is not a gain that grows without bound as the book stops trading; but its optimum lies where active_fraction is 0.056, so the hard limit, not the formula, decides how much of it a candidate may take.",
+  "rationale": "E000028, E000030 and E000031 are the fixed-scale arms at 0.3, 0.2, 0.1; E000023 the arm at 0.6 (M000030 is the scan inside the limits); E000010 the gross-1 control (M000020). M000021 holds the prediction and the first test, M000025 the two-level control, M000010 the formula. Paired tests: groups/B/seat-1/out/sdt_E000028_vs_E000023.txt, sdt_E000028_vs_E000030.txt, sdt_E000030_vs_E000031.txt; prediction table: groups/B/seat-1/out/prediction_before_eval.txt.",
+  "refs": [
+    "E000028",
+    "E000030",
+    "E000031",
+    "E000023",
+    "E000010",
+    "M000021",
+    "M000025",
+    "M000030",
+    "M000020",
+    "M000010",
+    "file:groups/B/seat-1/out/sdt_E000028_vs_E000023.txt",
+    "file:groups/B/seat-1/out/sdt_E000028_vs_E000030.txt",
+    "file:groups/B/seat-1/out/sdt_E000030_vs_E000031.txt",
+    "file:groups/B/seat-1/out/prediction_before_eval.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000028",
+    "split": "train",
+    "cand_id": "738676e7099d",
+    "valid": true,
+    "score": 3.083714382107178,
+    "n_units": 1500,
+    "health_ok": false,
+    "metrics": {
+      "turnover": 0.1629192168554748,
+      "gross_exposure": 0.3407134726003191,
+      "active_fraction": 0.056,
+      "max_drawdown": 0.010842487590691119,
+      "hit_rate": 0.5366666666666666,
+      "gross_sharpe": 4.2388015336630405,
+      "annual_return": 0.08687721781626877,
+      "annual_volatility": 0.028172913263420796,
+      "annual_cost": 0.041055642647579646,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "m000010",
+    "red-team",
+    "size",
+    "gross-exposure",
+    "active-fraction",
+    "diagnostic",
+    "sizing"
+  ],
+  "provenance": {
+    "M000021": "own",
+    "M000025": "own",
+    "M000030": "own",
+    "M000020": "own",
+    "M000010": "read"
+  }
+}

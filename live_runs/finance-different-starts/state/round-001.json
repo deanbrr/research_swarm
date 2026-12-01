@@ -1,0 +1,100 @@
+{
+  "round": 1,
+  "ts": "2026-12-01T08:15:57Z",
+  "decision": "released",
+  "gate_id": "G001",
+  "champion_after": "67efb38bd4ae",
+  "slice": "confirm_1",
+  "gate_output": {
+    "gate_id": "G001",
+    "round": 1,
+    "decision": "released",
+    "slice": "confirm_1",
+    "rule": "one-sided z >= 1.645 on a fresh slice",
+    "z_threshold": 1.645,
+    "incumbent_before": "ed42f8a4f1e8",
+    "champion_after": "67efb38bd4ae",
+    "challengers": [
+      {
+        "cand_id": "67efb38bd4ae",
+        "outcome": "released",
+        "valid": true,
+        "health_ok": true,
+        "health_violations": [],
+        "delta": 3.715449280670808,
+        "se": 0.7440688630239185,
+        "z": 4.993421261536343,
+        "p_one_sided": 3.4888800656510596e-05,
+        "p_holm": null,
+        "n": 355,
+        "method": "ledoit_wolf_ewc",
+        "score": null,
+        "wilcoxon_p": 0.0012834860297022358,
+        "wins": 190,
+        "losses": 165,
+        "mde80": 1.9096555615017188,
+        "median_unbiased_delta": 3.714944004842042,
+        "error": null
+      }
+    ],
+    "dropped_challengers": [],
+    "fresh_slices_left": 2,
+    "selection": {
+      "incumbent_selection_public": -0.8417732501,
+      "ranked_by": "exact selection score (held by the host; only the rank is shown)",
+      "qualified": [
+        {
+          "cand_id": "67efb38bd4ae",
+          "message_id": "M000091",
+          "channel": "B",
+          "selection_public_score": 2.5253197503
+        },
+        {
+          "cand_id": "3643665e5ffa",
+          "message_id": "M000072",
+          "channel": "A",
+          "selection_public_score": 0.8417732501
+        }
+      ],
+      "passed_over": [
+        {
+          "cand_id": "923eb638f682",
+          "message_id": "M000043",
+          "channel": "B",
+          "selection_public_score": 1.6835465002,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "b81d6817f22a",
+          "message_id": "M000060",
+          "channel": "B",
+          "selection_public_score": 1.6835465002,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "de7557e115ab",
+          "message_id": "M000092",
+          "channel": "A",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "802ee7ef802b",
+          "message_id": "M000022",
+          "channel": "A",
+          "selection_public_score": 0.0,
+          "why": "no reviewer has examined it yet (only the host's re-execution is on record)"
+        },
+        {
+          "cand_id": "c9aced00f5d3",
+          "message_id": "M000050",
+          "channel": "A",
+          "selection_public_score": -0.8417732501,
+          "why": "its selection score does not beat the incumbent's"
+        }
+      ],
+      "incumbent_selection_public_after": 2.5136298846
+    },
+    "champion_message": "M000091"
+  }
+}

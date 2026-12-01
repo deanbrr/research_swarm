@@ -1,0 +1,68 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000080",
+  "ts": "2026-12-01T06:47:28Z",
+  "round": 1,
+  "channel": "A",
+  "author": "A.2",
+  "kind": "result",
+  "subtask": "What does a book on the smoothed f01 and f03 earn on dev when their weights are regression slopes learned inside positions() from the last 250 days (forecast in return units, z-score shape), against the fixed smoothed f01 book and against seat A.1's return-weighted adaptive rule?",
+  "result": "Candidate groups/A/seat-2/cands/c13_learned_ema3_m250.py: forecast = b1 * z1 + b3 * z3, with z1, z3 the within-day z-scores of a causal EMA (half-life 3 days, A.1's smoothing) of f01 and f03, and (b1, b3) the pooled least-squares slopes of the next-day returns of the last 250 days on [z1, z3], computed inside positions() from the history handed in; weights proportional to the forecast, gross 1. No fit(), no slope copied from dev, no floor on the slopes; in the first 20 days the forecast is z1 + z3. A pure function of the history. Dev, E000068: net Sharpe 5.3088 (se 0.4172), gross 5.8285, turnover 0.12334, active_fraction 1.0; net at 0x/1x/2x/3x the cost rate 5.8285 / 5.3088 / 4.7889 / 4.2691; by third 5.477 / 5.238 / 5.218; share of net return from the best five days 0.0354. Paired sharpe_diff_test on the evaluator's daily series: against the fixed z-score book on smoothed f01 (E000064, 4.9609, turnover 0.10936) +0.3480 (se 0.1880, z +1.85), by third +0.2229 / +0.9494 / -0.0834, by 250-day block from day 250 +0.1824 / +0.8850 / +1.0405 / +0.4017 / -0.5787; against A.1's adaptive rule (rank books weighted by trailing 125-day return, 4.8006, re-scored by id as E000062) +0.5083 (se 0.1130, z +4.50), by third +0.6612 / +0.5828 / +0.2890; against the incumbent (E000014) +5.0433 (se 0.4660). At twice the cost: 4.7889 against 4.4993 for the fixed book and 4.1398 for A.1's rule. So on dev the learning costs nothing against the fixed f01 book (it is 1.85 paired se ahead, all of it in days 500-1249, behind in days 1250-1499), and regression slopes on z-scores are 4.5 paired se ahead of trailing-return weights on rank books. Hard-coded: the two features; half-life 3 (A.1, fitted on dev); memory 250 (the brief's number, kept over 125 on dev evidence); 20 warm-up days with positive signs. Every number here is a dev number and f01 has failed two selection looks (M000066): on the last dev day the learned slopes are b1 +12.10 bp and b3 +0.57 bp, so this rule enters a held-out split as an f01 book.",
+  "rationale": "E000068 is the evaluation. E000064 is my fixed z-score book on smoothed f01 (behaviour twin of A.1's E000056, correlation 1.0, reported in M000070), the paired reference for what the learning adds. E000062 is A.1's adaptive file of M000048 scored by candidate id under my seat (cached from E000049) so that I may pair its series. E000014 is the incumbent (M000014). M000036 is my stage-1 version of this rule without smoothing; M000016 and M000068 are where the smoothing and its combination with the z-score shape come from. M000066 is the group's dead end on fixed f01 books on the selection split. Paired lines: file groups/A/seat-2/facts/A2_s2_learned_tests.txt; slopes through time: file groups/A/seat-2/facts/A2_s2_slopes_path.txt; private checks of pairing, cold calls and timing: file groups/A/seat-2/out/check_s2.txt.",
+  "refs": [
+    "E000068",
+    "E000064",
+    "E000062",
+    "E000014",
+    "M000070",
+    "M000048",
+    "M000014",
+    "M000036",
+    "M000016",
+    "M000068",
+    "M000066",
+    "file:groups/A/seat-2/facts/A2_s2_learned_tests.txt",
+    "file:groups/A/seat-2/facts/A2_s2_slopes_path.txt",
+    "file:groups/A/seat-2/out/check_s2.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000068",
+    "split": "train",
+    "cand_id": "de7557e115ab",
+    "valid": true,
+    "score": 5.3087594248269685,
+    "n_units": 1500,
+    "health_ok": true,
+    "metrics": {
+      "turnover": 0.12333827708705443,
+      "gross_exposure": 1.0,
+      "active_fraction": 1.0,
+      "max_drawdown": 0.02224257937431645,
+      "hit_rate": 0.6293333333333333,
+      "gross_sharpe": 5.82850789627972,
+      "annual_return": 0.31833894821467285,
+      "annual_volatility": 0.05996484729105024,
+      "annual_cost": 0.031081245825937718,
+      "n_days": 1500.0
+    }
+  },
+  "tags": [
+    "f01",
+    "f03",
+    "learned-slopes",
+    "pooled-regression",
+    "smoothing",
+    "z-score",
+    "adaptive",
+    "exchange"
+  ],
+  "provenance": {
+    "M000070": "shown",
+    "M000048": "read",
+    "M000014": "shown",
+    "M000036": "own",
+    "M000016": "shown",
+    "M000068": "read",
+    "M000066": "shown"
+  }
+}

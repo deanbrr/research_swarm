@@ -1,0 +1,18 @@
+{
+  "id": "R000111",
+  "ts": "2026-12-01T07:15:09Z",
+  "seat": "skeptic.leakage.M000072",
+  "stage": "r1verify",
+  "mode": "shown",
+  "ids": [
+    "M000008",
+    "M000016",
+    "M000032",
+    "M000073",
+    "M000091",
+    "M000020",
+    "M000068",
+    "M000072"
+  ],
+  "query": "walk-forward expanding window half-life chosen in-sample"
+}

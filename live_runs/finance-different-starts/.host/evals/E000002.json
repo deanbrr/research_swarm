@@ -1,0 +1,80 @@
+{
+  "id": "E000002",
+  "ts": "2026-12-01T03:09:14Z",
+  "round": 0,
+  "stage": "init",
+  "seat": "host",
+  "purpose": "baseline",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "ed42f8a4f1e8",
+  "valid": true,
+  "error": null,
+  "n_units": 1500,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 1.487,
+  "public_score": 0.26711128900022457,
+  "score_se": 0.4096568815541966,
+  "public_metrics": {
+    "turnover": 0.42311,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.11553207828539755,
+    "hit_rate": 0.49533333333333335,
+    "gross_sharpe": 2.241441905134997,
+    "annual_return": 0.01442000759123712,
+    "annual_volatility": 0.053985017425545796,
+    "annual_cost": 0.10662372,
+    "n_days": 1500.0
+  },
+  "score": 0.26711128900022457,
+  "reported_score": 0.26711128900022457,
+  "metrics": {
+    "turnover": 0.42311,
+    "gross_exposure": 1.0,
+    "active_fraction": 1.0,
+    "max_drawdown": 0.11553207828539755,
+    "hit_rate": 0.49533333333333335,
+    "gross_sharpe": 2.241441905134997,
+    "annual_return": 0.01442000759123712,
+    "annual_volatility": 0.053985017425545796,
+    "annual_cost": 0.10662372,
+    "n_days": 1500.0
+  },
+  "diagnostics": {
+    "net_sharpe": 0.26711128900022457,
+    "gross_sharpe": 2.241441905134997,
+    "mean_daily_gross_bp": 4.80332252346179,
+    "mean_daily_cost_bp": 4.2311000000000005,
+    "mean_daily_net_bp": 0.5722225234617905,
+    "breakeven_cost_bp": 11.352420229873532,
+    "net_sharpe_at_cost_multiple": {
+      "0": 2.241441905134997,
+      "1": 0.26711128900022457,
+      "2": -1.7076424535321744,
+      "3": -3.6798243088267744
+    },
+    "net_sharpe_by_third": [
+      0.24028128904374785,
+      1.1286626038025969,
+      -0.5606501984391106
+    ],
+    "share_of_net_return_from_best_5_days": 0.6090814700650826,
+    "cost_per_unit_turnover": 0.001,
+    "candidate_seconds": 0.8
+  },
+  "evaluator_sha256": "bc620b9e594fcdea44896b8d5acb3964b13723d2f82a61b82fd8aa39738b1aa8",
+  "proc": {
+    "runtime_s": 1.487,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

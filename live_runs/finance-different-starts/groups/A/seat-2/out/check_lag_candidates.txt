@@ -1,0 +1,12 @@
+c6_lag_z_f01.py                    net=+4.194 gross=+5.531 to=0.316 net2x=+2.856 net3x=+1.518 thirds=[+4.44 +3.57 +4.56] thirds2x=[+3.12 +2.22 +3.22] gross_bp=13.05 cost_bp=3.16 vol=0.0594 act=1.00
+   time for 1500 sequential calls 0.03s; cold out-of-order calls at 8 days: max|difference| = 0.00e+00; gross min 0.000000 max 1.000000; |sum w| max 1.11e-16
+   one call at t about 3250: 0.00 ms -> 1800 such calls about 0.0s (budget 120s)
+c7_lag_two_signal_expanding.py     net=+4.546 gross=+5.996 to=0.343 net2x=+3.096 net3x=+1.647 thirds=[+4.51 +4.75 +4.40] thirds2x=[+3.18 +3.18 +2.95] gross_bp=14.20 cost_bp=3.43 vol=0.0597 act=1.00
+   time for 1500 sequential calls 0.84s; cold out-of-order calls at 8 days: max|difference| = 0.00e+00; gross min 0.000000 max 1.000000; |sum w| max 1.11e-16
+   t= 250 slopes in file (bp) +12.9473 +4.4653 | independent OLS on rows 0..249 +12.9473 +4.4653 | wrong pairing (features one row later) +12.6813 +4.4840
+   t= 600 slopes in file (bp) +11.7711 +5.3837 | independent OLS on rows 0..599 +11.7711 +5.3837 | wrong pairing (features one row later) +11.4473 +4.9825
+   t=1499 slopes in file (bp) +11.0433 +4.6508 | independent OLS on rows 0..1498 +11.0433 +4.6508 | wrong pairing (features one row later) +10.5652 +4.4060
+   one call at t about 3250: 3.84 ms -> 1800 such calls about 6.9s (budget 120s)
+c8_lag_z_f01_over_vol.py           net=+4.230 gross=+5.613 to=0.316 net2x=+2.844 net3x=+1.459 thirds=[+4.52 +3.68 +4.48] thirds2x=[+3.15 +2.28 +3.10] gross_bp=12.82 cost_bp=3.16 vol=0.0575 act=1.00
+   time for 1500 sequential calls 0.05s; cold out-of-order calls at 8 days: max|difference| = 0.00e+00; gross min 0.000000 max 1.000000; |sum w| max 1.11e-16
+   one call at t about 3250: 0.32 ms -> 1800 such calls about 0.6s (budget 120s)

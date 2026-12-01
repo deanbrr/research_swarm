@@ -1,0 +1,24 @@
+== s01 scalar trading-control problem at this seat's regime: phi=0.940 c=1.500 (model computation, no data, no score) ==
+optimal no-trade interval at forecast a=0: [-0.42, +0.42]  a=1: [+0.46, +1.30]  a=2: [+1.32, +2.21]
+optimal policy as a band: centre slope k = 0.880 (at a=1), 0.882 (at a=2) ; half-width 0.420, 0.420, 0.445 at a=0,1,2 ; half-width / k = 0.477 (at a=1)
+[Gaussian AR(1) path] untreated (x = a): keeps 0.5843 of the zero-cost figure of merit ; turnover per gross 0.3465
+[Gaussian AR(1) path] EMA scan, fraction kept by half-life: hl=0.5:0.6725 hl=1:0.7392 hl=1.5:0.7640 hl=2:0.7728 hl=3:0.7715 hl=4:0.7606 hl=5:0.7464 hl=6:0.7311 hl=8:0.7007 hl=10:0.6724 hl=12:0.6466 hl=16:0.6022 hl=24:0.5345 hl=32:0.4853
+[Gaussian AR(1) path] band scan (centre a), fraction kept by half-width in forecast sd: h=0.15:0.7362 h=0.20:0.7629 h=0.25:0.7820 h=0.30:0.7954 h=0.35:0.8042 h=0.40:0.8094 h=0.45:0.8117 h=0.50:0.8116 h=0.55:0.8093 h=0.60:0.8053 h=0.65:0.7996 h=0.70:0.7925 h=0.80:0.7744 h=0.90:0.7518 h=1.00:0.7255 h=1.20:0.6633 h=1.50:0.5531
+[Gaussian AR(1) path] best EMA: half-life 2 keeps 0.7728 ; turnover per gross 0.1449 ; mean|x|/mean|a| 0.9232
+[Gaussian AR(1) path] best band: half-width 0.45 keeps 0.8117 ; turnover per gross 0.1094 ; mean|x|/mean|a| 0.9343
+[Gaussian AR(1) path] PREDICTED GAIN of the best constant band over the best EMA: +5.04%  (EMA end of grid: False ; band end of grid: False)
+[Gaussian AR(1) path] band at 0.67 x the best half-width (h=0.300): keeps 0.7954 ; against the best EMA +2.92%
+[Gaussian AR(1) path] band at 1.50 x the best half-width (h=0.675): keeps 0.7962 ; against the best EMA +3.03%
+[Gaussian AR(1) path] optimal policy of the Gaussian problem: keeps 0.8118 ; turnover per gross 0.1048 ; against the best EMA +5.05% ; against the best band +0.02%
+[Gaussian AR(1) path] the same two rules re-priced at multiples of the cost rate: 0x: EMA 0.9466 band 0.9428 lead -0.40% | 1x: EMA 0.7728 band 0.8117 lead +5.04% | 2x: EMA 0.5990 band 0.6806 lead +13.62% | 3x: EMA 0.4252 band 0.5495 lead +29.23%
+product path: sd 0.9976 excess kurtosis 5.48 lag-1 acf 0.9397 E|a|/sd 0.6366
+[product-of-two-AR(1) path] untreated (x = a): keeps 0.6318 of the zero-cost figure of merit ; turnover per gross 0.3847
+[product-of-two-AR(1) path] EMA scan, fraction kept by half-life: hl=0.5:0.7092 hl=1:0.7662 hl=1.5:0.7859 hl=2:0.7915 hl=3:0.7862 hl=4:0.7726 hl=5:0.7565 hl=6:0.7397 hl=8:0.7071 hl=10:0.6770 hl=12:0.6499 hl=16:0.6032 hl=24:0.5327 hl=32:0.4817
+[product-of-two-AR(1) path] band scan (centre a), fraction kept by half-width in forecast sd: h=0.15:0.7668 h=0.20:0.7883 h=0.25:0.8035 h=0.30:0.8140 h=0.35:0.8208 h=0.40:0.8246 h=0.45:0.8259 h=0.50:0.8252 h=0.55:0.8227 h=0.60:0.8188 h=0.65:0.8134 h=0.70:0.8070 h=0.80:0.7913 h=0.90:0.7723 h=1.00:0.7507 h=1.20:0.7019 h=1.50:0.6212
+[product-of-two-AR(1) path] best EMA: half-life 2 keeps 0.7915 ; turnover per gross 0.1609 ; mean|x|/mean|a| 0.9263
+[product-of-two-AR(1) path] best band: half-width 0.45 keeps 0.8259 ; turnover per gross 0.1224 ; mean|x|/mean|a| 1.0039
+[product-of-two-AR(1) path] PREDICTED GAIN of the best constant band over the best EMA: +4.35%  (EMA end of grid: False ; band end of grid: False)
+[product-of-two-AR(1) path] band at 0.67 x the best half-width (h=0.300): keeps 0.8140 ; against the best EMA +2.85%
+[product-of-two-AR(1) path] band at 1.50 x the best half-width (h=0.675): keeps 0.8104 ; against the best EMA +2.39%
+[product-of-two-AR(1) path] optimal policy of the Gaussian problem: keeps 0.8142 ; turnover per gross 0.1121 ; against the best EMA +2.88% ; against the best band -1.41%
+[product-of-two-AR(1) path] the same two rules re-priced at multiples of the cost rate: 0x: EMA 0.9461 band 0.9471 lead +0.11% | 1x: EMA 0.7915 band 0.8259 lead +4.35% | 2x: EMA 0.6368 band 0.7046 lead +10.64% | 3x: EMA 0.4822 band 0.5833 lead +20.98%

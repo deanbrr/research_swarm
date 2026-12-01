@@ -1,0 +1,32 @@
+== t01 scalar trading-control problem at the FULL carrier regime: phi=0.925 c=1.320 (model computation, no data, no score) ==
+optimal no-trade interval at forecast a=0: [-0.42, +0.42]  a=1: [+0.46, +1.29]  a=2: [+1.32, +2.19]
+optimal policy as a band: centre slope k = 0.875 (at a=1) ; half-width 0.415 ; half-width / k = 0.474
+[Gaussian AR(1) path] untreated (x = a): keeps 0.5906 of the zero-cost figure of merit ; turnover per gross 0.3876
+[Gaussian AR(1) path] EMA scan, fraction kept by half-life: hl=0.5:0.6759 hl=1:0.7378 hl=1.5:0.7582 hl=2:0.7632 hl=2.5:0.7611 hl=3:0.7555 hl=4:0.7396 hl=5:0.7213 hl=6:0.7029 hl=8:0.6679 hl=10:0.6365 hl=12:0.6087 hl=16:0.5620 hl=24:0.4934
+[Gaussian AR(1) path] band scan (centre a), fraction kept by half-width in forecast sd: h=0.15:0.7280 h=0.20:0.7535 h=0.25:0.7719 h=0.30:0.7850 h=0.35:0.7937 h=0.40:0.7990 h=0.45:0.8013 h=0.50:0.8012 h=0.55:0.7989 h=0.60:0.7949 h=0.65:0.7892 h=0.70:0.7821 h=0.80:0.7639 h=0.90:0.7412 h=1.00:0.7147 h=1.20:0.6523
+[Gaussian AR(1) path] best EMA: half-life 2 keeps 0.7632 ; turnover per gross 0.1626 ; mean|x|/mean|a| 0.9060
+[Gaussian AR(1) path] best band: half-width 0.45 keeps 0.8013 ; turnover per gross 0.1321 ; mean|x|/mean|a| 0.9296
+[Gaussian AR(1) path] gain of the best constant band over the best EMA: +4.99%  (EMA end of grid: False ; band end of grid: False)
+[Gaussian AR(1) path] band 0.50 around the RAW target: keeps 0.8012 ; against the best EMA +4.98% ; turnover per gross 0.1216 ; mean|x|/mean|a| 0.9192
+[Gaussian AR(1) path] ARM OF M000065, band 0.50 around the EMA(1)-smoothed target: keeps 0.7688 ; against the best EMA +0.74% ; against the band 0.50 on the raw target -4.04% ; turnover per gross 0.0877 ; mean|x|/mean|a| 0.9106
+[Gaussian AR(1) path] optimal policy of the Gaussian problem: keeps 0.8015 ; turnover per gross 0.1262 ; against the best EMA +5.02%
+[Gaussian AR(1) path] the three FIXED rules (EMA tuned at 1x) re-priced at multiples of the cost rate:
+      0x: EMA 0.9349 | band0.50 0.9293 lead -0.60% | M000065 arm 0.8613 lead -7.88%
+      1x: EMA 0.7632 | band0.50 0.8012 lead +4.98% | M000065 arm 0.7688 lead +0.74%
+      2x: EMA 0.5914 | band0.50 0.6730 lead +13.79% | M000065 arm 0.6763 lead +14.35%
+      3x: EMA 0.4197 | band0.50 0.5448 lead +29.82% | M000065 arm 0.5838 lead +39.12%
+mixture path: sd 1.0000 excess kurtosis 1.79 acf lag 1 0.9227 lag 5 0.6726 lag 10 0.4566 E|a|/sd 0.7567
+[mixture path (f03-like + product-like)] untreated (x = a): keeps 0.5939 of the zero-cost figure of merit ; turnover per gross 0.4067
+[mixture path (f03-like + product-like)] EMA scan, fraction kept by half-life: hl=0.5:0.6786 hl=1:0.7397 hl=1.5:0.7596 hl=2:0.7641 hl=2.5:0.7619 hl=3:0.7563 hl=4:0.7403 hl=5:0.7223 hl=6:0.7040 hl=8:0.6694 hl=10:0.6383 hl=12:0.6106 hl=16:0.5641 hl=24:0.4955
+[mixture path (f03-like + product-like)] band scan (centre a), fraction kept by half-width in forecast sd: h=0.15:0.7296 h=0.20:0.7547 h=0.25:0.7730 h=0.30:0.7860 h=0.35:0.7949 h=0.40:0.8003 h=0.45:0.8029 h=0.50:0.8032 h=0.55:0.8015 h=0.60:0.7979 h=0.65:0.7929 h=0.70:0.7864 h=0.80:0.7699 h=0.90:0.7491 h=1.00:0.7252 h=1.20:0.6697
+[mixture path (f03-like + product-like)] best EMA: half-life 2 keeps 0.7641 ; turnover per gross 0.1706 ; mean|x|/mean|a| 0.9004
+[mixture path (f03-like + product-like)] best band: half-width 0.50 keeps 0.8032 ; turnover per gross 0.1295 ; mean|x|/mean|a| 0.9143
+[mixture path (f03-like + product-like)] gain of the best constant band over the best EMA: +5.12%  (EMA end of grid: False ; band end of grid: False)
+[mixture path (f03-like + product-like)] band 0.50 around the RAW target: keeps 0.8032 ; against the best EMA +5.12% ; turnover per gross 0.1295 ; mean|x|/mean|a| 0.9143
+[mixture path (f03-like + product-like)] ARM OF M000065, band 0.50 around the EMA(1)-smoothed target: keeps 0.7731 ; against the best EMA +1.17% ; against the band 0.50 on the raw target -3.76% ; turnover per gross 0.0918 ; mean|x|/mean|a| 0.9019
+[mixture path (f03-like + product-like)] optimal policy of the Gaussian problem: keeps 0.7997 ; turnover per gross 0.1330 ; against the best EMA +4.66%
+[mixture path (f03-like + product-like)] the three FIXED rules (EMA tuned at 1x) re-priced at multiples of the cost rate:
+      0x: EMA 0.9338 | band0.50 0.9307 lead -0.33% | M000065 arm 0.8629 lead -7.59%
+      1x: EMA 0.7641 | band0.50 0.8032 lead +5.12% | M000065 arm 0.7731 lead +1.17%
+      2x: EMA 0.5945 | band0.50 0.6758 lead +13.67% | M000065 arm 0.6832 lead +14.92%
+      3x: EMA 0.4249 | band0.50 0.5483 lead +29.04% | M000065 arm 0.5933 lead +39.64%
