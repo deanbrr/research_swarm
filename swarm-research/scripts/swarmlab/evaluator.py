@@ -627,7 +627,11 @@ def _reserve_selection_look(paths: RunPaths, ledger: Ledger, fb_cfg: dict, seat:
             fd = os.open(str(lock), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             os.close(fd)
             break
-        except FileExistsError:
+        except (FileExistsError, PermissionError) as exc:
+            # On Windows a lock file that its holder is deleting at this very instant refuses to be created with
+            # "permission denied" instead of "file exists".  Both mean the same here: somebody holds it, so wait.
+            if isinstance(exc, PermissionError) and os.name != "nt":
+                raise
             try:
                 if time.time() - lock.stat().st_mtime > 120.0:  # a holder that died long ago
                     lock.unlink(missing_ok=True)
@@ -656,7 +660,14 @@ def _reserve_selection_look(paths: RunPaths, ledger: Ledger, fb_cfg: dict, seat:
             write_json_atomic(looks_dir / f"{uuid.uuid4().hex[:16]}.json",
                               {"seat": seat, "stage": stage, "split": split, "cand_id": cand_id, "ts": now_iso()})
     finally:
-        lock.unlink(missing_ok=True)
+        # Windows refuses to delete a file that another process has open for an instant (a waiter looking at its
+        # age).  Try again briefly; a lock that is left behind is taken over by the next caller after two minutes.
+        for _ in range(80):
+            try:
+                lock.unlink(missing_ok=True)
+                break
+            except PermissionError:
+                time.sleep(0.025)
 
 
 def behaviour_twins(paths: RunPaths, ledger: Ledger, split: str, cand_id: str, unit_scores: list | None,
