@@ -140,7 +140,7 @@ for a swarm to produce confident, wrong results.
 
 2. **Held-out data stays held out.** Never read `<run>/.host/` or the sealed
    data directory. The host commands (`token`, `key`, `verify`, `gate`,
-   `vault`, `certify`, `probe`, `ladder`, `round save`, `wing`, `diversity`) are for the host
+   `vault`, `certify`, `probe`, `ladder`, `round save`, `wing`, `diversity`, `lead save`) are for the host
    operator alone: they need the host key, and every attempt to run one, and
    every request to evaluate on a held-out split, granted or refused, is
    written to an audit log that the certificate reports. The log sees what

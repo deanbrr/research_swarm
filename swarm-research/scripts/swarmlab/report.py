@@ -279,6 +279,36 @@ def build_report(paths: RunPaths) -> str:
             if readings:
                 add("")
 
+    # ------------------------------------------------------- what became of each round's lead
+    if contract.get("regime") == "statistical":
+        lead_rows = []
+        try:   # a damaged record must not cost the report
+            from .diversity import SAME_LINE
+            from .leads import OUTCOME_TEXT, followed_up, saved_records
+
+            for d in followed_up(saved_records(paths), ledger.gates()):
+                why = clip(str(d.get("reading") or ""), 220)
+                if d.get("same_line_at") not in (None, SAME_LINE):
+                    why += f" (one line at {d.get('same_line_at')} or more alike)"
+                lead_rows.append([d["round"], clip(str(d.get("lead") or "(not worded: see the charters)"), 90),
+                                  " ".join(d["holders"]) or "nobody", " ".join(d["without"]) or "nobody",
+                                  OUTCOME_TEXT.get(d["outcome"], d["outcome"]), why])
+        except Exception:
+            lead_rows = []
+        if lead_rows:
+            add("## What became of each round's unconfirmed lead")
+            add("")
+            L.extend(_table(["round", "the lead", "held by", "did without it", "what became of it", "why"], lead_rows))
+            add("")
+            add("A lead is something that says where the gain is and that no gate has released. The director gives it to at "
+                "most half of the groups. This table follows the candidates that behave like those groups' first drafts (0.8 "
+                "or more alike on the dev split, unless a row says otherwise) and that those groups brought to the selection "
+                "split, through that split and the gate. *Failed* means that held-out data did not support them in one test, "
+                "which can also happen to a real effect; *unresolved* means that held-out data did not settle it, or that the "
+                "records cannot tell the lead apart. `swarm lead tally --dir <a directory of runs>` adds these records up "
+                "over runs.")
+            add("")
+
     # --------------------------------------------------------------- provenance
     champ = (ledger.champion() or {}).get("cand_id")
     champ_msgs = [m for m in msgs if m.get("kind") == "result" and (m.get("evidence") or {}).get("cand_id") == champ]

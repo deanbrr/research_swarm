@@ -192,7 +192,7 @@ const head = (who, card, seat, stage) => [
   (seat && stage && SEAT_SECRET) ? `YOUR STAGE ID: ${stage}` : null,
   (seat && stage && SEAT_SECRET) ? `Your key is issued for this stage: the prefix carries --stage ${stage} with it and the host accepts the key with no other stage. Do not add a --stage of your own to any command.` : null,
   (seat && SEAT_SECRET && seat !== 'host') ? `The --key in your command prefix is your seat key. It proves that you are ${seat}: the host refuses your seat id without it, and refuses any other seat id with it. Use the prefix exactly as written, in every command, and never copy the key into a message, a file or your summary.` : null,
-  (seat === 'host' && SEAT_SECRET) ? `The --key in your command prefix is the HOST key: it authorises the host commands of this task (verify, diversity, gate, certify, round save). Use the prefix exactly as written. Never copy the key into a message, a file or your report, and run only the commands this task names.` : null,
+  (seat === 'host' && SEAT_SECRET) ? `The --key in your command prefix is the HOST key: it authorises the host commands of this task (verify, diversity, gate, lead save, certify, round save). Use the prefix exactly as written. Never copy the key into a message, a file or your report, and run only the commands this task names.` : null,
   ``,
   `Before anything else read these files; they are binding:`,
   `  ${KIT}/roles/CONSTITUTION.md`,
@@ -202,7 +202,7 @@ const head = (who, card, seat, stage) => [
 ].filter((x) => x !== null).join('\n')
 
 const LAW = [
-  `NON-NEGOTIABLE (the constitution in brief): scores come only from "SW eval"; never read ${RUN}/.host or sealed data, and never call the host commands (token, key, verify, gate, vault, certify, probe, round save, ladder, wing, diversity): they need the host key, and every attempt is recorded; post evidence, not arguments; post dead ends; search before you start and cite instead of repeating; iterate on the dev split, not on selection; work only inside your own seat directory; report exactly what happened, failures included.`,
+  `NON-NEGOTIABLE (the constitution in brief): scores come only from "SW eval"; never read ${RUN}/.host or sealed data, and never call the host commands (token, key, verify, gate, vault, certify, probe, round save, ladder, wing, diversity, lead save): they need the host key, and every attempt is recorded; post evidence, not arguments; post dead ends; search before you start and cite instead of repeating; iterate on the dev split, not on selection; work only inside your own seat directory; report exactly what happened, failures included.`,
 ].join('\n')
 
 const DOMAIN_NOTES = {
@@ -326,6 +326,8 @@ const GATE = S({
   ok: bool, error: str, decision: str, gate_id: str, slice: str, champion_before: str, champion_after: str,
   challenger: str, delta: num, se: num, z: num, fresh_slices_left: int, champion_selection_public: num, champion_message: str, note: str,
 }, ['ok', 'decision'])
+// what became of the round's unconfirmed lead (what `swarm lead save --brief` prints)
+const LEAD = S({ ok: bool, error: str, summary: str, recorded: bool, outcome: str, winner: str }, ['ok'])
 
 const CARD = S({ ok: bool, method_card_file: str, result_message_id: str, stated_dev_score: num, dev_score_se: num, note: str }, ['ok'])
 const REPLICATION = S({
@@ -673,11 +675,12 @@ const direct = async (r, prevCharters, lastGate, scoutNotes, leaps) => {
 // Explore: blind draft, then exchange-and-build inside the group
 // =====================================================================================
 
-// What a group does without this round ('' when its charter names nothing: "nothing", "none", "n/a", "no restriction",
-// a dash, each with or without a reason after it).
+// What a group does without this round ('' when its charter names nothing: "nothing", "none", "n/a", "no restriction"
+// or a dash, alone or with a reason set off by punctuation, as in "Nothing (this group holds the lead)").  A sentence
+// that merely begins with such a word ("None of the scout's features") names something, and the seat is told it.
 const withoutOf = (c) => {
   const t = String((c && c.does_without) || '').trim()
-  return /^(nothing|none|nil|n\/a|not applicable|no restriction|-|–|—)/i.test(t) ? '' : t
+  return (/^(nothing|none|nil|n\/a|not applicable|no restriction)\s*($|[.,;:!()\[\]\-–—])/i.test(t) || /^[-–—]+\s*$/.test(t)) ? '' : t
 }
 
 const seatPrompt = (r, stage, c, seat, prior) => {
@@ -938,6 +941,28 @@ const gate = async (r) => {
     `champion_selection_public = selection.incumbent_selection_public_after (use 0 if null), champion_message ("" if null or absent).`,
     `If the command prints an error, report ok=false, decision "error" and the error text. Do not retry with other arguments.`,
   ].filter((x) => x !== null).join('\n'), { label: `host:gate r${r}`, phase: 'Gate', schema: GATE, ...opt('host') })
+  charge('gate')
+  return res
+}
+
+// What became of the round's unconfirmed lead.  The charters say which groups held it and which did without it; the
+// host reads the rest from the ledger once the gate has decided.  It is one record per round: added up over many runs
+// (`swarm lead tally`) the records say how often such leads survive held-out data, which is the rate the
+// different-starts rule rests on.  Nothing is evaluated and no agent judges anything.  The host operator is handed
+// group ids and true or false, and the command's short output: none of the director's wording reaches a prompt
+// that carries the host key.
+const recordLead = async (r, cs) => {
+  const labels = { groups: cs.map((c) => ({ group: String(c.group).replace(/[^A-Za-z0-9]/g, '').slice(0, 8), does_without: !!withoutOf(c) })) }
+  const res = await safe([
+    head('the host operator', 'host', 'host'),
+    ``,
+    `TASK: record what became of the unconfirmed lead of round ${r}.`,
+    HOSTSTEP(1),
+    `Write this JSON to the file ${RUN}/tmp/lead-${r}.json exactly as given, then run:  ${SW} lead save --round ${r} --file "${RUN}/tmp/lead-${r}.json" --brief${TOK}`,
+    JSON.stringify(labels),
+    `   The command reads the ledger and evaluates nothing. Run it once.`,
+    `Report ok=true and, copied exactly from its JSON: summary, recorded, outcome and winner. If the command prints an error, report ok=false and the error text. Do not retry with other arguments.`,
+  ].filter((x) => x !== null).join('\n'), { label: `host:lead r${r}`, phase: 'Gate', schema: LEAD, ...opt('host') })
   charge('gate')
   return res
 }
@@ -1260,6 +1285,18 @@ for (let r = startRound; r <= lastRound; r++) {
     await closeRoundUnscored(r, dig ? dig.summary : '')
     charge('gate')
   }
+  // What became of the round's lead, kept for the tally over runs: only where held-out data decides (the statistical
+  // regime), only when the gate ran, and only when a charter named something its group does without.  Whatever this
+  // step does, the gate's decision above stands.
+  let lead = null
+  if (STAT && g && g.ok && charters.some((c) => withoutOf(c))) {
+    lead = await recordLead(r, charters)
+    if (!lead || !lead.ok) { warn(`round ${r}: what became of the round's lead was not recorded (${lead ? (lead.error || 'no reason given') : 'agent failure'})`); lead = null }
+    else {
+      if (lead.recorded !== true) warn(`round ${r}: the record of the round's lead was not written (${String(lead.summary || 'no reason given').slice(0, 300)})`)
+      log(`round ${r} lead: ${String(lead.summary || '').slice(0, 500)}`)
+    }
+  }
   lastGate = g ? { round: r, decision: g.decision, challenger: g.challenger, delta: g.delta, se: g.se, z: g.z, note: g.note } : null
   rounds.push({
     round: r, groups: charters.map((c) => ({ group: c.group, title: c.title, seats: c.seats.length, long_shot: !!c.long_shot, owner_hypothesis: !!c.owner_hypothesis, does_without: withoutOf(c).slice(0, 160), forecast: (typeof c.forecast === 'number' ? c.forecast : null) })),
@@ -1272,6 +1309,7 @@ for (let r = startRound; r <= lastRound; r++) {
       first_drafts_seats: lines.first_drafts_seats, first_drafts_lines: lines.first_drafts_lines, first_drafts_alike: lines.first_drafts_alike, first_drafts_one_idea: lines.first_drafts_one_idea === true,
       end_seats: lines.end_seats, end_lines: lines.end_lines, end_alike: lines.end_alike, end_one_idea: lines.end_one_idea === true } : null,
     gate: lastGate, champion: champion.cand_id,
+    lead: lead ? { summary: String(lead.summary || '').slice(0, 600), recorded: lead.recorded === true, outcome: String(lead.outcome || ''), winner: String(lead.winner || '') } : null,
   })
 
   if (g && g.decision === 'no_slice') { stopReason = 'every fresh confirmation slice has been spent'; break }

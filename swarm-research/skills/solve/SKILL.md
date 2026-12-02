@@ -262,6 +262,14 @@ Read the result before you report:
   evaluator that returns no per-unit scores, as in the exact regime, or fewer than two seats
   with a comparable candidate). A wing's result has no `lines`; the lead's has. The report's
   section "How different the lines were" has the table.
+- `rounds[i].lead` says what became of the round's unconfirmed lead (`swarm lead save`). `outcome`
+  is `survived`, `failed_gate`, `failed_selection` or `unresolved`. `winner` says whether the
+  round's new champion came from the lead's line or from another; it is empty when nothing was
+  released or the records cannot tell. `summary` says it in one sentence. `recorded` is false,
+  and `outcome` empty, when the record was not written. `lead` is null when no charter named
+  anything to do without, outside the statistical regime, when the gate did not run, and when
+  the host step failed (a warning says so). `swarm lead tally --dir <a directory of runs>` adds
+  the records up over runs; one round is not a rate, so do not report it as one.
 
 ## How to report a result (not optional)
 
@@ -292,7 +300,7 @@ Read the result before you report:
 ## Host commands after the workflow has returned
 
 You are the session the user talks to, and you own the run. The host commands (`verify`, `gate`,
-`vault`, `certify`, `ladder`, `diversity`, `probe`, `key`, `token`, `round save`) need host authority. In a
+`vault`, `certify`, `ladder`, `diversity`, `lead save`, `probe`, `key`, `token`, `round save`) need host authority. In a
 run with seat keys you do not have the host key: the workflow's preflight agent saw the seat
 secret once, and the result contains no key. When the user asks for something that needs a host
 command (the ladder's second grading in step 6, `certify --allow-unreviewed`, a seat key for a
@@ -452,7 +460,9 @@ on held-out data, and scored runs end in the gate and the certificate as before.
    refutation contests and that a reviewer marked verified, on exact selection scores no agent
    sees, and tests it against the incumbent on a fresh slice of data never used before, paired,
    with a threshold in standard errors. A candidate gets one confirmation attempt
-   and a round is decided once. Otherwise the round is flat.
+   and a round is decided once. Otherwise the round is flat. In the statistical regime, when a
+   charter of the round named a lead, the host then records what became of it
+   (`swarm lead save`), for the tally over runs.
 8. **Redirect**: the director boosts, redirects or kills lines from the evidence and the credit,
    opens the next long shot, and may ask for research on up to two questions, which scouts
    answer from primary sources before the seats start.

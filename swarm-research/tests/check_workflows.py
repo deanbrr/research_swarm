@@ -50,6 +50,8 @@ function __fill(schema, label) {
   }
   if (schema.type === 'boolean') {
     if (/seat_keys$/.test(label)) return !globalThis.__no_keys;
+    if (globalThis.__fails && /\.ok$/.test(label) && new RegExp(globalThis.__fails).test(label)) return false;   // a host step that reports failure
+    if (/\.recorded$/.test(label)) return !globalThis.__lead_unrecorded;
     return /(^|\.)(ok|created|evaluator_intact|measured)$/.test(label) || (!!globalThis.__also_true && new RegExp(globalThis.__also_true).test(label));
   }
   if (schema.type === 'integer' && /rounds_completed$/.test(label)) return globalThis.__rounds_done || 0;
@@ -270,7 +272,7 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
             elif label == "judgment regime":
                 need(["challenger:A", "consolidator:ballot", "judge:judge.1.1", "judge:judge.1.2", "judge:judge.1.3", "host:panel tally", "consolidator:findings"],
                      "a run without an evaluator ends in challengers, a ballot, judges, a counted vote and written findings")
-                never(["host:certify", "host:verify", "host:gate"], "a run without an evaluator verifies, gates and certifies nothing")
+                never(["host:certify", "host:verify", "host:gate", "host:lead"], "a run without an evaluator verifies, gates and certifies nothing")
                 pan = out.get("panel") or {}
                 if pan.get("ranking") != ["F1"] or pan.get("judges") != 3 or "same model" not in str(pan.get("limits")):
                     problems.append(f"{path.name} [{label}]: the result must carry the panel's ranking, the number of judges and the limits: {str(pan)[:200]}")
@@ -328,6 +330,39 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                 groups = ((out.get("rounds") or [{}])[0] or {}).get("groups") or [{}]
                 if groups[0].get("does_without") != "x":
                     problems.append(f"{path.name} [{label}]: the result must say what each group did without")
+                # what became of the round's lead: recorded by the host after the gate, from who held it and who did not
+                ld = prompts.get("host:lead r1", "")
+                if "lead save --round 1 --file" not in ld or "--brief" not in ld or '{"groups":[{"group":"A","does_without":true}]}' not in ld:
+                    problems.append(f"{path.name} [{label}]: after the gate the host records what became of the round's lead, from who held it")
+                if "host:lead r1" in names and "host:gate r1" in names and names.index("host:lead r1") < names.index("host:gate r1"):
+                    problems.append(f"{path.name} [{label}]: the lead is recorded after the gate has decided, not before")
+                kept = ((out.get("rounds") or [{}])[0] or {}).get("lead") or {}
+                if kept.get("summary") != "x" or kept.get("recorded") is not True or "outcome" not in kept:
+                    problems.append(f"{path.name} [{label}]: the result must carry what became of the round's lead: {str(kept)[:160]}")
+                if any("the round's lead" in x for x in logs if x.startswith("WARNING")):
+                    problems.append(f"{path.name} [{label}]: warned about the lead's record although it was written")
+            elif label == "exact regime":
+                never(["host:lead"], "a lead's fate is decided on held-out data: an exact run records none")
+            elif label == "a restriction that begins with the word none":
+                blind = prompts.get("A.1 r1 blind", "")
+                if "YOUR GROUP DOES WITHOUT (the whole round, every stage): None of the scout's ranked features" not in blind:
+                    problems.append(f"{path.name} [{label}]: a restriction that begins with 'None of ...' is a restriction, and the seat must be told it")
+                ld = prompts.get("host:lead r1", "")
+                if '{"groups":[{"group":"A","does_without":true}]}' not in ld or "ranked features" in ld or "f01" in ld:
+                    problems.append(f"{path.name} [{label}]: the host operator is handed who did without the lead, and none of the director's wording")
+            elif label == "a lead record that was not written":
+                if not any("the record of the round's lead was not written" in x for x in logs):
+                    problems.append(f"{path.name} [{label}]: a record that was not written must be said out loud")
+                kept = ((out.get("rounds") or [{}])[0] or {}).get("lead") or {}
+                if kept.get("recorded") is not False:
+                    problems.append(f"{path.name} [{label}]: the result must say that the record was not written: {str(kept)[:160]}")
+            elif label == "a lead step that fails":
+                if not any("what became of the round's lead was not recorded (no reason given)" in x for x in logs):
+                    problems.append(f"{path.name} [{label}]: a failed lead step must be said out loud, with a reason or 'no reason given'")
+                first = (out.get("rounds") or [{}])[0] or {}
+                if first.get("lead") is not None or (first.get("gate") or {}).get("decision") != "released" or out.get("releases") != 1:
+                    problems.append(f"{path.name} [{label}]: a failed lead step must leave the gate's decision and the release as they were")
+                need(["host:certify"], "a failed lead step does not stop the run")
             elif label == "a director who names nothing to do without":
                 shown = [n for n in prompts if "YOUR GROUP DOES WITHOUT" in prompts[n]]
                 if shown:
@@ -337,6 +372,7 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                 groups = ((out.get("rounds") or [{}])[0] or {}).get("groups") or [{}]
                 if groups[0].get("does_without") != "":
                     problems.append(f"{path.name} [{label}]: 'nothing' must be recorded as no restriction")
+                never(["host:lead"], "a round in which no charter does without anything has no lead to record")
             elif label == "two groups, each doing without something":
                 need(["A.1 r1 blind", "B.1 r1 blind"], "two charters give two groups")
                 if any("no charter names anything" in x for x in logs):
@@ -406,6 +442,10 @@ def main() -> int:
             ("a director who names nothing to do without", dict(loop_args, scale="smoke"),
              {"__does_without": "Nothing (this group holds the round's most attractive lead)", "__two_groups": True}),
             ("two groups, each doing without something", dict(loop_args, scale="smoke"), {"__two_groups": True}),
+            ("a restriction that begins with the word none", dict(loop_args, scale="smoke"),
+             {"__does_without": "None of the scout's ranked features (f01 above all)"}),
+            ("a lead record that was not written", dict(loop_args, scale="smoke"), {"__lead_unrecorded": True}),
+            ("a lead step that fails", dict(loop_args, scale="smoke"), {"__fails": "^host:lead"}),
             ("a wing session", dict(kit=kit, run=run, scale="smoke", wing=2, rounds=1), {"__also_true": "open$"}),
             ("a lead that expects wings", dict(loop_args, scale="smoke", wings=2), {"__also_true": "ready$"}),
             ("a wing id that is not one", dict(kit=kit, run=run, wing=12), {}),

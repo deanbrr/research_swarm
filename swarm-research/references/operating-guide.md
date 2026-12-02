@@ -129,7 +129,7 @@ with your permissions.
 A *seat* is one agent's identity in a run (`A.1`, `scout.1`, `director`,
 `skeptic.leakage.M000012`). The *host* is the part of the kit that scores held-out data, runs the
 gate, opens the vault and writes the certificate. The host commands are `verify`, `diversity`,
-`gate`, `vault`, `certify`, `ladder`, `probe`, `key`, `token` and `round save`.
+`gate`, `lead save`, `vault`, `certify`, `ladder`, `probe`, `key`, `token` and `round save`.
 
 - `init` creates a run with seat keys unless you pass `--no-seat-keys`. Such a run holds one
   secret, `<run>/.host/seat_secret`. A seat's key is an HMAC-SHA256 of its seat id under that
@@ -286,6 +286,73 @@ example is such a case). It is a host command, because during a blind stage it w
 about its peers. And it cannot tell whether a group kept to what its charter said it does
 without: that is an instruction to the seats, and the measurement shows only how alike the lines
 turned out.
+
+## What became of a round's lead
+
+Different starts give an unconfirmed lead to at most half of the groups. That costs effort when
+the lead is real and saves a round when it is not, so whether the rule pays depends on how often
+such leads survive held-out data. One run cannot say. The host keeps one record per round, and a
+second command adds the records of many runs up:
+
+    uv run "<kit>/scripts/swarm.py" --run "<run>" lead save --round 1 --file labels.json --token <host token>
+    uv run "<kit>/scripts/swarm.py" lead tally --dir <a directory that holds runs>
+
+**What is recorded.** The labels say which groups held the lead and which did without it:
+
+    {"groups": [{"group": "A", "does_without": false}, {"group": "B", "does_without": true}]}
+
+Everything else comes from the ledger. The *lead's line* is the first drafts of the groups that
+held the lead; a candidate is on it when it is 0.8 or more alike one of them, by the measure of
+the section above. A candidate *counts for the lead* when it is on the line and a seat of a group
+that held the lead brought it to the selection split in that round. The outcome is one of four:
+
+| outcome | meaning |
+|---|---|
+| `survived` | a challenger that counts for the lead passed the gate |
+| `failed_gate` | the gate tested such a challenger on fresh data and found no gain |
+| `failed_selection` | candidates that count for the lead were brought to the selection split and none beat the incumbent there by one paired standard error |
+| `unresolved` | held-out data did not settle it, or the records cannot tell the lead apart; `detail` says which |
+
+A round is `unresolved` when nothing on the line was brought to the selection split, when
+something on it passed there and the gate did not test it, and when the challenger was turned
+away for its health. It is also `unresolved` when a candidate like the lead's line came from a
+group that did without the lead, or from a group the labels do not name: the line then does not
+isolate the lead. And a round is not called a failure while a candidate of a group the labels do
+not name is still standing (released, or past the selection split and not turned down by the
+gate), because such a group may hold the lead on an angle of its own. This is what a wing
+session does to a record: a wing's groups are not in the lead session's labels.
+
+A line that passed the selection split and was not taken to the gate is settled later if the
+gate of a later round tests that same candidate. The tally and the report count that test and
+name the round; the earlier round's file is not rewritten.
+
+**In the loop.** In the statistical regime, after the gate of a round in which at least one
+charter named something to do without, a host step writes the labels and runs `lead save`. The
+step is handed group ids and true or false, none of the director's wording. The record goes to
+`<run>/context/lead-r<N>.json`, once (`--replace` overwrites a different one), and not while a
+wing session is still working on the round. The loop's result carries its summary as
+`rounds[i].lead`, and the report has a table. A round in which no charter named anything has no
+lead under the rule and gets no record. To record a finished run by hand, write the labels
+yourself: `does_without` may also be the charter's own text, and when every group held the lead,
+name it in a `"lead"` field beside `"groups"`.
+
+**The tally.** `lead tally` needs no key: it reads the records, which every seat can read too. A
+run is a directory that holds `run.json`. The command looks for runs in the directory given and
+up to three levels below it, and counts a copy of a run once. It prints the count of each
+outcome, the reasons behind the unresolved rounds, the share of settled rounds in which the lead
+survived with a 90% interval, and one row per round. It calls a rate only from ten settled rounds
+that come from at least five runs, and says so otherwise.
+
+**Limits.** "On the lead's line" is behaviour on the dev split, not a reading of the code: a seat
+that kept the lead and changed everything else can fall off the line. A lead that failed one test
+is not thereby false, because one confirmation slice misses real gains too; the tally counts how
+often leads survive, which is what the rule's cost depends on. A line that passed the selection
+split and that no gate ever tested stays unresolved, while one that failed there is counted at
+once, which leans the count against leads; the tally says how many such rounds there are. The
+unit is a round: rounds of one run, and runs of one problem, are not independent, and the
+interval is computed as if they were. Nothing in a record comes from held-out scores: the
+selection split contributes the one bit each seat was already told, and the gate its public
+outcome.
 
 ## Starting the workflows
 

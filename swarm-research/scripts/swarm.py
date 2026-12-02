@@ -19,8 +19,8 @@ prose.
     uv run swarm.py --run <run_dir> --key <host key> certify
 
 Who may run what.  ``init`` creates a run with seat keys unless told otherwise: every seat's commands
-need that seat's key, and the host commands (verify, diversity, gate, vault, certify, ladder, probe, key,
-token, round save, wing, panel) need the host key, or the host token with ``--token``.  See ``swarmlab/auth.py``.
+need that seat's key, and the host commands (verify, diversity, gate, lead save, vault, certify, ladder, probe,
+key, token, round save, wing, panel) need the host key, or the host token with ``--token``.  See ``swarmlab/auth.py``.
 """
 
 from __future__ import annotations
@@ -777,6 +777,21 @@ def build_parser() -> argparse.ArgumentParser:
                         "written while seats of that round may still be drafting")
     s.add_argument("--replace", action="store_true", help="with --save: overwrite an earlier, different measurement of the round")
     s.set_defaults(fn=_lazy("diversity", "cli"))
+
+    ld = sub.add_parser("lead", parents=[common],
+                        help="what became of a round's unconfirmed lead, and how often such leads survive held-out data")
+    ldsub = ld.add_subparsers(dest="lead_cmd", required=True)
+    x = ldsub.add_parser("save", parents=[common, hostc],
+                         help="HOST: record what became of the lead of a decided round (reads the ledger, evaluates nothing)")
+    x.add_argument("--round", type=int, required=True)
+    x.add_argument("--file", help='who held the lead: {"groups": [{"group": "A", "does_without": false}, {"group": "B", "does_without": true}]}')
+    x.add_argument("--json")
+    x.add_argument("--threshold", type=float, help="candidates at least this much alike count as one line (default 0.8)")
+    x.add_argument("--replace", action="store_true", help="overwrite an earlier, different record of the round")
+    x.add_argument("--brief", action="store_true", help="print only the summary, whether it was recorded, the outcome and the winner")
+    x = ldsub.add_parser("tally", parents=[common], help="add up the lead records of every run under a directory")
+    x.add_argument("--dir", help="a directory that holds runs, up to three levels down (default: the run given with --run)")
+    ld.set_defaults(fn=_lazy("leads", "cli"))
 
     s = sub.add_parser("certify", parents=[common, hostc], help="HOST: the final verification battery and certificate")
     s.add_argument("--allow-reopen", action="store_true")

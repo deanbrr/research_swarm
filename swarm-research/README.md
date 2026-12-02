@@ -111,7 +111,7 @@ split, and the director wrote that feature into all four briefs: as a reference,
 a frozen forecast. Every seat's first draft was built on it, the four candidates were 0.79 to
 0.96 alike, and the feature was the one planted to fail out of sample. The round released
 nothing. Round 2, redirected after the gate's refusal, had three distinct lines among its first
-drafts and produced the release. Two things follow in the current build.
+drafts and produced the release. Three things follow in the current build.
 
 - **Different starts.** The director writes an unconfirmed lead into at most half of the groups'
   charters, and every other charter names it as something that group does without. The only
@@ -123,10 +123,16 @@ drafts and produced the release. Two things follow in the current build.
   out. Seats that are 0.8 or more alike count as one line (`swarm diversity`). The next round's
   director is told, a round whose first drafts were all one line raises a warning, and the report
   has the table.
+- **A tally.** In the statistical regime, after the gate of a round whose charters named a lead,
+  the host records what became of it (`swarm lead save`): a candidate on the line of the groups
+  that held it passed the gate, or was tested at the gate and showed no gain, or failed on the
+  selection split, or held-out data did not settle it. `swarm lead tally` adds these records up
+  over runs. Different starts pay only if unconfirmed leads often fail, and no single run shows
+  how often they do.
 
-A fresh run of that first round with both in place had three distinct lines among its first
-drafts, and the gate released the finalist of the group that did without the feature on the
-first fresh slice (listed below with the other live runs).
+A fresh run of that first round with the first two in place had three distinct lines among its
+first drafts, and the gate released the finalist of the group that did without the feature on
+the first fresh slice (listed below with the other live runs).
 
 What this is: a check that the swarm searched several ideas and not one idea several times. What
 it is not: evidence that different lines find more (that is still the ladder's question), or a
