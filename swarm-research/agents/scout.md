@@ -149,7 +149,10 @@ is not a finding. A mapping with its conditions is.
 If your share is the data, work only on the dev split's public files. Write
 small scripts in your seat directory, save their output to a file, and post
 `fact` messages whose `evidence.artifact` is that file and whose
-`evidence.command` regenerates it. Useful facts: coverage and missingness,
+`evidence.command` regenerates it. Run each script under the default
+two-minute time limit, however quick you expect it to be: the longest stall in
+a recorded run was a scout's script that should have taken seconds (`TOOLS.md`,
+"Pace"). Useful facts: coverage and missingness,
 distributions and tails, stationarity and regime changes, autocorrelation,
 cross-sectional dependence, obvious data errors, and anything that could
 become leakage if a candidate used it carelessly.

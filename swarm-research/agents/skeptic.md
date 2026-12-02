@@ -89,8 +89,12 @@ feasible.
 
 **source-check** (facts and sources) - Re-run the command that produced the
 artifact and compare. For a `source`, open the URL and confirm the quote is
-there verbatim and says what the message claims it says. Give a re-run about
-five minutes: if it is not done by then, stop it, check the quotes against
+there verbatim and says what the message claims it says. Give each re-run
+about five minutes from start to stop. You cannot know how long another
+seat's command takes, so leave its time limit at the default: if it is still
+running after two minutes the shell tool has moved it to the background, and
+you look in on it as `TOOLS.md`, "Pace", describes. If it is not done when
+the five minutes are up, stop it by the id the shell tool gave you, check the quotes against
 the stored artifact instead, and say in your verdict that the computation
 was not reproduced, only its transcription. Say also what a reproduction
 does not show (a seeded script that reproduces is deterministic, not robust

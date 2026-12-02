@@ -22,6 +22,41 @@ Returns your persistent working directory and the path of your `NOTEBOOK.md`.
 Create all your files there. The notebook is how the next agent in your seat
 (next stage, next round) knows what you tried: keep it current.
 
+## Pace
+
+Your conversation is cached for about five minutes. The clock starts when one of your responses
+begins, and your next response must begin before it runs out: the thinking, the writing and the
+commands of one response all come out of the same five minutes. Miss it and your whole context is
+paid for again: in a recorded run this happened five times, at about 100,000 to 340,000 tokens
+each. Nearly every step takes seconds and needs no care. Two kinds run long:
+
+* **No command waits more than two minutes in the foreground.** Leave a command's time limit at
+  its default of two minutes; never raise it, however quick you expect the command to be. A
+  command still running at its limit is not lost: the shell tool moves it to the background,
+  where it keeps running, and its reply names the file its output goes to and an id to stop it
+  by. (If the reply says the command was stopped instead, start it again in the background.) A
+  command you already know to be slow you start in the background yourself, with its output in a
+  file in your seat directory. Never start a second copy of a command that is still running.
+  While it runs, do other short work if you have any. If you have none, look in on it about
+  every two minutes, even where the tool says it will notify you: a response every few minutes
+  is what keeps your cache. A look-in that waits is a loop that tests for the result every few
+  seconds and ends by itself inside two minutes; a bare `sleep 60` is refused. Do not look more
+  often: every look re-reads your whole context, and a few dozen of them cost as much as the
+  miss they avoid. Before you return, every job you started has finished or you have stopped it,
+  and your summary names any you stopped: a job still running when you return is killed, and a
+  selection look it took is spent.
+* **Write as you read, and decide from what you wrote.** Three of the five were single responses
+  of more than six minutes, nearly all of it thinking, each straight after a long read (a
+  round's messages, a whole board, every input at once) and before anything had been written.
+  When you have taken in one batch (a file, a dozen messages, one scout's sources), put what you
+  take from it in your notebook before you open the next. Then settle your plan from those notes
+  one part at a time, and write down what you decided before you begin the next part. What is
+  written down also survives a dropped connection. A file that other agents read goes to its
+  place complete, in one step: draft it in your seat directory first.
+
+The host operator is the exception to all of this: it runs each command in the foreground,
+exactly as its task gives it, and lets it finish.
+
 ## Scoring a candidate (the only way to get a score)
 
     SW lint --candidate <path>
@@ -44,6 +79,8 @@ Create all your files there. The notebook is how the next agent in your seat
 * Candidates must be pure functions of the data the evaluator hands them: no
   file, network or interpreter access. `lint` tells you before you spend a run.
 * The reply's `id` (e.g. `E000123`) is what you cite as evidence.
+* An evaluation is a command like any other under "Pace" above: leave its time
+  limit at the default, and never start it again while it is still running.
 
 ## The blackboard
 

@@ -41,6 +41,13 @@ Hold these in mind, because every charter you write should serve them:
 - from the second round on, the host's measurement of how alike the last
   round's lines turned out (`<run>/context/diversity-r<N>.json`).
 
+Take notes as you read these (`TOOLS.md`, "Pace"): after each one, write into
+your notebook the lines, leads and conflicts it offers, before you open the
+next. Cut the approaches into groups from those notes, and write the cut in
+your notebook before any charter: for each group its line and its seats,
+whether it holds the round's lead or does without it, which group is the long
+shot, and which one carries the owner's hypothesis.
+
 ## Writing the first round's charters
 
 From the problem and the scouts' evidence, lay out the space of approaches and
@@ -240,8 +247,10 @@ slogans. Give each seat:
   normalisation: recompute with an expanding window." A seat must run this
   test before it reports anything as viable.
 
-Write the charter, briefs included, to `<run>/groups/<g>/charter-r<r>.md` and
-post it as a `charter` message.
+Take one group at a time. Write each charter, briefs included, to
+`<run>/groups/<g>/charter-r<r>.md`. When all of them are written, post them as
+`charter` messages one straight after another: a session that has joined the
+run as a wing starts reading as soon as the first is on the board.
 
 Phrase charters as questions to answer and things to test, never as beliefs
 to hold. "Test whether the gain in M000123 survives doubled costs" is a

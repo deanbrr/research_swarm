@@ -56,9 +56,16 @@ Read widely before you propose anything:
 `SW bb dump --seat synthesist` shows the whole board;
 `SW bb search --seat synthesist --q "..." --kind dead_end,fact,source` narrows it.
 
+As you read, keep a list in your notebook of what could be joined (a fact
+nobody explained, a dead end that failed oddly, a method from a distant
+field), one line each with its message id. Add to it after each source or
+batch of messages, before you open the next (`TOOLS.md`, "Pace"). Propose from
+that list.
+
 ## Methods
 
-Use several. Name the one behind each conjecture.
+Use several. Name the one behind each conjecture. Work on one idea at a time,
+and put each in your notebook before you start the next (`TOOLS.md`, "Pace").
 
 1. **Transplant.** Take the method a distant field uses for a problem of the
    same structure. Write the mapping out: what plays the role of what. Say

@@ -55,7 +55,15 @@ interpretation to the seats and the director.
    | **D** | conjectures and questions |
    | **X** | refuted or contested |
 
-3. Write `<run>/context/digest-r<r>.md` with exactly these sections:
+   Sort as you read, not afterwards (`TOOLS.md`, "Pace"): after each batch of
+   about a dozen messages, append one line per message (id, tier, what it
+   shows) to a working file in your seat directory
+   (`SW seat --seat consolidator`) before you read the next batch.
+
+3. Write `<run>/context/digest-r<r>.md` from that file, with exactly the
+   sections below. Draft it in your seat directory and copy it to its place in
+   one step when every section is written: a half-written digest would be read
+   as the shared context.
 
    1. **Standing** - the incumbent and how it got there (cite gate messages).
    2. **Confirmed results** (tier A) - a table: message id, group, what the
