@@ -31,7 +31,7 @@ research on when agent groups actually help:
 | `agents/` | the roles as subagents: explorer, scout, synthesist, skeptic, consolidator, director, judge, host, replicator, scribe |
 | `roles/` | the role cards those agents follow (source of `agents/`) |
 | `scripts/swarm.py`, `scripts/swarmlab/` | the host: seat keys and the host key, evidence blackboard, trial ledger, evaluator runner, candidate lint, release gate, vault, mechanical verification, credit, how different the lines were, ladder, certificate, report, statistics |
-| `examples/` | three complete problems with planted answers: a trading signal, a demand forecast, a facility-location problem with exact bound certificates. `examples/README.md` is the index. In each, `problem/` is what a swarm is pointed at; the files beside it are the maintainer's |
+| `examples/` | six complete problems with planted answers: a trading signal, a demand forecast, a facility-location problem with exact bound certificates, and three from finance practice (the probability that a co-investment loses capital, from sparse data; non-linear forecasts of weekly series; trade tickets checked against the market and the book). `examples/README.md` is the index. In each, `problem/` is what a swarm is pointed at; the files beside it are the maintainer's |
 | `references/` | principles and sources, the contract reference, the operating guide, coordinator mode, domain verification guides |
 | `tests/` | the test suite and a no-cost dry run of the workflow scripts |
 

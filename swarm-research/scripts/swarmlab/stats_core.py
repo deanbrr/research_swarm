@@ -1107,21 +1107,43 @@ def aggregate(unit_scores: Iterable[float], how: str = "mean", periods_per_year:
 
 
 def score_se(unit_scores: Iterable[float], how: str = "mean", method: str = "hac", periods_per_year: float = 1.0,
-             lags: int | None = None) -> float | None:
-    """Standard error of an aggregate score, where a closed form exists; otherwise None.
+             lags: int | None = None, clusters: Sequence | None = None) -> float | None:
+    """Standard error of an aggregate score; None where there is none.
 
-    None also when the series has fewer than 8 units and when a Sharpe ratio does not exist
-    (constant series).
+    ``mean`` and ``sum``: the standard error of the mean of the units under ``method``.  ``median``:
+    that of the mean times sqrt(pi/2), the large-sample ratio for normal units (a grid step and an
+    interval need the size, not a third decimal).  ``neg_rmse`` (units are negative squared errors):
+    the delta method on the mean squared error, se(mse) / (2 rmse).  ``sharpe``: Lo (2002) / Mertens
+    (2002), which assumes independent periods whatever ``method`` says.
+
+    ``method`` "cluster" with ``clusters`` (one label per unit) treats the units that share a label
+    as one draw, when there are at least MIN_CLUSTERS (8) labels: the number below which the gate
+    runs no test.  With fewer, or without usable labels, the independent-units formula is used.
+
+    None when the series has fewer than 8 units, when a Sharpe ratio does not exist (constant
+    series), and for a ``neg_rmse`` of 0.
     """
     a = as_array(unit_scores)
     n = a.size
     if n < 8:
         return None
-    if how in ("mean", "sum"):
-        se = mean_se(a, method if method in ("hac", "ewc") else "iid", lags)[1]
+    if how in ("mean", "sum", "median", "neg_rmse"):
+        x = -a if how == "neg_rmse" else a  # neg_rmse: the error of the mean squared error first
+        labels = [str(c) for c in clusters] if (method == "cluster" and clusters is not None) else []
+        if len(labels) == n and len(set(labels)) >= MIN_CLUSTERS:
+            se = mean_se(x, "cluster", clusters=labels)[1]
+        else:
+            se = mean_se(x, method if method in ("hac", "ewc") else "iid", lags)[1]
         if not math.isfinite(se):
             return None
-        return se if how == "mean" else se * n
+        if how == "sum":
+            return se * n
+        if how == "median":
+            return math.sqrt(math.pi / 2.0) * se
+        if how == "neg_rmse":
+            mse = float(x.mean())
+            return se / (2.0 * math.sqrt(mse)) if mse > 0.0 else None
+        return se
     if how == "sharpe":
         # Lo (2002) / Mertens (2002) with skewness and kurtosis, per-period then annualised
         if is_constant(a):  # no Sharpe ratio, so no standard error (see sharpe)

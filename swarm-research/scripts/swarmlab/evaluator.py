@@ -308,7 +308,11 @@ def normalise_result(result: dict | None, error: str | None, contract: dict) -> 
             if abs(recomputed - reported) > 1e-6 + 1e-4 * abs(recomputed):
                 out["warnings"].append(f"evaluator reported score {reported:.6g} but unit scores give {recomputed:.6g}; host value used")
             score = recomputed
-            out["score_se"] = sc.score_se(arr, agg, "hac" if contract["gate"].get("se") in ("hac", "ewc") else "iid", ppy)
+            # the same view of dependence as the gate's test: the selection grid and the vault's interval are
+            # multiples of this number, and with clustered units the independent-units formula is too small
+            gate_se = contract["gate"].get("se")
+            out["score_se"] = sc.score_se(arr, agg, "hac" if gate_se in ("hac", "ewc") else ("cluster" if gate_se == "cluster" else "iid"),
+                                          ppy, clusters=out["unit_clusters"])
     elif contract.get("regime") == "statistical":
         out["error"] = "statistical regime requires unit_scores (per-unit contributions) from the evaluator"
         return out
@@ -448,6 +452,7 @@ def run_eval(
     violations = lint_candidate(entry, contract["candidate"].get("policy")) if contract["candidate"].get("kind", "").startswith("python") else []
 
     cached_from = None
+    cached_health = None
     proc_info: dict[str, Any] = {}
     if violations:
         norm = normalise_result(None, "candidate violates the sandbox policy", contract)
@@ -463,6 +468,9 @@ def run_eval(
                     "diagnostics": priv.get("diagnostics", {}), "unit_ids": ser.get("unit_ids"), "unit_scores": ser.get("unit_scores"),
                     "unit_clusters": ser.get("unit_clusters"), "warnings": []}
             proc_info = {"runtime_s": 0.0}
+            # the health verdict as first measured: on a held-out split the private record keeps no diagnostics,
+            # so an evaluator's own verdict (diagnostics.health) could not be recomputed from it
+            cached_health = priv.get("health_full")
         else:
             run = execute_evaluator(paths, contract, entry, split)
             norm = normalise_result(run["result"], run["error"], contract)
@@ -483,6 +491,8 @@ def run_eval(
         missing = _unit_gap(contract, ledger, split, cand_id, norm["unit_ids"])
         if missing:
             health = {"ok": False, "violations": health["violations"] + [missing]}
+    if cached_from is not None and isinstance(cached_health, dict) and "ok" in cached_health:
+        health = cached_health
 
     full_health = health
     if role not in OPEN_ROLES:
@@ -494,8 +504,12 @@ def run_eval(
     public: dict[str, Any] = {
         "round": round_no, "stage": stage, "seat": seat, "purpose": purpose, "split": split, "split_role": role,
         "cand_id": cand_id, "valid": bool(norm["valid"]), "error": norm["error"], "n_units": norm["n_units"],
-        "health": health, "cached_from": cached_from, "runtime_s": proc_info.get("runtime_s"),
+        "health": health, "cached_from": cached_from,
     }
+    if role in OPEN_ROLES:
+        # How long an evaluation takes is up to the candidate.  On a held-out split it would carry what the candidate
+        # computed from the held-out data past every fixed sentence, so there only the host keeps it (private proc).
+        public["runtime_s"] = proc_info.get("runtime_s")
     if note:
         public["note"] = clip(note, 300)
     if norm.get("policy_violations"):
@@ -512,8 +526,21 @@ def run_eval(
             if corr is not None:
                 public["champion_correlation"] = corr
         elif role == "selection":
-            if purpose == "explore":
+            if not health["ok"]:
+                # A candidate that breaks a hard health rule can never be released, so its score here has no use, and
+                # it is a channel: one that answers a few chosen units and declines the rest has a score that reads
+                # their outcomes.  The caller is told which rule failed (health above) and nothing else.
+                public["public_score"] = None
+                if purpose == "explore":
+                    public["feedback"] = {
+                        "mechanism": fb_cfg.get("mechanism", "bucket"), "step": float(manifest.get("selection_step") or 0.0),
+                        "beats_incumbent_by_one_paired_se": None,
+                        "note": ("no score: this candidate violates a hard health rule (see health), so it cannot be released "
+                                 "and its selection score is not shown. Find the cause on the dev split.")}
+            elif purpose == "explore":
                 ser = {"unit_ids": norm["unit_ids"], "unit_scores": norm["unit_scores"]} if norm.get("unit_scores") else None
+                if ser and norm.get("unit_clusters"):
+                    ser["unit_clusters"] = norm["unit_clusters"]  # gate.se "cluster": the incumbent bit needs them
                 pub, info = selection_feedback(contract, manifest, ledger, paths, split, norm["score"], ser)
                 public.update(public_score=pub, feedback=info)
             elif manifest.get("selection_step") is not None:
@@ -579,8 +606,11 @@ def _unit_gap(contract: dict, ledger: Ledger, split: str, cand_id: str, unit_ids
     if shared >= need * max(len(mine), len(ref_ids)):
         return None
     share = "all of them" if need >= 1.0 else f"at least {need:.0%} of them"
+    # the counts go under "value", which a held-out reply leaves out like every measured value: the candidate
+    # chooses them by choosing which units to decline
     return {"metric": "units_scored", "hard": True, "rule": f"the same units as the baseline ({share})",
-            "problem": f"scored on {len(mine)} units, {shared} of which are among the baseline's {len(ref_ids)} on this split",
+            "problem": "scored on other units than the baseline on this split",
+            "value": f"scored on {len(mine)} units, {shared} of which are among the baseline's {len(ref_ids)}",
             "why": "candidates are compared unit by unit; a candidate may not be ranked on a subset of the units"}
 
 

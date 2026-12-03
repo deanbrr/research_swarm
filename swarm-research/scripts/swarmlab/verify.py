@@ -132,6 +132,11 @@ def verify_round(paths: RunPaths, token: str, round_no: int | None = None, ids: 
                                 f"proves too much: on placebo split '{ps}', where no real effect can exist, the candidate "
                                 f"beats the placebo reference by {verdict['delta']:.4g} (SE {verdict['se']:.4g}, z {verdict['z']:.2f}). "
                                 "A gain on data with no signal means leakage or an artefact of the evaluation.")
+                        elif verdict.get("candidate_invalid"):
+                            problems.append(
+                                f"cannot be checked by the placebo control: the candidate is invalid on placebo split '{ps}' "
+                                f"({verdict['error']}). A result the control cannot score is not verified; make the "
+                                "candidate run on data that carry no signal.")
                         elif verdict.get("error"):
                             notes.append(f"placebo check on '{ps}' could not run: {verdict['error']}")
                         else:
@@ -204,9 +209,12 @@ def placebo_test(paths: RunPaths, contract: dict, ledger: Ledger, cand_id: str, 
     try:
         ref_id, _ = snapshot_candidate(paths, contract["placebo"]["reference"], int(contract["candidate"].get("max_bytes", 2_000_000)))
         ref = run_eval(paths, ref_id, split, "host", round_no, stage="placebo", purpose="replicate", token=token)
+        if not ref.get("valid"):
+            return {"fails": False, "error": f"the placebo reference is invalid there: {ref.get('error') or 'no reason given'}"}
         cand = run_eval(paths, cand_id, split, "host", round_no, stage="placebo", purpose="replicate", token=token)
-        if not (ref.get("valid") and cand.get("valid")):
-            return {"fails": False, "error": cand.get("error") or ref.get("error") or "invalid on placebo data"}
+        if not cand.get("valid"):
+            # the control cannot clear what it cannot score: a candidate can fail on purpose where there is no signal
+            return {"fails": False, "candidate_invalid": True, "error": cand.get("error") or "invalid on placebo data"}
         cs, rs = ledger.series(cand["id"]), ledger.series(ref["id"])
         if not cs or not rs:
             return {"fails": False, "error": "no unit scores on placebo data"}

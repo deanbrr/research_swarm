@@ -31,7 +31,7 @@ Then, in a new Claude Code session:
     /swarm-research:frame <your problem>
     /swarm-research:audit <a result you want checked>
 
-The three examples are indexed in `swarm-research/examples/README.md`. In each, the `problem`
+The six examples are indexed in `swarm-research/examples/README.md`. In each, the `problem`
 folder is what a swarm is pointed at; the files beside it (what was planted, the answer key,
 acceptance candidates and tests) are for the maintainer.
 

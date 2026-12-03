@@ -1,0 +1,109 @@
+{
+  "schema": "nonlinear-forecast-data/1",
+  "n_series": 12,
+  "n_drivers": 3,
+  "n_weeks_public": 624,
+  "horizon": 4,
+  "weeks_between_origins": 4,
+  "splits": {
+    "train": {
+      "role": "dev",
+      "n_origins": 78
+    },
+    "selection": {
+      "role": "selection",
+      "n_origins": 78
+    },
+    "confirm_1": {
+      "role": "confirm",
+      "n_origins": 78
+    },
+    "confirm_2": {
+      "role": "confirm",
+      "n_origins": 78
+    },
+    "confirm_3": {
+      "role": "confirm",
+      "n_origins": 78
+    },
+    "vault": {
+      "role": "vault",
+      "n_origins": 78
+    },
+    "placebo": {
+      "role": "placebo",
+      "n_origins": 78
+    }
+  },
+  "files": {
+    "public/train.npz": {
+      "bytes": 78068,
+      "sha256": "f816fa57a4c1a2dd078a7c67e18a94fa98a3531d4e849fafe32dd10bbb662152",
+      "arrays": {
+        "drivers": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            624
+          ]
+        },
+        "series": {
+          "dtype": "float64",
+          "shape": [
+            12,
+            624
+          ]
+        },
+        "week": {
+          "dtype": "int32",
+          "shape": [
+            624
+          ]
+        }
+      }
+    },
+    "sealed/future.npz": {
+      "bytes": 196612,
+      "sha256": "82f90ef948784ce176063a6a549f7336ac8a1bdbeb17520ab575ea327610f80c",
+      "arrays": {
+        "drivers": {
+          "dtype": "float64",
+          "shape": [
+            3,
+            1580
+          ]
+        },
+        "series": {
+          "dtype": "float64",
+          "shape": [
+            12,
+            1580
+          ]
+        },
+        "week": {
+          "dtype": "int32",
+          "shape": [
+            1580
+          ]
+        }
+      }
+    },
+    "sealed/placebo.npz": {
+      "bytes": 90486,
+      "sha256": "b3785851bedb15a81e79ab569f868c28f15952f2feea09e5e494c8fbb04bc0e6",
+      "arrays": {
+        "series": {
+          "dtype": "float64",
+          "shape": [
+            12,
+            940
+          ]
+        }
+      }
+    },
+    "sealed/splits.json": {
+      "bytes": 589,
+      "sha256": "50eedf46aa398d6a8247fddb881e8f9523f2f2e71f1a1b438eadb6fecb935793"
+    }
+  }
+}

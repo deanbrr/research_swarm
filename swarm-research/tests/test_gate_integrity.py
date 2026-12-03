@@ -105,6 +105,28 @@ def test_a_behaviour_twin_of_a_failed_candidate_is_not_offered_either(new_lab, k
     assert "behaves like a candidate that already failed" in why[twin.cand_id]
 
 
+def test_a_candidate_that_will_not_run_on_placebo_data_is_not_verified(new_lab, kit):
+    """The placebo control can clear only a candidate it can score.  One that fails on purpose where the data
+    carry no signal (here it recognises the placebo split by its first row) used to come back verified, with a
+    note that the control could not run, and could then be released."""
+    lab = new_lab(placebo=True)
+    marker = lab.rows("placebo")[0]["x"]
+    lab.cand("dodger", "def predict(rows):\n"
+                       f"    if rows and rows[0]['x'] == {marker!r}:\n"
+                       "        raise ValueError('not on this split')\n"
+                       "    return [2.0 * r['x'] for r in rows]\n")
+    res = lab.post_result(str(lab.workdir / "dodger.py"), "selection", seat="A.1", round_no=1, stage="r1e1",
+                          subtask="How does the slope 2 predictor that will not run on placebo data score on the selection split?")
+    out = verify_round(lab.paths, lab.token, 1)
+    problems = next(r["problems"] for r in out["refutations"] if r["id"] == res.msg_id)
+    assert any("placebo" in p and "invalid" in p for p in problems)
+    assert res.cand_id not in [q["cand_id"] for q in pick_challengers(lab.paths, 1)["qualified"]]
+    # the honest slope-2 predictor runs there and is verified
+    honest = _post(lab, kit, 2.0, seat="B.1")
+    verify_round(lab.paths, lab.token, 1)
+    assert lab.status(honest.msg_id) == "verified"
+
+
 def test_a_repeated_gate_command_returns_the_recorded_decision(lab, kit):
     _post(lab, kit, 2.0)
     verify_round(lab.paths, lab.token, 1)

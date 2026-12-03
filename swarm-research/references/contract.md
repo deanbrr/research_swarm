@@ -77,19 +77,20 @@ Paths in the contract are relative to the contract's folder.
 | `evaluator.deterministic` | Default true. `init` then scores the baseline twice on the dev split and refuses to create the run if the two scores differ; the error says how to declare the evaluator non-deterministic. An identical candidate on the same split is answered from the ledger, and a re-execution must return the identical score. With `false` nothing is answered from the ledger, and a re-execution counts as reproduced when it lands within three standard errors of the recorded score. |
 | `splits` | Split name by role; in the statistical regime a name may play only one role. `confirm` is a list of fresh slices: each gate that tests a challenger spends one, whether it releases or not (a round in which no challenger qualifies spends none). `aux` are extra open scored splits with no gate. `placebo` are control splits. |
 | `placebo.reference` | The candidate nobody can legitimately beat on placebo data (default: the baseline). `z`: how significant a placebo gain must be to refute a candidate (default 2.326, one-sided 1%). |
-| `gate.se` | How the standard error of the paired difference is computed. `ewc` (default): equal-weighted cosine long-run variance with a Student-t reference, for time-ordered units. The host estimates the lag-1 autocorrelation of the series it tests, uses fewer cosine terms than the rule of thumb floor(0.4 n^(2/3)) when that is high, and corrects the variance for the shortfall that remains. It does not refuse a slice that is too short for its persistence: the standard error then becomes so large that only an overwhelming gain passes. `iid`: independent units, t(n-1). `cluster`: units in independent groups (the evaluator returns `unit_clusters`), t(G-1); it needs at least eight clusters (with fewer no test is run and nothing is released) and is not available with the `sharpe` aggregate (such a contract is rejected). `bootstrap`: paired block bootstrap, with the block length sized from the same autocorrelation estimate; when even the longest block it allows (a quarter of the slice) would lose more than half the variance, no test is run and nothing is released. `hac`: textbook Newey-West with a normal reference, kept for comparison only: it releases too often on autocorrelated data. For the `median` and `neg_rmse` aggregates the gate uses the bootstrap whatever `se` says. Under every method a slice of fewer than 8 units releases nothing. The measured release rates under no true gain, and the two cases `ewc` does not handle well, are in "How often the gate releases by chance". |
+| `gate.se` | How the standard error of the paired difference is computed. `ewc` (default): equal-weighted cosine long-run variance with a Student-t reference, for time-ordered units. The host estimates the lag-1 autocorrelation of the series it tests, uses fewer cosine terms than the rule of thumb floor(0.4 n^(2/3)) when that is high, and corrects the variance for the shortfall that remains. It does not refuse a slice that is too short for its persistence: the standard error then becomes so large that only an overwhelming gain passes. `iid`: independent units, t(n-1). `cluster`: units in independent groups (the evaluator returns `unit_clusters`), t(G-1); it needs at least eight clusters (with fewer no test is run and nothing is released) and is not available with the `sharpe` aggregate (such a contract is rejected). `init` stops if the evaluator returns no `unit_clusters` for the baseline. `bootstrap`: paired block bootstrap, with the block length sized from the same autocorrelation estimate; when even the longest block it allows (a quarter of the slice) would lose more than half the variance, no test is run and nothing is released. `hac`: textbook Newey-West with a normal reference, kept for comparison only: it releases too often on autocorrelated data. For the `median` and `neg_rmse` aggregates the gate uses the bootstrap whatever `se` says. Under every method a slice of fewer than 8 units releases nothing. The measured release rates under no true gain, and the two cases `ewc` does not handle well, are in "How often the gate releases by chance". |
 | `gate.ewc_dof`, `gate.block` | Optional. A fixed number of cosine terms for `ewc`, or a fixed block length for `bootstrap`. A fixed value is used as given: no allowance for persistence, no correction, no refusal. Set `ewc_dof` when you know that the dependence between units has a short, fixed reach which a lag-1 autocorrelation overstates, above all for overlapping units (7-day forecasts from daily origins). The demand-forecast example sets `"ewc_dof": 6`. |
 | `gate.z` | Release threshold, stated in standard errors (1.645 = one-sided 5%). The decision is taken on the p-value from the statistic's own reference distribution, so on a short slice the same 5% requires a somewhat larger multiple. |
+| `gate.min_effect` | The smallest gain that is released (default 0): the challenger's gain on the slice must be larger than this as well as significant. Set it when a candidate can be a little ahead on most slices and far behind on a few, as with scores that turn on rare events: the test alone releases such a candidate often (the third case under "How often the gate releases by chance"). The placebo control does not use it. |
 | `gate.alpha_schedule` | `fixed`: every gate tests at `z`. `spending`: the r-th gate tests at alpha x 6/(pi^2 r^2), so that all releases of a run together are valid at alpha. |
 | `gate.reuse` | `fresh` (default): one new slice per gate; a spent slice's statistics are published. `alpha_spending`: a single confirmation slice, reused; it requires `gate.max_gates`. Each gate tests at alpha divided by `gate.max_gates` (Bonferroni), and a gate beyond that many is refused (`no_slice`). Because the slice will be tested again, the gate's reply, the public gate record and the blackboard announcement carry the decision, the rule and the threshold, and no statistics; those stay with the host until certification. `state` reports the planned gates that remain as `splits.confirm_left`. Use only when data cannot support several slices. |
 | `gate.max_gates` | The number of gates planned on a reused slice. Required with `reuse: alpha_spending`: a contract that leaves it out is rejected. The contract is frozen at `init`, so the loop's `rounds` argument does not change it: set it to the number of gates you will actually run. |
 | `gate.min_shared_units` | The share of units that two candidates must have in common to be compared, between 0.5 and 1.0. Default 1.0: challenger and incumbent must be scored on exactly the same units, so a candidate cannot improve its comparison by returning no score for its worst units. The host applies it when it scores a candidate on a split where the baseline has been scored (`init` scores the baseline on the dev and selection splits): a candidate scored on other units than the baseline there gets the hard health violation `units_scored` and is never a finalist. A challenger that cannot be paired with the incumbent on the confirmation slice is recorded as `invalid`: the slice is spent and the candidate has had its attempt. Lower the share only for an evaluator that legitimately drops units. |
 | `gate.require_wilcoxon` | Also require a one-sided Wilcoxon signed-rank test to agree, so a few units cannot carry the mean. Sensible when units are instances. |
 | `gate.max_challengers` | Challengers per gate (default 1). With more, Holm's correction is applied on the shared slice. |
-| `selection_feedback` | What the swarm learns from the selection split. `bucket`: the score rounded to a grid of `step_se` standard errors of the incumbent, plus one bit (does it beat the incumbent by one paired standard error?). The grid starts at the baseline's standard error and is re-anchored on each released champion, so it stays about as fine as the differences that still matter. `ladder`: a new value only when the run's best is beaten by more than a step. `raw`: exact (exact regime). `budget_per_stage` (default 2; 0 switches the budget off): the distinct candidates a seat may bring to the selection split per stage. Stage labels come from the caller, so a second bound is counted on the host's clock: at most `budget_per_stage` x `max_stages_per_round` (default 4) distinct candidates per seat between two round closes, whatever labels are used (a round is closed by its gate decision or by `round save`). A look is reserved under a lock before the evaluator runs, so looks launched together cannot exceed either bound. The exact selection scores stay with the host, which uses them to rank finalists and choose the challenger; seats see only the coarse value and a finalist's rank. |
+| `selection_feedback` | What the swarm learns from the selection split. `bucket`: the score rounded to a grid of `step_se` standard errors of the incumbent, plus one bit (does it beat the incumbent by one paired standard error?). The grid starts at the baseline's standard error and is re-anchored on each released champion, so it stays about as fine as the differences that still matter. That standard error of a single score follows `gate.se` for a `mean` or `sum` aggregate: cluster-robust under `cluster` (with at least eight clusters, the number the gate needs to run a test; independent units below that), Newey-West under `ewc` and `hac`, independent units otherwise. For `median` it is that of the mean times sqrt(pi/2) (the ratio for normal units), for `neg_rmse` the delta method on the mean squared error, and for `sharpe` the Lo-Mertens formula, which takes periods as independent whatever `gate.se` says. `min_step` (default 0) is a floor on the step. When the baseline's selection score has no standard error (fewer than 8 units, or no spread) and `min_step` is 0, `init` stops: a step of 0 would show seats exact scores. The vault's 95% interval for the champion's score is built from the same standard error, with the multiple read from Student-t on G-1 degrees of freedom when it came from G clusters, and 1.96 otherwise. `ladder`: a new value only when the run's best is beaten by more than a step. `raw`: exact (exact regime). `budget_per_stage` (default 2; 0 switches the budget off): the distinct candidates a seat may bring to the selection split per stage. Stage labels come from the caller, so a second bound is counted on the host's clock: at most `budget_per_stage` x `max_stages_per_round` (default 4) distinct candidates per seat between two round closes, whatever labels are used (a round is closed by its gate decision or by `round save`). A look is reserved under a lock before the evaluator runs, so looks launched together cannot exceed either bound. The exact selection scores stay with the host, which uses them to rank finalists and choose the challenger; seats see only the coarse value and a finalist's rank. |
 | `health` | Limits on evaluator metrics: `{metric, op, value, why}`. `metric`, `op` (`<=`, `>=`, `<`, `>`, `==`, `!=`) and `value` are required, and `value` must be a number for the four ordering operators. `"hard": false` makes a rule a warning; `"required": false` allows the metric to be absent. A candidate that violates a hard limit is never released, and a hard violation on the vault makes the certificate `unconfirmed`. A missing required metric, or a metric that is not a number where the rule needs one, is a violation. |
 | `baseline.path` | The naive incumbent. `init` scores it on the dev split and on the selection split and fails if it is invalid on either. |
-| `verification.profile` | `finance`, `predictive`, `optimization`; defaults to `domain`. `options.horizon` (forecast horizon for the Diebold-Mariano test), `options.sense` (`min` or `max` for optimization). |
+| `verification.profile` | `finance`, `predictive`, `optimization`; defaults to `domain`. `options.horizon`: the forecast horizon of the certificate's Diebold-Mariano test, counted in scored units and not in calendar time. The test allows for autocorrelation of the per-unit differences up to lag `horizon` - 1, so the value is the number of consecutive units whose targets overlap: 1 (the default) when no target belongs to two units, as for four-week forecasts scored from origins four weeks apart, and 7 for seven-day forecasts scored from every daily origin (the demand-forecast example). `options.sense` (`min` or `max` for optimization). |
 | `defaults` | `groups`, `seats`, `rounds`. Informational: `state` shows them, and neither the host nor the loop acts on them (the loop takes its scale from its own presets and arguments). |
 | `blackboard` | `read_budget_per_stage` (default 12): full reads of other seats' messages per seat per stage; coordination roles are not capped. `decay` (default 0.9): per-round decay of the citation weight that ranks search results. |
 
@@ -139,10 +140,16 @@ What the caller is told depends on the split's role:
 | role | score | metrics | diagnostics | per-unit scores | who may call |
 |---|---|---|---|---|---|
 | dev, aux | exact, with standard error | all | yes | yes (file) | any seat, with its key; unlimited |
-| selection | coarse | health pass/fail and the rule that failed | no | no | any seat, with its key; within the look budget |
+| selection | coarse; none when a hard health rule fails | health pass/fail and the rule that failed | no | no | any seat, with its key; within the look budget |
 | confirm | none | health pass/fail and the rule that failed | no | no | the gate |
 | vault | none until certification | no | no | no | certification, once |
 | placebo | none | no | no | no | `verify` and `certify` |
+
+A selection score is not shown for a candidate that violates a hard health rule: such a candidate
+cannot be released, and a candidate that answers a few chosen units and declines the rest would have
+a score that reads the outcomes of those units. How long an evaluation took (`runtime_s`) is in
+the reply and the public record for dev and aux splits only; the host keeps it for the others (the
+ledger's time stamps still show it to about a second; see "What the host does not check").
 
 `swarm eval` only ever scores for exploration: on a confirmation slice, the vault or a placebo
 split it is refused, and the refusal is logged. One command scores a candidate on any split and
@@ -281,7 +288,8 @@ evaluator as a service on another machine or account.
   the vault by the contract's test, or violates a hard health limit there. `supported`: it does,
   but a secondary check is missing or adverse (the replication, the adversarial review,
   "mechanical verification: not run" when no standing host verdict is on the champion's result,
-  a reproducibility check that could not be run, a vault that had been opened before).
+  a reproducibility check or a placebo control that could not be run, a vault that had been
+  opened before).
   `certified`: otherwise. One standing reviewer refutation of the champion makes the adversarial
   review fail; verdicts are not tallied. A verdict its author withdrew is listed in the
   certificate (`standing: false`) and not counted.
@@ -315,6 +323,25 @@ evaluator as a service on another machine or account.
   counts every message that got no host verdict: those results, and every fact, dead end, method
   or source that rests on a file or a URL and not on an evaluation, which the host never
   re-executes.
+- **A candidate written to signal.** The evaluator's fixed failure sentences, the coarse grid and
+  the look budget keep a candidate that does its job from passing held-out data to the swarm by
+  accident. They do not stop a candidate written to do it. Such a candidate can still make its own
+  coarse score worse by an amount it computes from the held-out data, choose which fixed sentence
+  or which health rule it ends with, and choose how long it runs: the kit puts run times in replies
+  and records for open splits only, but the seat that asked can time its own command, every seat
+  can read the time stamps of the ledger (a look is stamped when it is reserved and when it is
+  recorded), and the kit does not pad evaluations to a fixed length. The z of the placebo
+  control, which the host's verdict reports, is one more such number. Such a candidate can also
+  tell a placebo split from a real one by what it is handed, and keep a leak quiet there: the
+  control catches leaks that are not hidden from it, and `verify` refutes a result whose
+  candidate will not run on the placebo split at all. What a seat learns this way comes from the
+  splits it is reused on, the selection split and the placebo split, and with `gate.reuse`
+  `alpha_spending` also the one confirmation slice that every planned gate tests (the split of
+  alpha pays for the number of looks, not for what a challenger passes on to the next one). With
+  fresh slices it cannot reach a decision of the run: a release needs a fresh confirmation slice,
+  which the gate that reads it spends, and the certificate needs the vault, which is opened once,
+  after the search. For hostile code, run the evaluator as a service on another machine or
+  account, with a fixed time per evaluation.
 - **What does not go through it.** The audit log has no record of a process that reads `.host/`
   or the sealed data directly, or that rewrites the host's files. A stage passed with a
   stage-free key is the caller's own statement; only a stage key binds it. In a run without seat
@@ -338,7 +365,22 @@ evaluator as a service on another machine or account.
 - Keep the vault at least as large as a confirmation slice, and never look at it.
 - A placebo split is the same kind of data with the link between inputs and outcomes destroyed
   (for example, outcomes permuted in time). Check that an honest strong candidate shows no gain on
-  it before relying on it.
+  it before relying on it. Two rules from the examples:
+  - Build it from the period it mirrors and the data before it, never from a confirmation slice
+    or the vault. Every selection result is run on it, so whatever it holds reaches candidates
+    before those slices are opened, undated or not.
+  - When the placebo reference states one level for every unit of the period, estimated from
+    history (a loss rate, the share of each class), a permutation keeps the level of the period,
+    and the reference's error in it is the same on every unit, which the paired test's standard
+    error does not see: copies of the reference moved by a hair are flagged too often. Draw the
+    placebo outcomes at the reference's own forecast instead, unit by unit, so that no forecast
+    can beat it in expectation. In `examples/coinvest-screen` the reference with 0.001 added or
+    taken away was flagged in 4.5% and 5.3% of 1,000 simulated worlds with outcomes permuted over
+    the period, 0.9% and 2.8% with outcomes permuted within each year, and 0.4% and 0.7% with
+    drawn ones, at a 1% threshold. A reference that follows each series (the median of its own
+    history) does not have this problem when each series is permuted on its own: near-copies of
+    the references of `examples/demand-forecast` and `examples/nonlinear-forecast` were flagged in
+    at most 0.1% and 1.05% of the simulated placebo splits.
 
 ## How often the gate releases by chance
 
@@ -373,9 +415,9 @@ have released: 10,000 slices a cell for `ewc` (Monte Carlo error about 0.002), 4
   `gate.se`.
 
 What these figures are not: a simulation of the whole procedure (several candidates, the best on
-the selection split sent to a fresh slice), and a guarantee outside AR(1)-shaped dependence. Two
-cases are known not to be handled well, because the host reads persistence from the lag-1
-autocorrelation only:
+the selection split sent to a fresh slice), and a guarantee outside AR(1)-shaped dependence. Three
+cases are known not to be handled well, the first two because the host reads persistence from the
+lag-1 autocorrelation only:
 
 - **Persistence hidden under noise.** A slowly moving component under white noise has a small
   lag-1 autocorrelation and a long memory. For an AR(1) with coefficient 0.9 plus white noise of
@@ -390,6 +432,22 @@ autocorrelation only:
   data can fix `gate.ewc_dof`; the value is then used as given. The demand-forecast example does
   (`"ewc_dof": 6`, the rule-of-thumb value floor(0.4 n^(2/3)) for its slices of about 70
   origins), so the rate measured for that design is the 0.063, not 0.05.
+- **A small gain on most slices and a large loss on a few.** A candidate that stops allowing for
+  something rare (a probability pushed to nothing for an outcome that occurs on few units) is a
+  little ahead on every unit of a slice in which the rare thing does not happen, with next to no
+  variation, and far behind on a slice in which it does. The test passes it on the first kind of
+  slice. Measured in the two examples that score probabilities: a copy of a sound candidate that
+  is worse on average was released on 0.35 to 0.50 of fresh confirmation slices
+  (`examples/trade-check` and `examples/coinvest-screen`; each README has a section "The minimum
+  gain"). `gate.require_wilcoxon` did not change that: every difference has the same sign.
+  `gate.min_effect` does. With a floor of 0.001 and of 0.002 of the score in those contracts, the
+  most successful of the copies that were built to clear a floor was released on 0.031 and 0.053
+  of the slices. Challengers that were really better lost little: in `examples/trade-check` one
+  whose gain was near the floor was released on 27 of 100 slices with it and on 30 without. Point
+  forecasts scored by absolute error did not show the weakness: in `examples/nonlinear-forecast`
+  no copy of the kind was released on more than 0.028 of 180 slices, and that contract has no
+  floor. Nothing sets the floor for you: size it on your own score, from the largest gain that a
+  slice without the rare event can give a candidate that bets on its absence.
 
 ## Checking a contract
 
@@ -403,7 +461,8 @@ uv run "<kit>/scripts/swarm.py" --run scratch_run --key <host key> probe --candi
 
 `init` fails with a list of problems if the contract is inconsistent (a section of the wrong
 type, text where a number belongs, a missing split, a bad health rule), and with a stated reason
-if the baseline is invalid or the evaluator is not deterministic. It prints `host_key`: the third
+if the baseline is invalid, the evaluator is not deterministic, a clustered gate gets no cluster
+labels, or the selection grid would have a step of 0 (allowed only with `"mechanism": "raw"`). It prints `host_key`: the third
 line uses it to mint the key of a test seat, the fourth scores a candidate as that seat on the
 dev split. The last line is the acceptance test of a held-out split: `probe` returns the exact
 score, and the run it touched can never be certified, so do this on a scratch run and start the

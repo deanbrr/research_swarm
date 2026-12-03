@@ -1,0 +1,31 @@
+{
+  "n_public": 250,
+  "n_days": 650,
+  "splits": {
+    "selection": {
+      "first_day": 251,
+      "last_day": 330
+    },
+    "confirm_1": {
+      "first_day": 331,
+      "last_day": 410
+    },
+    "confirm_2": {
+      "first_day": 411,
+      "last_day": 490
+    },
+    "confirm_3": {
+      "first_day": 491,
+      "last_day": 570
+    },
+    "vault": {
+      "first_day": 571,
+      "last_day": 650
+    },
+    "placebo": {
+      "first_day": 251,
+      "last_day": 330,
+      "labels": "placebo.npz"
+    }
+  }
+}

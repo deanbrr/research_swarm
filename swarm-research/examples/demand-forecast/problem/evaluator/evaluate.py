@@ -41,9 +41,10 @@ score and loses the release.
 Held-out splits
 ---------------
 On every split except the dev split the result says nothing that the candidate can shape: its
-prints are discarded and a failure is reported as one fixed sentence naming the stage (import,
-fit or predict).  A candidate is handed held-out history at prediction time, and an error message
-is the easiest way to carry it out.
+prints are discarded and a failure is reported as one fixed sentence, which names the stage
+(import, fit or predict), says that some origin had no usable forecast, or reads "the candidate
+exceeded the time budget of <N> s" (N is ``--time-budget``).  A candidate is handed held-out
+history at prediction time, and an error message is the easiest way to carry it out.
 
 In-process runner
 -----------------
@@ -127,9 +128,10 @@ def load_split(public_dir: str | Path, sealed_dir: str | Path | None, split: str
     """Everything needed to score one split, with nothing dated after its last target day.
 
     Returns ``{"data", "train", "scale", "origins", "held_out", "split"}``.  ``data`` holds the full
-    timeline up to the split's last target day; ``train`` is the public dev period (what ``fit``
-    receives); ``scale`` is always computed from the real dev period; ``origins`` are the forecast
-    origins ``first_target - 1 .. last_target - HORIZON``.
+    timeline up to the split's last target day (on the placebo split ``demand`` and ``shipped`` are
+    those days shuffled within each series, from the split's target file); ``train`` is the public
+    dev period (what ``fit`` receives); ``scale`` is always computed from the real dev period;
+    ``origins`` are the forecast origins ``first_target - 1 .. last_target - HORIZON``.
     """
     train = _load_npz(Path(public_dir) / "train.npz")
     for key in SERIES_KEYS + CALENDAR_KEYS + ("category",):
@@ -160,19 +162,19 @@ def load_split(public_dir: str | Path, sealed_dir: str | Path | None, split: str
             data[k] = np.concatenate([data[k], np.asarray(later[k], dtype=float)], axis=1)
         for k in CALENDAR_KEYS:
             data[k] = np.concatenate([data[k], np.asarray(later[k], dtype=np.int64)])
-        if spec.get("targets"):  # placebo: shuffled demand and shipped for the whole timeline
+        for k in SERIES_KEYS:
+            data[k] = np.ascontiguousarray(data[k][:, : last + 1])
+        for k in CALENDAR_KEYS:
+            data[k] = np.ascontiguousarray(data[k][: last + 1])
+        if spec.get("targets"):  # placebo: demand and shipped of days 0 .. last, shuffled within those days
             name = str(spec["targets"])
             if Path(name).name != name:
                 raise EvaluationError("splits.json names a target file outside the sealed directory")
             shuffled = _load_npz(sealed / name)
             for k in ("demand", "shipped"):
                 if shuffled[k].shape != data[k].shape:
-                    raise EvaluationError("placebo targets do not match the timeline")
-                data[k] = np.asarray(shuffled[k], dtype=float)
-        for k in SERIES_KEYS:
-            data[k] = np.ascontiguousarray(data[k][:, : last + 1])
-        for k in CALENDAR_KEYS:
-            data[k] = np.ascontiguousarray(data[k][: last + 1])
+                    raise EvaluationError("placebo targets do not cover exactly days 0 to the split's last target day")
+                data[k] = np.ascontiguousarray(shuffled[k], dtype=float)
 
     n_days = data["demand"].shape[1]
     if any(data[k].shape != (n_series, n_days) for k in SERIES_KEYS) or any(data[k].shape != (n_days,) for k in CALENDAR_KEYS):
@@ -407,6 +409,7 @@ def worker_main(candidate_path: str, quiet: bool) -> int:
     are replaced (stdin by the null device, stdout by stderr, or by the null device on held-out
     splits), so nothing the candidate prints can reach, or be mistaken for, the protocol stream.
     """
+    sys.dont_write_bytecode = True  # importing the candidate must not leave a __pycache__ next to it
     inbox, outbox = os.fdopen(os.dup(0), "rb"), os.fdopen(os.dup(1), "wb")
     null = os.open(os.devnull, os.O_RDWR)
     os.dup2(null, 0)
@@ -464,6 +467,7 @@ def run_candidate_isolated(candidate_path: str | Path, bundle: dict, budget_s: f
     command = [sys.executable, str(Path(__file__).resolve()), "--worker", str(candidate_path), "quiet" if quiet else "loud"]
     env = dict(os.environ)
     env.update({name: "1" for name in THREAD_LIMITS})  # one thread: the same bits on every run, whatever the machine is doing
+    env["PYTHONHASHSEED"] = "0"  # the same order of iteration over sets of strings, however the evaluator was started
     proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL if quiet else None, env=env)
     expired = threading.Event()
@@ -609,7 +613,14 @@ def dev_diagnostics(bundle: dict, scored: dict) -> dict:
 
 
 def result_from_forecasts(bundle: dict, forecasts: np.ndarray) -> dict:
-    """The evaluator's result object for a full set of forecasts."""
+    """The evaluator's result object for a full set of forecasts.
+
+    On a held-out split an origin without any usable forecast makes the evaluation invalid with one
+    fixed sentence: at how many origins a candidate returns nothing usable is the candidate's to
+    choose, so the count that ``score_forecasts`` reports could carry out what it was shown.
+    """
+    if bundle["held_out"] and not usable_cells(forecasts).any(axis=(1, 2)).all():
+        raise EvaluationError(f"the candidate gave no usable forecast at one or more origins; {WITHHELD}")
     scored = score_forecasts(forecasts, actuals(bundle), bundle["scale"])
     result = {
         "valid": True, "error": None, "score": scored["score"],

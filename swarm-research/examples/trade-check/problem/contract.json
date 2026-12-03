@@ -1,0 +1,63 @@
+{
+  "schema": "swarm-contract/1",
+  "name": "trade-check",
+  "domain": "predictive",
+  "regime": "statistical",
+  "problem_statement": "PROBLEM.md",
+
+  "objective": {
+    "metric": "negative multi-class Brier score of ticket checks",
+    "aggregate": "mean",
+    "description": "One unit per trading day: minus the mean over the day's tickets of the squared distance between the six probabilities a checker gives (clean, price, side, size, duplicate, stale) and the truth. Higher is better; 0 is a perfect check, -2 the worst possible one."
+  },
+
+  "candidate": {
+    "kind": "python_file",
+    "entry": "candidate.py",
+    "interface_doc": "CANDIDATE.md",
+    "max_bytes": 200000,
+    "policy": {
+      "lint": true,
+      "allowed_imports": ["numpy", "scipy", "math", "statistics", "itertools", "functools", "collections", "bisect", "heapq"],
+      "extra_banned_names": ["__file__", "__array_interface__", "__array_struct__"],
+      "extra_banned_attrs": ["testing", "rundocs", "doctest", "extbuild", "test", "get_type_hints", "stride_tricks", "as_strided"]
+    }
+  },
+
+  "evaluator": {
+    "dir": "evaluator",
+    "timeout_s": 300,
+    "deterministic": true,
+    "command": ["{python}", "{evaluator_dir}/evaluate.py", "--candidate", "{candidate}", "--split", "{split}",
+                "--out", "{out}", "--public", "{public_dir}", "--sealed", "{sealed_dir}"]
+  },
+
+  "data": {"public_dir": "data/public", "sealed_dir": "data/sealed", "manifest": "data/manifest.json"},
+
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm": ["confirm_1", "confirm_2", "confirm_3"],
+    "vault": "vault",
+    "aux": [],
+    "placebo": ["placebo"]
+  },
+
+  "placebo": {"reference": "baseline/placebo_reference.py", "z": 2.326},
+
+  "gate": {"aggregate": "mean", "se": "ewc", "z": 1.645, "min_effect": 0.001, "max_challengers": 1,
+           "alpha_schedule": "fixed", "reuse": "fresh", "require_wilcoxon": false},
+
+  "selection_feedback": {"mechanism": "bucket", "step_se": 1.0, "budget_per_stage": 2},
+
+  "health": [
+    {"metric": "coverage", "op": ">=", "value": 1.0,
+     "why": "every ticket needs a usable row of six probabilities: a checker that gives no answer for the tickets it finds hard has not checked them"},
+    {"metric": "bad_output_share", "op": "<=", "value": 0.0,
+     "why": "on no trading day may a row be missing, not finite, negative or not sum to 1"}
+  ],
+
+  "baseline": {"path": "baseline/candidate.py"},
+  "verification": {"profile": "predictive", "options": {"horizon": 1}},
+  "defaults": {"groups": 3, "seats": 2, "rounds": 3}
+}

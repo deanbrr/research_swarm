@@ -92,7 +92,8 @@ M = 10 and 2.5 for M = 100. That is why the selection score is never the result.
 ## What the certificate reports for a predictive run
 
 The vault comparison (paired mean gain with its standard error), a Diebold-Mariano test at the
-problem's horizon, relative skill over the baseline, units won and lost, stability across the two
+horizon of `verification.options.horizon` (counted in scored units: 1 when no target belongs to two
+units, whatever the calendar horizon of the forecasts), relative skill over the baseline, units won and lost, stability across the two
 halves of the vault and across clusters where the evaluator supplies them, and a model confidence
 set over the swarm's trials when there are enough of them.
 
@@ -104,9 +105,11 @@ set over the swarm's trials when there are enough of them.
   the origin, so the gate's standard error reflects the dependence.
 - Scale errors per series by an in-sample naive error, so no single large series dominates.
 - Health gates: coverage of all series, share of non-finite or out-of-range forecasts.
-- A placebo split with the target permuted in time within each series, and a reference that
+- A placebo split with the target permuted in time within each series, over the period it mirrors
+  and the data before it (never over the confirmation slices or the vault), and a reference that
   predicts the median of the history it has been shown. Check that a strong honest candidate
-  does not beat it there.
+  does not beat it there, and that copies of the reference moved a little are flagged no more
+  often than the threshold says (`contract.md`, "Designing the slices").
 
 ## Limits
 

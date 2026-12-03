@@ -191,8 +191,9 @@ def test_planted_effects_can_be_learned_from_the_public_data(prepare, world):
 
 def test_placebo_targets_are_a_joint_permutation_without_time_structure(prepare, world):
     demand, shipped = prepare.placebo_targets(world, prepare.PLACEBO_SEED)
-    y, sh = world["demand"], world["shipped"]
-    assert demand.shape == y.shape and not np.array_equal(demand, y)
+    days = prepare.layout()["splits"]["placebo"]["last_target"] + 1  # days 0 .. 818, up to the end of the selection split
+    y, sh = world["demand"][:, :days], world["shipped"][:, :days]
+    assert demand.shape == y.shape == (50, 819) and not np.array_equal(demand, y)
     for s in range(y.shape[0]):
         assert np.array_equal(np.sort(demand[s]), np.sort(y[s]))
         assert sorted(zip(demand[s].tolist(), shipped[s].tolist())) == sorted(zip(y[s].tolist(), sh[s].tolist()))
@@ -209,13 +210,38 @@ def test_placebo_targets_are_a_joint_permutation_without_time_structure(prepare,
         return float(((c[:, 7:] * c[:, :-7]).sum(axis=1) / (c * c).sum(axis=1)).mean())
 
     def promo_lift(v):
-        on = world["promo"][regular] > 0
+        on = world["promo"][regular][:, :days] > 0
         return float(np.mean([np.log(v[i][on[i]].mean() / v[i][~on[i]].mean()) for i in range(v.shape[0])]))
 
-    # the lag-7 autocorrelation of one shuffled series has standard error 1/sqrt(1162) = 0.03; the mean of 42 far less
+    # the lag-7 autocorrelation of one shuffled series has standard error 1/sqrt(819) = 0.035; the mean of 42 far less
     real, fake = y[regular].astype(float), demand[regular].astype(float)
     assert weekly_autocorrelation(real) > 0.25 and abs(weekly_autocorrelation(fake)) < 0.03
     assert promo_lift(real) > 0.3 and abs(promo_lift(fake)) < 0.05
+
+
+def test_placebo_data_hold_no_value_of_a_later_day(prepare, prove, ev, world, tmp_path):
+    """The host scores every selection result on the placebo split, and a candidate is handed its history
+    there: no value of a day after the selection split (the gap, the confirmation slices, the vault) may be in it."""
+    last = prepare.layout()["splits"]["placebo"]["last_target"]
+    assert last == prepare.layout()["splits"][prepare.PLACEBO_MIRRORS]["last_target"] == 818
+    altered = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in world.items()}
+    for key in ("demand", "shipped"):
+        altered[key][:, last + 1 :] = 10**6 + np.arange(altered[key].shape[1] - last - 1)  # values no earlier day has
+    for got, again in zip(prepare.placebo_targets(world), prepare.placebo_targets(altered)):
+        assert got.shape == again.shape == (50, last + 1) and np.array_equal(got, again) and again.max() < 10**6
+    in_memory = [prove.world_bundle(w, "placebo")["data"] for w in (world, altered)]
+    for key in in_memory[0]:
+        assert np.array_equal(in_memory[0][key], in_memory[1][key]), key
+    from_files = ev.load_split(PUBLIC, SEALED, "placebo")["data"]
+    with np.load(SEALED / "placebo.npz") as z:
+        assert sorted(z.files) == ["demand", "shipped"] and z["demand"].shape == z["shipped"].shape == (50, last + 1)
+        assert np.array_equal(from_files["demand"], z["demand"]) and np.array_equal(from_files["shipped"], z["shipped"])
+    # a target file that covers more days than the split is refused, not cut down
+    prepare.build(tmp_path)
+    longer = {k: world[k].astype(np.int32) for k in ("demand", "shipped")}
+    (tmp_path / "sealed" / "placebo.npz").write_bytes(prepare.npz_bytes(longer))
+    with pytest.raises(ev.EvaluationError, match="do not cover exactly"):
+        ev.load_split(tmp_path / "public", tmp_path / "sealed", "placebo")
 
 
 # ===================================================================================== oracle
@@ -523,7 +549,7 @@ BAD_CANDIDATES = {
     "nothing usable at one origin": (
         "import numpy as np\ndef predict(history, future):\n"
         "    out = history['demand'][:, -7:].copy()\n    if history['day'][-1] == 400:\n        out[:] = np.nan\n    return out\n",
-        "no usable forecast"),
+        "1 origin(s) have no usable forecast"),
 }
 
 
@@ -563,6 +589,20 @@ def test_held_out_splits_reveal_nothing_a_candidate_controls(ev, tmp_path, capfd
     assert in_process(ev, broken_import, "vault")["error"] == "the candidate failed during import; " + ev.WITHHELD
     no_predict = write_candidate(tmp_path, "x = 1\n", "nop.py")
     assert in_process(ev, no_predict, "vault")["error"] == "the candidate failed during import; " + ev.WITHHELD
+    # at how many origins a candidate returns nothing usable is its own choice, here made from a sealed day: the count is not reported
+    unanswered = (
+        "import numpy as np\nCALLS = [0]\ndef predict(history, future):\n    CALLS[0] += 1\n"
+        "    out = np.array(history['demand'][:, -7:], dtype=float)\n"
+        "    if CALLS[0] <= {count}:\n        out[:] = np.nan\n    return out\n")
+    silent = {"valid": False, "error": "the candidate gave no usable forecast at one or more origins; " + ev.WITHHELD}
+    from_sealed_day = write_candidate(tmp_path, unanswered.format(count="int(history['demand'][0, 730]) % 60 + 5"), "count.py")
+    for split in HELD_OUT + ["placebo"]:
+        assert in_process(ev, from_sealed_day, split) == silent, split
+    # the same sentence whatever the count is; the dev split, which is public, still reports it (400 means every origin: 78 there, 358 on dev)
+    for count, on_dev in ((1, 1), (2, 2), (40, 40), (400, 358)):
+        path = write_candidate(tmp_path, unanswered.format(count=count), f"count_{count}.py")
+        assert in_process(ev, path, "selection") == silent, count
+        assert in_process(ev, path, "train") == {"valid": False, "error": f"{on_dev} origin(s) have no usable forecast at all"}, count
 
 
 def test_unusable_forecasts_are_excluded_and_reported(ev, tmp_path, scored):

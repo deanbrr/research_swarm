@@ -184,8 +184,8 @@ folder keeps everything already posted; launching again on the same folder carri
   host command yourself after a run, the solve skill does it for you with the run's own token.
 - **Tests.** From `swarm-research/`:
   `uv run --no-project --python 3.12 --with numpy --with scipy --with pytest python -m pytest tests examples -q -p no:cacheprovider`
-  (about six minutes; 1,390 tests) and `uv run tests/check_workflows.py` (a free dry run of the
-  workflow scripts).
+  (1,797 tests; 8 to 15 minutes on the machine this was written on) and
+  `uv run tests/check_workflows.py` (a free dry run of the workflow scripts).
 
 ## 11. What has been run live, and what has not
 
@@ -194,10 +194,10 @@ a certificate; deep research, long-shot hypotheses and the plan; two sessions on
 question with no scorer. The records are in `live_runs/`.
 
 Not yet run live: a `wide` run past its plan (the six lines, the gate and the certificate; only
-its research and plan were run), the `standard` and `deep` sizes, the facility-location and
-demand-forecast examples, the ladder on the current build, research the director requests in
-later rounds, and the scout that maps an existing codebase. These pass the tests and the dry run
-only.
+its research and plan were run), the `standard` and `deep` sizes, the facility-location,
+demand-forecast, coinvest-screen, nonlinear-forecast and trade-check examples, the ladder on the
+current build, research the director requests in later rounds, and the scout that maps an existing
+codebase. These pass the tests and the dry run only.
 
 Not shown at all: that a swarm beats the same budget spent on independent agents. The one
 comparison made, on a toy problem with an earlier build, came out level.

@@ -75,7 +75,8 @@ exactly as its task gives it, and lets it finish.
 * `valid: false` means the candidate was rejected: read `error`,
   `policy_violations` and `stderr_tail`.
 * `health.ok: false` means a health gate is violated. Such a candidate can
-  never be released, however high its score.
+  never be released, however high its score, and on the selection split its
+  score is not shown. Find the cause on the dev split.
 * Candidates must be pure functions of the data the evaluator hands them: no
   file, network or interpreter access. `lint` tells you before you spend a run.
 * The reply's `id` (e.g. `E000123`) is what you cite as evidence.

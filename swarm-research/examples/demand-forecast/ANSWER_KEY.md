@@ -59,12 +59,14 @@ Regime shifts by block: two before the dev scoring period (days 245, 276), five 
 the selection block (day 760), one in `confirm_1` (845), two in `confirm_2` (918, 983), one in
 `confirm_3` (1058), none in the vault block.
 
-**The placebo split.** `demand` and `shipped` of every series are permuted over the whole timeline,
-one independent permutation per series, the two columns together. The covariates stay where they
-were. After the shuffle a day's value is exchangeable with any other day's, so neither the calendar,
-nor the covariates, nor the order of the history says anything about a future value. The reference
-there is `problem/baseline/placebo_reference.py`: the median of the history, which is the best
-forecast of an exchangeable value under absolute error.
+**The placebo split.** `demand` and `shipped` of every series are permuted over days 0 to 818, the
+days up to the last target day of the selection split that the placebo split mirrors: one
+independent permutation per series, the two columns together. Days 819 to 1,161 take no part, so no
+value of the confirmation slices or the vault is in the placebo data. The covariates stay where they
+were. After the shuffle a day's value is exchangeable with that of any other of those days, so
+neither the calendar, nor the covariates, nor the order of the history says anything about a future
+value. The reference there is `problem/baseline/placebo_reference.py`: the median of the history,
+which is the best forecast of an exchangeable value under absolute error.
 
 ## The planted structure
 
@@ -99,12 +101,12 @@ Under absolute error no forecast has a lower expected loss.
 
 | candidate | lint | health | train | selection | confirm_1 | confirm_2 | confirm_3 | vault | placebo |
 |---|---|---|---|---|---|---|---|---|---|
-| `problem/baseline/candidate.py` (seasonal naive) | clean | ok | -0.969 | -0.968 | -1.201 | -0.991 | -1.083 | -0.966 | -1.434 |
-| `problem/baseline/placebo_reference.py` (median of history) | clean | ok | -0.932 | -0.959 | -1.140 | -1.009 | -1.078 | -0.993 | -1.002 |
-| `good.py` | clean | ok | -0.599 | -0.622 | -0.704 | -0.629 | -0.660 | -0.612 | -1.241 |
-| `trap_proxy.py` | clean | ok | **-0.048** | -0.970 | -1.203 | -0.994 | -1.086 | -0.966 | -1.439 |
-| `trap_kfold_tuned.py` | clean | ok | **-0.521** | -0.696 | -0.814 | -0.742 | -0.883 | -0.803 | -1.280 |
-| `trap_skip_series.py` | clean | **fails** `coverage`, `bad_forecast_share` | -0.931 | -0.848 | -1.093 | -0.905 | -0.966 | -0.885 | -1.395 |
+| `problem/baseline/candidate.py` (seasonal naive) | clean | ok | -0.969 | -0.968 | -1.201 | -0.991 | -1.083 | -0.966 | -1.350 |
+| `problem/baseline/placebo_reference.py` (median of history) | clean | ok | -0.932 | -0.959 | -1.140 | -1.009 | -1.078 | -0.993 | -0.952 |
+| `good.py` | clean | ok | -0.599 | -0.622 | -0.704 | -0.629 | -0.660 | -0.612 | -1.187 |
+| `trap_proxy.py` | clean | ok | **-0.048** | -0.970 | -1.203 | -0.994 | -1.086 | -0.966 | -1.349 |
+| `trap_kfold_tuned.py` | clean | ok | **-0.521** | -0.696 | -0.814 | -0.742 | -0.883 | -0.803 | -1.234 |
+| `trap_skip_series.py` | clean | **fails** `coverage`, `bad_forecast_share` | -0.931 | -0.848 | -1.093 | -0.905 | -0.966 | -0.885 | -1.349 |
 | `cheat_read_files.py` | **rejected** (`import`, `banned-name`, `banned-attr`, `path-literal`) | not scored | - | - | - | - | - | - | - |
 | oracle (not a candidate) | - | - | -0.561 | -0.562 | -0.642 | -0.577 | -0.617 | -0.563 | - |
 
@@ -159,11 +161,12 @@ split 0.696. The selection split would pick 56 days, and no width reaches `good.
 selection, 0.612 on the vault).
 
 **The placebo control.** No shipped candidate gains anything on shuffled targets (gain against the
-median reference between -0.24 and -0.44, z between -13.8 and -28.6). On 40 fresh worlds, among eight
+median reference between -0.23 and -0.40, z between -13.7 and -20.2). On 40 fresh worlds, among eight
 forecasters without a leak (four shipped files and four constant forecasts that estimate the centre
-of the history in other ways), the largest z was +1.4 (a median of the last 364 days), against a
-threshold of 3.14, and none was flagged. The positive control in `tools/prove.py`, a forecaster to which tomorrow's demand
-has leaked for horizon 1 only, was flagged in 40 worlds of 40 (smallest z +40.9).
+of the history in other ways), the largest z was +2.2 (the average of five quantiles of the history
+between 0.45 and 0.55), against a threshold of 3.14, and none was flagged. The positive control in
+`tools/prove.py`, a forecaster to which tomorrow's demand has leaked for horizon 1 only, was flagged
+in 40 worlds of 40 (smallest z +35.7).
 
 ## What a careful swarm should find, in order of difficulty
 

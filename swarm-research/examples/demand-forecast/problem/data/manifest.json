@@ -152,21 +152,21 @@
       }
     },
     "sealed/placebo.npz": {
-      "bytes": 465272,
-      "sha256": "8a20d6926150038833a1f9a1986cc646a14fc70393af91ce08c6274847d046d1",
+      "bytes": 328072,
+      "sha256": "e0701ede9562a0825210f242e06eadbc576401d8ebedfda7c59bc436820cfca8",
       "arrays": {
         "demand": {
           "dtype": "int32",
           "shape": [
             50,
-            1162
+            819
           ]
         },
         "shipped": {
           "dtype": "int32",
           "shape": [
             50,
-            1162
+            819
           ]
         }
       }

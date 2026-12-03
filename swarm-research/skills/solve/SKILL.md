@@ -67,7 +67,10 @@ Look at the first argument.
   problem folder, which is what a swarm is pointed at, is the `problem` directory of each:
   `${CLAUDE_PLUGIN_ROOT}/examples/finance-signal/problem`,
   `${CLAUDE_PLUGIN_ROOT}/examples/demand-forecast/problem`,
-  `${CLAUDE_PLUGIN_ROOT}/examples/facility-location/problem`.
+  `${CLAUDE_PLUGIN_ROOT}/examples/facility-location/problem`,
+  `${CLAUDE_PLUGIN_ROOT}/examples/coinvest-screen/problem`,
+  `${CLAUDE_PLUGIN_ROOT}/examples/nonlinear-forecast/problem`,
+  `${CLAUDE_PLUGIN_ROOT}/examples/trade-check/problem`.
   `${CLAUDE_PLUGIN_ROOT}/examples/README.md` is the index. The files beside `problem`
   (`README.md`, `ANSWER_KEY.md`, `prepare.py`, `candidates_for_testing/`, `tools/`, `tests/`)
   are the maintainer's material and say what was planted: keep them out of anything you pass

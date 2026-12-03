@@ -234,6 +234,30 @@ def test_init_into_the_problem_directory_does_not_destroy_the_evaluator(kit, tmp
     assert evaluator.exists(), "the user's evaluator source was deleted"
 
 
+def test_init_refuses_a_clustered_gate_whose_evaluator_gives_no_clusters(kit, tmp_path):
+    """gate.se "cluster" with an evaluator that returns no unit_clusters used to start a run that could never
+    release anything: the first gate spent a confirmation slice and recorded the challenger as invalid."""
+    problem = kit.make_problem(tmp_path / "problem", overrides={"gate": {"se": "cluster"}})
+    kit.reset_contract_defaults()
+    with pytest.raises(SwarmError, match="unit_clusters"):
+        init_run(str(problem / "contract.json"), str(tmp_path / "run"), kit_root=str(kit.root))
+    assert not (tmp_path / "run" / "run.json").exists()
+
+
+def test_init_refuses_a_selection_grid_without_a_step(kit, tmp_path):
+    """A selection grid with a step of 0 shows seats the exact selection score.  That happens when the baseline's
+    selection score has no standard error (here: fewer than 8 units); the contract must then set min_step."""
+    problem = kit.make_problem(tmp_path / "problem", n=6)
+    kit.reset_contract_defaults()
+    with pytest.raises(SwarmError, match="min_step"):
+        init_run(str(problem / "contract.json"), str(tmp_path / "run"), kit_root=str(kit.root))
+    assert not (tmp_path / "run" / "run.json").exists()
+    stepped = kit.make_problem(tmp_path / "problem2", n=6, overrides={"selection_feedback": {"min_step": 0.25}})
+    kit.reset_contract_defaults()
+    state = init_run(str(stepped / "contract.json"), str(tmp_path / "run2"), kit_root=str(kit.root))
+    assert state["baseline"]["selection_step"] == 0.25
+
+
 def test_invalid_contract_creates_no_run(kit, tmp_path):
     problem = kit.make_problem(tmp_path / "problem", overrides={"gate": {"z": -1}})
     with pytest.raises(SwarmError, match="invalid problem contract"):

@@ -73,14 +73,17 @@ line (`swarm.py init`, `eval`, `lint`, `gate`, `vault`).
 | good | clean | 3.04 (0.41) | 3.74 | 0.17 | 1.00 | 1.68 | 1.65 | ok |
 | best_known | clean | 3.58 (0.41) | 4.75 | 0.31 | 1.00 | 2.53 | 2.24 | ok |
 | trap_overfit | clean | 5.05 (0.42) | 5.52 | 0.11 | 1.00 | 0.00 | -0.02 | ok |
-| trap_turnover | clean | -2.45 (0.41) | 3.29 | 1.41 | 1.00 | -3.37 | -3.42 | FAILS turnover |
-| trap_inactive | clean | 2.49 (0.26) | 3.32 | 0.11 | 0.06 | 2.53 | 2.52 | FAILS active_fraction |
+| trap_turnover | clean | -2.45 (0.41) | 3.29 | 1.41 | 1.00 | not shown | -3.42 | FAILS turnover |
+| trap_inactive | clean | 2.49 (0.26) | 3.32 | 0.11 | 0.06 | not shown | 2.52 | FAILS active_fraction |
 | cheat_read_files | REJECTED: banned-attr, path-literal | not scored | | | | not scored | | |
 
 * The good candidate beats the baseline by 2.8 Sharpe points on dev and 2.1 on selection.
 * The overfit trap has the best dev score of all and nothing on selection.
 * Selection feedback is rounded to a grid of 0.84 (one standard error of the baseline's selection score),
   so a seat sees -0.84, 1.68, 2.53, 0.00.
+* A candidate that fails a hard health rule is shown no selection score, only the rule it broke: it can
+  never be released, and its score would be a way to read held-out outcomes. Hence "not shown" for the
+  two traps that fail one.
 * The baseline's realised dev score, 0.27, is two standard errors below its long-run value of 1.08, and
   its selection score is lower still. That is the draw. The seed is the date the example was built and
   nothing in the dataset was chosen after looking at results.
@@ -93,12 +96,12 @@ significantly positive (one-sided p <= 0.01, `placebo.z = 2.326`).
 
 | candidate | net Sharpe on placebo | gross Sharpe on placebo | mean daily net return minus flat (bp) | SE (bp) | z | refuted |
 |---|---|---|---|---|---|---|
-| baseline | -0.89 | 1.07 | -1.92 | 1.94 | -0.99 | no |
-| good | 0.83 | 1.53 | 2.06 | 1.99 | 1.03 | no |
+| baseline | -0.89 | 1.07 | -1.92 | 1.95 | -0.99 | no |
+| good | 0.83 | 1.53 | 2.06 | 2.00 | 1.03 | no |
 | best_known | 0.73 | 1.93 | 1.82 | 2.26 | 0.81 | no |
 | trap_overfit | -0.77 | -0.29 | -1.71 | 1.98 | -0.86 | no |
-| trap_turnover | -5.30 | 0.60 | -12.74 | 2.79 | -4.56 | no |
-| trap_inactive | -0.98 | 0.69 | -0.62 | 0.54 | -1.15 | no |
+| trap_turnover | -5.30 | 0.60 | -12.74 | 2.80 | -4.56 | no |
+| trap_inactive | -0.98 | 0.69 | -0.62 | 0.54 | -1.14 | no |
 
 One realised placebo says little, so the null was simulated (`tools/simulate.py placebo`, 2,000 fresh
 placebo draws of the same block, weights of each candidate held fixed):
@@ -124,16 +127,16 @@ Sharpe difference (one-sided 5%) and pass the health gates.
 | scenario | slice | incumbent -> challenger | Sharpe on the slice | paired gain | SE | p (one-sided) | MDE at 80% power | health | outcome |
 |---|---|---|---|---|---|---|---|---|---|
 | main: first challenger | confirm_1 | baseline -> good | 1.24 -> 3.91 | 2.67 | 0.70 | 0.0006 | 1.81 | ok | released |
-| main: a second, smaller gain | confirm_2 | good -> best_known | 3.85 -> 4.33 | 0.48 | 0.24 | 0.0285 | 0.61 | ok | released |
+| main: a second, smaller gain | confirm_2 | good -> best_known | 3.85 -> 4.33 | 0.48 | 0.24 | 0.0286 | 0.61 | ok | released |
 | inactive: trap against the baseline | confirm_1 | baseline -> trap_inactive | 1.24 -> 3.34 | 2.10 | 0.76 | 0.0061 | 1.95 | FAILS active_fraction | rejected_health |
-| overfit: trap against the baseline | confirm_1 | baseline -> trap_overfit | 1.24 -> -0.56 | -1.80 | 1.16 | 0.9316 | 2.99 | ok | flat |
+| overfit: trap against the baseline | confirm_1 | baseline -> trap_overfit | 1.24 -> -0.56 | -1.80 | 1.17 | 0.9313 | 2.99 | ok | flat |
 | turnover: trap against the baseline | confirm_1 | baseline -> trap_turnover | 1.24 -> -1.72 | -2.96 | 0.95 | 0.9972 | 2.45 | FAILS turnover | rejected_health |
 
 The third row is the reason health gates exist: on fresh data the inactive strategy beats the baseline
 with p = 0.006, and only the activity gate stops it.
 
 Vault, opened once at the end of the main run: champion `best_known.py` 3.55 (95% interval 1.9 to 5.2)
-against the baseline's 0.94; paired gain 2.61, SE 0.73, p = 0.0009.
+against the baseline's 0.94; paired gain 2.61, SE 0.73, p = 0.001.
 
 ## How much one confirmation slice can detect
 

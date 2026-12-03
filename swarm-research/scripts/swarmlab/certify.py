@@ -407,6 +407,10 @@ def certify(paths: RunPaths, token: str, allow_reopen: bool = False, allow_unrev
             if res.get("fails"):
                 decisive_fail = True
                 reasons.append(f"the champion shows a significant gain on placebo data ({ps}): leakage or an evaluation artefact")
+            elif res.get("error"):
+                # a control that could not run has not cleared the champion: like any missing secondary check
+                secondary_gap = True
+                reasons.append(f"the placebo control on {ps} could not be run: {res['error']}")
     elif regime == "statistical":
         _check(checks, "placebo control", "not run",
                "the contract defines no placebo split, so there is no control case on which a gain must NOT appear")

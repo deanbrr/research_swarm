@@ -226,18 +226,24 @@ def generate(seed: int = SEED, n_series: int = N_SERIES, n_days: int = N_DAYS) -
             "demand": demand, "shipped": shipped, "promo": promo, "price": price, "truth": truth}
 
 
-def placebo_targets(world: dict, seed: int = PLACEBO_SEED) -> tuple[np.ndarray, np.ndarray]:
-    """Demand and shipped with every series' days permuted (one independent uniform permutation each).
+def placebo_targets(world: dict, seed: int = PLACEBO_SEED, split: str = PLACEBO_MIRRORS) -> tuple[np.ndarray, np.ndarray]:
+    """Demand and shipped of days ``0 .. last``, each series' days permuted among themselves, where
+    ``last`` is the last target day of ``split`` (the period the placebo split mirrors).
 
-    The two columns move together, so ``shipped`` is still a same-day proxy of ``demand``; the
-    covariates stay where they were.  After the shuffle the value on a day is exchangeable with the
-    value on any other day, so neither the calendar, nor the covariates, nor the order of the history
-    says anything about a future value.  The only information left is the set of values itself.
+    One ``RandomState(seed)`` draws one uniform permutation of the ``last + 1`` days per series, in
+    series order.  The two columns move together, so ``shipped`` is still a same-day proxy of
+    ``demand``; the covariates stay where they were.  After the shuffle the value on a day is
+    exchangeable with the value on any other of those days, so neither the calendar, nor the
+    covariates, nor the order of the history says anything about a future value.  The only
+    information left is the set of values itself.  Later days (the gap after ``split``, the
+    confirmation slices and the vault) take no part: the arrays are [n_series, last + 1] and hold no
+    value of theirs.
     """
+    days = layout()["splits"][split]["last_target"] + 1
     rs = np.random.RandomState(seed)
-    S, T = world["demand"].shape
-    perm = np.stack([rs.permutation(T) for _ in range(S)])
-    return np.take_along_axis(world["demand"], perm, axis=1), np.take_along_axis(world["shipped"], perm, axis=1)
+    perm = np.stack([rs.permutation(days) for _ in range(world["demand"].shape[0])])
+    return (np.take_along_axis(world["demand"][:, :days], perm, axis=1),
+            np.take_along_axis(world["shipped"][:, :days], perm, axis=1))
 
 
 # ------------------------------------------------------------------------------ oracle

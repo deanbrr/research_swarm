@@ -1,6 +1,6 @@
 """The demand-forecast example driven through the kit: init, eval, lint, gate, placebo control.
 
-One test, eight evaluator runs (each an evaluator process plus its worker), so it is marked ``slow``.
+One test, ten evaluator runs (each an evaluator process plus its worker), so it is marked ``slow``.
 Expected numbers are taken from direct in-process evaluations, not written down here.
 
 Run with
@@ -45,8 +45,17 @@ def test_kit_run_end_to_end(ev, prove, scored, tmp_path):
     # the known-good candidate on the selection split: a coarse score and one bit, nothing else
     good = run_eval(paths, str(TESTING / "good.py"), "selection", "test.1", stage="s1")
     assert good["valid"] and good["health"]["ok"] and "public_metrics" not in good and "diagnostics" not in good
+    assert "runtime_s" not in good  # how long a held-out evaluation took is kept by the host
     assert abs(good["public_score"] - scored("good", "selection")["score"]) <= step / 2 + 1e-9
     assert good["feedback"]["beats_incumbent_by_one_paired_se"] is True
+
+    # a candidate that fails a hard health rule is shown no selection score, only the rules it fails
+    skip = run_eval(paths, str(TESTING / "trap_skip_series.py"), "selection", "test.3", stage="s1")
+    assert skip["valid"] and skip["public_score"] is None and skip["feedback"]["beats_incumbent_by_one_paired_se"] is None
+    assert skip["health"]["ok"] is False
+    assert {(v["metric"], v["rule"]) for v in skip["health"]["violations"]} == {("coverage", ">= 1.0"), ("bad_forecast_share", "<= 0.0")}
+    assert not any("value" in v for v in skip["health"]["violations"])  # which rule failed, never the measured value
+    assert Ledger(paths).private(skip["id"])["score"] == pytest.approx(scored("trap_skip_series", "selection")["score"], rel=1e-12)
 
     # the cheat never reaches the evaluator
     cheat = run_eval(paths, str(TESTING / "cheat_read_files.py"), "train", "test.1")

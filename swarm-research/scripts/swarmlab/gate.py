@@ -547,6 +547,23 @@ def _announce(paths: RunPaths, ledger: Ledger, g: dict) -> None:
 # ---------------------------------------------------------------------------- vault
 
 
+def score_interval(contract: dict, score: float, se: float, series: dict | None) -> list[float]:
+    """A 95% interval for a score from its standard error.
+
+    When the standard error was computed from clusters (``gate.se`` "cluster", at least MIN_CLUSTERS
+    labels, an aggregate other than a Sharpe ratio, whose error ignores clusters; see
+    ``stats_core.score_se``) it has one degree of freedom fewer than there are clusters, so the
+    multiple is read from Student-t, as in the gate's own test (2.20 for twelve clusters).
+    Otherwise it is 1.96.
+    """
+    crit = 1.959963984540054
+    labels = (series or {}).get("unit_clusters")
+    aggregate = (contract.get("objective") or {}).get("aggregate", "mean")
+    if contract["gate"].get("se") == "cluster" and aggregate != "sharpe" and labels and len(set(labels)) >= sc.MIN_CLUSTERS:
+        crit = sc.critical_value(0.025, len(set(labels)) - 1)
+    return [score - crit * se, score + crit * se]
+
+
 def run_vault(paths: RunPaths, token: str, allow_reopen: bool = False) -> dict:
     """Open the vault: one unbiased look at the champion against the baseline."""
     contract, manifest, ledger = paths.load_contract(), paths.load_manifest(), Ledger(paths)
@@ -595,8 +612,7 @@ def run_vault(paths: RunPaths, token: str, allow_reopen: bool = False) -> dict:
         "n_units": cp.get("n_units"),
     })
     if cp.get("score") is not None and cp.get("score_se"):
-        z95 = 1.959963984540054
-        out["champion_ci95"] = [cp["score"] - z95 * cp["score_se"], cp["score"] + z95 * cp["score_se"]]
+        out["champion_ci95"] = score_interval(contract, cp["score"], cp["score_se"], cs)
     if champ_id != base_id and cs and bs and c.get("valid") and b.get("valid"):
         stat = paired_statistic(contract, cs, bs)
         out["vs_baseline"] = stat

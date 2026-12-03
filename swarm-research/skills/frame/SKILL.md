@@ -25,6 +25,9 @@ it (`${CLAUDE_PLUGIN_ROOT}/examples/README.md` is the index):
 | `${CLAUDE_PLUGIN_ROOT}/examples/finance-signal/problem` | statistical | point-in-time walk-forward backtest, costs, health gates, placebo split |
 | `${CLAUDE_PLUGIN_ROOT}/examples/demand-forecast/problem` | statistical | rolling-origin forecast evaluation, scaled errors, placebo split, a fixed `gate.ewc_dof` for overlapping units |
 | `${CLAUDE_PLUGIN_ROOT}/examples/facility-location/problem` | exact | solution-file candidates, independent feasibility check, exact bound certificates |
+| `${CLAUDE_PLUGIN_ROOT}/examples/coinvest-screen/problem` | statistical | probabilities from sparse data, Brier score, outcomes known years after the decision, a gate clustered by decision year (`gate.se: "cluster"`), research notes in the open data |
+| `${CLAUDE_PLUGIN_ROOT}/examples/nonlinear-forecast/problem` | statistical | four-week forecasts of twelve series with drivers, origins one horizon apart (units that do not overlap), errors scaled per series and horizon |
+| `${CLAUDE_PLUGIN_ROOT}/examples/trade-check/problem` | statistical | six class probabilities per trade ticket, one unit per trading day, a state handed over with each unit (two markets, the book, limits) |
 
 `examples/<name>/problem/` holds what a swarm is pointed at (`contract.json`, `PROBLEM.md`,
 `CANDIDATE.md`, `baseline/`, `evaluator/`, `data/`). The folder above it holds the maintainer's
@@ -147,7 +150,12 @@ Rules:
   link between inputs and outcomes destroyed (outcomes permuted in time). Any candidate that
   shows a significant gain there is exploiting the evaluation, not the data. Name a placebo
   reference that is the best possible predictor when there is no signal (a flat position, the
-  running median).
+  running median). Build it from the period it mirrors and earlier data only, never from a
+  confirmation slice or the vault. If the reference estimates a level from history (a loss rate,
+  a class share), draw the placebo outcomes at the reference's own forecast instead of permuting
+  them: a permutation keeps the period's level, and copies of the reference moved by a hair are
+  then flagged far more often than the threshold says (`references/contract.md`, "Designing
+  the slices").
 
 ## 5. Write the evaluator
 

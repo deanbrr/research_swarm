@@ -1,0 +1,33 @@
+{
+  "horizon": 4,
+  "step": 4,
+  "n_public": 624,
+  "n_weeks": 2204,
+  "splits": {
+    "selection": {
+      "first_target": 628,
+      "last_target": 939
+    },
+    "confirm_1": {
+      "first_target": 944,
+      "last_target": 1255
+    },
+    "confirm_2": {
+      "first_target": 1260,
+      "last_target": 1571
+    },
+    "confirm_3": {
+      "first_target": 1576,
+      "last_target": 1887
+    },
+    "vault": {
+      "first_target": 1892,
+      "last_target": 2203
+    },
+    "placebo": {
+      "first_target": 628,
+      "last_target": 939,
+      "targets": "placebo.npz"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "splits": {
+    "selection": {
+      "first_year": 20,
+      "last_year": 31
+    },
+    "confirm_1": {
+      "first_year": 32,
+      "last_year": 43
+    },
+    "confirm_2": {
+      "first_year": 44,
+      "last_year": 55
+    },
+    "confirm_3": {
+      "first_year": 56,
+      "last_year": 67
+    },
+    "vault": {
+      "first_year": 68,
+      "last_year": 79
+    },
+    "placebo": {
+      "first_year": 20,
+      "last_year": 31,
+      "outcomes": "placebo.npz"
+    }
+  }
+}

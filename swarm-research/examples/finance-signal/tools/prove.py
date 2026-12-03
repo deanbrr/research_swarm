@@ -180,8 +180,10 @@ def main(argv: list[str] | None = None) -> int:
             md.append(f"| {s['candidate']} | {s['lint']} | not scored | | | | not scored | | |")
             continue
         health = s["dev_health"] if s["dev_health"] == s["selection_health"] else f"dev {s['dev_health']}; selection {s['selection_health']}"
+        # a candidate that fails a hard health rule is shown no selection score, only the rule
+        seat = fmt(s["selection_public_score"]) if s["selection_public_score"] is not None or s["selection_health"] == "ok" else "not shown"
         md.append(f"| {s['candidate']} | {s['lint']} | {fmt(s['dev_score'])} ({fmt(s['dev_score_se'])}) | {fmt(s['dev_gross_sharpe'])} | "
-                  f"{fmt(s['dev_turnover'])} | {fmt(s['dev_active_fraction'])} | {fmt(s['selection_public_score'])} | "
+                  f"{fmt(s['dev_turnover'])} | {fmt(s['dev_active_fraction'])} | {seat} | "
                   f"{fmt(s['selection_score'])} | {health} |")
     md.append("")
     md.append("| candidate | net Sharpe on placebo | gross Sharpe on placebo | mean daily net return minus flat (bp) | SE (bp) | z | refuted (z >= 2.326 at p <= 0.01) |")

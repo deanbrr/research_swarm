@@ -53,7 +53,7 @@ Origins roll forward one day at a time in every split.
 | split | origins | what you are told |
 |---|---|---|
 | `train` (dev) | days 363 to 720 of the public history | exact score, standard error, all metrics, error breakdowns, per-origin scores |
-| `selection` | a later period that is not public | a coarse score; only a few looks per stage |
+| `selection` | a later period that is not public | a coarse score (none for a candidate that fails a hard requirement below, only which one); only a few looks per stage |
 | confirmation slices, vault | later periods that are not public | nothing: they belong to the release gate and the final estimate |
 
 On the dev split the forecast origins lie inside the period that `fit` receives. A model can

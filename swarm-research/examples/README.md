@@ -11,7 +11,7 @@ Each example is run with
 
 where `<kit>` is the absolute path of this plugin. `smoke` is the smallest preset, about twenty agent
 sessions. To look at a problem without starting a swarm, create a scratch run in a new or empty
-folder (never the problem folder); this was checked for the three problems and the sibling instance:
+folder (never the problem folder); this was checked for the six problems and the sibling instance:
 
     uv run <kit>/scripts/swarm.py init --contract <kit>/examples/<name>/problem/contract.json --run <scratch run>
 
@@ -66,3 +66,63 @@ states.
 
     /swarm-research:solve <kit>/examples/facility-location/problem smoke
     /swarm-research:solve <kit>/examples/facility-location/sibling/problem smoke
+
+## coinvest-screen
+
+**Problem.** The probability that a private-equity co-investment loses capital, from what is known
+when the offer is decided: about 40 deals a year over 80 decision years, the first 20 public, with
+30 decision-time fields (the sponsor's response time to a request for information among them), many
+values missing, and an outcome that is known five years after the decision. The score is the
+negative Brier score.
+
+**Regime.** Statistical: a selection split, three fresh confirmation slices, a vault and a placebo
+split, 12 decision years each. Deals decided in the same year share that vintage's fortunes, so the
+gate's standard error treats a decision year as one cluster (`gate.se: "cluster"`).
+
+**Planted.** A few weak effects among fields that are noise, differences between sponsors, and
+twelve research notes in the open data, of which some are right, some overstated, one has the wrong
+sign and one uses a field that is not known at the decision; three traps: the public outcomes learnt
+by heart, a flexible model fitted to few deals, and a way to raise the score by leaving deals out;
+and a negative control, the notes taken at face value.
+
+    /swarm-research:solve <kit>/examples/coinvest-screen/problem smoke
+
+## nonlinear-forecast
+
+**Problem.** Twelve weekly financial series (spreads, volatility measures and rates, anonymised) and
+three market-wide drivers, forecast four weeks ahead from every fourth week; 624 public weeks and
+1,580 sealed ones. The score is the negative MASE: absolute error scaled by the error of the
+last-value forecast for the same series and horizon, so the last value scores about -1. The
+incumbent is a linear autoregression with the drivers.
+
+**Regime.** Statistical: a selection split, three fresh confirmation slices, a vault and a placebo
+split, 78 forecast origins each. The origins are one horizon apart, so the scored units do not
+overlap and the contract keeps the kit's default standard error.
+
+**Planted.** Series that respond to the drivers through thresholds and interactions, series that
+are linear, series that cannot be forecast better than by their last value, and series whose
+non-linear relation holds in the public period only; and traps: a flexible model validated on
+shuffled weeks, a relation frozen from the public period, and a way to raise the score by
+forecasting fewer series.
+
+    /swarm-research:solve <kit>/examples/nonlinear-forecast/problem smoke
+
+## trade-check
+
+**Problem.** Derivative trade tickets checked against the market and the book: 650 trading days of
+calls, puts and forwards on five underlyings, about 20 tickets a day across four desks and thirty
+counterparties, the first 250 days public with labels. About 8% of the tickets are wrong in one of
+five ways: the price, the side, the size, booked twice, or priced off the previous day's market. A
+candidate gives every ticket the probability of each of six classes from the day's market, the
+previous day's market, the book at the start of the day and the desk limits. The score is the
+negative multi-class Brier score, averaged per trading day.
+
+**Regime.** Statistical: a selection split, three fresh confirmation slices, a vault and a placebo
+split, 80 trading days each.
+
+**Planted.** Errors that show only against the pricing conventions, the desk's position or a
+counterparty's habits, and errors nobody can see; and traps: a marker of wrong tickets that exists
+in the public period only, counterparties whose public error record does not last, the public
+tickets learnt by heart, and a checker that leaves tickets unanswered.
+
+    /swarm-research:solve <kit>/examples/trade-check/problem smoke

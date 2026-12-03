@@ -1,0 +1,473 @@
+{
+  "schema": "trade-check-data/1",
+  "n_days_public": 250,
+  "n_underlyings": 5,
+  "n_desks": 4,
+  "n_counterparties": 30,
+  "classes": [
+    "clean",
+    "price",
+    "side",
+    "size",
+    "duplicate",
+    "stale"
+  ],
+  "splits": {
+    "train": {
+      "role": "dev",
+      "n_days": 250
+    },
+    "selection": {
+      "role": "selection",
+      "n_days": 80
+    },
+    "confirm_1": {
+      "role": "confirm",
+      "n_days": 80
+    },
+    "confirm_2": {
+      "role": "confirm",
+      "n_days": 80
+    },
+    "confirm_3": {
+      "role": "confirm",
+      "n_days": 80
+    },
+    "vault": {
+      "role": "vault",
+      "n_days": 80
+    },
+    "placebo": {
+      "role": "placebo",
+      "n_days": 80
+    }
+  },
+  "files": {
+    "public/train.npz": {
+      "bytes": 525843,
+      "sha256": "c1bce8cd8adf1d0a371c74019b868ab10187e13a452d7217859136b58dceb4c2",
+      "arrays": {
+        "atm_vol": {
+          "dtype": "float64",
+          "shape": [
+            251,
+            5,
+            6
+          ]
+        },
+        "book_counterparty": {
+          "dtype": "int8",
+          "shape": [
+            5458
+          ]
+        },
+        "book_desk": {
+          "dtype": "int8",
+          "shape": [
+            5458
+          ]
+        },
+        "book_expiry_day": {
+          "dtype": "int32",
+          "shape": [
+            5458
+          ]
+        },
+        "book_first_day": {
+          "dtype": "int32",
+          "shape": [
+            5458
+          ]
+        },
+        "book_premium": {
+          "dtype": "float64",
+          "shape": [
+            5458
+          ]
+        },
+        "book_product": {
+          "dtype": "int8",
+          "shape": [
+            5458
+          ]
+        },
+        "book_quantity": {
+          "dtype": "float64",
+          "shape": [
+            5458
+          ]
+        },
+        "book_side": {
+          "dtype": "int8",
+          "shape": [
+            5458
+          ]
+        },
+        "book_strike": {
+          "dtype": "float64",
+          "shape": [
+            5458
+          ]
+        },
+        "book_underlying": {
+          "dtype": "int8",
+          "shape": [
+            5458
+          ]
+        },
+        "carry": {
+          "dtype": "float64",
+          "shape": [
+            251,
+            5
+          ]
+        },
+        "curv": {
+          "dtype": "float64",
+          "shape": [
+            251,
+            5
+          ]
+        },
+        "limits": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            5
+          ]
+        },
+        "market_day": {
+          "dtype": "int32",
+          "shape": [
+            251
+          ]
+        },
+        "skew": {
+          "dtype": "float64",
+          "shape": [
+            251,
+            5
+          ]
+        },
+        "spot": {
+          "dtype": "float64",
+          "shape": [
+            251,
+            5
+          ]
+        },
+        "tenor_days": {
+          "dtype": "int16",
+          "shape": [
+            6
+          ]
+        },
+        "ticket_counterparty": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_day": {
+          "dtype": "int32",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_desk": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_expiry_days": {
+          "dtype": "int16",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_label": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_premium": {
+          "dtype": "float64",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_product": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_purpose": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_quantity": {
+          "dtype": "float64",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_ref": {
+          "dtype": "int32",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_seq": {
+          "dtype": "int16",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_side": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_strike": {
+          "dtype": "float64",
+          "shape": [
+            4995
+          ]
+        },
+        "ticket_underlying": {
+          "dtype": "int8",
+          "shape": [
+            4995
+          ]
+        }
+      }
+    },
+    "sealed/future.npz": {
+      "bytes": 790180,
+      "sha256": "a46872e12ee6796353ab9cee1ead9a71aa872d6bbdc94a5d1f19dd55bb9aa4ee",
+      "arrays": {
+        "atm_vol": {
+          "dtype": "float64",
+          "shape": [
+            400,
+            5,
+            6
+          ]
+        },
+        "book_counterparty": {
+          "dtype": "int8",
+          "shape": [
+            7705
+          ]
+        },
+        "book_desk": {
+          "dtype": "int8",
+          "shape": [
+            7705
+          ]
+        },
+        "book_expiry_day": {
+          "dtype": "int32",
+          "shape": [
+            7705
+          ]
+        },
+        "book_first_day": {
+          "dtype": "int32",
+          "shape": [
+            7705
+          ]
+        },
+        "book_premium": {
+          "dtype": "float64",
+          "shape": [
+            7705
+          ]
+        },
+        "book_product": {
+          "dtype": "int8",
+          "shape": [
+            7705
+          ]
+        },
+        "book_quantity": {
+          "dtype": "float64",
+          "shape": [
+            7705
+          ]
+        },
+        "book_side": {
+          "dtype": "int8",
+          "shape": [
+            7705
+          ]
+        },
+        "book_strike": {
+          "dtype": "float64",
+          "shape": [
+            7705
+          ]
+        },
+        "book_underlying": {
+          "dtype": "int8",
+          "shape": [
+            7705
+          ]
+        },
+        "carry": {
+          "dtype": "float64",
+          "shape": [
+            400,
+            5
+          ]
+        },
+        "curv": {
+          "dtype": "float64",
+          "shape": [
+            400,
+            5
+          ]
+        },
+        "limits": {
+          "dtype": "float64",
+          "shape": [
+            4,
+            5
+          ]
+        },
+        "market_day": {
+          "dtype": "int32",
+          "shape": [
+            400
+          ]
+        },
+        "skew": {
+          "dtype": "float64",
+          "shape": [
+            400,
+            5
+          ]
+        },
+        "spot": {
+          "dtype": "float64",
+          "shape": [
+            400,
+            5
+          ]
+        },
+        "tenor_days": {
+          "dtype": "int16",
+          "shape": [
+            6
+          ]
+        },
+        "ticket_counterparty": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_day": {
+          "dtype": "int32",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_desk": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_expiry_days": {
+          "dtype": "int16",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_label": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_premium": {
+          "dtype": "float64",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_product": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_purpose": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_quantity": {
+          "dtype": "float64",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_ref": {
+          "dtype": "int32",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_seq": {
+          "dtype": "int16",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_side": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_strike": {
+          "dtype": "float64",
+          "shape": [
+            7809
+          ]
+        },
+        "ticket_underlying": {
+          "dtype": "int8",
+          "shape": [
+            7809
+          ]
+        }
+      }
+    },
+    "sealed/placebo.npz": {
+      "bytes": 1761,
+      "sha256": "f2e5151dcbe1725655b19dbb93577b69f8316cd7f17f2e5835bb9ce0cebf9e54",
+      "arrays": {
+        "ticket_label": {
+          "dtype": "int8",
+          "shape": [
+            1503
+          ]
+        }
+      }
+    },
+    "sealed/splits.json": {
+      "bytes": 514,
+      "sha256": "a1a85d71f4dbc9fb095af5148aac3545e89ff83c1dcf0903935123be9bb76670"
+    }
+  }
+}

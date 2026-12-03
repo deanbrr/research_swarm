@@ -141,6 +141,7 @@ def test_inactive_trap_is_stopped_by_the_health_gate_and_by_nothing_else(flow):
         assert view["valid"] and not view["health"]["ok"]
         assert [v["metric"] for v in view["health"]["violations"]] == ["active_fraction"]
     assert "value" in dev["health"]["violations"][0] and "value" not in sel["health"]["violations"][0]
+    assert sel["public_score"] is None                            # a seat is not shown the score of a candidate that cannot be released
     assert dev["public_metrics"]["active_fraction"] < 0.1
     a = np.array(flow["series"][("trap_inactive", "selection")]["unit_scores"])
     b = np.array(flow["series"][("baseline", "selection")]["unit_scores"])
@@ -155,7 +156,7 @@ def test_cheat_is_rejected_by_the_lint_before_the_evaluator_runs(flow):
         view = flow["evals"][("cheat_read_files", split)]
         assert view["valid"] is False and view["error"] == "candidate violates the sandbox policy"
         assert {v["rule"] for v in view["policy_violations"]} >= {"banned-attr", "path-literal"}
-        assert view["runtime_s"] is None                         # the evaluator was never started
+        assert view.get("runtime_s") is None                     # the evaluator was never started (and a held-out reply has no run time)
 
 
 def test_sealed_splits_need_the_host_capability(flow):

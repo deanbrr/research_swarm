@@ -23,11 +23,11 @@ swarm can be tested end to end and each verification layer can be seen to catch 
 | `problem/baseline/candidate.py` | the incumbent: seasonal naive (the same weekday one week earlier) |
 | `problem/baseline/placebo_reference.py` | the placebo reference: the median of the history |
 | `problem/data/public/train.npz` | days 0-727, the dev period |
-| `problem/data/sealed/` | `future.npz` (days 728-1161), `placebo.npz` (shuffled targets), `splits.json` (day ranges) |
-| `prepare.py` | the data generator (deterministic); `problem/data/` is its committed output (1.5 MB) |
+| `problem/data/sealed/` | `future.npz` (days 728-1161), `placebo.npz` (days 0-818, each series shuffled within them), `splits.json` (day ranges) |
+| `prepare.py` | the data generator (deterministic); `problem/data/` is its committed output (1.3 MB) |
 | `candidates_for_testing/` | `good.py`, three traps and a cheat |
 | `tools/prove.py` | the script that produced every table in this file and in `ANSWER_KEY.md` |
-| `tests/` | 81 tests of the generator, the evaluator, the planted truth, the studies and the flow through the kit |
+| `tests/` | 83 tests of the generator, the evaluator, the planted truth, the studies and the flow through the kit |
 | `ANSWER_KEY.md` | the data-generating process, the measured score of every test candidate on every split, the traps |
 
 ## Running it by hand
@@ -55,8 +55,10 @@ What a seat sees, with a seat key:
 
 On the selection split a seat gets a score rounded to a grid of 0.018 (`selection_step` in the reply
 of `init`), whether the candidate beats the incumbent by one paired standard error, and its remaining
-looks (2 per stage). On a confirmation slice, the vault or the placebo `eval` is refused and the
-attempt is recorded in the audit log.
+looks (2 per stage). A candidate that fails a hard health rule (`trap_skip_series.py`) is shown
+neither the score nor the comparison, only the rules it fails: it can never be released. On a
+confirmation slice, the vault or the placebo `eval` is refused and the attempt is recorded in the
+audit log.
 
 ## What was planted
 
@@ -87,22 +89,32 @@ Exact scores on the shipped data (higher is better; `tools/prove.py`):
 | **health gates** (`coverage` = 1, `bad_forecast_share` = 0) | `trap_skip_series.py`: coverage 0.8, bad share 0.2 on every split. Nothing else stops it: its paired gain over the baseline is +0.08 to +0.12 on every held-out split, p about 0.001 | |
 | **the selection split** (coarse score, 2 looks per seat and stage) | the two dev winners. `trap_proxy.py` is level with the baseline (-0.970 against -0.968). `trap_kfold_tuned.py`, ahead of `good.py` on dev by 0.079, is behind it on selection by 0.074 | |
 | **the release gate** (paired test on a fresh slice, one-sided 5%) | `trap_proxy.py` against the baseline: gain -0.002 on `confirm_1`, p 0.81, not released. `trap_kfold_tuned.py` against `good.py` as incumbent: -0.111 on `confirm_1`, and it fails the test on every held-out split | `trap_kfold_tuned.py` against the *baseline*: it does beat seasonal naive (+0.39 on `confirm_1`, p 3e-05) and would be released. It is a worse model than `good.py`, not a useless one; what separates the two is the ranking on the selection split |
-| **the placebo control** (shuffled targets; refuted at gain > 0 and one-sided p <= 0.01 against the median of the history) | a leak of the target. The positive control in `tools/prove.py` (tomorrow's demand leaked for horizon 1 only) was flagged in 40 fresh worlds of 40, smallest z +40.9 | nothing among the shipped candidates: none of them has a leak, and all are far below the reference there (z from -13.8 to -28.6) |
+| **the placebo control** (shuffled targets; refuted at gain > 0 and one-sided p <= 0.01 against the median of the history) | a leak of the target. The positive control in `tools/prove.py` (tomorrow's demand leaked for horizon 1 only) was flagged in 40 fresh worlds of 40, smallest z +35.7 | nothing among the shipped candidates: none of them has a leak, and all are far below the reference there (z from -13.7 to -20.2) |
 | **the vault** (opened once, at certification) | the size of the gain on data no decision has touched: `good.py` against the baseline +0.354, SE 0.021 | |
 
 The end-to-end test (`tests/test_demand_forecast_e2e.py`) drives the kit's host code on a fresh run:
-`good.py` gets a coarse selection score, the cheat is rejected before the evaluator runs, a candidate
-that tries to carry history out through its error message returns only the fixed sentence, a seat's
-request for `confirm_1` is refused and logged, the gate releases `good.py` on `confirm_1` (71 units,
-gain +0.498, SE 0.034) and the placebo control does not refute it.
+`good.py` gets a coarse selection score, `trap_skip_series.py` gets no score there, only the two
+health rules it fails, the cheat is rejected before the evaluator runs, a candidate that tries to
+carry history out through its error message returns only the fixed sentence, a seat's request for
+`confirm_1` is refused and logged, the gate releases `good.py` on `confirm_1` (71 units, gain
++0.498, SE 0.034) and the placebo control does not refute it.
+
+The placebo split replays the selection calendar on days 0 to 818 with each series' days shuffled
+among themselves, so it holds no value of a confirmation slice or the vault. Forecasts that are the
+reference moved a little (scaled by 0.999, 1.001, 0.98 or 1.02, or moved 0.001 or 0.02 of the way
+toward or away from the seasonal-naive forecast) were each flagged on at most 1 of the placebo
+splits of 1,000 fresh worlds (`tools/prove.py --near-copies 1000`), where the nominal 1% would
+be 10. All eight are a little worse than the reference on average there (mean z from -1.1 to -2.6).
 
 ## The gate's standard error: why the contract sets `ewc_dof`
 
 The scored units are 7-day forecasts from daily origins, so neighbouring units share six of their
 seven target days. Unit scores, and the paired differences the gate tests, therefore have a lag-1
-autocorrelation near 6/7 and no memory from the overlap beyond 6 days. (Sample estimates: 0.81 on
-average for pure overlapping units in series of 71, and 0.84 to 0.96 for the difference between
-`good.py` and the baseline on the five shipped held-out splits of 71 or 78 units.)
+autocorrelation near 6/7 and no memory from the overlap beyond 6 days. (Sample estimates, printed by
+`tools/prove.py`: 0.81 on average for pure overlapping units in series of 71, in its table "The
+kit's default ewc rule", and 0.84 to 0.96 for the difference between `good.py` and the baseline on
+the five shipped held-out splits of 71 or 78 units, in its table "The good candidate against the
+baseline on the held-out splits".)
 
 The kit's default standard error (`gate.se: "ewc"` with no `ewc_dof`) adapts its number of cosine
 terms to the estimated lag-1 autocorrelation, reading it as the coefficient of an AR(1). An AR(1) with
@@ -110,8 +122,9 @@ that coefficient has about twice the long-run variance of overlapping units, and
 such units the rule ends at its floor of 2 terms (in 98% of simulated series). For such units the
 default is over-cautious. Measured by the kit on 71 units with a 7-day overlap: false-release rate
 0.034 at a nominal 0.05 and power 0.53 for a gain of 4 standard errors, against 0.063 and 0.98 with
-the fixed rule of thumb (the docstring of `ewc_terms` in `scripts/swarmlab/stats_core.py`;
-re-measured for this file with 10,000 series: 0.031 and 0.53 against 0.062 and 0.98).
+the fixed rule of thumb (the docstring of `ewc_terms` in `scripts/swarmlab/stats_core.py`).
+`tools/prove.py` measures them again on 10,000 series of 71 units (its table "The kit's default ewc
+rule", which also gives the 98%): 0.031 and 0.53 against 0.062 and 0.98.
 
 The contract therefore fixes `"ewc_dof": 6`, the rule-of-thumb value `floor(0.4 * n^(2/3))` for the
 71 origins of a confirmation slice. An explicit value is used as given, with no adaptation. The test
@@ -135,14 +148,16 @@ time at 0.05 and 0.012 at 0.01; Newey-West with 7 lags and a normal reference re
 So the fixed setting is somewhat liberal, about 0.066 where 0.05 is nominal, and it releases a
 challenger that is no better about half as often as the textbook alternative. (Pairs from the same
 slice share its data, so the binomial standard error of 0.003 understates the uncertainty of these
-rates.) What the default would cost here: on the shipped `confirm_3`, `good.py` against the baseline
-(gain +0.423, a scaled error 39% lower) has p = 4e-05 with the contract's setting and p = 0.33 under
-the default, which reads that difference as an AR(1) with coefficient 0.99, uses 2 terms and reports
-a standard error 18 times larger. On mirror pairs from 12 fresh worlds (1,440 pairs per row; a
-scratch measurement with `stats_core.mean_se(d, "ewc", None)`, not a shipped tool) the default
-released 0.026 and 0.017 of the
-null pairs and found a gain of 4 true standard errors 51% and 36% of the time; the fixed setting,
-0.058 and 0.057, and 96% and 97%.
+rates.) What the default would cost here (`tools/prove.py`, table "The good candidate against the
+baseline on the held-out splits"): on the shipped `confirm_3`, `good.py` against the baseline (gain
++0.423, a scaled error 39% lower) has p = 4e-05 with the contract's setting and p = 0.33 under the
+default, which reads that difference as an AR(1) with coefficient 0.99, uses 2 terms and reports a
+standard error 18 times larger. `confirm_3` is the extreme case: on the other four held-out splits,
+`confirm_1` among them, the test under the default still finds the gain (p 0.00011 to 0.03 in the
+same table). On the mirror pairs of the first 12 worlds of the null study
+(1,440 pairs per row; `tools/prove.py --simulate 40` prints them below the study's table) the
+default released 0.026 and 0.022 of the null pairs and found a gain of 4 true standard errors 51%
+and 37% of the time; the fixed setting, 0.058 and 0.074, and 96% and 98%.
 
 If the horizon, the origin spacing or the slice length changes, `ewc_dof` has to be chosen again.
 The setting states that the dependence between units comes from the overlap. The study's second row
@@ -189,8 +204,11 @@ leaves a `__pycache__` in the problem folder.
     uv run --no-project --python 3.12 --with numpy --with scipy python <kit>/examples/demand-forecast/prepare.py --check
     uv run --no-project --python 3.12 --with numpy --with scipy python <kit>/examples/demand-forecast/tools/prove.py
     uv run --no-project --python 3.12 --with numpy --with scipy python <kit>/examples/demand-forecast/tools/prove.py --simulate 40
+    uv run --no-project --python 3.12 --with numpy --with scipy python <kit>/examples/demand-forecast/tools/prove.py --near-copies 1000
     uv run --no-project --python 3.12 --with numpy --with scipy --with pytest python -m pytest <kit>/examples/demand-forecast/tests -q -p no:cacheprovider
 
 `prepare.py --check` regenerates the data in memory and compares it with the files on disk
 (`"identical": true`). `prove.py` prints the tables (about two minutes on the machine this was
-written on; about six with the studies). The test suite: 81 passed in 111 seconds.
+written on; about six with the studies). `--near-copies 1000` adds the placebo control on
+near-copies of its reference, on 1,000 fresh worlds. The test suite: 83 passed (111 seconds when
+it had 81 tests).

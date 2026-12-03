@@ -62,6 +62,8 @@ learn in module-level variables.
   received, so the dev score of a fitted model is an in-sample score. On every other split the
   origins come later than day 727.
 * The global random generators (`random`, `numpy.random`) are seeded with 0 before the import.
+  The hash seed of the candidate's process is fixed as well (`PYTHONHASHSEED` 0), so a set of
+  strings is iterated in the same order in every evaluation.
 
 ## What the candidate must respect
 
@@ -83,7 +85,8 @@ learn in module-level variables.
 
 On the dev split an invalid evaluation reports the exception and the origin where it happened,
 and the candidate's prints and traceback appear in the evaluation's `stderr_tail`. On held-out
-splits it reports only the stage that failed (import, fit or predict), and anything the
+splits it reports only the stage that failed (import, fit or predict), that some origin had no
+usable forecast, or that the candidate exceeded the time budget of 240 s, and anything the
 candidate prints is discarded. Debug on the dev split.
 
 ## Minimal example

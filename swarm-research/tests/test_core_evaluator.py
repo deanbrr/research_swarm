@@ -101,11 +101,125 @@ def test_selection_feedback_says_whether_the_incumbent_is_beaten(shared_lab, kit
     assert beats("worse", "bit-2") is False
 
 
+def test_selection_feedback_bit_under_a_clustered_gate(tmp_path, kit):
+    """With gate.se "cluster" the bit needs the challenger's cluster labels.
+
+    run_eval once handed selection_feedback the unit ids and scores only, the paired test refused to
+    run without clusters, and the seat was told nothing (None) for every candidate.
+    """
+    from swarmlab.paths import RunPaths
+    from swarmlab.run import init_run
+
+    problem = kit.make_problem(tmp_path / "problem", overrides={"gate": {"se": "cluster"}})
+    evaluator = problem / "evaluator" / "evaluate.py"
+    source = evaluator.read_text(encoding="utf-8")
+    marker = '"unit_scores": units,'
+    assert source.count(marker) == 1
+    evaluator.write_text(source.replace(marker, marker + ' "unit_clusters": ["c%d" % (i // 5) for i in range(len(rows))],'),
+                         encoding="utf-8")
+    kit.reset_contract_defaults()
+    state = init_run(str(problem / "contract.json"), str(tmp_path / "run"), kit_root=str(kit.root))
+    paths = RunPaths(tmp_path / "run")
+    assert paths.load_contract()["gate"]["se"] == "cluster"
+
+    def look(name):
+        path = tmp_path / f"{name}.py"
+        path.write_text(kit.candidates[name], encoding="utf-8")
+        return run_eval(paths, str(path), "selection", "A.1", stage=f"bit-{name}")
+
+    good = look("good")
+    assert good["valid"] is True and good["feedback"]["beats_incumbent_by_one_paired_se"] is True
+    assert look("worse")["feedback"]["beats_incumbent_by_one_paired_se"] is False
+    # the labels stay with the host: a seat's view of a held-out split never carries the series
+    assert "unit_clusters" not in good and "series_file" not in good
+    # the selection grid is a multiple of the baseline's standard error, clustered as the gate's test is
+    from swarmlab import stats_core as sc
+    from swarmlab.ledger import Ledger
+
+    ledger = Ledger(paths)
+    series = next(ledger.series(e["id"]) for e in ledger.find(ledger.champion()["cand_id"], "selection"))
+    expected = sc.mean_se(series["unit_scores"], "cluster", clusters=series["unit_clusters"])[1]
+    assert paths.load_manifest()["selection_step"] == pytest.approx(expected, rel=1e-9)
+    assert abs(expected / sc.mean_se(series["unit_scores"], "iid")[1] - 1.0) > 1e-3, "the fixture must tell the two formulas apart"
+    # the vault's 95% interval for the champion's score: the clustered standard error times Student-t on 11
+    # degrees of freedom (12 clusters of 5 units), not 1.96
+    from swarmlab.gate import run_vault
+
+    vault = run_vault(paths, state["host_token"])
+    lo, hi = vault["champion_ci95"]
+    assert (hi - lo) / 2.0 / vault["champion_score_se"] == pytest.approx(sc.critical_value(0.025, 11), rel=1e-9)
+    assert sc.critical_value(0.025, 11) == pytest.approx(2.200985, abs=1e-6)
+
+
 def test_selection_health_violation_hides_the_measured_value(shared_lab):
     view = shared_lab.eval("unhealthy", "selection", stage="health")
     assert view["health"] == {"ok": False, "violations": [
         {"metric": "n_params", "rule": "<= 10", "hard": True, "why": "complexity cap"}]}
     assert shared_lab.ledger.private(view["id"])["health_full"]["violations"][0]["value"] == 50
+
+
+def test_selection_shows_no_score_when_a_hard_health_rule_fails(shared_lab):
+    """A candidate that breaks a hard health rule can never be released, so its selection score is not shown.
+
+    The score of such a candidate is a channel: one that answers a few chosen units and declines the rest
+    has a score that reads the outcomes of those units, at a resolution the grid was not sized for.  The
+    seat is told which rule failed (the previous test) and nothing else; the host keeps the exact score.
+    """
+    view = shared_lab.eval("unhealthy", "selection", stage="health-score")
+    assert view["valid"] is True and view["health"]["ok"] is False
+    assert view["public_score"] is None
+    assert view["feedback"]["beats_incumbent_by_one_paired_se"] is None and "hard health rule" in view["feedback"]["note"]
+    assert shared_lab.ledger.get(view["id"])["public_score"] is None
+    assert shared_lab.ledger.private(view["id"])["score"] == pytest.approx(statistics.fmean(shared_lab.units("selection", 2.0)))
+    # the same holds when the host scores it there (a re-execution is recorded in the public ledger too)
+    host = run_eval(shared_lab.paths, shared_lab.cand("unhealthy"), "selection", "host", stage="health-host",
+                    purpose="replicate", token=shared_lab.token, force=True)
+    assert host["public_score"] is None and shared_lab.ledger.get(host["id"])["public_score"] is None
+
+
+def test_a_cached_look_keeps_the_evaluators_own_health_verdict(tmp_path, kit):
+    """An evaluator can report a health verdict of its own (diagnostics.health).  On a held-out split the private
+    record keeps no diagnostics, so a look answered from the ledger once lost that verdict, and with it the rule
+    that a candidate breaking a hard health rule is shown no selection score."""
+    from swarmlab.paths import RunPaths
+    from swarmlab.run import init_run
+
+    problem = kit.make_problem(tmp_path / "problem")
+    evaluator = problem / "evaluator" / "evaluate.py"
+    source = evaluator.read_text(encoding="utf-8")
+    marker = '"diagnostics": {"n_rows": len(rows), "worst_unit": rows[worst]["id"]}'
+    assert source.count(marker) == 1
+    evaluator.write_text(source.replace(marker, marker[:-1] + ', "health": ({"ok": False, "violations": [{"metric": "own_rule", '
+                                        '"rule": "the evaluator says no", "hard": True}]} if getattr(mod, "N_PARAMS", 1) == 7 else {"ok": True})}'),
+                         encoding="utf-8")
+    kit.reset_contract_defaults()
+    init_run(str(problem / "contract.json"), str(tmp_path / "run"), kit_root=str(kit.root))
+    paths = RunPaths(tmp_path / "run")
+    flagged = tmp_path / "flagged.py"
+    flagged.write_text(kit.linear_candidate(2.0, n_params=7), encoding="utf-8")
+    first = run_eval(paths, str(flagged), "selection", "A.1", stage="own-1")
+    again = run_eval(paths, str(flagged), "selection", "B.1", stage="own-2")
+    assert first["cached_from"] is None and again["cached_from"] == first["id"]
+    for view in (first, again):
+        assert view["health"]["ok"] is False and view["public_score"] is None
+        assert [v["metric"] for v in view["health"]["violations"]] == ["own_rule"]
+
+
+def test_run_time_is_shown_on_open_splits_only(shared_lab):
+    """How long an evaluation took is set by the candidate, so on a held-out split it is not shown to the seat.
+
+    A seat can still time its own command, and the ledger's time stamps show the run time to about a second;
+    the kit does not pad evaluations (references/contract.md, "What the host does not check").  What it no
+    longer does is hand the exact number over in the reply and the public record.  The host keeps it.
+    """
+    dev = shared_lab.eval("good", "train", stage="time", force=True)
+    assert dev["runtime_s"] > 0
+    sel = shared_lab.eval("worse", "selection", stage="time", force=True)
+    assert sel["cached_from"] is None
+    assert "runtime_s" not in sel and "runtime_s" not in shared_lab.ledger.get(sel["id"])
+    assert shared_lab.ledger.private(sel["id"])["proc"]["runtime_s"] > 0
+    failed = shared_lab.eval("raises", "selection", stage="time-2")
+    assert failed["valid"] is False and "runtime_s" not in failed
 
 
 def test_selection_budget_per_stage_is_enforced(shared_lab):
@@ -505,6 +619,74 @@ def test_normalise_standard_error_follows_the_gate_method():
     assert iid == pytest.approx(statistics.stdev(units) / math.sqrt(12), rel=1e-12)
     dependent = normalise_result(result, None, dict(STAT, gate={"se": "hac"}))["score_se"]
     assert dependent is not None and dependent != pytest.approx(iid, rel=1e-6)
+
+
+def test_normalise_standard_error_under_a_clustered_gate():
+    """gate.se "cluster": a score's standard error takes a cluster as one draw, as the gate's test does.
+
+    The selection grid and the vault's interval are multiples of this number.  It was once the
+    independent-units formula whatever the gate said, which is too small when the units of a
+    cluster move together.
+    """
+    # eight clusters of four units; the units of a cluster sit close together
+    shifts = [0.9, -1.0, 0.6, -0.3, 1.1, -0.8, 0.4, -0.6]
+    wobble = [0.05, -0.05, 0.02, -0.02]
+    units = [s + w for s in shifts for w in wobble]
+    clusters = [f"g{g}" for g in range(8) for _ in wobble]
+    n = len(units)
+    result = {"valid": True, "score": statistics.fmean(units), "unit_scores": units, "unit_ids": list(range(n)),
+              "unit_clusters": clusters}
+    clustered = normalise_result(result, None, dict(STAT, gate={"se": "cluster"}))["score_se"]
+    mean = statistics.fmean(units)
+    sums = [sum(u - mean for u, c in zip(units, clusters) if c == f"g{g}") for g in range(8)]
+    assert clustered == pytest.approx(math.sqrt(8.0 / 7.0 * sum(s * s for s in sums)) / n, rel=1e-12)
+    iid = statistics.stdev(units) / math.sqrt(n)
+    assert clustered > 1.8 * iid, "units of a cluster move together here: the independent-units formula is far too small"
+    # the labels count under a clustered gate only, and with fewer clusters than the gate needs to run a test
+    # (or none) the independent-units formula is used
+    assert normalise_result(result, None, STAT)["score_se"] == pytest.approx(iid, rel=1e-12)
+    unlabelled = {k: v for k, v in result.items() if k != "unit_clusters"}
+    assert normalise_result(unlabelled, None, dict(STAT, gate={"se": "cluster"}))["score_se"] == pytest.approx(iid, rel=1e-12)
+    for labels in (["a"] * n, [f"g{i % 7}" for i in range(n)]):
+        clustered_gate = dict(STAT, gate={"se": "cluster"})
+        assert normalise_result(dict(result, unit_clusters=labels), None, clustered_gate)["score_se"] == pytest.approx(iid, rel=1e-12)
+
+
+def test_score_se_exists_for_every_statistical_aggregate():
+    """Every aggregate a statistical contract can score has a standard error, so the selection grid has a step.
+
+    For median and neg_rmse there was none: the step was 0 and a seat was shown the exact selection score.
+    """
+    from swarmlab import stats_core as sc
+
+    sq = [0.3, 1.1, 0.4, 2.0, 0.2, 0.9, 1.5, 0.7, 0.05, 1.2, 0.6, 0.8]
+    units, n = [-v for v in sq], len(sq)
+    delta = statistics.stdev(sq) / math.sqrt(n) / (2.0 * math.sqrt(statistics.fmean(sq)))
+    assert sc.score_se(units, "neg_rmse", "iid") == pytest.approx(delta, rel=1e-12)
+    assert sc.score_se(units, "median", "iid") == pytest.approx(math.sqrt(math.pi / 2.0) * statistics.stdev(units) / math.sqrt(n), rel=1e-12)
+    assert sc.score_se([0.0] * n, "neg_rmse", "iid") is None
+    # with fewer clusters than the gate needs to run a test, the independent-units formula
+    assert sc.score_se(units, "mean", "cluster", clusters=["a", "b", "c"] * 4) == pytest.approx(statistics.stdev(units) / math.sqrt(n), rel=1e-12)
+    eight = [f"g{i % 8}" for i in range(2 * n)]
+    assert sc.score_se(units + units, "mean", "cluster", clusters=eight) == pytest.approx(
+        sc.mean_se(units + units, "cluster", clusters=eight)[1], rel=1e-12)
+
+
+def test_score_interval_uses_student_t_under_a_clustered_gate():
+    """Twelve clusters give a standard error with 11 degrees of freedom: 1.96 of them is not a 95% interval."""
+    from swarmlab.gate import score_interval
+
+    labels = [f"y{i // 4}" for i in range(48)]
+    mean = {"objective": {"aggregate": "mean"}, "gate": {"se": "cluster"}}
+    lo, hi = score_interval(mean, 1.0, 0.1, {"unit_clusters": labels})
+    assert (lo + hi) / 2 == pytest.approx(1.0) and (hi - lo) / 2 == pytest.approx(0.2201, abs=1e-4)  # t(11): 2.201
+    sharpe = {"objective": {"aggregate": "sharpe"}, "gate": {"aggregate": "mean", "se": "cluster"}}
+    for contract, series in (({"objective": {"aggregate": "mean"}, "gate": {"se": "ewc"}}, {"unit_clusters": labels}),
+                             (mean, None), (mean, {"unit_clusters": ["a"] * 48}),
+                             (mean, {"unit_clusters": [f"y{i % 7}" for i in range(48)]}),   # 7 clusters: below the gate's minimum
+                             (sharpe, {"unit_clusters": labels})):                          # a Sharpe ratio's error ignores clusters
+        lo, hi = score_interval(contract, 1.0, 0.1, series)
+        assert (hi - lo) / 2 == pytest.approx(0.19600, abs=1e-5)
 
 
 # ------------------------------------------------------------ behaviour twins

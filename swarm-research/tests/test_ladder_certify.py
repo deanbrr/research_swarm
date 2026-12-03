@@ -163,6 +163,41 @@ def test_certify_supported_then_certified(new_lab, kit):
     assert cert["search"]["selection_trials"] >= 2
 
 
+def test_certify_is_supported_at_best_when_the_placebo_control_cannot_run(tmp_path, kit):
+    """A placebo control that could not run has not cleared the champion.  It used to be a warning only, and a
+    champion whose other checks were all in order was certified."""
+    from swarmlab.run import init_run
+
+    problem = kit.make_problem(tmp_path / "problem", placebo=True, overrides={"placebo": {"reference": "placebo_ref.py"}})
+    (problem / "placebo_ref.py").write_text("def predict(rows):\n    raise ValueError('the reference cannot score this')\n",
+                                            encoding="utf-8")
+
+    class _Lab(kit.Lab):
+        def __init__(self):  # the problem above, with its extra file, in place of a fresh one
+            self.root, self.options, self.problem = tmp_path, {}, problem
+            self.workdir = tmp_path / "work"
+            self.workdir.mkdir()
+            kit.reset_contract_defaults()
+            self.state = init_run(str(problem / "contract.json"), str(tmp_path / "run"), kit_root=str(kit.root))
+            self.token = self.state["host_token"]
+            self.paths = RunPaths(tmp_path / "run")
+            self.baseline_id = self.state["baseline"]["cand_id"]
+
+    lab = _Lab()
+    res, gate = _release(lab)
+    assert gate["decision"] == "released"
+    _verdict(lab, res.msg_id, "skeptic.leakage", "leakage")
+    rebuilt = lab.cand("rebuilt", kit.linear_candidate(2.0) + "\n# rebuilt from the method card\n")
+    eid = lab.eval(rebuilt, "train", seat="replicator", stage="replicate")["id"]
+    lab.post({"kind": "verdict", "author": "replicator", "round": 1, "target": res.msg_id, "verdict": "verified", "lens": "replication",
+              "subtask": f"Does a rebuild from the method card reproduce {res.msg_id}?",
+              "result": f"Rebuilt and scored as {eid}; the per-unit dev scores track the champion's.",
+              "rationale": f"Rebuild of {res.msg_id}, scored as {eid}.", "refs": [res.msg_id, eid], "evidence": {"eval_id": eid}})
+    out = certify(lab.paths, lab.token)
+    assert out["tier"] == "supported", out
+    assert any("placebo control on placebo could not be run" in r for r in out["reasons"])
+
+
 def test_certify_reports_the_independent_paired_gain(new_lab, kit):
     lab = new_lab()
     _release(lab)

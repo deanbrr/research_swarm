@@ -198,6 +198,11 @@ def test_a_candidate_scored_on_fewer_units_fails_a_health_gate(kit, tmp_path):
     view = run_eval(paths, str(skipper), "selection", "A.1", round_no=1, stage="r1e1")
     assert view["valid"] is True and view["health"]["ok"] is False
     assert view["health"]["violations"][0]["metric"] == "units_scored"
+    # the counts are chosen by the candidate (which units it declines): a held-out reply leaves them out, the dev split shows them
+    held_out = view["health"]["violations"][0]
+    assert "value" not in held_out and not any(ch.isdigit() for ch in held_out["problem"])
+    dev = run_eval(paths, str(skipper), "train", "A.1", round_no=1, stage="r1e1")
+    assert dev["health"]["violations"][0]["metric"] == "units_scored" and "units" in dev["health"]["violations"][0]["value"]
     honest = tmp_path / "honest.py"
     honest.write_text(kit.candidates["good"], encoding="utf-8")
     assert run_eval(paths, str(honest), "selection", "B.1", round_no=1, stage="r1e1")["health"]["ok"] is True

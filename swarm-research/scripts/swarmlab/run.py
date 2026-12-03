@@ -123,6 +123,7 @@ def _init_run(paths: RunPaths, contract: dict, kit_root: str | None, label: str 
                         "statistical.", first=a, second=b)
         sel_split = sp.get("selection")
         sel_priv: dict = {}
+        sel_view = None
         if sel_split and sel_split != sp.get("dev"):
             sel_view = run_eval(paths, cand_id, sel_split, "host", purpose="baseline", token=token, stage="init")
             if not sel_view.get("valid"):
@@ -130,11 +131,27 @@ def _init_run(paths: RunPaths, contract: dict, kit_root: str | None, label: str 
             sel_priv = ledger.private(sel_view["id"]) or {}
         elif dev_view is not None:
             sel_priv = ledger.private(dev_view["id"]) or {}
+        if (frozen["regime"] == "statistical" and frozen["gate"].get("se") == "cluster"
+                and frozen["gate"].get("aggregate", "mean") in ("mean", "sum")):
+            # without labels every gate refuses to test, and the first one spends a slice finding that out (for the
+            # other aggregates the gate uses the bootstrap, which needs no labels)
+            views = [v for v in (dev_view, sel_view) if v is not None]
+            if views and not all((ledger.series(v["id"]) or {}).get("unit_clusters") for v in views):
+                raise SwarmError(
+                    "gate.se is \"cluster\", but the evaluator returned no unit_clusters (one label per unit, as many as "
+                    "unit_scores) for the baseline: no gate could ever run its test. Return the labels, or choose another "
+                    "gate.se.")
         fb = frozen["selection_feedback"]
         se = sel_priv.get("score_se")
         step = max(float(fb.get("min_step") or 0.0), float(fb.get("step_se") or 0.0) * float(se)) if se else float(fb.get("min_step") or 0.0)
         if fb.get("mechanism") == "raw" or frozen["regime"] == "exact":
             step = 0.0
+        elif frozen["regime"] == "statistical" and not step > 0.0:
+            raise SwarmError(
+                "the selection grid would have a step of 0, so seats would be shown exact selection scores: the "
+                "baseline's selection score has no standard error (fewer than 8 units, or no spread). Set "
+                "selection_feedback.min_step in the contract to the coarseness seats should see.",
+                score_se=se, step_se=fb.get("step_se"), min_step=fb.get("min_step"))
         manifest["selection_step"] = step
         if sel_priv.get("score") is not None:
             manifest["baseline_selection_public"] = bucket(sel_priv["score"], step)
