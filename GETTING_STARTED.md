@@ -187,6 +187,20 @@ folder keeps everything already posted; launching again on the same folder carri
   session. The skill also falls back by itself to launching the script from the plugin folder.
 - **The run stalls with nothing happening.** It is waiting for permission prompts; see
   "Permissions" above.
+- **A command stops with "An Application Control policy has blocked this file (os error 4551)".**
+  Windows only, and not a failed self-test (next item): Python never started. On the machine this
+  was written on it was Smart App Control blocking the small unsigned launcher that `uv` puts
+  into the environments it creates, and it came and went, sometimes within one morning. The long
+  form starts Python another way and was not blocked there:
+  `uv run --no-project --python 3.12 --with numpy --with scipy python -B "<folder>/swarm-research/scripts/swarm.py" selftest`
+  (for another script, one `--with` for each dependency named at its top). A run's agents are
+  given the short form: check the self-test before you start a run, and if the block begins
+  while one is under way their commands stop with this message. Microsoft's page on Smart App
+  Control says there is no way to exempt one app. You can try again later, or turn it off
+  (Windows Security, App & browser control); without recent Windows updates it cannot be turned
+  back on short of reinstalling, so read what that page says first. Blocks are listed in Event
+  Viewer under Applications and Services Logs, Microsoft, Windows, CodeIntegrity, Operational
+  (event 3077).
 - **`selftest` does not print `"ok": true`.** Do not run a swarm: the statistics behind the gate
   are not trustworthy on this machine. Show the failures to Claude.
 - **A command is refused with "seat key" or "host key".** That is the kit working: every agent
