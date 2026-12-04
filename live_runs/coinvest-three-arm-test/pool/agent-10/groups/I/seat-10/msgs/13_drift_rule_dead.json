@@ -1,0 +1,21 @@
+{
+ "kind": "dead_end",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Does shrinking an absence flag when its recent rate departs from its rate among resolved deals improve the forecast?",
+ "result": "No measurable effect. Rule: in every call, compare the flag's yearly rates in fully resolved years with those in later years (z from the spread of yearly rates); if |z| exceeds 2, multiply the flag's contribution for the current deals by (2/|z|) squared. Applied to the no-request and first-fund flags of the eight-cue log-multiple model, E000013: -0.197630 against -0.197582 for E000009; paired difference -0.000048 (se 0.000035); behaviour twin with correlation 0.99999. The rule never fires for the no-request flag and fires for the first-fund flag in 5 of the 40 dev quarters (weights 0.53 to 0.91); at the first selection quarter it would give that flag a weight of 0.74. The flag it acts on has a small coefficient, so the dev split cannot show whether the rule protects against anything.",
+ "rationale": "E000013 is the run with the rule, E000009 the run without. file:groups/I/seat-10/drift_weights.txt lists the weight per quarter, file:groups/I/seat-10/paired.txt the paired difference. Tests the candidate rule of field note 'Outcome-free check that the recording process has not drifted'.",
+ "refs": [
+  "E000013",
+  "E000009",
+  "file:groups/I/seat-10/drift_weights.txt",
+  "file:groups/I/seat-10/paired.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000013"
+ },
+ "tags": [
+  "drift",
+  "missing-indicator"
+ ]
+}

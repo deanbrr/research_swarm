@@ -1,0 +1,50 @@
+== (a) OLS of log multiple inside the loss groups ==
+  term                      all   loss=1 (n=179)   loss=0 (n=391)
+  resp          -0.072 (t-1.83)  -0.077 (t-1.77)  -0.030 (t-0.80)
+  no_request     0.163 (t 2.65)  -0.052 (t-0.70)   0.091 (t 1.66)
+  breadth       -0.109 (t-3.45)  -0.012 (t-0.33)  -0.046 (t-1.56)
+  quartile      -0.117 (t-4.06)  -0.026 (t-0.73)  -0.099 (t-3.86)
+  first_time    -0.050 (t-0.76)   0.034 (t 0.50)  -0.010 (t-0.17)
+  leverage      -0.045 (t-1.60)  -0.018 (t-0.61)  -0.000 (t-0.02)
+  premium       -0.109 (t-3.77)  -0.029 (t-0.93)  -0.063 (t-2.32)
+  rollover      -0.015 (t-0.94)  -0.015 (t-0.88)  -0.004 (t-0.30)
+  window        -0.024 (t-0.57)  -0.001 (t-0.02)  -0.035 (t-0.91)
+  dfr_excess    -0.029 (t-0.38)  -0.012 (t-0.13)  -0.048 (t-0.71)
+  gp             0.125 (t 3.87)   0.066 (t 1.86)   0.030 (t 0.98)
+
+== (b) residual shape ==
+  resid sd 0.6496 ; logistic scale implied sd*sqrt(3)/pi = 0.3581 ; 1/scale = 2.792
+  quantile   empirical  normal  logistic(std)  t5(std)
+   0.01      -2.434    -2.326    -2.533    -2.606
+   0.05      -1.551    -1.645    -1.623    -1.561
+   0.10      -1.203    -1.282    -1.211    -1.143
+   0.25      -0.568    -0.674    -0.606    -0.563
+   0.50       0.008     0.000     0.000     0.000
+   0.75       0.462     0.674     0.606     0.563
+   0.90       1.176     1.282     1.211     1.143
+   0.95       1.629     1.645     1.623     1.561
+   0.99       2.941     2.326     2.533     2.606
+  KS vs normal p=0.002 ; vs logistic p=0.039
+  heteroskedasticity: OLS of log(resid^2) on terms (t-stats):
+    resp 0.91 no_request -0.91 breadth 0.23 quartile -0.23 first_time -0.80 leverage 2.24 premium -0.97 rollover 0.14 window -0.87 dfr_excess -1.42 gp -0.58
+  fitted log multiple in [-9.0,0.1): n=127 resid sd 0.680  loss rate 0.504  mean fitted -0.055
+  fitted log multiple in [0.1,0.3): n=156 resid sd 0.691  loss rate 0.365  mean fitted 0.198
+  fitted log multiple in [0.3,0.5): n=150 resid sd 0.615  loss rate 0.273  mean fitted 0.389
+  fitted log multiple in [0.5,9.0): n=137 resid sd 0.605  loss rate 0.124  mean fitted 0.668
+  year means of residual: sd 0.155 ; within-year resid sd 0.640 ; implied year-effect sd 0.115
+
+== (c) leverage slope (OLS on log multiple, other note terms included) by sector group and time half ==
+  N05 sectors, early     n=106  slope  -0.002 (se 0.066) t -0.03
+  N05 sectors, late      n= 93  slope  -0.179 (se 0.062) t -2.91
+  other sectors, early   n=200  slope   0.023 (se 0.047) t  0.48
+  other sectors, late    n=171  slope  -0.060 (se 0.052) t -1.15
+  sector 0: slope  -0.042 (se 0.094) t -0.44 | rest  -0.046 (se 0.030)
+  sector 1: slope  -0.126 (se 0.080) t -1.58 | rest  -0.034 (se 0.030)
+  sector 2: slope  -0.107 (se 0.065) t -1.64 | rest  -0.032 (se 0.031)
+  sector 3: slope   0.112 (se 0.073) t  1.54 | rest  -0.072 (se 0.030)
+  sector 4: slope  -0.118 (se 0.070) t -1.69 | rest  -0.032 (se 0.031)
+  sector 5: slope  -0.097 (se 0.079) t -1.22 | rest  -0.038 (se 0.030)
+  sector 6: slope  -0.030 (se 0.088) t -0.34 | rest  -0.047 (se 0.030)
+  sector 7: slope   0.098 (se 0.089) t  1.10 | rest  -0.060 (se 0.030)
+  sector means of OLS residual (log multiple): 0:-0.169 1:-0.147 2:-0.036 3:0.153 4:-0.002 5:0.225 6:-0.045 7:-0.009
+  sector ANOVA on OLS residual: F=2.891 p=0.0056

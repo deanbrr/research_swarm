@@ -1,0 +1,131 @@
+{
+ "agents": [
+  {
+   "agent": "plan far",
+   "id": "a767711cb862d3d0b",
+   "responses": 2,
+   "first": "2026-12-04T05:18:28.680Z",
+   "last": "2026-12-04T05:36:18.669Z",
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 49558,
+   "cache_read_input_tokens": 38591,
+   "output_tokens": 104568,
+   "all": 192721
+  },
+  {
+   "agent": "plan home",
+   "id": "a361e6883fcdfe268",
+   "responses": 2,
+   "first": "2026-12-04T05:18:29.406Z",
+   "last": "2026-12-04T05:33:11.889Z",
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 22841,
+   "cache_read_input_tokens": 65266,
+   "output_tokens": 93518,
+   "all": 181629
+  },
+  {
+   "agent": "read far-1",
+   "id": "a7ab84d834e79ca62",
+   "responses": 46,
+   "first": "2026-12-04T05:36:18.810Z",
+   "last": "2026-12-04T06:09:11.900Z",
+   "input_tokens": 92,
+   "cache_creation_input_tokens": 853041,
+   "cache_read_input_tokens": 9990663,
+   "output_tokens": 186240,
+   "all": 11030036
+  },
+  {
+   "agent": "read far-2",
+   "id": "ae7410c33f88645b1",
+   "responses": 30,
+   "first": "2026-12-04T05:36:18.812Z",
+   "last": "2026-12-04T06:03:27.523Z",
+   "input_tokens": 60,
+   "cache_creation_input_tokens": 716155,
+   "cache_read_input_tokens": 5630171,
+   "output_tokens": 160201,
+   "all": 6506587
+  },
+  {
+   "agent": "read far-3",
+   "id": "adeb519eb0f0dce47",
+   "responses": 32,
+   "first": "2026-12-04T05:36:18.812Z",
+   "last": "2026-12-04T06:07:54.362Z",
+   "input_tokens": 64,
+   "cache_creation_input_tokens": 728216,
+   "cache_read_input_tokens": 5367028,
+   "output_tokens": 160668,
+   "all": 6255976
+  },
+  {
+   "agent": "read far-4",
+   "id": "ae6dcdc4e4a4417be",
+   "responses": 31,
+   "first": "2026-12-04T05:36:18.813Z",
+   "last": "2026-12-04T05:58:11.404Z",
+   "input_tokens": 62,
+   "cache_creation_input_tokens": 672853,
+   "cache_read_input_tokens": 5141801,
+   "output_tokens": 137641,
+   "all": 5952357
+  },
+  {
+   "agent": "read home-1",
+   "id": "af9b2362b9fa9d453",
+   "responses": 29,
+   "first": "2026-12-04T05:33:12.303Z",
+   "last": "2026-12-04T06:00:58.393Z",
+   "input_tokens": 58,
+   "cache_creation_input_tokens": 837540,
+   "cache_read_input_tokens": 6300567,
+   "output_tokens": 143795,
+   "all": 7281960
+  },
+  {
+   "agent": "read home-2",
+   "id": "a25c10139a872167a",
+   "responses": 35,
+   "first": "2026-12-04T05:33:12.882Z",
+   "last": "2026-12-04T05:56:17.452Z",
+   "input_tokens": 70,
+   "cache_creation_input_tokens": 973498,
+   "cache_read_input_tokens": 8336176,
+   "output_tokens": 129938,
+   "all": 9439682
+  },
+  {
+   "agent": "read home-3",
+   "id": "a132cc0c97c522a33",
+   "responses": 39,
+   "first": "2026-12-04T05:33:12.883Z",
+   "last": "2026-12-04T06:02:44.391Z",
+   "input_tokens": 78,
+   "cache_creation_input_tokens": 669921,
+   "cache_read_input_tokens": 8249092,
+   "output_tokens": 132973,
+   "all": 9052064
+  },
+  {
+   "agent": "read home-4",
+   "id": "a739bdd0ff7f3b018",
+   "responses": 35,
+   "first": "2026-12-04T05:33:12.883Z",
+   "last": "2026-12-04T06:04:38.840Z",
+   "input_tokens": 70,
+   "cache_creation_input_tokens": 629312,
+   "cache_read_input_tokens": 5650055,
+   "output_tokens": 161092,
+   "all": 6440529
+  }
+ ],
+ "total": {
+  "input_tokens": 562,
+  "cache_creation_input_tokens": 6152935,
+  "cache_read_input_tokens": 54769410,
+  "output_tokens": 1410634,
+  "all": 62333541
+ }
+}

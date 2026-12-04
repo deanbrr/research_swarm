@@ -1,0 +1,11 @@
+(1) 48 calls, 444 deals, unusable 0, known outcomes at the last call 1028, seconds 0.3
+(2) zeros in the current deals                           usable True  min 0.239 max 0.477
+(2) NaN in fields complete in the public table           usable True  min 0.149 max 0.533
+(2) every signal NaN in the current deals                usable True  min 0.264 max 0.264
+(2) a single current deal                                usable False  min 0.093 max 0.093
+(2) huge values                                          usable True  min 0.990 max 0.990
+(2) no outcome known at all                              usable True  min 0.162 max 0.758
+(2) every known outcome a loss                           usable True  min 0.990 max 0.990
+(2) NaN scattered in history                             usable True  min 0.093 max 0.541
+(2) negative values                                      usable True  min 0.036 max 0.096
+(2) a signal constant over all deals                     usable True  min 0.139 max 0.514

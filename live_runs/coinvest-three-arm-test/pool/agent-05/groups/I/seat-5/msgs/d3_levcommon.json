@@ -1,0 +1,23 @@
+{
+ "kind": "dead_end",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Should leverage (note N05) carry one coefficient for all sectors at the note's size?",
+ "result": "No. Replacing the split (prior 0.405 sd 0.15 in industrials, consumer discretionary, energy and materials, the note's sample; 0.20 sd 0.20 elsewhere) by one term with prior 0.405 sd 0.15 changes the dev score by -0.001920 against E000008 (year-clustered se 0.001210). In the joint logit on 570 labelled deals the slope per turn is 0.456 (se 0.168) in the note's three sectors and 0.013 (se 0.125) in the other five. Not settled: the split by time is as strong as the split by sector (early years about zero in both groups).",
+ "rationale": "E000013 is the run with one leverage term, E000008 the run with the split; paired difference in pair_04.txt; sector slopes from explore3.txt, block E; the sector-by-time slopes (on log multiple) from explore5.txt, block c.",
+ "refs": [
+  "E000013",
+  "E000008",
+  "file:groups/I/seat-5/pair_04.txt",
+  "file:groups/I/seat-5/explore3.txt",
+  "file:groups/I/seat-5/explore5.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000013"
+ },
+ "tags": [
+  "leverage",
+  "N05",
+  "sector"
+ ]
+}

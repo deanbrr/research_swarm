@@ -1,0 +1,21 @@
+{
+ "kind": "dead_end",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "Is leverage better entered for all sectors, as note N05 states it, or only inside the cyclical sectors of its sample (industrials, consumer discretionary, energy and materials)?",
+ "result": "Pooled leverage is worse. Same model as E000011 with one leverage term for all sectors (prior +0.405, sd 0.20) in place of leverage inside sectors 1, 4, 6: dev -0.19136 (se 0.00867), AUC 0.7030. Paired against E000011: -0.00298, se 0.00136 from yearly sums (t -2.19); years 5-9 -0.00321, years 10-14 -0.00272; lower in 6 of 10 decision years. On the public table the leverage slope is +0.497 (se 0.158) per turn inside sectors 1, 4, 6 and +0.110 (se 0.114) elsewhere. The reading taken from the field notes (turns of leverage count inside the cyclical sectors only) holds walk-forward.",
+ "rationale": "E000013 is cand_e10_levpooled.py; E000011 the same model with the cyclical-only term. Slopes are in explore2.txt (block 'N05 by sector group').",
+ "refs": [
+  "E000013",
+  "E000011"
+ ],
+ "evidence": {
+  "eval_id": "E000013"
+ },
+ "tags": [
+  "leverage",
+  "N05",
+  "field-notes",
+  "red-team"
+ ]
+}

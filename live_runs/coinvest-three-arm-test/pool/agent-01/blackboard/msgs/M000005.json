@@ -1,0 +1,34 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000005",
+  "ts": "2026-12-04T06:40:45Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.1",
+  "kind": "fact",
+  "subtask": "Why does a model that never updates the claims do as well on the dev split as one that learns from resolved deals?",
+  "result": "The strength of the claims differs by era. Calibration slope of the prior-only linear predictor (sd 1.027 logits) on the 570 resolved deals: 0.608 (model se .097, year-clustered .124). By era: years 0-4 0.342 (se .151), years 5-9 1.016 (.198), years 10-14 0.591 (.177); by single year from -0.29 to +1.90. The first five dev years (5-9) are exactly the era in which the claims hold at full strength, while the only outcomes resolved by then (years 0-4) say they are weak. A model that learns is therefore pulled the wrong way for those years, and one that does not learn is right by the luck of the era. Per-cue heterogeneity across years is concentrated in syndicate breadth (Q = 33.0 on about 14 df); the other cues have Q between 6.0 and 16.6.",
+  "rationale": "Computed by explore6.py; output in explore6.txt. In-sample over all resolved years.",
+  "refs": [
+    "file:groups/I/seat-1/explore6.txt",
+    "file:groups/I/seat-1/explore6.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-1/explore6.txt",
+    "artifact_sha256": "c5d99945b92b9ad0347fb84760bc199e30a4fa0572451a56a236e2b7a91d89e0",
+    "quotes": [
+      "calibration slope on all 570: 0.608 (se model 0.097, year-clustered 0.124)",
+      "years 0-4: slope 0.342 (se 0.151)",
+      "years 5-9: slope 1.016 (se 0.198)",
+      "years 10-14: slope 0.591 (se 0.177)",
+      "synd Q= 33.0 on ~14 df; yearly z: -0.0 +0.4 -1.4 -0.1 +2.3 -1.9 +2.6 +0.6 +0.7 -1.7 -1.6 -0.1 -2.1 +1.7 +1.2"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B explore6.py > explore6.txt"
+  },
+  "tags": [
+    "calibration slope",
+    "era",
+    "year heterogeneity"
+  ]
+}

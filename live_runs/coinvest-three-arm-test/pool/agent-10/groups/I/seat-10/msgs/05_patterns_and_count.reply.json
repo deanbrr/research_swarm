@@ -1,0 +1,19 @@
+{
+  "posted": "M000005",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore1.txt",
+    "artifact_sha256": "af15322bc2c0e5181f01004a1cd1fe20e53623e4e4f122edb105e906cf84286a",
+    "quotes": [
+      "number of distinct patterns: 46 patterns with >=50 resolved: 5",
+      "U=0: n= 234 loss rate=0.312",
+      "U=1: n= 279 loss rate=0.323",
+      "U=2: n= 49 loss rate=0.265",
+      "response_days n_miss= 185 loss|miss=0.227 loss|present=0.356",
+      "sponsor_prior_quartile n_miss= 144 loss|miss=0.375 loss|present=0.293"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore1.py"
+  },
+  "warnings": []
+}

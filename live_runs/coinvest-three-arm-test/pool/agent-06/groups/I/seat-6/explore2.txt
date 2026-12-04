@@ -1,0 +1,153 @@
+== univariate fits (intercept + one feature), known outcomes n=570
+resp_log2      beta=+0.222 se=0.116 z=+1.92   note=+0.405
+no_request     beta=-0.632 se=0.205 z=-3.08   note=-0.431
+synd_log2      beta=+0.380 se=0.100 z=+3.82   note=+0.916
+quart_01       beta=+0.192 se=0.233 z=+0.83   note=+0.788
+first_time     beta=+0.368 se=0.202 z=+1.82   note=-0.357
+lev            beta=+0.246 se=0.091 z=+2.70   note=+0.405
+prem           beta=+0.332 se=0.094 z=+3.54   note=+0.336
+roll10         beta=+0.035 se=0.051 z=+0.68   note=-0.223
+roll_miss      beta=-0.639 se=0.433 z=-1.48
+dtd_halv       beta=+0.232 se=0.120 z=+1.94   note=+0.336
+dtf_hinge      beta=-0.019 se=0.247 z=-0.08   note=+0.470
+gp_log2        beta=-0.396 se=0.107 z=-3.71   note=-0.799
+dtf_log        beta=-0.067 se=0.152 z=-0.44
+secmed         beta=+0.123 se=0.082 z=+1.50
+entry_lvl      beta=+0.327 se=0.085 z=+3.83
+fee            beta=+0.036 se=0.119 z=+0.30
+auction        beta=+0.227 se=0.129 z=+1.76
+advisor        beta=-0.123 se=0.124 z=-0.99
+dataroom_log   beta=-0.005 se=0.130 z=-0.04
+deck           beta=-0.057 se=0.106 z=-0.54
+site           beta=+0.068 se=0.082 z=+0.83
+board          beta=+0.025 se=0.135 z=+0.19
+growth         beta=-0.008 se=0.106 z=-0.07
+growth_miss    beta=+0.508 se=0.364 z=+1.39
+margin         beta=+0.012 se=0.091 z=+0.13
+margin_miss    beta=-0.518 se=0.514 z=-1.01
+conc_log       beta=+0.043 se=0.199 z=+0.22
+conc_miss      beta=-0.098 se=0.183 z=-0.54
+tenure_log     beta=+0.051 se=0.115 z=+0.44
+tenure_miss    beta=+0.354 se=0.273 z=+1.30
+age_log        beta=-0.027 se=0.130 z=-0.21
+emp_log        beta=-0.055 se=0.090 z=-0.61
+region1        beta=-0.184 se=0.197 z=-0.94
+region2        beta=+0.189 se=0.199 z=+0.95
+lev_cyc        beta=+0.505 se=0.160 z=+3.15
+lev_noncyc     beta=+0.107 se=0.113 z=+0.95
+
+== joint fit: the 11 note features (+roll_miss), no ridge
+intercept      beta=-1.289 se=0.244
+resp_log2      beta=+0.099 se=0.135 z=+0.73   note=+0.405  (beta-note)/se=-2.26
+no_request     beta=-0.560 se=0.223 z=-2.51   note=-0.431  (beta-note)/se=-0.58
+synd_log2      beta=+0.370 se=0.114 z=+3.26   note=+0.916  (beta-note)/se=-4.81
+quart_01       beta=+0.544 se=0.308 z=+1.76   note=+0.788  (beta-note)/se=-0.79
+first_time     beta=+0.514 se=0.277 z=+1.85   note=-0.357  (beta-note)/se=+3.14
+lev            beta=+0.175 se=0.099 z=+1.77   note=+0.405  (beta-note)/se=-2.33
+prem           beta=+0.291 se=0.104 z=+2.80   note=+0.336  (beta-note)/se=-0.44
+roll10         beta=+0.031 se=0.054 z=+0.57   note=-0.223  (beta-note)/se=+4.67
+roll_miss      beta=-0.530 se=0.456 z=-1.16
+dtd_halv       beta=+0.015 se=0.151 z=+0.10   note=+0.336  (beta-note)/se=-2.13
+dtf_hinge      beta=+0.005 se=0.261 z=+0.02   note=+0.470  (beta-note)/se=-1.79
+gp_log2        beta=-0.420 se=0.114 z=-3.70   note=-0.799  (beta-note)/se=+3.33
+nll 323.21
+
+== joint fit: all features, light ridge 0.5 on non-intercept
+intercept      beta=-0.925 se=0.389
+resp_log2      beta=+0.145 se=0.140 z=+1.03   note=+0.405
+no_request     beta=-0.546 se=0.229 z=-2.38   note=-0.431
+synd_log2      beta=+0.407 se=0.119 z=+3.43   note=+0.916
+quart_01       beta=+0.559 se=0.317 z=+1.76   note=+0.788
+first_time     beta=+0.498 se=0.287 z=+1.74   note=-0.357
+lev            beta=+0.147 se=0.104 z=+1.41   note=+0.405
+prem           beta=+0.085 se=0.432 z=+0.20   note=+0.336
+roll10         beta=+0.037 se=0.057 z=+0.64   note=-0.223
+roll_miss      beta=-0.380 se=0.448 z=-0.85
+dtd_halv       beta=+0.015 se=0.156 z=+0.10   note=+0.336
+dtf_hinge      beta=-0.011 se=0.262 z=-0.04   note=+0.470
+gp_log2        beta=-0.432 se=0.119 z=-3.63   note=-0.799
+secmed         beta=-0.270 se=0.289 z=-0.93
+entry_lvl      beta=+0.267 se=0.470 z=+0.57
+fee            beta=+0.088 se=0.133 z=+0.66
+auction        beta=+0.170 se=0.144 z=+1.18
+advisor        beta=-0.104 se=0.139 z=-0.75
+dataroom_log   beta=-0.050 se=0.148 z=-0.34
+deck           beta=-0.074 se=0.116 z=-0.64
+site           beta=+0.110 se=0.092 z=+1.19
+board          beta=+0.112 se=0.153 z=+0.73
+growth         beta=+0.024 se=0.117 z=+0.20
+growth_miss    beta=+0.604 se=0.397 z=+1.52
+margin         beta=+0.024 se=0.100 z=+0.24
+margin_miss    beta=-0.574 se=0.512 z=-1.12
+conc_log       beta=+0.234 se=0.219 z=+1.06
+conc_miss      beta=-0.027 se=0.202 z=-0.13
+tenure_log     beta=+0.095 se=0.131 z=+0.72
+tenure_miss    beta=+0.346 se=0.294 z=+1.18
+age_log        beta=-0.062 se=0.144 z=-0.43
+emp_log        beta=-0.050 se=0.098 z=-0.51
+region1        beta=-0.044 se=0.242 z=-0.18
+region2        beta=+0.113 se=0.241 z=+0.47
+sector1        beta=-0.420 se=0.445 z=-0.94
+sector2        beta=+0.023 se=0.382 z=+0.06
+sector3        beta=-1.210 se=0.414 z=-2.93
+sector4        beta=-0.348 se=0.364 z=-0.96
+sector5        beta=-0.610 se=0.382 z=-1.59
+sector6        beta=-0.251 se=0.419 z=-0.60
+sector7        beta=-0.713 se=0.443 z=-1.61
+nll 309.77
+
+== leverage by sector group (joint with note features)
+lev_cyc        beta=+0.456 se=0.168 z=+2.72
+lev_noncyc     beta=+0.013 se=0.125 z=+0.10
+cyc            beta=+0.085 se=0.204 z=+0.42
+nll 320.71
+
+== stability: note features joint fit, years 0-7 vs 8-14
+years 0-7 n=306: resp_log2=+0.10(0.18)  no_request=-0.85(0.31)  synd_log2=+0.47(0.16)  quart_01=+0.46(0.43)  first_time=+0.57(0.37)  lev=-0.05(0.14)  prem=+0.27(0.15)  roll10=+0.06(0.08)  roll_miss=+0.10(0.58)  dtd_halv=+0.10(0.20)  dtf_hinge=-0.22(0.38)  gp_log2=-0.43(0.16)
+years 8-14 n=264: resp_log2=+0.07(0.22)  no_request=-0.18(0.33)  synd_log2=+0.27(0.17)  quart_01=+0.59(0.44)  first_time=+0.44(0.42)  lev=+0.43(0.15)  prem=+0.33(0.16)  roll10=-0.03(0.08)  roll_miss=-1.18(0.73)  dtd_halv=-0.06(0.24)  dtf_hinge=+0.12(0.36)  gp_log2=-0.48(0.17)
+
+== correlations among note features (all 773 deals)
+            resp_lo no_requ synd_lo quart_0 first_t     lev    prem  roll10 roll_mi dtd_hal dtf_hin gp_log2
+resp_log2     +1.00   -0.07   +0.27   +0.02   +0.02   -0.02   -0.03   -0.04   -0.07   +0.45   -0.02   +0.08
+no_request    -0.07   +1.00   -0.12   +0.03   -0.22   -0.01   +0.04   -0.02   -0.02   -0.10   -0.04   -0.05
+synd_log2     +0.27   -0.12   +1.00   +0.04   -0.01   +0.03   +0.04   +0.03   +0.01   +0.34   -0.01   +0.06
+quart_01      +0.02   +0.03   +0.04   +1.00   -0.56   +0.04   +0.04   -0.01   +0.01   -0.01   -0.04   +0.03
+first_time    +0.02   -0.22   -0.01   -0.56   +1.00   +0.00   -0.03   -0.01   -0.05   -0.01   +0.03   -0.04
+lev           -0.02   -0.01   +0.03   +0.04   +0.00   +1.00   +0.28   -0.02   -0.04   +0.01   -0.01   -0.01
+prem          -0.03   +0.04   +0.04   +0.04   -0.03   +0.28   +1.00   -0.06   -0.00   -0.00   -0.01   -0.04
+roll10        -0.04   -0.02   +0.03   -0.01   -0.01   -0.02   -0.06   +1.00   -0.00   +0.01   +0.02   -0.04
+roll_miss     -0.07   -0.02   +0.01   +0.01   -0.05   -0.04   -0.00   -0.00   +1.00   +0.07   +0.04   +0.01
+dtd_halv      +0.45   -0.10   +0.34   -0.01   -0.01   +0.01   -0.00   +0.01   +0.07   +1.00   +0.00   +0.00
+dtf_hinge     -0.02   -0.04   -0.01   -0.04   +0.03   -0.01   -0.01   +0.02   +0.04   +0.00   +1.00   -0.03
+gp_log2       +0.08   -0.05   +0.06   +0.03   -0.04   -0.01   -0.04   -0.04   +0.01   +0.00   -0.03   +1.00
+
+== deal_to_fund_ratio finer bins
+[0.000,0.030) n=65 lr=0.354
+[0.030,0.050) n=145 lr=0.310
+[0.050,0.075) n=155 lr=0.290
+[0.075,0.100) n=88 lr=0.330
+[0.100,0.125) n=64 lr=0.281
+[0.125,0.150) n=24 lr=0.417
+[0.150,0.200) n=21 lr=0.333
+[0.200,0.410) n=8 lr=0.250
+
+== syndicate breadth bins
+[1,2) n=68 lr=0.235
+[2,3) n=117 lr=0.239
+[3,4) n=105 lr=0.286
+[4,5) n=78 lr=0.321
+[5,6) n=59 lr=0.220
+[6,8) n=81 lr=0.420
+[8,11) n=47 lr=0.553
+[11,30) n=15 lr=0.467
+
+== add_ons vs loss (post-decision field; not usable for current deals)
+add_ons=0 n=95 lr=0.589
+add_ons=1 n=144 lr=0.458
+add_ons=2 n=133 lr=0.241
+add_ons=3 n=89 lr=0.202
+add_ons=4 n=62 lr=0.097
+add_ons=5 n=26 lr=0.038
+add_ons=6 n=15 lr=0.000
+add_ons=7 n=4 lr=0.000
+add_ons=8 n=2 lr=0.000

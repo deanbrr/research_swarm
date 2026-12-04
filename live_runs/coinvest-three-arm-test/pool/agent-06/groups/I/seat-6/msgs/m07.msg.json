@@ -1,0 +1,28 @@
+{
+ "kind": "fact",
+ "author": "I.6",
+ "round": 1,
+ "subtask": "Do the signals that have no research note (fee terms, auction rounds, adviser, data room, deck, visits, board seats, growth, margin, concentration, tenure, age, employees, region, sector median level) add anything on the public table?",
+ "result": "No support. Adding the 21-column no-note block to the location model with a zero-mean prior lowers the Laplace log-evidence on the 570 known outcomes at every prior width tried: sd 0.03 -0.33, 0.05 -0.94, 0.08 -2.36, 0.12 -4.73, 0.2 -9.57 (relative to no block). Single F tests on log(multiple) with year dummies and the note signals: fee terms p=0.0887, customer concentration p=0.1205, board seats p=0.2162, auction rounds p=0.5620, region p=0.8298, entry multiple level p=0.2651, sector median level p=0.3248. Sector dummies are the exception: F=2.83, p=0.0067; evidence for a sector effect sd of 0.2-0.35 against none is +1.7. The block was therefore not scored as a candidate.",
+ "rationale": "explore9.py (evidence sweep) and explore6.py (F tests), public table only; no candidate score involved.",
+ "refs": [
+  "file:groups/I/seat-6/explore9.txt",
+  "file:groups/I/seat-6/explore6.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-6/explore9.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore9.py > explore9.txt",
+  "quotes": [
+   "extra_sd     log evidence minus default | 0.0: +0.00  0.03: -0.33  0.05: -0.94  0.08: -2.36  0.12: -4.73  0.2: -9.57",
+   "sector_sd    log evidence minus default | 0.0: -1.68  0.1: -0.86  0.2: +0.08  0.35: +0.00  0.5: -0.95  0.8: -3.17",
+   "year_sd      log evidence minus default | 0.0: +0.00  0.15: +1.48  0.25: +2.42  0.4: +2.22  0.6: +0.33",
+   "prior_scale  log evidence minus default | 0.25: +3.16  0.5: +2.58  0.75: +1.39  1.0: +0.00  1.5: -2.78  2.0: -5.29  4.0: -12.52",
+   "use_notes    log evidence minus default | True: +0.00  False: -10.03"
+  ]
+ },
+ "tags": [
+  "no-note-signals",
+  "evidence",
+  "sector"
+ ]
+}

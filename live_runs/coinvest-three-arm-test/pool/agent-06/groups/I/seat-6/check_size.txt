@@ -1,0 +1,3 @@
+period 80: history rows 773, known outcomes 577, current 17
+period 127: history rows 1230, known outcomes 1042, current 10
+calls 48, unusable 0, min p 0.0690, max p 0.6964, seconds 1.76

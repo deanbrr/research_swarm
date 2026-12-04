@@ -1,0 +1,7 @@
+from mkmsg import write
+write("m10_finalist_dev", {
+ "kind": "result", "author": "I.8", "round": 1,
+ "subtask": "What does the scorecard finalist (note-based prior updated on matured history, index and flag members averaged, shrunk sector effect) score walk-forward on the dev split?",
+ "result": "Finalist groups/I/seat-8/cands/final_v1/candidate.py, learning from history alone (no fit()): dev walk-forward AUC 0.7048, calibration slope 0.806, mean probability 0.2965 against a loss rate of 0.3075. Paired gain over the incumbent's dev run (E000001) +0.024756 with year-cluster standard error 0.013325 (t 1.86), 7 of 10 years better; worst year 12 (-0.0616), a cohort bought at a high entry premium that lost little. Against the plain average of the two members with the base prior and no sector effect (E000009): +0.002731 (se 0.001474, 8 of 10 years). The feature list and the provenance weighting were chosen with all 570 matured outcomes in view, so this dev score is partly in-sample.",
+ "rationale": "Scored as E000014. E000009 is the same learner without sector effect and with the base prior. M000007 gives the prior weights; M000009 is the leave-one-year-out evidence for the sector effect and prior scale 0.6; M000008 is the red-team run without the notes' weights. Paired figures in groups/I/seat-8/paired_final.txt.",
+ "refs": ["E000014", "E000009", "M000007", "M000009", "M000008"], "evidence": {"eval_id": "E000014"}, "tags": ["finalist", "walk-forward", "scorecard"]})

@@ -1,0 +1,28 @@
+{
+ "kind": "fact",
+ "author": "I.7",
+ "round": 1,
+ "subtask": "No-skill null for the whole pipeline: with outcomes shuffled inside each decision year, how much walk-forward gain over the running loss rate does the notes-as-priors candidate produce by itself?",
+ "result": "300 draws, loss/multiple/add_ons permuted among the resolved deals of the same decision year, candidate re-run walk-forward on years 5-14 each time (prior update, leave-one-year-out damping and centring all repeated inside the null): null gain per deal mean -0.003255, sd 0.003007, 95th percentile +0.000857, 99th +0.002857, max +0.004495; null t over years mean -1.089, 95th percentile +0.353, max +1.903. On the real outcomes the same replay gives +0.019968 and t +2.385 (identical to the evaluator: E000009 minus E000001), above 300 of 300 null draws on both. Not inside the null: two settings I chose offline (small-sample notes halved, damping times 0.9).",
+ "rationale": "Computed by null_pipeline.py on train.npz under the evaluator's protocol; a null distribution cannot be had from the evaluator, so these are replay diagnostics, the real-data line matches E000009 against E000001.",
+ "refs": [
+  "E000009",
+  "E000001",
+  "file:groups/I/seat-7/null_pipeline.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-7/null_pipeline.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-7/null_pipeline.py groups/I/seat-7/cand_base.py 300 ss_discount=0.5 a_scale=0.9",
+  "quotes": [
+   "null (outcomes shuffled within decision year, 300 draws): gain mean=-0.003255 sd=0.003007 p95=+0.000857 p99=+0.002857 max=+0.004495",
+   "real gain exceeds 300 of 300 null draws",
+   "real t_year exceeds 300 of 300 null draws",
+   "null: t_year mean=-1.089 p95=+0.353 max=+1.903 ; slope b mean=-0.000"
+  ]
+ },
+ "tags": [
+  "no-skill-null",
+  "permutation",
+  "screening"
+ ]
+}

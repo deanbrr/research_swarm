@@ -1,0 +1,9 @@
+{
+  "posted": "M000012",
+  "kind": "method",
+  "evidence": {
+    "artifact": "groups/I/seat-1/model_template.py",
+    "artifact_sha256": "4cc4a1be38dd3070d2ad896105ac0a94d7979cf9926abbdac3e2d86355cfe29c"
+  },
+  "warnings": []
+}

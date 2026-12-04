@@ -1,0 +1,20 @@
+{
+ "kind": "result",
+ "author": "I.12",
+ "round": 1,
+ "subtask": "How much of the dev gain of the note-prior logistic model comes from the prior alone, with no learning of slopes from history?",
+ "result": "cand_L0.py: the slopes of cand_L1.py frozen at their prior means, no sector effects, only the intercept learned from history. Paired difference to the learning version E000004 on dev: -0.00096 per deal (year-cluster se 0.00158). Calibration slope 0.80 against 0.91 for E000004.",
+ "rationale": "Scored as E000005; E000004 is the learning version it is compared with.",
+ "refs": [
+  "E000005",
+  "E000004",
+  "file:groups/I/seat-12/cand_L0.py"
+ ],
+ "evidence": {
+  "eval_id": "E000005"
+ },
+ "tags": [
+  "note-priors",
+  "ablation"
+ ]
+}

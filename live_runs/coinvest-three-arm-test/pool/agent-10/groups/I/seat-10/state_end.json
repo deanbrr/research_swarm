@@ -1,0 +1,95 @@
+{
+  "run_dir": "<record>/pool/agent-10",
+  "run_id": "coinvest-screen-20261204T051855Z",
+  "name": "coinvest-screen",
+  "domain": "predictive",
+  "regime": "statistical",
+  "kit_root": "<kit>",
+  "seat_keys": false,
+  "objective": {
+    "metric": "negative Brier score of the probability that a co-investment loses capital",
+    "aggregate": "mean",
+    "periods_per_year": 1.0,
+    "description": "One unit per deal: minus the squared difference between the probability given at decision time and the outcome five years later (1 = worth less than the capital put in). Higher is better; a constant equal to the loss rate scores about -0.21."
+  },
+  "evaluator_intact": true,
+  "seat_key_fingerprint": null,
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm_total": 3,
+    "confirm_left": 3,
+    "reused_slice": false,
+    "vault": "vault",
+    "vault_opened": false
+  },
+  "closed": false,
+  "acceptance_run": false,
+  "champion": {
+    "cand_id": "f4a76fe15768",
+    "since_round": 0,
+    "is_baseline": true,
+    "releases": 0
+  },
+  "rounds_completed": 0,
+  "rounds_with_messages": 1,
+  "gates": {
+    "total": 0,
+    "released": 0,
+    "flat_streak": 0
+  },
+  "blackboard": {
+    "messages": 16,
+    "by_kind": {
+      "result": 5,
+      "fact": 6,
+      "dead_end": 5
+    },
+    "by_status": {
+      "unverified": 16
+    }
+  },
+  "ledger": {
+    "evaluations": 18,
+    "by_split": {
+      "train": {
+        "calls": 16,
+        "valid": 16,
+        "distinct_candidates": 14
+      },
+      "selection": {
+        "calls": 2,
+        "valid": 2,
+        "distinct_candidates": 2
+      }
+    },
+    "selection_trials": 2,
+    "gates": 0,
+    "released": 0,
+    "flat": 0,
+    "confirm_slices_total": 3,
+    "confirm_slices_consumed": 0,
+    "sealed_access_granted": 0,
+    "sealed_access_denied": 0,
+    "vault_opens": 0
+  },
+  "selection_feedback": {
+    "mechanism": "bucket",
+    "step": 0.006665439388314258,
+    "budget_per_stage": 2,
+    "baseline_public_score": -0.2132940604,
+    "incumbent_public_score": -0.2132940604
+  },
+  "read_budget_per_stage": 12,
+  "defaults": {
+    "groups": 3,
+    "seats": 2,
+    "rounds": 3
+  },
+  "files": {
+    "problem": "<record>/pool/agent-10/context/PROBLEM.md",
+    "candidate_interface": "<record>/pool/agent-10/context/CANDIDATE.md",
+    "public_data": "<problem>/data/public",
+    "champion_snapshot": "<record>/pool/agent-10/candidates/f4a76fe15768"
+  }
+}

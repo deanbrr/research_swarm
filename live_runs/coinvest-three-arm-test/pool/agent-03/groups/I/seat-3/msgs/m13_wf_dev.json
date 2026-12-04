@@ -1,0 +1,25 @@
+{
+ "kind": "result",
+ "author": "I.3",
+ "round": 1,
+ "subtask": "What does a binary logit with note-centred priors and sector effects, refitted from history every quarter, score walk-forward on the dev split?",
+ "result": "c10_wf_binary_sector_p2.py, walk-forward on dev years 5 to 14 (17 outcomes known at the first quarter). Against the incumbent on the same deals: paired difference +0.02389, year-clustered se 0.01291, ahead in 7 of 10 years; behind in y005 (-0.0103), y010 (-0.0103) and y012 (-0.0601), a vintage in which 0.179 of the deals lost although they looked riskier than average. AUC 0.701. Calibration slope 0.819: still too extreme while outcomes are scarce; the same specification trained on about 530 outcomes has slope 0.955.",
+ "rationale": "E000013 is this evaluation; E000001 is the incumbent on the same deals (paired numbers in paired_all.txt, by year in byyear_final.txt). E000012 is the same specification trained outside the scored year. M000012 backs the choice of priors, M000010 the sector effects, M000003 the leverage split.",
+ "refs": [
+  "E000013",
+  "E000001",
+  "E000012",
+  "M000012",
+  "M000010",
+  "M000003",
+  "file:groups/I/seat-3/paired_all.txt",
+  "file:groups/I/seat-3/byyear_final.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000013"
+ },
+ "tags": [
+  "walk-forward",
+  "dev"
+ ]
+}

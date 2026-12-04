@@ -1,0 +1,11 @@
+max abs difference final vs c16 over public quarters 20-79: 0.000e+00
+NaN in current leverage                 -> finite True, in [0,1] True, p[0]=0.277
+NaN in current gp_commitment            -> finite True, in [0,1] True, p[0]=0.303
+NaN in current deal_to_fund_ratio       -> finite True, in [0,1] True, p[0]=0.281
+NaN in current entry_multiple           -> finite True, in [0,1] True, p[0]=0.211
+NaN in current sector_median_multiple   -> finite True, in [0,1] True, p[0]=0.211
+unseen sector code -> finite True p[0]=0.356
+entry multiple 0 -> finite True p[0]=0.026
+no outcome known (quarter 3): n hist 33, finite True, p range [0.111, 0.533]
+empty history: finite True, p range [0.122, 0.559]
+deterministic on repeat: True

@@ -1,0 +1,16 @@
+{
+  "posted": "M000009",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-1/replay_weights.txt",
+    "artifact_sha256": "d060b5650a38e24106da62a8c21acee6fa17a1b5bbef9cfc0619f609217d76f4",
+    "quotes": [
+      "79 570 0.83 0.79 0.45 0.92 0.33 0.92 0.55 0.93 0.48 0.60 0.76 0.53",
+      "79 570 0.69 0.53 0.19 0.79 0.45 0.71 0.45 0.62 0.50 0.60 0.70 0.29",
+      "real-perm +0.14 +0.26 +0.27 +0.13 -0.12 +0.21 +0.10 +0.31 -0.02 -0.00 +0.06 +0.23"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B replay_weights.py cands/rm_split_wf.py > replay_weights.txt"
+  },
+  "warnings": []
+}

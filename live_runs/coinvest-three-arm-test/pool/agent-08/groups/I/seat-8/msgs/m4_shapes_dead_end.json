@@ -1,0 +1,25 @@
+{
+ "kind": "dead_end",
+ "author": "I.8",
+ "round": 1,
+ "subtask": "Do the credit-risk shapes carried over from RiskCalc-type models (revenue growth risky at both ends, margin and size protective, leverage over entry multiple as distance to default) show in loss rates by tercile in both halves of the public table?",
+ "result": "No. Loss rate by tercile (low, middle, high), years 0-7 then years 8-14: revenue_growth 0.315, 0.402, 0.234 then 0.264, 0.318, 0.324 (the middle tercile is never the lowest); ebitda_margin 0.296, 0.351, 0.309 then 0.341, 0.305, 0.306; employees 0.323, 0.333, 0.297 then 0.286, 0.319, 0.329; leverage over entry multiple 0.398, 0.286, 0.267 then 0.345, 0.304, 0.282, falling instead of rising because a high entry multiple goes with more losses.",
+ "rationale": "Computed by look2.py on the 570 matured deals (tercile cuts from all matured deals); output in look2.txt.",
+ "refs": [
+  "file:groups/I/seat-8/look2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-8/look2.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-8/look2.py",
+  "quotes": [
+   "A: 0.315(n= 92) 0.402(n= 92) 0.234(n=107) | B: 0.264(n= 87) 0.318(n= 88) 0.324(n= 71",
+   "A: 0.296(n= 98) 0.351(n= 97) 0.309(n= 97) | B: 0.341(n= 88) 0.305(n= 82) 0.306(n= 85",
+   "A: 0.323(n= 99) 0.333(n= 96) 0.297(n=111) | B: 0.286(n= 91) 0.319(n= 94) 0.329(n= 79",
+   "A: 0.398(n=103) 0.286(n= 98) 0.267(n=105) | B: 0.345(n= 87) 0.304(n= 92) 0.282(n= 85"
+  ]
+ },
+ "tags": [
+  "riskcalc",
+  "transformations"
+ ]
+}

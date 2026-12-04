@@ -1,0 +1,73 @@
+n 773 keys 34
+add_ons                    dtype=float64  nan=0.263 min=0.000 p25=1.000 med=2.000 p75=3.000 max=8.000 nuniq=9
+advisor_tier               dtype=int32    nan=0.000 min=1.000 p25=2.000 med=2.000 p75=3.000 max=3.000 nuniq=3
+auction_rounds             dtype=int32    nan=0.000 min=1.000 p25=1.000 med=2.000 p75=2.000 max=3.000 nuniq=3
+board_seats                dtype=int32    nan=0.000 min=0.000 p25=0.000 med=1.000 p75=1.000 max=2.000 nuniq=3
+ceo_tenure                 dtype=float64  nan=0.119 min=0.100 p25=3.400 med=6.100 p75=9.800 max=42.700 nuniq=180
+company_age                dtype=int32    nan=0.000 min=2.000 p25=14.000 med=22.000 p75=34.000 max=153.000 nuniq=96
+customer_concentration     dtype=float64  nan=0.427 min=2.000 p25=9.000 med=14.000 p75=20.000 max=90.000 nuniq=51
+data_room_size             dtype=int32    nan=0.000 min=88.000 p25=392.000 med=631.000 p75=978.000 max=5646.000 nuniq=589
+days_to_decide             dtype=int32    nan=0.000 min=3.000 p25=11.000 med=15.000 p75=21.000 max=98.000 nuniq=51
+deal_id                    dtype=int32    nan=0.000 min=0.000 p25=193.000 med=386.000 p75=579.000 max=772.000 nuniq=773
+deal_to_fund_ratio         dtype=float64  nan=0.000 min=0.008 p25=0.041 med=0.059 p75=0.092 max=0.400 nuniq=166
+deck_pages                 dtype=int32    nan=0.000 min=15.000 p25=50.000 med=63.000 p75=76.000 max=119.000 nuniq=87
+ebitda_margin              dtype=float64  nan=0.035 min=2.000 p25=16.400 med=21.750 p75=26.275 max=45.100 nuniq=287
+employees                  dtype=int32    nan=0.000 min=55.000 p25=460.000 med=871.000 p75=1721.000 max=14653.000 nuniq=672
+entry_multiple             dtype=float64  nan=0.000 min=5.000 p25=9.100 med=11.000 p75=13.400 max=26.700 nuniq=137
+fee_terms                  dtype=int32    nan=0.000 min=0.000 p25=0.000 med=1.000 p75=1.000 max=2.000 nuniq=3
+gp_commitment              dtype=float64  nan=0.000 min=0.230 p25=1.340 med=2.070 p75=2.910 max=10.370 nuniq=372
+leverage                   dtype=float64  nan=0.000 min=1.700 p25=4.300 med=5.000 p75=5.700 max=8.800 nuniq=58
+loss                       dtype=float64  nan=0.263 min=0.000 p25=0.000 med=0.000 p75=1.000 max=1.000 nuniq=2
+management_rollover        dtype=float64  nan=0.065 min=0.000 p25=23.000 med=34.000 p75=47.000 max=93.000 nuniq=84
+multiple                   dtype=float64  nan=0.263 min=0.120 p25=0.893 med=1.350 p75=2.115 max=20.190 nuniq=274
+outcome_period             dtype=int32    nan=0.000 min=-1.000 p25=-1.000 med=38.000 p75=58.000 max=79.000 nuniq=61
+period                     dtype=int32    nan=0.000 min=0.000 p25=19.000 med=39.000 p75=61.000 max=79.000 nuniq=80
+quarter                    dtype=int32    nan=0.000 min=1.000 p25=2.000 med=3.000 p75=4.000 max=4.000 nuniq=4
+region                     dtype=int32    nan=0.000 min=0.000 p25=0.000 med=1.000 p75=2.000 max=2.000 nuniq=3
+response_days              dtype=float64  nan=0.316 min=1.000 p25=4.000 med=6.000 p75=10.000 max=46.000 nuniq=34
+revenue_growth             dtype=float64  nan=0.052 min=-24.600 p25=1.600 med=7.500 p75=13.500 max=29.900 nuniq=304
+sector                     dtype=int32    nan=0.000 min=0.000 p25=2.000 med=3.000 p75=5.000 max=7.000 nuniq=8
+sector_median_multiple     dtype=float64  nan=0.000 min=7.200 p25=9.800 med=11.100 p75=12.400 max=14.900 nuniq=66
+site_visits                dtype=int32    nan=0.000 min=0.000 p25=0.000 med=1.000 p75=2.000 max=6.000 nuniq=7
+sponsor                    dtype=int32    nan=0.000 min=1.000 p25=33.000 med=61.000 p75=89.000 max=125.000 nuniq=106
+sponsor_prior_quartile     dtype=float64  nan=0.219 min=1.000 p25=2.000 med=3.000 p75=4.000 max=4.000 nuniq=4
+syndicate_breadth          dtype=int32    nan=0.000 min=1.000 p25=2.000 med=3.000 p75=5.000 max=20.000 nuniq=18
+year                       dtype=int32    nan=0.000 min=0.000 p25=4.000 med=9.000 p75=15.000 max=19.000 nuniq=20
+known 570 loss rate 0.3140350877192982
+
+yearly: year n loss_rate mean_mult median_mult mean_sector_med_mult mean_entry mean_lev
+ 0  42  0.167  2.021  1.430 12.214 12.612  5.007
+ 1  33  0.364  2.351  1.260 13.061 13.830  4.958
+ 2  42  0.429  1.269  1.075 11.455 11.474  4.862
+ 3  39  0.231  1.978  1.650 10.462 10.903  4.949
+ 4  40  0.450  1.324  1.080 10.620 11.207  4.987
+ 5  31  0.226  2.431  1.830 10.123 10.055  4.842
+ 6  42  0.476  1.503  1.070 11.076 11.293  5.174
+ 7  37  0.162  2.282  1.680 11.449 12.181  5.124
+ 8  41  0.366  2.158  1.380 10.527 10.690  4.980
+ 9  45  0.289  1.421  1.290 11.076 11.558  4.884
+10  35  0.314  1.463  1.390 10.911 11.083  5.083
+11  40  0.350  1.955  1.265 11.160 11.558  5.107
+12  28  0.179  1.752  1.375 13.011 14.618  4.886
+13  39  0.308  1.544  1.340 11.531 11.426  4.985
+14  36  0.333  1.552  1.325 12.300 12.594  4.708
+15  38    nan    nan    nan 11.671 11.413  5.158
+16  40    nan    nan    nan 12.000 11.735  5.225
+17  37    nan    nan    nan  9.986  9.308  4.765
+18  38    nan    nan    nan  9.445  9.642  5.326
+19  50    nan    nan    nan  9.782 10.058  5.028
+
+yearly rates sd 0.10103922549878265 binomial sd expected 0.07588446839394918
+chi2 (14 df approx) 25.403406407090653
+lag 1 corr -0.6569033466496037 pairs 14
+lag 2 corr 0.353461576341069 pairs 13
+lag 3 corr -0.24112040999903164 pairs 12
+lag 4 corr 0.0343738444223289 pairs 11
+lag 5 corr 0.2208964972483882 pairs 10
+lag 6 corr -0.4918031251266998 pairs 9
+lag 7 corr 0.49605617794011186 pairs 8
+
+multiple distribution (known): [0.218 0.46  0.569 0.893 1.35  2.115 3.121 4.301 8.588]
+add_ons dist: [ 95 144 133  89  62  26  15   4   2]
+sector counts [ 84  82 152  91 114  92  77  81] region counts [303 243 227]
+n sponsors 106 deals per sponsor pctiles [ 1.    3.    5.    9.75 64.  ]

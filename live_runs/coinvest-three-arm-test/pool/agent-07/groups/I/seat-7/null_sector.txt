@@ -1,0 +1,11 @@
+block-CV gain without sector effects +0.016224 ; with real sector effects (n=400) +0.019234 ; increment +0.003010
+in-sample chi-square of the real sector factor (7 df): 14.352
+  done 25
+  done 50
+  done 75
+  done 100
+  done 125
+  done 150
+null (best of 20 random 8-level factors, 150 draws): increment mean=+0.001465 sd=0.001382 p50=+0.001404 p95=+0.003626 max=+0.007268
+null: chi-square of the screened factor mean=15.602 p50=14.834 p95=22.680
+real increment exceeds 134 of 150 null draws

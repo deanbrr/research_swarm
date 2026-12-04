@@ -1,0 +1,11 @@
+(1) walk-forward years 5-14, candidate = cand_base with ss_discount 0.5, a_scale 0.9
+pooled reference (running rate): gain per deal = +0.019968
+each year's own loss rate as reference, departures re-centred inside the year: gain per deal = +0.020780
+share of the variance of d that lies between years: 0.026
+yearly mean d: -0.037 -0.001 -0.001 +0.035 -0.010 -0.010 +0.010 +0.039 -0.001 -0.012
+yearly loss rate minus running rate: -0.022 +0.263 -0.123 +0.062 -0.028 -0.002 +0.013 -0.141 -0.011 +0.015
+corr(yearly mean d, yearly loss rate minus running rate) over 10 years = -0.104
+
+(2) sponsor overdispersion on the 570 resolved deals, against block-CV forecasts (deals not used for fitting)
+sponsors with >=4 resolved deals: 50 ; sum of (observed-expected losses)^2/variance = 68.71 (about 50 expected with no sponsor effect)
+sponsors with >=15 resolved deals (id, n, losses, expected): [(13, 41, 19.0, 12.5), (16, 16, 2.0, 4.0), (35, 20, 9.0, 6.1), (47, 19, 3.0, 5.4), (61, 21, 6.0, 5.4), (73, 17, 3.0, 4.8), (91, 16, 4.0, 5.8)]

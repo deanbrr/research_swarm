@@ -60,7 +60,7 @@ levels. `examples/<name>/problem/` is the problem folder a swarm is pointed at (
 `PROBLEM.md`, `CANDIDATE.md`, `baseline/`, `evaluator/`, `data/`). `examples/<name>/` holds the
 maintainer's material: a `README.md` that says what was planted in the data and what the
 verification layers are supposed to catch, an `ANSWER_KEY.md` that is for you, not the swarm,
-and `prepare.py`, `candidates_for_testing/`, `tools/` and `tests/`. All three examples have
+and `prepare.py`, `candidates_for_testing/`, `tools/` and `tests/`. All six examples have
 these files; `examples/README.md` is the index.
 
 If the problem lives in an existing codebase, run the frame skill inside the repository: it wraps
@@ -240,10 +240,10 @@ with an earlier build, before seat keys and the stricter gate and certification 
 ladder on your own problem says otherwise, assume that independent attempts plus the evaluator
 would do as well.
 
-The build has been run live in six ways, none of them with a ladder. The first five were made
-before the different-starts rule and the line measurement described above were added; the sixth
-is the only one with them. What each shows is stated with it; none of them shows that a swarm
-beats independent agents.
+The build has been run live in seven ways, none of them with a ladder. Five were made before the
+different-starts rule and the line measurement described above were added; the round with
+different starts is the only swarm run with them, and the last involved no swarm at all. What
+each shows is stated with it; none of them shows that a swarm beats independent agents.
 
 - **Round 1 on `examples/finance-signal`** (`smoke`; 19 agent sessions, plus 12 that a spending limit
   cut off before the run was resumed; about 1.8 million tokens). The explorers reached a development
@@ -291,12 +291,26 @@ beats independent agents.
   fifteen, all putting the same finding first, and a shared gap second. The written findings say the
   owner's hypothesis was weakened and that the panel's confidence is low to moderate. The step that
   saves the written findings failed in that run and was fixed afterwards.
+- **Twelve independent agents on `examples/coinvest-screen`, no swarm** (a test of whether charging
+  agents with another field of research helps; 10 sessions of research and 12 of building, 3.3
+  million output tokens by the transcripts). Four agents were each given a distant field and a
+  reader's notes on it, four an angle of the problem's own field and notes, four nothing; the
+  design and the bar were written down first, though not committed before the run. Scored on 96
+  fresh worlds from the example's generator, the arms ended level: mean
+  gains over the incumbent of 0.0233, 0.0234 and 0.0236, against 0.0250 for the example's reference
+  solution. All twelve finalists were one line by the measure above, and the pool check called
+  them `level`. Every far-field agent did carry something from its notes into its finalist; the
+  agents without a charge reached the same kind of model unprompted. One synthetic problem with a
+  conventional planted structure, four agents an arm: it does not say what a distant field would
+  do where the problem's own literature stops short. In this run eight of the twelve agents first
+  took the incumbent's coarse selection score in `state` for its dev score; `state` now names both.
 
 Not yet run live: a `wide` run past its plan (its six lines, gate and certificate), the `standard`
-and `deep` presets, the exact regime, the ladder on the current build, the pool check (its
-command was run on copies of recorded runs, its workflow was not), the research the director
-can request in later rounds, the scout that maps an existing codebase, a later round's director
-reading the line measurement, and the different-starts rule across wing sessions.
+and `deep` presets, the exact regime, the ladder on the current build, the workflow of the pool
+check (its command was run on copies of recorded runs and on those twelve agents), the research
+the director can request in later rounds, the scout that maps an existing codebase, a later
+round's director reading the line measurement, and the different-starts rule across wing
+sessions.
 
 ## Development
 

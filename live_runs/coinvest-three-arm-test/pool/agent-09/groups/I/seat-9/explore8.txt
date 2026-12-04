@@ -1,0 +1,34 @@
+one extra feature at a time: slope per sd on all cuts (flat prior), drop in penalised deviance (chi2 1 df if null)
+sector_5                     dev drop=  7.66  slope=-0.208
+log_customer_concentration   dev drop=  4.00  slope=+0.143  missing flag=-0.196
+sector_3                     dev drop=  3.19  slope=-0.131
+management_rollover          dev drop=  3.05  slope=+0.056  missing flag=-0.470
+sector_0                     dev drop=  2.46  slope=+0.116
+fee_terms                    dev drop=  2.45  slope=+0.115
+ebitda_margin                dev drop=  2.13  slope=+0.063  missing flag=-0.435
+cyclical_sector              dev drop=  2.02  slope=+0.105
+fee_terms_is1                dev drop=  1.79  slope=+0.099
+sector_1                     dev drop=  1.69  slope=+0.094
+log_ceo_tenure               dev drop=  1.20  slope=+0.050  missing flag=+0.212
+sector_6                     dev drop=  1.15  slope=+0.080
+log_employees                dev drop=  1.07  slope=-0.074
+log_company_age              dev drop=  0.89  slope=-0.069
+sector_2                     dev drop=  0.86  slope=+0.069
+log_deal_to_fund_ratio       dev drop=  0.85  slope=-0.075
+board_seats                  dev drop=  0.78  slope=+0.065
+revenue_growth               dev drop=  0.55  slope=+0.053  missing flag=+0.079
+auction_rounds               dev drop=  0.41  slope=+0.047
+leverage                     dev drop=  0.30  slope=-0.080
+entry_multiple               dev drop=  0.24  slope=+0.054
+year                         dev drop=  0.23  slope=-0.035
+quarter                      dev drop=  0.19  slope=+0.032
+resp_log2_sq                 dev drop=  0.14  slope=-0.029
+sector_median_multiple       dev drop=  0.13  slope=+0.027
+advisor_tier                 dev drop=  0.13  slope=-0.027
+log_days_to_decide           dev drop=  0.12  slope=-0.029
+region                       dev drop=  0.10  slope=-0.023
+deck_pages                   dev drop=  0.08  slope=-0.020
+sector_4                     dev drop=  0.02  slope=-0.010
+sector_7                     dev drop=  0.02  slope=-0.009
+site_visits                  dev drop=  0.01  slope=-0.009
+log_data_room_size           dev drop=  0.00  slope=+0.002

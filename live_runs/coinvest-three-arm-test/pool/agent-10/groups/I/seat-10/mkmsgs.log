@@ -1,0 +1,16 @@
+01_finalist {'subtask': 177, 'result': 1446, 'rationale': 725}
+02_nested_blocks {'subtask': 224, 'result': 718, 'rationale': 325}
+03_block_shuffle {'subtask': 173, 'result': 946, 'rationale': 329}
+04_split_half_flags {'subtask': 159, 'result': 839, 'rationale': 245}
+05_patterns_and_count {'subtask': 125, 'result': 589, 'rationale': 176}
+06_notes_audit {'subtask': 97, 'result': 850, 'rationale': 118}
+07_log_multiple {'subtask': 155, 'result': 817, 'rationale': 221}
+08_L_vs_M {'subtask': 152, 'result': 1033, 'rationale': 208}
+09_flags_vs_fills {'subtask': 156, 'result': 540, 'rationale': 298}
+10_count_dead {'subtask': 123, 'result': 642, 'rationale': 207}
+11_n04_dead {'subtask': 111, 'result': 466, 'rationale': 196}
+12_membership {'subtask': 137, 'result': 755, 'rationale': 199}
+13_drift_rule_dead {'subtask': 116, 'result': 794, 'rationale': 288}
+14_sector {'subtask': 99, 'result': 654, 'rationale': 237}
+15_huber_dead {'subtask': 130, 'result': 372, 'rationale': 175}
+16_sponsor_dead {'subtask': 159, 'result': 921, 'rationale': 267}

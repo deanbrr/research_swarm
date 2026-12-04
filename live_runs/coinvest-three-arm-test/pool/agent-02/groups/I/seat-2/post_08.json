@@ -1,0 +1,21 @@
+{
+  "posted": "M000008",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-2/explore2.txt",
+    "artifact_sha256": "80568f6455ca6050831c44c0d1bfce9225501457e344085da09783656fcef04d",
+    "quotes": [
+      "N01 log2(resp/6) b=+0.099 se=0.135 z=+0.73 OR=1.105 clSE=0.124 clz=+0.80",
+      "N09 resp missing b=-0.560 se=0.223 z=-2.51 OR=0.571 clSE=0.210 clz=-2.67",
+      "N02 log2(synd/2) b=+0.370 se=0.114 z=+3.26 OR=1.448 clSE=0.179 clz=+2.07",
+      "N07 relprice b=+0.291 se=0.104 z=+2.80 OR=1.337 clSE=0.086 clz=+3.38",
+      "N08 rollover/10 b=+0.031 se=0.054 z=+0.57 OR=1.032 clSE=0.038 clz=+0.82",
+      "N10 halvings b=+0.015 se=0.151 z=+0.10 OR=1.015 clSE=0.095 clz=+0.16",
+      "N11 hinge b=+0.005 se=0.261 z=+0.02 OR=1.005 clSE=0.176 clz=+0.03",
+      "N12 log2(gp/2) b=-0.420 se=0.114 z=-3.70 OR=0.657 clSE=0.119 clz=-3.52"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore2.py > groups/I/seat-2/explore2.txt"
+  },
+  "warnings": []
+}

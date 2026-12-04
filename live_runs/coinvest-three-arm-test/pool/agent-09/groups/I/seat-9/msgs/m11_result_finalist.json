@@ -1,0 +1,33 @@
+{
+ "kind": "result",
+ "author": "I.9",
+ "round": 1,
+ "subtask": "Finalist of seat I.9 on the selection split: logistic regression of loss with the research notes as priors, each weighted by the kind of sample behind it, refitted every quarter on the outcomes known so far",
+ "result": "final_notes_prior_logit.py. Logistic regression of loss on ten decision-time features: log2 response days and a no-request flag, log2 syndicate breadth, sponsor quartile and a first-time flag, leverage inside and outside the three sectors of N05, entry multiple over the sector median, deal-to-fund hinge from 10% to 20%, log2 GP commitment. Refitted at every call on history only (no fit()), so the dev score is walk-forward. Slopes have Gaussian priors centred on the notes: large multivariate samples at face value with sd 0.15-0.20 (N01, N03, N07, N09, N11, and N05 in its own sectors), the two tiny-sample notes halved with sd 0.30 (N02, N12), first-time sponsor and leverage elsewhere centred near zero; N08 and N10 not used, N06 unusable (post-decision field). Selection: one of two looks used; beats_incumbent_by_one_paired_se is true; health gates passed; the coarse score returned is -0.1932977423 against the incumbent's coarse -0.2132940604, three bucket steps of 0.00667. Dev (E000014): -0.19369 (se 0.00966) against -0.21708 for the incumbent (E000016); AUC 0.694, calibration slope 0.838. Not checked: a confirmation slice; the host's random-outcome control; whether the calibration slope below 1 (0.81 in leave-one-year-out fits, M000005) persists on later years.",
+ "rationale": "E000015 is the selection look and E000014 the dev run of the same file, final_notes_prior_logit.py (per deal identical to E000006 of M000003); E000016 is the incumbent on dev. The finalist rests on the research notes used as priors of a logistic regression, each weighted by the kind of sample behind it (M000001 shows which notes the public table supports, M000010 that face-value notes are miscalibrated), with the known outcomes updating those priors every quarter. Alternatives sharing its prior means did not beat it on dev: an ordinal likelihood on the multiple (M000006, motivated by M000004), tighter or looser priors (M000009); unlisted signals and sponsor history added nothing (M000007, M000008). M000005 is the calibration diagnostic behind the open risk named in the result.",
+ "refs": [
+  "E000015",
+  "E000014",
+  "E000016",
+  "E000006",
+  "M000001",
+  "M000003",
+  "M000004",
+  "M000005",
+  "M000006",
+  "M000007",
+  "M000008",
+  "M000009",
+  "M000010",
+  "file:groups/I/seat-9/final_notes_prior_logit.py"
+ ],
+ "evidence": {
+  "eval_id": "E000015"
+ },
+ "tags": [
+  "finalist",
+  "selection",
+  "notes-as-priors",
+  "logistic"
+ ]
+}

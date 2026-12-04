@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000005",
+  "ts": "2026-12-04T06:29:03Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.2",
+  "kind": "dead_end",
+  "subtask": "Does estimating the loss index through the continuous five-year multiple (two-stage: ridge regression of log multiple, then a one-slope logit of the loss) beat the direct logit of the loss?",
+  "result": "No. Two-stage estimate with the same terms and priors as E000006 (prior coefficients = notes' log-odds divided by -2.7, noise sd 0.65, then loss ~ constant + slope x index): dev -0.19639 (se 0.00850), AUC 0.6833. Paired against the direct logit: +0.00053, se 0.00194 from yearly sums (t +0.27); years 5-9 +0.00331, years 10-14 -0.00254. On the public table the OLS of log multiple has larger t values than the logit (quartile -4.01, relative price -4.07, GP commitment +3.98) and a logit on the OLS index alone reaches loglik -324.27 against -321.82 for the eight-coefficient logit, so the index is shared; the extra precision does not show up as score walk-forward.",
+  "rationale": "E000008 is cand_e5_twostage.py, E000006 the direct logit with the same priors. The t values and logliks are in explore3.txt, explore4.txt and explore6.txt of this seat.",
+  "refs": [
+    "E000008",
+    "E000006"
+  ],
+  "evidence": {
+    "eval_id": "E000008",
+    "split": "train",
+    "cand_id": "833ece32805f",
+    "valid": true,
+    "score": -0.19639437892259226,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19639437892259226,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.3097477491306473,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "multiple",
+    "two-stage",
+    "efficiency"
+  ]
+}

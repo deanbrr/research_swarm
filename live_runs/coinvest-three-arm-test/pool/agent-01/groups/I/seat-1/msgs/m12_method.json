@@ -1,0 +1,22 @@
+{
+ "kind": "method",
+ "subtask": "Reusable code: per-quarter penalised logistic refit with claim-centred priors, robust mixture, common slope, and a leave-one-year-out diagnostic mode for the dev split",
+ "result": "model_template.py is a single-file candidate with a CFG block: centre = claims / zero / prior_only; robust mixture and common slope; leverage split by N05's sectors; optional cumulative-logit likelihood on the multiple; optional exchangeable sector effects; mode = wf (history only) or loyo (fit() table minus the scored year: a dev-split diagnostic of the data-rich regime, about 530 outcomes, never a candidate for a held-out split). build.py writes the variants into cands/. cmp.py pairs two dev evaluations from the evaluator's series files with a year-clustered se. dryrun.py replays a candidate over the public table and checks outputs and fallbacks without computing a score.",
+ "rationale": "Code used for every evaluation of this seat (E000004 to E000017).",
+ "refs": [
+  "file:groups/I/seat-1/model_template.py",
+  "file:groups/I/seat-1/build.py",
+  "file:groups/I/seat-1/cmp.py",
+  "file:groups/I/seat-1/dryrun.py"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-1/model_template.py"
+ },
+ "tags": [
+  "method",
+  "penalised logistic",
+  "LOYO diagnostic"
+ ],
+ "author": "I.1",
+ "round": 1
+}

@@ -1,0 +1,15 @@
+{
+  "posted": "M000009",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda7.txt",
+    "artifact_sha256": "f9a1e93dcff246c7da11ef4a998a10d9a34dea4144393c0b5aeae799f1459016",
+    "quotes": [
+      "global drift F-test (10 feature x trend interactions), OLS log multiple: F=1.161 p=0.314",
+      "global drift LR test, binary logit: 2*dLL=8.65 df=10 p=0.565"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda7.py > groups/I/seat-3/eda7.txt"
+  },
+  "warnings": []
+}

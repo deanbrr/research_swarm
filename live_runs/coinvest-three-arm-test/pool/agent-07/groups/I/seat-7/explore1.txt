@@ -1,0 +1,61 @@
+keys 34
+n 773
+known 570 loss rate 0.3140350877192982
+add_ons                    dtype=float64  nan= 203 nuniq=   9 min=     0.000 med=     2.000 mean=     2.086 max=     8.000
+advisor_tier               dtype=int32    nan=   0 nuniq=   3 min=     1.000 med=     2.000 mean=     2.071 max=     3.000
+auction_rounds             dtype=int32    nan=   0 nuniq=   3 min=     1.000 med=     2.000 mean=     1.948 max=     3.000
+board_seats                dtype=int32    nan=   0 nuniq=   3 min=     0.000 med=     1.000 mean=     0.605 max=     2.000
+ceo_tenure                 dtype=float64  nan=  92 nuniq= 180 min=     0.100 med=     6.100 mean=     7.232 max=    42.700
+company_age                dtype=int32    nan=   0 nuniq=  96 min=     2.000 med=    22.000 mean=    27.794 max=   153.000
+customer_concentration     dtype=float64  nan= 330 nuniq=  51 min=     2.000 med=    14.000 mean=    16.530 max=    90.000
+data_room_size             dtype=int32    nan=   0 nuniq= 589 min=    88.000 med=   631.000 mean=   778.215 max=  5646.000
+days_to_decide             dtype=int32    nan=   0 nuniq=  51 min=     3.000 med=    15.000 mean=    16.961 max=    98.000
+deal_id                    dtype=int32    nan=   0 nuniq= 773 min=     0.000 med=   386.000 mean=   386.000 max=   772.000
+deal_to_fund_ratio         dtype=float64  nan=   0 nuniq= 166 min=     0.008 med=     0.059 mean=     0.071 max=     0.400
+deck_pages                 dtype=int32    nan=   0 nuniq=  87 min=    15.000 med=    63.000 mean=    62.580 max=   119.000
+ebitda_margin              dtype=float64  nan=  27 nuniq= 287 min=     2.000 med=    21.750 mean=    21.495 max=    45.100
+employees                  dtype=int32    nan=   0 nuniq= 672 min=    55.000 med=   871.000 mean=  1455.449 max= 14653.000
+entry_multiple             dtype=float64  nan=   0 nuniq= 137 min=     5.000 med=    11.000 mean=    11.400 max=    26.700
+fee_terms                  dtype=int32    nan=   0 nuniq=   3 min=     0.000 med=     1.000 mean=     0.859 max=     2.000
+gp_commitment              dtype=float64  nan=   0 nuniq= 372 min=     0.230 med=     2.070 mean=     2.346 max=    10.370
+leverage                   dtype=float64  nan=   0 nuniq=  58 min=     1.700 med=     5.000 mean=     5.006 max=     8.800
+loss                       dtype=float64  nan= 203 nuniq=   2 min=     0.000 med=     0.000 mean=     0.314 max=     1.000
+management_rollover        dtype=float64  nan=  50 nuniq=  84 min=     0.000 med=    34.000 mean=    35.071 max=    93.000
+multiple                   dtype=float64  nan= 203 nuniq= 274 min=     0.120 med=     1.350 mean=     1.782 max=    20.190
+outcome_period             dtype=int32    nan=   0 nuniq=  61 min=    -1.000 med=    38.000 mean=    35.925 max=    79.000
+period                     dtype=int32    nan=   0 nuniq=  80 min=     0.000 med=    39.000 mean=    39.838 max=    79.000
+quarter                    dtype=int32    nan=   0 nuniq=   4 min=     1.000 med=     3.000 mean=     2.530 max=     4.000
+region                     dtype=int32    nan=   0 nuniq=   3 min=     0.000 med=     1.000 mean=     0.902 max=     2.000
+response_days              dtype=float64  nan= 244 nuniq=  34 min=     1.000 med=     6.000 mean=     8.193 max=    46.000
+revenue_growth             dtype=float64  nan=  40 nuniq= 304 min=   -24.600 med=     7.500 mean=     7.615 max=    29.900
+sector                     dtype=int32    nan=   0 nuniq=   8 min=     0.000 med=     3.000 mean=     3.369 max=     7.000
+sector_median_multiple     dtype=float64  nan=   0 nuniq=  66 min=     7.200 med=    11.100 mean=    11.147 max=    14.900
+site_visits                dtype=int32    nan=   0 nuniq=   7 min=     0.000 med=     1.000 mean=     1.184 max=     6.000
+sponsor                    dtype=int32    nan=   0 nuniq= 106 min=     1.000 med=    61.000 mean=    60.455 max=   125.000
+sponsor_prior_quartile     dtype=float64  nan= 169 nuniq=   4 min=     1.000 med=     3.000 mean=     2.596 max=     4.000
+syndicate_breadth          dtype=int32    nan=   0 nuniq=  18 min=     1.000 med=     3.000 mean=     4.043 max=    20.000
+year                       dtype=int32    nan=   0 nuniq=  20 min=     0.000 med=     9.000 mean=     9.577 max=    19.000
+
+year  n  known lossrate  mean_mult
+  0   42   42    0.167    2.021
+  1   33   33    0.364    2.351
+  2   42   42    0.429    1.269
+  3   39   39    0.231    1.978
+  4   40   40    0.450    1.324
+  5   31   31    0.226    2.431
+  6   42   42    0.476    1.503
+  7   37   37    0.162    2.282
+  8   41   41    0.366    2.158
+  9   45   45    0.289    1.421
+ 10   35   35    0.314    1.463
+ 11   40   40    0.350    1.955
+ 12   28   28    0.179    1.752
+ 13   39   39    0.308    1.544
+ 14   36   36    0.333    1.552
+ 15   38    0      nan      nan
+ 16   40    0      nan      nan
+ 17   37    0      nan      nan
+ 18   38    0      nan      nan
+ 19   50    0      nan      nan
+sponsors 106
+sponsor deal count distribution: min 1 median 5.0 max 64

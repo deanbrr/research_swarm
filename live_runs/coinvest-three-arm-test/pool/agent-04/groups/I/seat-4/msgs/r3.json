@@ -1,0 +1,6 @@
+{"kind": "result", "author": "I.4", "round": 1,
+ "subtask": "How much of the dev gain of the liability model comes from the research notes' prior means, and when?",
+ "result": "With every prior mean set to zero (same shrinkage weights) the dev score is -0.202663 against -0.191710 with the notes: paired difference -0.010953, year-clustered se 0.006785 (t -1.61). The loss is in the early years: years 5-9 -0.020133 (17 to about 190 outcomes known), years 10-14 -0.000844. AUC 0.6449 against 0.7009.",
+ "rationale": "E000008 is v1 without note priors, E000004 is v1. M000004 lists which notes agree with the table.",
+ "refs": ["E000008", "E000004", "M000004", "file:groups/I/seat-4/paired_abl1.txt"],
+ "evidence": {"eval_id": "E000008"}, "tags": ["research-notes", "priors", "shrinkage"]}

@@ -1,0 +1,48 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-12-04T06:42:23Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.9",
+  "kind": "result",
+  "subtask": "How much does the note-prior regression depend on the width of its priors, and on prior means that were set after looking at the public outcomes?",
+  "result": "Control candidate: every usable note at face value as the prior mean (the full size of the tiny-sample notes N02 and N12, and N04, N08, N10 included), prior sd set only by the kind of sample behind the note (0.15-0.20 large multivariate, 0.45 tiny, 0.20-0.35 survey, one-variable comparison, other population), twelve features, outcomes update the priors each quarter. Dev -0.19581 (se 0.00913), calibration slope 0.746: 0.0016 behind the version whose means used the table (E000008, -0.19416) and well ahead of the same face-value means with fixed slopes (E000004, -0.21222). Fitted on the whole public table its slopes end where the tuned version's do (syndicate +0.346 vs +0.356, GP commitment -0.329 vs -0.322, rollover +0.021, decision window +0.078). Width, same means: prior sd x0.5 -0.19305 (E000009), x1 -0.19416 (E000008), x2 -0.19817 (E000010). Deal-weighted over dev years 10-14 from brier_by_year, x0.5 and x1 are level (0.2018 and 0.2019), so the lead of the tight priors comes from the years with few known outcomes.",
+  "rationale": "E000011 is the face-value control (c10_ord7_q_apriori.py); E000008 the tuned-means version; E000004 the fixed face-value notes of M000002; E000009 and E000010 the width variants. Full-table modes are in functest_c10.txt and functest_c05.txt. The years 10-14 figures are deal-weighted averages of the evaluator's brier_by_year values (late_years.py, late_years.txt).",
+  "refs": [
+    "E000011",
+    "E000008",
+    "E000004",
+    "E000009",
+    "E000010",
+    "M000002",
+    "file:groups/I/seat-9/functest_c10.txt",
+    "file:groups/I/seat-9/functest_c05.txt",
+    "file:groups/I/seat-9/late_years.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000011",
+    "split": "train",
+    "cand_id": "69a42630eff1",
+    "valid": true,
+    "score": -0.1958107376095195,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1958107376095195,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.2936721492632307,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "priors",
+    "sensitivity",
+    "control"
+  ],
+  "provenance": {
+    "M000002": "own"
+  }
+}

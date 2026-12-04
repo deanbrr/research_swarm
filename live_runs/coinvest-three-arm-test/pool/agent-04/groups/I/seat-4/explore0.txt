@@ -1,0 +1,95 @@
+n deals 773
+add_ons                    float64  nan= 203 min=     0.000 med=     2.000 max=     8.000 nuniq=9
+advisor_tier               int32    nan=   0 min=     1.000 med=     2.000 max=     3.000 nuniq=3
+auction_rounds             int32    nan=   0 min=     1.000 med=     2.000 max=     3.000 nuniq=3
+board_seats                int32    nan=   0 min=     0.000 med=     1.000 max=     2.000 nuniq=3
+ceo_tenure                 float64  nan=  92 min=     0.100 med=     6.100 max=    42.700 nuniq=180
+company_age                int32    nan=   0 min=     2.000 med=    22.000 max=   153.000 nuniq=96
+customer_concentration     float64  nan= 330 min=     2.000 med=    14.000 max=    90.000 nuniq=51
+data_room_size             int32    nan=   0 min=    88.000 med=   631.000 max=  5646.000 nuniq=589
+days_to_decide             int32    nan=   0 min=     3.000 med=    15.000 max=    98.000 nuniq=51
+deal_id                    int32    nan=   0 min=     0.000 med=   386.000 max=   772.000 nuniq=773
+deal_to_fund_ratio         float64  nan=   0 min=     0.008 med=     0.059 max=     0.400 nuniq=166
+deck_pages                 int32    nan=   0 min=    15.000 med=    63.000 max=   119.000 nuniq=87
+ebitda_margin              float64  nan=  27 min=     2.000 med=    21.750 max=    45.100 nuniq=287
+employees                  int32    nan=   0 min=    55.000 med=   871.000 max= 14653.000 nuniq=672
+entry_multiple             float64  nan=   0 min=     5.000 med=    11.000 max=    26.700 nuniq=137
+fee_terms                  int32    nan=   0 min=     0.000 med=     1.000 max=     2.000 nuniq=3
+gp_commitment              float64  nan=   0 min=     0.230 med=     2.070 max=    10.370 nuniq=372
+leverage                   float64  nan=   0 min=     1.700 med=     5.000 max=     8.800 nuniq=58
+loss                       float64  nan= 203 min=     0.000 med=     0.000 max=     1.000 nuniq=2
+management_rollover        float64  nan=  50 min=     0.000 med=    34.000 max=    93.000 nuniq=84
+multiple                   float64  nan= 203 min=     0.120 med=     1.350 max=    20.190 nuniq=274
+outcome_period             int32    nan=   0 min=    -1.000 med=    38.000 max=    79.000 nuniq=61
+period                     int32    nan=   0 min=     0.000 med=    39.000 max=    79.000 nuniq=80
+quarter                    int32    nan=   0 min=     1.000 med=     3.000 max=     4.000 nuniq=4
+region                     int32    nan=   0 min=     0.000 med=     1.000 max=     2.000 nuniq=3
+response_days              float64  nan= 244 min=     1.000 med=     6.000 max=    46.000 nuniq=34
+revenue_growth             float64  nan=  40 min=   -24.600 med=     7.500 max=    29.900 nuniq=304
+sector                     int32    nan=   0 min=     0.000 med=     3.000 max=     7.000 nuniq=8
+sector_median_multiple     float64  nan=   0 min=     7.200 med=    11.100 max=    14.900 nuniq=66
+site_visits                int32    nan=   0 min=     0.000 med=     1.000 max=     6.000 nuniq=7
+sponsor                    int32    nan=   0 min=     1.000 med=    61.000 max=   125.000 nuniq=106
+sponsor_prior_quartile     float64  nan= 169 min=     1.000 med=     3.000 max=     4.000 nuniq=4
+syndicate_breadth          int32    nan=   0 min=     1.000 med=     3.000 max=    20.000 nuniq=18
+year                       int32    nan=   0 min=     0.000 med=     9.000 max=    19.000 nuniq=20
+known 570 loss rate 0.3140350877192982
+
+loss rate and mean log multiple by year
+year  0 n= 42 loss=0.167 mean_logmult=+0.457 sd=0.610 min_mult=0.490
+year  1 n= 33 loss=0.364 mean_logmult=+0.235 sd=0.953 min_mult=0.140
+year  2 n= 42 loss=0.429 mean_logmult=-0.007 sd=0.749 min_mult=0.120
+year  3 n= 39 loss=0.231 mean_logmult=+0.448 sd=0.735 min_mult=0.170
+year  4 n= 40 loss=0.450 mean_logmult=+0.075 sd=0.659 min_mult=0.330
+year  5 n= 31 loss=0.226 mean_logmult=+0.571 sd=0.876 min_mult=0.130
+year  6 n= 42 loss=0.476 mean_logmult=+0.177 sd=0.645 min_mult=0.460
+year  7 n= 37 loss=0.162 mean_logmult=+0.632 sd=0.605 min_mult=0.630
+year  8 n= 41 loss=0.366 mean_logmult=+0.358 sd=0.841 min_mult=0.410
+year  9 n= 45 loss=0.289 mean_logmult=+0.232 sd=0.484 min_mult=0.450
+year 10 n= 35 loss=0.314 mean_logmult=+0.229 sd=0.591 min_mult=0.270
+year 11 n= 40 loss=0.350 mean_logmult=+0.348 sd=0.769 min_mult=0.400
+year 12 n= 28 loss=0.179 mean_logmult=+0.387 sd=0.601 min_mult=0.440
+year 13 n= 39 loss=0.308 mean_logmult=+0.295 sd=0.531 min_mult=0.390
+year 14 n= 36 loss=0.333 mean_logmult=+0.242 sd=0.653 min_mult=0.230
+year 15 n= 38 pending
+year 16 n= 40 pending
+year 17 n= 37 pending
+year 18 n= 38 pending
+year 19 n= 50 pending
+
+multiple: zeros 0 min 0.12 quantiles [ 0.12   0.218  0.46   0.569  0.893  1.35   2.115  3.121  4.301  8.588
+ 20.19 ]
+log multiple: mean 0.3048 sd 0.7051 skew 0.183 exkurt 1.337
+Phi(-mean/sd) = 0.3328  vs loss rate 0.3140
+shapiro ShapiroResult(statistic=np.float64(0.9838847830015474), pvalue=np.float64(6.131283710281372e-06))
+  [-2.12,-1.91)    4 ##
+  [-1.91,-1.69)    1 
+  [-1.69,-1.48)    1 
+  [-1.48,-1.27)    2 #
+  [-1.27,-1.05)    3 #
+  [-1.05,-0.84)   10 #####
+  [-0.84,-0.63)   27 #############
+  [-0.63,-0.41)   33 ################
+  [-0.41,-0.20)   43 #####################
+  [-0.20,+0.02)   59 #############################
+  [+0.02,+0.23)   71 ###################################
+  [+0.23,+0.44)   89 ############################################
+  [+0.44,+0.66)   65 ################################
+  [+0.66,+0.87)   64 ################################
+  [+0.87,+1.08)   33 ################
+  [+1.08,+1.30)   29 ##############
+  [+1.30,+1.51)   10 #####
+  [+1.51,+1.72)    9 ####
+  [+1.72,+1.94)    4 ##
+  [+1.94,+2.15)    7 ###
+  [+2.15,+2.36)    2 #
+  [+2.36,+2.58)    0 
+  [+2.58,+2.79)    2 #
+  [+2.79,+3.01)    2 #
+
+sponsors 106 deals per sponsor quantiles [ 1.    3.    5.    9.75 14.   64.  ]
+sponsors with resolved deals 96 resolved per sponsor quantiles [ 1.   2.   4.   8.  12.5 41. ]
+sponsor first year hist [27 11  9  8  3  5  3  3  4  3  1  3  4  5  7  2  2  2  2  2]
+sponsor last year hist  [ 6  2  2  5  5  1  2  3  2  5  6  4  3  6  3  2  6  6 10 27]
+sponsors whose prior quartile changes over time: 74
+deals per quarter quantiles [ 3.  8. 10. 11. 17.]

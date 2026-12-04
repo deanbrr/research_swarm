@@ -1,0 +1,22 @@
+{
+ "kind": "dead_end",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Should the first-fund flag (previous-fund quartile missing) be centred on note N04 (odds ratio 0.7) or on zero?",
+ "result": "On zero. Centring the flag's prior on N04 (-0.357 on the log-odds scale, sd 0.25) instead of 0 gives E000012: -0.198805 against -0.197582 for E000009; paired difference -0.001223 with year-clustered se 0.000828 (ratio -1.48), behind in 8 of 10 years. In the public table first-time sponsors lose more often, not less: 0.375 against 0.293, flag coefficient +0.333 (0.305) in years 0-7 and +0.242 (0.337) in years 8-14. N04's sample is 410 minority growth investments.",
+ "rationale": "E000012 is the run with the N04 centre, E000009 the run with centre 0. file:groups/I/seat-10/paired.txt holds the paired difference; file:groups/I/seat-10/explore3.txt the split-half coefficients.",
+ "refs": [
+  "E000012",
+  "E000009",
+  "file:groups/I/seat-10/paired.txt",
+  "file:groups/I/seat-10/explore3.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000012"
+ },
+ "tags": [
+  "research-notes",
+  "N04",
+  "missing-indicator"
+ ]
+}

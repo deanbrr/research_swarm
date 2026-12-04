@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-12-04T06:42:21Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.9",
+  "kind": "dead_end",
+  "subtask": "Does a sponsor's own history (its earlier known outcomes, its earlier quartiles, how many deals it has shown) predict losses beyond the current sponsor_prior_quartile?",
+  "result": "Not usably. The quartile changes within a sponsor as new funds arrive (74 of the 92 sponsors with more than one deal show a change). On the 570 known deals, 211 have at least one earlier known outcome of the same sponsor; the shrunk mean of those earlier loss residuals lowers the penalised deviance by 1.12 (slope -0.080 per sd, the wrong sign for persistent skill) and the shrunk earlier log multiple by 0.12. Two weak hints, each about p 0.03 among roughly 45 things tried and not used: the mean earlier quartile minus the current one (+0.167 per sd, drop 4.72) and the number of deals the sponsor showed in the last two years (+0.165 per sd, drop 4.65).",
+  "rationale": "Computed by explore10.py on train.npz; output in explore10.txt. Each feature uses only what is known at the decision quarter. In-sample on the public table.",
+  "refs": [
+    "file:groups/I/seat-9/explore10.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-9/explore10.txt",
+    "artifact_sha256": "6b2f089e397b3e70de05ee5926cac14480b13b76a7557e9ca68d7ba8cdcc0ca9",
+    "quotes": [
+      "sponsors with >1 deal: 92; with a change of quartile: 74",
+      "known deals with at least one earlier known outcome of the same sponsor: 211 of 570",
+      "shrunk past loss residual of sponsor slope per sd -0.080 deviance drop 1.12",
+      "shrunk past log-multiple of sponsor slope per sd -0.025 deviance drop 0.12",
+      "mean earlier quartile minus current slope per sd +0.167 deviance drop 4.72",
+      "log(1+deals of sponsor in last 2 years) slope per sd +0.165 deviance drop 4.65"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-9/explore10.py"
+  },
+  "tags": [
+    "sponsor",
+    "feature-scan"
+  ]
+}

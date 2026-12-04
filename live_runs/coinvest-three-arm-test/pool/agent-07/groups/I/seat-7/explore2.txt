@@ -1,0 +1,66 @@
+== one cue at a time, year fixed effects: coef (se) z ==
+N01 log2(resp/6) [claim +0.405]                coef=+0.189 se=0.122 z=+1.55  mean=+0.086 sd=0.785
+N09 resp missing [claim -0.431]                coef=-0.633 se=0.212 z=-2.98  mean=+0.325 sd=0.468
+N03 quartile step [claim +0.263]               coef=+0.227 se=0.101 z=+2.24  mean=-0.007 sd=0.959
+N04 quartile missing [claim -0.357]            coef=+0.414 se=0.214 z=+1.93  mean=+0.253 sd=0.435
+N05 leverage-5 [claim +0.405]                  coef=+0.258 se=0.095 z=+2.73  mean=-0.027 sd=1.012
+N07 premium/0.25 [claim +0.336]                coef=+0.400 se=0.104 z=+3.86  mean=+0.132 sd=0.923
+N08 (rollover-35)/10 [claim -0.223]            coef=+0.032 se=0.053 z=+0.61  mean=-0.056 sd=1.749
+N08m rollover missing [no claim]               coef=-0.588 se=0.446 z=-1.32  mean=+0.061 sd=0.240
+N10 -log2(days/15) [claim +0.336]              coef=+0.225 se=0.124 z=+1.82  mean=+0.046 sd=0.757
+N11 clip((dtf-.10)/.05,0,2) [claim +0.470]     coef=+0.068 se=0.257 z=+0.26  mean=+0.132 sd=0.367
+N02 log2(synd/2) [claim +0.916]                coef=+0.390 se=0.103 z=+3.77  mean=+0.745 sd=0.952
+N12 log2(gp/2) [claim -0.799]                  coef=-0.418 se=0.111 z=-3.76  mean=+0.009 sd=0.865
+
+== all note cues jointly, year fixed effects ==
+N01 log2(resp/6) [claim +0.405]                coef=+0.082 se=0.143 z=+0.57
+N09 resp missing [claim -0.431]                coef=-0.535 se=0.231 z=-2.31
+N03 quartile step [claim +0.263]               coef=+0.208 se=0.109 z=+1.90
+N04 quartile missing [claim -0.357]            coef=+0.285 se=0.237 z=+1.20
+N05 leverage-5 [claim +0.405]                  coef=+0.159 se=0.104 z=+1.53
+N07 premium/0.25 [claim +0.336]                coef=+0.365 se=0.115 z=+3.18
+N08 (rollover-35)/10 [claim -0.223]            coef=+0.028 se=0.056 z=+0.50
+N08m rollover missing [no claim]               coef=-0.441 se=0.474 z=-0.93
+N10 -log2(days/15) [claim +0.336]              coef=+0.003 se=0.157 z=+0.02
+N11 clip((dtf-.10)/.05,0,2) [claim +0.470]     coef=+0.068 se=0.273 z=+0.25
+N02 log2(synd/2) [claim +0.916]                coef=+0.386 se=0.118 z=+3.27
+N12 log2(gp/2) [claim -0.799]                  coef=-0.431 se=0.119 z=-3.62
+
+== N05 leverage by sector group (note sample: sectors 1,4,6) ==
+leverage in sectors 1,4,6                      coef=+0.472 se=0.163 z=+2.90
+leverage in other sectors                      coef=+0.143 se=0.119 z=+1.20
+sector-group dummy                             coef=+0.217 se=0.200 z=+1.08
+
+== other decision-time fields, one at a time, year fixed effects (standardised) ==
+region                     coef/sd=+0.078 se=0.094 z=+0.83
+fee_terms                  coef/sd=+0.043 se=0.093 z=+0.46
+auction_rounds             coef/sd=+0.149 se=0.094 z=+1.59
+advisor_tier               coef/sd=-0.094 se=0.093 z=-1.01
+data_room_size             coef/sd=+0.013 se=0.095 z=+0.13
+deck_pages                 coef/sd=-0.092 se=0.093 z=-0.99
+site_visits                coef/sd=+0.107 se=0.094 z=+1.14
+board_seats                coef/sd=+0.012 se=0.092 z=+0.13
+entry_multiple             coef/sd=+0.471 se=0.102 z=+4.62
+sector_median_multiple     coef/sd=+0.256 se=0.108 z=+2.37
+revenue_growth             coef/sd=-0.024 se=0.097 z=-0.24   missing-flag coef=+0.580 se=0.376 z=+1.54 (n_miss=33)
+ebitda_margin              coef/sd=+0.023 se=0.095 z=+0.25   missing-flag coef=-0.647 se=0.528 z=-1.23 (n_miss=23)
+customer_concentration     coef/sd=-0.076 se=0.126 z=-0.61   missing-flag coef=-0.029 se=0.189 z=-0.15 (n_miss=245)
+ceo_tenure                 coef/sd=+0.020 se=0.098 z=+0.21   missing-flag coef=+0.233 se=0.283 z=+0.82 (n_miss=65)
+company_age                coef/sd=-0.016 se=0.093 z=-0.17
+employees                  coef/sd=-0.062 se=0.094 z=-0.66
+quarter                    coef/sd=+0.028 se=0.093 z=+0.30
+gp_commitment              coef/sd=-0.395 se=0.111 z=-3.58
+syndicate_breadth          coef/sd=+0.379 se=0.094 z=+4.03
+days_to_decide             coef/sd=-0.239 se=0.103 z=-2.33
+leverage                   coef/sd=+0.261 se=0.096 z=+2.73
+deal_to_fund_ratio         coef/sd=-0.004 se=0.095 z=-0.04
+
+== sector dummies (vs overall), year FE ==
+sector 0: n= 60 loss rate=0.433 coef=+0.539 se=0.286 z=+1.88
+sector 1: n= 61 loss rate=0.344 coef=+0.134 se=0.296 z=+0.45
+sector 2: n=104 loss rate=0.365 coef=+0.269 se=0.236 z=+1.14
+sector 3: n= 74 loss rate=0.176 coef=-0.928 se=0.328 z=-2.83
+sector 4: n= 82 loss rate=0.354 coef=+0.246 se=0.267 z=+0.92
+sector 5: n= 66 loss rate=0.273 coef=-0.191 se=0.302 z=-0.63
+sector 6: n= 56 loss rate=0.304 coef=+0.038 se=0.318 z=+0.12
+sector 7: n= 67 loss rate=0.254 coef=-0.335 se=0.304 z=-1.10

@@ -1,0 +1,96 @@
+<record>/pool\agent-12\groups\I\seat-12\explore1.py:45: RuntimeWarning: Mean of empty slice
+  line += f" [q{bb}: n={mk.sum()} lr={y[mk].mean():.3f}]"
+<local app data>\uv\cache\archive-v0\8YlIeJ_VNxMUpRo8\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+n 773 keys 34
+known 570 loss rate 0.3140350877192982
+
+by year: n, known, loss rate, mean multiple
+0 42 42 0.167 2.021
+1 33 33 0.364 2.351
+2 42 42 0.429 1.269
+3 39 39 0.231 1.978
+4 40 40 0.45 1.324
+5 31 31 0.226 2.431
+6 42 42 0.476 1.503
+7 37 37 0.162 2.282
+8 41 41 0.366 2.158
+9 45 45 0.289 1.421
+10 35 35 0.314 1.463
+11 40 40 0.35 1.955
+12 28 28 0.179 1.752
+13 39 39 0.308 1.544
+14 36 36 0.333 1.552
+15 38 0 nan nan
+16 40 0 nan nan
+17 37 0 nan nan
+18 38 0 nan nan
+19 50 0 nan nan
+
+feature summary: dtype, nan share, min, median, max, unique
+add_ons                    float64  nan=0.263 min=0.000 med=2.000 max=8.000 uniq=9
+advisor_tier               int32    nan=0.000 min=1.000 med=2.000 max=3.000 uniq=3
+auction_rounds             int32    nan=0.000 min=1.000 med=2.000 max=3.000 uniq=3
+board_seats                int32    nan=0.000 min=0.000 med=1.000 max=2.000 uniq=3
+ceo_tenure                 float64  nan=0.119 min=0.100 med=6.100 max=42.700 uniq=180
+company_age                int32    nan=0.000 min=2.000 med=22.000 max=153.000 uniq=96
+customer_concentration     float64  nan=0.427 min=2.000 med=14.000 max=90.000 uniq=51
+data_room_size             int32    nan=0.000 min=88.000 med=631.000 max=5646.000 uniq=589
+days_to_decide             int32    nan=0.000 min=3.000 med=15.000 max=98.000 uniq=51
+deal_id                    int32    nan=0.000 min=0.000 med=386.000 max=772.000 uniq=773
+deal_to_fund_ratio         float64  nan=0.000 min=0.008 med=0.059 max=0.400 uniq=166
+deck_pages                 int32    nan=0.000 min=15.000 med=63.000 max=119.000 uniq=87
+ebitda_margin              float64  nan=0.035 min=2.000 med=21.750 max=45.100 uniq=287
+employees                  int32    nan=0.000 min=55.000 med=871.000 max=14653.000 uniq=672
+entry_multiple             float64  nan=0.000 min=5.000 med=11.000 max=26.700 uniq=137
+fee_terms                  int32    nan=0.000 min=0.000 med=1.000 max=2.000 uniq=3
+gp_commitment              float64  nan=0.000 min=0.230 med=2.070 max=10.370 uniq=372
+leverage                   float64  nan=0.000 min=1.700 med=5.000 max=8.800 uniq=58
+loss                       float64  nan=0.263 min=0.000 med=0.000 max=1.000 uniq=2
+management_rollover        float64  nan=0.065 min=0.000 med=34.000 max=93.000 uniq=84
+multiple                   float64  nan=0.263 min=0.120 med=1.350 max=20.190 uniq=274
+outcome_period             int32    nan=0.000 min=-1.000 med=38.000 max=79.000 uniq=61
+period                     int32    nan=0.000 min=0.000 med=39.000 max=79.000 uniq=80
+quarter                    int32    nan=0.000 min=1.000 med=3.000 max=4.000 uniq=4
+region                     int32    nan=0.000 min=0.000 med=1.000 max=2.000 uniq=3
+response_days              float64  nan=0.316 min=1.000 med=6.000 max=46.000 uniq=34
+revenue_growth             float64  nan=0.052 min=-24.600 med=7.500 max=29.900 uniq=304
+sector                     int32    nan=0.000 min=0.000 med=3.000 max=7.000 uniq=8
+sector_median_multiple     float64  nan=0.000 min=7.200 med=11.100 max=14.900 uniq=66
+site_visits                int32    nan=0.000 min=0.000 med=1.000 max=6.000 uniq=7
+sponsor                    int32    nan=0.000 min=1.000 med=61.000 max=125.000 uniq=106
+sponsor_prior_quartile     float64  nan=0.219 min=1.000 med=3.000 max=4.000 uniq=4
+syndicate_breadth          int32    nan=0.000 min=1.000 med=3.000 max=20.000 uniq=18
+year                       int32    nan=0.000 min=0.000 med=9.000 max=19.000 uniq=20
+
+univariate on known deals (years 0-14)
+add_ons                    [q0: n=95 lr=0.589] [q1: n=0 lr=nan] [q2: n=144 lr=0.458] [q3: n=133 lr=0.241] [q4: n=198 lr=0.126] spearman=-0.388 p=5.98e-22
+advisor_tier               [1: n=134 lr=0.321] [2: n=267 lr=0.337] [3: n=169 lr=0.272]
+auction_rounds             [1: n=157 lr=0.268] [2: n=287 lr=0.317] [3: n=126 lr=0.365]
+board_seats                [0: n=266 lr=0.308] [1: n=243 lr=0.321] [2: n=61 lr=0.311]
+ceo_tenure                 MISSING n=65 lr=0.385 | present lr=0.305 | [q0: n=97 lr=0.299] [q1: n=101 lr=0.307] [q2: n=104 lr=0.308] [q3: n=100 lr=0.290] [q4: n=103 lr=0.320] spearman=+0.006 p=0.899
+company_age                [q0: n=111 lr=0.315] [q1: n=113 lr=0.265] [q2: n=108 lr=0.380] [q3: n=123 lr=0.350] [q4: n=115 lr=0.261] spearman=-0.004 p=0.917
+customer_concentration     MISSING n=245 lr=0.302 | present lr=0.323 | [q0: n=50 lr=0.280] [q1: n=74 lr=0.338] [q2: n=56 lr=0.321] [q3: n=75 lr=0.347] [q4: n=70 lr=0.314] spearman=+0.017 p=0.755
+data_room_size             [q0: n=114 lr=0.281] [q1: n=111 lr=0.297] [q2: n=117 lr=0.393] [q3: n=114 lr=0.272] [q4: n=114 lr=0.325] spearman=+0.000 p=0.996
+days_to_decide             [q0: n=112 lr=0.339] [q1: n=95 lr=0.337] [q2: n=130 lr=0.323] [q3: n=113 lr=0.327] [q4: n=120 lr=0.250] spearman=-0.072 p=0.0873
+deal_to_fund_ratio         [q0: n=114 lr=0.342] [q1: n=113 lr=0.319] [q2: n=110 lr=0.291] [q3: n=116 lr=0.302] [q4: n=117 lr=0.316] spearman=-0.014 p=0.741
+deck_pages                 [q0: n=114 lr=0.307] [q1: n=109 lr=0.349] [q2: n=110 lr=0.336] [q3: n=113 lr=0.265] [q4: n=124 lr=0.315] spearman=-0.028 p=0.511
+ebitda_margin              MISSING n=23 lr=0.217 | present lr=0.318 | [q0: n=109 lr=0.303] [q1: n=109 lr=0.358] [q2: n=107 lr=0.318] [q3: n=111 lr=0.270] [q4: n=111 lr=0.342] spearman=-0.003 p=0.945
+employees                  [q0: n=112 lr=0.357] [q1: n=115 lr=0.270] [q2: n=115 lr=0.322] [q3: n=114 lr=0.325] [q4: n=114 lr=0.298] spearman=-0.016 p=0.709
+entry_multiple             [q0: n=114 lr=0.246] [q1: n=107 lr=0.271] [q2: n=118 lr=0.246] [q3: n=114 lr=0.351] [q4: n=117 lr=0.453] spearman=+0.155 p=0.000197
+fee_terms                  [0: n=217 lr=0.290] [1: n=230 lr=0.348] [2: n=123 lr=0.293]
+gp_commitment              [q0: n=114 lr=0.404] [q1: n=114 lr=0.333] [q2: n=114 lr=0.333] [q3: n=113 lr=0.310] [q4: n=115 lr=0.191] spearman=-0.147 p=0.000432
+leverage                   [q0: n=102 lr=0.255] [q1: n=116 lr=0.259] [q2: n=114 lr=0.316] [q3: n=109 lr=0.358] [q4: n=129 lr=0.372] spearman=+0.110 p=0.00869
+management_rollover        MISSING n=35 lr=0.200 | present lr=0.321 | [q0: n=102 lr=0.343] [q1: n=108 lr=0.222] [q2: n=103 lr=0.330] [q3: n=115 lr=0.391] [q4: n=107 lr=0.318] spearman=+0.031 p=0.47
+period                     [q0: n=106 lr=0.302] [q1: n=121 lr=0.322] [q2: n=108 lr=0.333] [q3: n=109 lr=0.321] [q4: n=126 lr=0.294] spearman=-0.004 p=0.917
+quarter                    [1: n=142 lr=0.310] [2: n=140 lr=0.293] [3: n=151 lr=0.311] [4: n=137 lr=0.343]
+region                     [0: n=232 lr=0.315] [1: n=181 lr=0.287] [2: n=157 lr=0.344]
+response_days              MISSING n=185 lr=0.227 | present lr=0.356 | [q0: n=67 lr=0.299] [q1: n=38 lr=0.316] [q2: n=121 lr=0.331] [q3: n=81 lr=0.420] [q4: n=78 lr=0.397] spearman=+0.091 p=0.0731
+revenue_growth             MISSING n=33 lr=0.424 | present lr=0.307 | [q0: n=108 lr=0.259] [q1: n=106 lr=0.368] [q2: n=108 lr=0.333] [q3: n=106 lr=0.321] [q4: n=109 lr=0.257] spearman=-0.010 p=0.808
+sector                     [0: n=60 lr=0.433] [1: n=61 lr=0.344] [2: n=104 lr=0.365] [3: n=74 lr=0.176] [4: n=82 lr=0.354] [5: n=66 lr=0.273] [6: n=56 lr=0.304] [7: n=67 lr=0.254]
+sector_median_multiple     [q0: n=105 lr=0.286] [q1: n=123 lr=0.244] [q2: n=107 lr=0.318] [q3: n=119 lr=0.387] [q4: n=116 lr=0.336] spearman=+0.074 p=0.0761
+site_visits                [0: n=193 lr=0.275] [1: n=202 lr=0.351] [2: n=114 lr=0.307] [3: n=41 lr=0.317] [4: n=17 lr=0.294] [5: n=2 lr=1.000] [6: n=1 lr=0.000]
+sponsor                    [q0: n=114 lr=0.395] [q1: n=108 lr=0.333] [q2: n=117 lr=0.231] [q3: n=112 lr=0.277] [q4: n=119 lr=0.336] spearman=-0.053 p=0.21
+sponsor_prior_quartile     MISSING n=144 lr=0.375 | present lr=0.293 | [1: n=108 lr=0.194] [2: n=102 lr=0.294] [3: n=115 lr=0.365] [4: n=101 lr=0.317]
+syndicate_breadth          [q0: n=68 lr=0.235] [q1: n=117 lr=0.239] [q2: n=105 lr=0.286] [q3: n=137 lr=0.277] [q4: n=143 lr=0.469] spearman=+0.166 p=6.71e-05
+year                       [q0: n=75 lr=0.253] [q1: n=152 lr=0.342] [q2: n=79 lr=0.329] [q3: n=121 lr=0.322] [q4: n=143 lr=0.301] spearman=-0.005 p=0.909

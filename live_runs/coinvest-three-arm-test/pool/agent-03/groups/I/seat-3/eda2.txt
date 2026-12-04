@@ -1,0 +1,139 @@
+== univariate logistic (intercept + one feature), n=570 ==
+N01 log2(resp/6) [0.405]                   b=  0.222 se= 0.116 z=  1.92  mean= 0.086 sd= 0.785
+N09 resp missing [-0.431]                  b= -0.632 se= 0.205 z= -3.08  mean= 0.325 sd= 0.468
+N02 log2(synd/2) [0.916]                   b=  0.380 se= 0.100 z=  3.82  mean= 0.745 sd= 0.952
+N03 (q-1) per step [0.263]                 b=  0.064 se= 0.078 z=  0.83  mean= 1.114 sd= 1.157
+N04 q missing vs established [-0.357]      b=  0.368 se= 0.202 z=  1.82  mean= 0.253 sd= 0.435
+N05 leverage-5 [0.405]                     b=  0.246 se= 0.091 z=  2.70  mean=-0.027 sd= 1.012
+N07 log(entry/secmed) [1.508]              b=  1.489 se= 0.421 z=  3.54  mean= 0.008 sd= 0.223
+N08 rollover/10 [-0.223]                   b=  0.035 se= 0.051 z=  0.68  mean=-0.056 sd= 1.749
+rollover missing                           b= -0.639 se= 0.433 z= -1.48  mean= 0.061 sd= 0.240
+N10 log2(days/15) [-0.336]                 b= -0.232 se= 0.120 z= -1.94  mean=-0.046 sd= 0.757
+N11 clip((r-.10)/.05,0,2) [0.470]          b= -0.019 se= 0.247 z= -0.08  mean= 0.132 sd= 0.367
+N12 log2(gp/2) [-0.799]                    b= -0.396 se= 0.107 z= -3.71  mean= 0.009 sd= 0.865
+== joint logistic, all note features ==
+intercept -1.289 ll -323.21 null ll -354.71
+N01 log2(resp/6) [0.405]                   b=  0.099 se= 0.135 z=  0.73
+N09 resp missing [-0.431]                  b= -0.560 se= 0.223 z= -2.51
+N02 log2(synd/2) [0.916]                   b=  0.370 se= 0.114 z=  3.26
+N03 (q-1) per step [0.263]                 b=  0.181 se= 0.103 z=  1.76
+N04 q missing vs established [-0.357]      b=  0.514 se= 0.277 z=  1.85
+N05 leverage-5 [0.405]                     b=  0.175 se= 0.099 z=  1.77
+N07 log(entry/secmed) [1.508]              b=  1.302 se= 0.465 z=  2.80
+N08 rollover/10 [-0.223]                   b=  0.031 se= 0.054 z=  0.57
+rollover missing                           b= -0.530 se= 0.456 z= -1.16
+N10 log2(days/15) [-0.336]                 b= -0.015 se= 0.151 z= -0.10
+N11 clip((r-.10)/.05,0,2) [0.470]          b=  0.005 se= 0.261 z=  0.02
+N12 log2(gp/2) [-0.799]                    b= -0.420 se= 0.114 z= -3.70
+== univariate extras ==
+sector1                      b=  0.154 se= 0.286 z=  0.54 mean= 0.107
+sector2                      b=  0.283 se= 0.227 z=  1.25 mean= 0.182
+sector3                      b= -0.859 se= 0.320 z= -2.68 mean= 0.130
+sector4                      b=  0.209 se= 0.251 z=  0.83 mean= 0.144
+sector5                      b= -0.225 se= 0.292 z= -0.77 mean= 0.116
+sector6                      b= -0.054 se= 0.306 z= -0.18 mean= 0.098
+sector7                      b= -0.335 se= 0.297 z= -1.13 mean= 0.118
+region1                      b= -0.184 se= 0.197 z= -0.94 mean= 0.318
+region2                      b=  0.189 se= 0.199 z=  0.95 mean= 0.275
+fee1                         b=  0.261 se= 0.183 z=  1.43 mean= 0.404
+fee2                         b= -0.128 se= 0.223 z= -0.58 mean= 0.216
+auction_rounds-2             b=  0.227 se= 0.129 z=  1.76 mean=-0.054
+advisor_tier-2               b= -0.123 se= 0.124 z= -0.99 mean= 0.061
+log(data_room/600)           b= -0.005 se= 0.130 z= -0.04 mean= 0.024
+deck_pages/20                b= -0.057 se= 0.106 z= -0.54 mean= 0.148
+site_visits                  b=  0.068 se= 0.082 z=  0.83 mean= 1.118
+board_seats                  b=  0.025 se= 0.135 z=  0.19 mean= 0.640
+growth/10                    b= -0.008 se= 0.106 z= -0.07 mean= 0.002
+growth missing               b=  0.508 se= 0.364 z=  1.39 mean= 0.058
+margin/10                    b=  0.016 se= 0.113 z=  0.14 mean= 0.030
+margin missing               b= -0.518 se= 0.514 z= -1.01 mean= 0.040
+custconc/10                  b= -0.035 se= 0.105 z= -0.33 mean= 0.142
+custconc missing             b= -0.098 se= 0.183 z= -0.54 mean= 0.430
+log(ceo_tenure/6)            b=  0.050 se= 0.115 z=  0.43 mean=-0.112
+ceo missing                  b=  0.354 se= 0.273 z=  1.30 mean= 0.114
+log(age/22)                  b= -0.027 se= 0.130 z= -0.21 mean= 0.009
+log(emp/870)                 b= -0.055 se= 0.090 z= -0.61 mean=-0.007
+log(entry/11)                b=  1.292 se= 0.347 z=  3.72 mean= 0.029
+log(secmed/11)               b=  0.920 se= 0.615 z=  1.50 mean= 0.021
+year-7                       b= -0.011 se= 0.105 z= -0.11 mean=-0.021
+quarter                      b=  0.054 se= 0.081 z=  0.66 mean=-0.004
+dfr raw*10                   b= -0.053 se= 0.210 z= -0.25 mean= 0.006
+== extras added one at a time to the joint note model ==
+sector1                      b=  0.175 se= 0.307 z=  0.57 dLL=  0.16
+sector2                      b=  0.315 se= 0.244 z=  1.29 dLL=  0.82
+sector3                      b= -0.916 se= 0.337 z= -2.72 dLL=  4.17
+sector4                      b=  0.032 se= 0.270 z=  0.12 dLL=  0.01
+sector5                      b= -0.168 se= 0.307 z= -0.55 dLL=  0.15
+sector6                      b=  0.037 se= 0.331 z=  0.11 dLL=  0.01
+sector7                      b= -0.255 se= 0.316 z= -0.81 dLL=  0.33
+region1                      b= -0.117 se= 0.209 z= -0.56 dLL=  0.16
+region2                      b=  0.108 se= 0.213 z=  0.50 dLL=  0.13
+fee1                         b=  0.345 se= 0.197 z=  1.75 dLL=  1.53
+fee2                         b= -0.128 se= 0.236 z= -0.54 dLL=  0.15
+auction_rounds-2             b=  0.180 se= 0.138 z=  1.30 dLL=  0.85
+advisor_tier-2               b= -0.134 se= 0.134 z= -1.01 dLL=  0.51
+log(data_room/600)           b= -0.042 se= 0.140 z= -0.30 dLL=  0.04
+deck_pages/20                b= -0.084 se= 0.112 z= -0.75 dLL=  0.28
+site_visits                  b=  0.095 se= 0.088 z=  1.08 dLL=  0.58
+board_seats                  b=  0.077 se= 0.147 z=  0.52 dLL=  0.14
+growth/10                    b= -0.004 se= 0.113 z= -0.04 dLL=  0.00
+growth missing               b=  0.637 se= 0.394 z=  1.62 dLL=  1.27
+margin/10                    b=  0.024 se= 0.119 z=  0.20 dLL=  0.02
+margin missing               b= -0.624 se= 0.542 z= -1.15 dLL=  0.72
+custconc/10                  b=  0.045 se= 0.111 z=  0.41 dLL=  0.08
+custconc missing             b= -0.039 se= 0.195 z= -0.20 dLL=  0.02
+log(ceo_tenure/6)            b=  0.091 se= 0.124 z=  0.73 dLL=  0.27
+ceo missing                  b=  0.334 se= 0.290 z=  1.15 dLL=  0.65
+log(age/22)                  b= -0.082 se= 0.139 z= -0.59 dLL=  0.18
+log(emp/870)                 b= -0.042 se= 0.095 z= -0.44 dLL=  0.10
+log(entry/11)                b=  0.508 se= 0.661 z=  0.77 dLL=  0.30
+log(secmed/11)               b=  0.508 se= 0.661 z=  0.77 dLL=  0.30
+year-7                       b= -0.026 se= 0.111 z= -0.24 dLL=  0.03
+quarter                      b=  0.026 se= 0.087 z=  0.30 dLL=  0.04
+dfr raw*10                   b= -0.218 se= 0.393 z= -0.55 dLL=  0.15
+== full joint: notes + all extras ==
+intercept                                  b= -1.313 se= 0.480 z= -2.74
+N01 log2(resp/6) [0.405]                   b=  0.134 se= 0.143 z=  0.94
+N09 resp missing [-0.431]                  b= -0.596 se= 0.236 z= -2.53
+N02 log2(synd/2) [0.916]                   b=  0.404 se= 0.121 z=  3.33
+N03 (q-1) per step [0.263]                 b=  0.223 se= 0.112 z=  1.99
+N04 q missing vs established [-0.357]      b=  0.555 se= 0.302 z=  1.84
+N05 leverage-5 [0.405]                     b=  0.146 se= 0.105 z=  1.40
+N07 log(entry/secmed) [1.508]              b=  1.489 se=19372660.348 z=  0.00
+N08 rollover/10 [-0.223]                   b=  0.030 se= 0.057 z=  0.52
+rollover missing                           b= -0.368 se= 0.483 z= -0.76
+N10 log2(days/15) [-0.336]                 b= -0.037 se= 0.159 z= -0.23
+N11 clip((r-.10)/.05,0,2) [0.470]          b= -0.019 se= 0.270 z= -0.07
+N12 log2(gp/2) [-0.799]                    b= -0.449 se= 0.121 z= -3.71
+sector1                                    b= -0.709 se= 0.516 z= -1.37
+sector2                                    b= -0.013 se= 0.416 z= -0.03
+sector3                                    b= -1.522 se= 0.468 z= -3.25
+sector4                                    b= -0.431 se= 0.399 z= -1.08
+sector5                                    b= -0.803 se= 0.427 z= -1.88
+sector6                                    b= -0.339 se= 0.458 z= -0.74
+sector7                                    b= -1.009 se= 0.512 z= -1.97
+region1                                    b= -0.052 se= 0.250 z= -0.21
+region2                                    b=  0.162 se= 0.248 z=  0.65
+fee1                                       b=  0.452 se= 0.234 z=  1.93
+fee2                                       b=  0.122 se= 0.279 z=  0.44
+auction_rounds-2                           b=  0.162 se= 0.146 z=  1.11
+advisor_tier-2                             b= -0.122 se= 0.141 z= -0.86
+log(data_room/600)                         b= -0.041 se= 0.149 z= -0.28
+deck_pages/20                              b= -0.052 se= 0.120 z= -0.44
+site_visits                                b=  0.113 se= 0.093 z=  1.21
+board_seats                                b=  0.147 se= 0.156 z=  0.95
+growth/10                                  b=  0.018 se= 0.119 z=  0.15
+growth missing                             b=  0.750 se= 0.415 z=  1.80
+margin/10                                  b=  0.052 se= 0.127 z=  0.41
+margin missing                             b= -0.783 se= 0.569 z= -1.38
+custconc/10                                b=  0.057 se= 0.119 z=  0.48
+custconc missing                           b=  0.018 se= 0.208 z=  0.09
+log(ceo_tenure/6)                          b=  0.118 se= 0.134 z=  0.88
+ceo missing                                b=  0.398 se= 0.304 z=  1.31
+log(age/22)                                b= -0.068 se= 0.147 z= -0.46
+log(emp/870)                               b= -0.050 se= 0.099 z= -0.50
+log(entry/11)                              b=  0.008 se=19372660.348 z=  0.00
+log(secmed/11)                             b= -1.481 se=19372660.348 z= -0.00
+year-7                                     b= -0.134 se= 0.122 z= -1.10
+quarter                                    b=  0.029 se= 0.092 z=  0.32
+ll full -307.68 ll notes -323.21

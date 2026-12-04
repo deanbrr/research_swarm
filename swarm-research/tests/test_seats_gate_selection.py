@@ -225,6 +225,12 @@ def test_the_selection_grid_is_reanchored_on_a_released_champion(lab, kit):
     assert out["selection"]["incumbent_selection_public_after"] == pytest.approx(public, abs=1e-9)
     assert run_state(lab.paths)["selection_feedback"]["incumbent_public_score"] == pytest.approx(public, abs=1e-9)
     assert run_state(lab.paths)["selection_feedback"]["baseline_public_score"] == manifest["baseline_selection_public"]
+    # the dev score state names is the new champion's, from its first evaluation on the dev split
+    dev = lab.eval("good", "train", seat="A.1", round_no=2, stage="r2e1")
+    champion = run_state(lab.paths)["champion"]
+    assert champion["cand_id"] == r.cand_id
+    assert champion["dev_score"] == dev["public_score"] and champion["dev_eval"] == dev["id"]
+    assert champion["dev_score"] == pytest.approx(statistics.fmean(lab.units("train", 2.0)), rel=1e-9)
 
 
 # ------------------------------------------------ a reused slice says pass or fail

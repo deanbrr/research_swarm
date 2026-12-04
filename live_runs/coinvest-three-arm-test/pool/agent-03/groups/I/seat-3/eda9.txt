@@ -1,0 +1,24 @@
+add_ons distribution: [ 95 144 133  89  62  26  15   4   2]
+add_ons by sponsor: F=1.117 p=0.2292
+add_ons by sector: F=1.028 p=0.4101 means [1.87, 1.79, 2.11, 2.19, 2.1, 2.41, 2.25, 1.94]
+deals with a resolved earlier deal of the same sponsor: 211
+  corr(sponsor past mean add_ons, add_ons) = -0.026 p=0.702
+  corr(sponsor past mean add_ons, log multiple) = +0.015 p=0.823
+  corr(sponsor past mean add_ons, loss) = -0.061 p=0.379
+  spearman(add_ons, leverage) = -0.137 p=0.001  <--
+  spearman(add_ons, entry_multiple) = -0.111 p=0.008  <--
+  spearman(add_ons, syndicate_breadth) = -0.149 p=0.000  <--
+  spearman(add_ons, gp_commitment) = +0.035 p=0.406
+  spearman(add_ons, employees) = +0.043 p=0.303
+  spearman(add_ons, company_age) = +0.030 p=0.472
+  spearman(add_ons, deal_to_fund_ratio) = +0.064 p=0.129
+  spearman(add_ons, board_seats) = +0.025 p=0.550
+  spearman(add_ons, site_visits) = +0.001 p=0.979
+  spearman(add_ons, auction_rounds) = -0.028 p=0.510
+  spearman(add_ons, advisor_tier) = -0.009 p=0.831
+  spearman(add_ons, fee_terms) = -0.036 p=0.388
+  spearman(add_ons, region) = -0.002 p=0.971
+  spearman(add_ons, days_to_decide) = +0.027 p=0.523
+  spearman(add_ons, data_room_size) = +0.010 p=0.819
+  spearman(add_ons, deck_pages) = +0.017 p=0.692
+  spearman(add_ons, year) = +0.011 p=0.793

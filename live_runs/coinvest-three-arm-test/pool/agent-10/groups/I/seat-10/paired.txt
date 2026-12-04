@@ -1,0 +1,103 @@
+Paired differences of per-deal dev scores, computed by digest.py from the evaluator's series files (ledger/series/<eval id>.json).
+mean difference = candidate minus reference; year-clustered se from the 10 yearly sums.
+
+== against the incumbent E000004 ==
+[c02_L_val]
+E000005 cand=2f7af95930b9 split=train valid=True health_ok=True error=None
+  score -0.215189 se 0.015838 | auc 0.5282 log_score -0.6242 | calib intercept -0.779 slope 0.039 ece 0.0374 mean_p 0.3019
+  paired vs E000004: mean difference +0.001887, year-clustered se 0.001718, ratio +1.10, years ahead 7/10
+  yearly sums of the difference: y005:-0.170 y006:+0.079 y007:+0.197 y008:+0.301 y009:+0.060 y010:+0.097 y011:+0.414 y012:-0.098 y013:+0.095 y014:-0.269
+[c03_L_proc]
+E000006 cand=c7395abfa264 split=train valid=True health_ok=True error=None
+  score -0.214454 se 0.013436 | auc 0.5473 log_score -0.6201 | calib intercept -0.475 slope 0.398 ece 0.0517 mean_p 0.3034
+  paired vs E000004: mean difference +0.002622, year-clustered se 0.004770, ratio +0.55, years ahead 6/10
+  yearly sums of the difference: y005:+0.016 y006:+1.005 y007:+0.014 y008:+0.753 y009:-0.524 y010:-0.636 y011:-0.023 y012:-0.560 y013:+0.508 y014:+0.428
+[c04_L_both]
+E000007 cand=ad532fd96192 split=train valid=True health_ok=True error=None
+  score -0.211988 se 0.013619 | auc 0.5684 log_score -0.6147 | calib intercept -0.339 slope 0.566 ece 0.0291 mean_p 0.3054
+  paired vs E000004: mean difference +0.005089, year-clustered se 0.005031, ratio +1.01, years ahead 6/10
+  yearly sums of the difference: y005:-0.158 y006:+0.960 y007:+0.212 y008:+1.052 y009:-0.424 y010:-0.466 y011:+0.394 y012:-0.671 y013:+0.714 y014:+0.291
+[c05_L_core]
+E000008 cand=5c09b46b3d3a split=train valid=True health_ok=True error=None
+  score -0.198704 se 0.009760 | auc 0.6697 log_score -0.5817 | calib intercept -0.081 slope 0.803 ece 0.0428 mean_p 0.2925
+  paired vs E000004: mean difference +0.018372, year-clustered se 0.011009, ratio +1.67, years ahead 6/10
+  yearly sums of the difference: y005:-0.213 y006:+3.573 y007:+0.735 y008:+1.690 y009:-0.106 y010:-0.458 y011:+1.352 y012:-1.333 y013:+0.908 y014:+0.724
+[c06_M_core]
+E000009 cand=b0946f508c8e split=train valid=True health_ok=True error=None
+  score -0.197582 se 0.008929 | auc 0.6772 log_score -0.5805 | calib intercept -0.199 slope 0.736 ece 0.0417 mean_p 0.3089
+  paired vs E000004: mean difference +0.019494, year-clustered se 0.014225, ratio +1.37, years ahead 6/10
+  yearly sums of the difference: y005:-0.496 y006:+4.736 y007:+0.721 y008:+1.759 y009:-0.047 y010:-0.606 y011:+1.040 y012:-1.756 y013:+0.999 y014:+0.942
+[c07_M_noflags]
+E000010 cand=ecec9ed1aaac split=train valid=True health_ok=True error=None
+  score -0.199038 se 0.009390 | auc 0.6664 log_score -0.5855 | calib intercept -0.201 slope 0.728 ece 0.0420 mean_p 0.3076
+  paired vs E000004: mean difference +0.018038, year-clustered se 0.012363, ratio +1.46, years ahead 7/10
+  yearly sums of the difference: y005:-0.699 y006:+4.092 y007:+0.813 y008:+1.579 y009:+0.307 y010:-0.272 y011:+0.538 y012:-1.615 y013:+0.981 y014:+1.023
+[c08_M_count]
+E000011 cand=2176877e9cb0 split=train valid=True health_ok=True error=None
+  score -0.197733 se 0.008670 | auc 0.6751 log_score -0.5817 | calib intercept -0.210 slope 0.722 ece 0.0447 mean_p 0.3093
+  paired vs E000004: mean difference +0.019343, year-clustered se 0.014598, ratio +1.33, years ahead 6/10
+  yearly sums of the difference: y005:-0.436 y006:+4.919 y007:+0.655 y008:+1.727 y009:-0.150 y010:-0.570 y011:+1.026 y012:-1.758 y013:+0.936 y014:+0.886
+[c09_M_n04]
+E000012 cand=40a439b90588 split=train valid=True health_ok=True error=None
+  score -0.198805 se 0.009116 | auc 0.6751 log_score -0.5832 | calib intercept -0.217 slope 0.720 ece 0.0706 mean_p 0.3103
+  paired vs E000004: mean difference +0.018271, year-clustered se 0.014297, ratio +1.28, years ahead 7/10
+  yearly sums of the difference: y005:-0.517 y006:+4.649 y007:+0.648 y008:+1.748 y009:+0.040 y010:-0.764 y011:+0.856 y012:-1.869 y013:+0.993 y014:+1.049
+[c10_M_drift]
+E000013 cand=42ebf30950be split=train valid=True health_ok=True error=None
+  score -0.197630 se 0.008942 | auc 0.6770 log_score -0.5806 | calib intercept -0.199 slope 0.736 ece 0.0416 mean_p 0.3088
+  paired vs E000004: mean difference +0.019446, year-clustered se 0.014234, ratio +1.37, years ahead 6/10
+  yearly sums of the difference: y005:-0.496 y006:+4.736 y007:+0.721 y008:+1.759 y009:-0.047 y010:-0.614 y011:+1.029 y012:-1.759 y013:+1.002 y014:+0.942
+[c11_M_sector]
+E000014 cand=4d7b62f879fb split=train valid=True health_ok=True error=None
+  score -0.194743 se 0.008814 | auc 0.6923 log_score -0.5743 | calib intercept -0.200 slope 0.778 ece 0.0614 mean_p 0.3166
+  paired vs E000004: mean difference +0.022333, year-clustered se 0.014510, ratio +1.54, years ahead 7/10
+  yearly sums of the difference: y005:-0.471 y006:+4.848 y007:+0.677 y008:+2.078 y009:+0.172 y010:-0.479 y011:+1.077 y012:-1.811 y013:+1.341 y014:+0.921
+[c12_M_huber]
+E000015 cand=59f7900ffa5a split=train valid=True health_ok=True error=None
+  score -0.197393 se 0.009128 | auc 0.6774 log_score -0.5797 | calib intercept -0.127 slope 0.802 ece 0.0499 mean_p 0.3029
+  paired vs E000004: mean difference +0.019684, year-clustered se 0.012864, ratio +1.53, years ahead 7/10
+  yearly sums of the difference: y005:-0.424 y006:+4.256 y007:+0.720 y008:+1.755 y009:+0.081 y010:-0.567 y011:+1.075 y012:-1.599 y013:+1.078 y014:+0.985
+[c13_LM_core]
+E000016 cand=701cc8cdd512 split=train valid=True health_ok=True error=None
+  score -0.197430 se 0.009100 | auc 0.6732 log_score -0.5793 | calib intercept -0.126 slope 0.789 ece 0.0520 mean_p 0.3007
+  paired vs E000004: mean difference +0.019646, year-clustered se 0.012701, ratio +1.55, years ahead 6/10
+  yearly sums of the difference: y005:-0.341 y006:+4.239 y007:+0.749 y008:+1.755 y009:-0.041 y010:-0.514 y011:+1.217 y012:-1.525 y013:+0.964 y014:+0.843
+[final_M_sector]
+E000017 cand=665f6884c129 split=train valid=True health_ok=True error=None
+  score -0.194743 se 0.008814 | auc 0.6923 log_score -0.5743 | calib intercept -0.200 slope 0.778 ece 0.0614 mean_p 0.3166
+  paired vs E000004: mean difference +0.022333, year-clustered se 0.014510, ratio +1.54, years ahead 7/10
+  yearly sums of the difference: y005:-0.471 y006:+4.848 y007:+0.677 y008:+2.078 y009:+0.172 y010:-0.479 y011:+1.077 y012:-1.811 y013:+1.341 y014:+0.921
+
+== against M-core E000009 ==
+[c05_L_core]
+E000008 cand=5c09b46b3d3a split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference -0.001122, year-clustered se 0.003731, ratio -0.30, years ahead 5/10
+  yearly sums of the difference: y005:+0.283 y006:-1.163 y007:+0.014 y008:-0.069 y009:-0.059 y010:+0.148 y011:+0.312 y012:+0.423 y013:-0.090 y014:-0.218
+[c07_M_noflags]
+E000010 cand=ecec9ed1aaac split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference -0.001456, year-clustered se 0.002781, ratio -0.52, years ahead 5/10
+  yearly sums of the difference: y005:-0.202 y006:-0.644 y007:+0.092 y008:-0.180 y009:+0.353 y010:+0.334 y011:-0.502 y012:+0.141 y013:-0.018 y014:+0.080
+[c08_M_count]
+E000011 cand=2176877e9cb0 split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference -0.000151, year-clustered se 0.000697, ratio -0.22, years ahead 3/10
+  yearly sums of the difference: y005:+0.060 y006:+0.183 y007:-0.066 y008:-0.031 y009:-0.103 y010:+0.036 y011:-0.014 y012:-0.002 y013:-0.063 y014:-0.057
+[c09_M_n04]
+E000012 cand=40a439b90588 split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference -0.001223, year-clustered se 0.000828, ratio -1.48, years ahead 2/10
+  yearly sums of the difference: y005:-0.020 y006:-0.087 y007:-0.074 y008:-0.011 y009:+0.087 y010:-0.158 y011:-0.184 y012:-0.112 y013:-0.006 y014:+0.107
+[c10_M_drift]
+E000013 cand=42ebf30950be split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference -0.000048, year-clustered se 0.000035, ratio -1.35, years ahead 1/10
+  yearly sums of the difference: y005:+0.000 y006:+0.000 y007:+0.000 y008:+0.000 y009:+0.000 y010:-0.007 y011:-0.011 y012:-0.003 y013:+0.003 y014:+0.000
+[c11_M_sector]
+E000014 cand=4d7b62f879fb split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference +0.002839, year-clustered se 0.001158, ratio +2.45, years ahead 7/10
+  yearly sums of the difference: y005:+0.025 y006:+0.112 y007:-0.044 y008:+0.319 y009:+0.219 y010:+0.127 y011:+0.038 y012:-0.055 y013:+0.342 y014:-0.022
+[c12_M_huber]
+E000015 cand=59f7900ffa5a split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference +0.000189, year-clustered se 0.001514, ratio +0.13, years ahead 7/10
+  yearly sums of the difference: y005:+0.072 y006:-0.480 y007:-0.001 y008:-0.004 y009:+0.128 y010:+0.039 y011:+0.036 y012:+0.158 y013:+0.080 y014:+0.043
+[c13_LM_core]
+E000016 cand=701cc8cdd512 split=train valid=True health_ok=True error=None
+  paired vs E000009: mean difference +0.000152, year-clustered se 0.001733, ratio +0.09, years ahead 6/10
+  yearly sums of the difference: y005:+0.156 y006:-0.497 y007:+0.028 y008:-0.003 y009:+0.006 y010:+0.092 y011:+0.178 y012:+0.231 y013:-0.034 y014:-0.099

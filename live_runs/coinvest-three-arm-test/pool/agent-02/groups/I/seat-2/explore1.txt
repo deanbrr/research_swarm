@@ -1,0 +1,102 @@
+deals 773 known 570 loss rate known 0.314
+
+== dtypes / missing share / basic stats ==
+add_ons                    float64  miss=0.263 min=    0.000 p25=    1.000 med=    2.000 p75=    3.000 max=    8.000 nuniq=9
+advisor_tier               int32    miss=0.000 min=    1.000 p25=    2.000 med=    2.000 p75=    3.000 max=    3.000 nuniq=3
+auction_rounds             int32    miss=0.000 min=    1.000 p25=    1.000 med=    2.000 p75=    2.000 max=    3.000 nuniq=3
+board_seats                int32    miss=0.000 min=    0.000 p25=    0.000 med=    1.000 p75=    1.000 max=    2.000 nuniq=3
+ceo_tenure                 float64  miss=0.119 min=    0.100 p25=    3.400 med=    6.100 p75=    9.800 max=   42.700 nuniq=180
+company_age                int32    miss=0.000 min=    2.000 p25=   14.000 med=   22.000 p75=   34.000 max=  153.000 nuniq=96
+customer_concentration     float64  miss=0.427 min=    2.000 p25=    9.000 med=   14.000 p75=   20.000 max=   90.000 nuniq=51
+data_room_size             int32    miss=0.000 min=   88.000 p25=  392.000 med=  631.000 p75=  978.000 max= 5646.000 nuniq=589
+days_to_decide             int32    miss=0.000 min=    3.000 p25=   11.000 med=   15.000 p75=   21.000 max=   98.000 nuniq=51
+deal_id                    int32    miss=0.000 min=    0.000 p25=  193.000 med=  386.000 p75=  579.000 max=  772.000 nuniq=773
+deal_to_fund_ratio         float64  miss=0.000 min=    0.008 p25=    0.041 med=    0.059 p75=    0.092 max=    0.400 nuniq=166
+deck_pages                 int32    miss=0.000 min=   15.000 p25=   50.000 med=   63.000 p75=   76.000 max=  119.000 nuniq=87
+ebitda_margin              float64  miss=0.035 min=    2.000 p25=   16.400 med=   21.750 p75=   26.275 max=   45.100 nuniq=287
+employees                  int32    miss=0.000 min=   55.000 p25=  460.000 med=  871.000 p75= 1721.000 max=14653.000 nuniq=672
+entry_multiple             float64  miss=0.000 min=    5.000 p25=    9.100 med=   11.000 p75=   13.400 max=   26.700 nuniq=137
+fee_terms                  int32    miss=0.000 min=    0.000 p25=    0.000 med=    1.000 p75=    1.000 max=    2.000 nuniq=3
+gp_commitment              float64  miss=0.000 min=    0.230 p25=    1.340 med=    2.070 p75=    2.910 max=   10.370 nuniq=372
+leverage                   float64  miss=0.000 min=    1.700 p25=    4.300 med=    5.000 p75=    5.700 max=    8.800 nuniq=58
+loss                       float64  miss=0.263 min=    0.000 p25=    0.000 med=    0.000 p75=    1.000 max=    1.000 nuniq=2
+management_rollover        float64  miss=0.065 min=    0.000 p25=   23.000 med=   34.000 p75=   47.000 max=   93.000 nuniq=84
+multiple                   float64  miss=0.263 min=    0.120 p25=    0.893 med=    1.350 p75=    2.115 max=   20.190 nuniq=274
+outcome_period             int32    miss=0.000 min=   -1.000 p25=   -1.000 med=   38.000 p75=   58.000 max=   79.000 nuniq=61
+period                     int32    miss=0.000 min=    0.000 p25=   19.000 med=   39.000 p75=   61.000 max=   79.000 nuniq=80
+quarter                    int32    miss=0.000 min=    1.000 p25=    2.000 med=    3.000 p75=    4.000 max=    4.000 nuniq=4
+region                     int32    miss=0.000 min=    0.000 p25=    0.000 med=    1.000 p75=    2.000 max=    2.000 nuniq=3
+response_days              float64  miss=0.316 min=    1.000 p25=    4.000 med=    6.000 p75=   10.000 max=   46.000 nuniq=34
+revenue_growth             float64  miss=0.052 min=  -24.600 p25=    1.600 med=    7.500 p75=   13.500 max=   29.900 nuniq=304
+sector                     int32    miss=0.000 min=    0.000 p25=    2.000 med=    3.000 p75=    5.000 max=    7.000 nuniq=8
+sector_median_multiple     float64  miss=0.000 min=    7.200 p25=    9.800 med=   11.100 p75=   12.400 max=   14.900 nuniq=66
+site_visits                int32    miss=0.000 min=    0.000 p25=    0.000 med=    1.000 p75=    2.000 max=    6.000 nuniq=7
+sponsor                    int32    miss=0.000 min=    1.000 p25=   33.000 med=   61.000 p75=   89.000 max=  125.000 nuniq=106
+sponsor_prior_quartile     float64  miss=0.219 min=    1.000 p25=    2.000 med=    3.000 p75=    4.000 max=    4.000 nuniq=4
+syndicate_breadth          int32    miss=0.000 min=    1.000 p25=    2.000 med=    3.000 p75=    5.000 max=   20.000 nuniq=18
+year                       int32    miss=0.000 min=    0.000 p25=    4.000 med=    9.000 p75=   15.000 max=   19.000 nuniq=20
+
+== by decision year: deals, known, loss rate, mean multiple, mean leverage, mean entry mult, mean sector median ==
+year  0 n= 42 known= 42 loss= 0.167 multiple= 2.021 lev= 5.01 em= 12.61 smm= 12.21 dtf=0.073 nsponsors=27
+year  1 n= 33 known= 33 loss= 0.364 multiple= 2.351 lev= 4.96 em= 13.83 smm= 13.06 dtf=0.058 nsponsors=24
+year  2 n= 42 known= 42 loss= 0.429 multiple= 1.269 lev= 4.86 em= 11.47 smm= 11.45 dtf=0.061 nsponsors=29
+year  3 n= 39 known= 39 loss= 0.231 multiple= 1.978 lev= 4.95 em= 10.90 smm= 10.46 dtf=0.076 nsponsors=29
+year  4 n= 40 known= 40 loss= 0.450 multiple= 1.324 lev= 4.99 em= 11.21 smm= 10.62 dtf=0.071 nsponsors=25
+year  5 n= 31 known= 31 loss= 0.226 multiple= 2.431 lev= 4.84 em= 10.05 smm= 10.12 dtf=0.078 nsponsors=23
+year  6 n= 42 known= 42 loss= 0.476 multiple= 1.503 lev= 5.17 em= 11.29 smm= 11.08 dtf=0.068 nsponsors=26
+year  7 n= 37 known= 37 loss= 0.162 multiple= 2.282 lev= 5.12 em= 12.18 smm= 11.45 dtf=0.071 nsponsors=27
+year  8 n= 41 known= 41 loss= 0.366 multiple= 2.158 lev= 4.98 em= 10.69 smm= 10.53 dtf=0.067 nsponsors=27
+year  9 n= 45 known= 45 loss= 0.289 multiple= 1.421 lev= 4.88 em= 11.56 smm= 11.08 dtf=0.064 nsponsors=30
+year 10 n= 35 known= 35 loss= 0.314 multiple= 1.463 lev= 5.08 em= 11.08 smm= 10.91 dtf=0.079 nsponsors=21
+year 11 n= 40 known= 40 loss= 0.350 multiple= 1.955 lev= 5.11 em= 11.56 smm= 11.16 dtf=0.078 nsponsors=26
+year 12 n= 28 known= 28 loss= 0.179 multiple= 1.752 lev= 4.89 em= 14.62 smm= 13.01 dtf=0.065 nsponsors=22
+year 13 n= 39 known= 39 loss= 0.308 multiple= 1.544 lev= 4.98 em= 11.43 smm= 11.53 dtf=0.077 nsponsors=25
+year 14 n= 36 known= 36 loss= 0.333 multiple= 1.552 lev= 4.71 em= 12.59 smm= 12.30 dtf=0.075 nsponsors=25
+year 15 n= 38 known=  0 loss=   nan multiple=   nan lev= 5.16 em= 11.41 smm= 11.67 dtf=0.085 nsponsors=21
+year 16 n= 40 known=  0 loss=   nan multiple=   nan lev= 5.22 em= 11.74 smm= 12.00 dtf=0.062 nsponsors=25
+year 17 n= 37 known=  0 loss=   nan multiple=   nan lev= 4.76 em=  9.31 smm=  9.99 dtf=0.065 nsponsors=24
+year 18 n= 38 known=  0 loss=   nan multiple=   nan lev= 5.33 em=  9.64 smm=  9.44 dtf=0.070 nsponsors=23
+year 19 n= 50 known=  0 loss=   nan multiple=   nan lev= 5.03 em= 10.06 smm=  9.78 dtf=0.072 nsponsors=27
+
+== sponsors ==
+n sponsors 106 deals per sponsor: min 1 median 5.0 max 64
+sponsors with known outcomes 96 median known deals 4.0
+sponsor first-year distribution: {np.int32(0): np.int64(27), np.int32(1): np.int64(11), np.int32(2): np.int64(9), np.int32(3): np.int64(8), np.int32(4): np.int64(3), np.int32(5): np.int64(5), np.int32(6): np.int64(3), np.int32(7): np.int64(3), np.int32(8): np.int64(4), np.int32(9): np.int64(3), np.int32(10): np.int64(1), np.int32(11): np.int64(3), np.int32(12): np.int64(4), np.int32(13): np.int64(5), np.int32(14): np.int64(7), np.int32(15): np.int64(2), np.int32(16): np.int64(2), np.int32(17): np.int64(2), np.int32(18): np.int64(2), np.int32(19): np.int64(2)}
+sponsor last-year distribution: {np.int32(0): np.int64(6), np.int32(1): np.int64(2), np.int32(2): np.int64(2), np.int32(3): np.int64(5), np.int32(4): np.int64(5), np.int32(5): np.int64(1), np.int32(6): np.int64(2), np.int32(7): np.int64(3), np.int32(8): np.int64(2), np.int32(9): np.int64(5), np.int32(10): np.int64(6), np.int32(11): np.int64(4), np.int32(12): np.int64(3), np.int32(13): np.int64(6), np.int32(14): np.int64(3), np.int32(15): np.int64(2), np.int32(16): np.int64(6), np.int32(17): np.int64(6), np.int32(18): np.int64(10), np.int32(19): np.int64(27)}
+sponsors whose prior quartile varies over time: 74 of 106
+
+== categorical fields: loss rate by level (known rows) ==
+sector                   | 0: n=60 loss=0.433 | 1: n=61 loss=0.344 | 2: n=104 loss=0.365 | 3: n=74 loss=0.176 | 4: n=82 loss=0.354 | 5: n=66 loss=0.273 | 6: n=56 loss=0.304 | 7: n=67 loss=0.254
+region                   | 0: n=232 loss=0.315 | 1: n=181 loss=0.287 | 2: n=157 loss=0.344
+sponsor_prior_quartile   | 1: n=108 loss=0.194 | 2: n=102 loss=0.294 | 3: n=115 loss=0.365 | 4: n=101 loss=0.317 | NaN: n=144 loss=0.375
+fee_terms                | 0: n=217 loss=0.290 | 1: n=230 loss=0.348 | 2: n=123 loss=0.293
+auction_rounds           | 1: n=157 loss=0.268 | 2: n=287 loss=0.317 | 3: n=126 loss=0.365
+advisor_tier             | 1: n=134 loss=0.321 | 2: n=267 loss=0.337 | 3: n=169 loss=0.272
+board_seats              | 0: n=266 loss=0.308 | 1: n=243 loss=0.321 | 2: n=61 loss=0.311
+site_visits              | 0: n=193 loss=0.275 | 1: n=202 loss=0.351 | 2: n=114 loss=0.307 | 3: n=41 loss=0.317 | 4: n=17 loss=0.294 | 5: n=2 loss=1.000 | 6: n=1 loss=0.000
+quarter                  | 1: n=142 loss=0.310 | 2: n=140 loss=0.293 | 3: n=151 loss=0.311 | 4: n=137 loss=0.343
+syndicate_breadth        | 1: n=68 loss=0.235 | 2: n=117 loss=0.239 | 3: n=105 loss=0.286 | 4: n=78 loss=0.321 | 5: n=59 loss=0.220 | 6: n=50 loss=0.440 | 7: n=31 loss=0.387 | 8: n=21 loss=0.619 | 9: n=17 loss=0.588 | 10: n=9 loss=0.333 | 11: n=4 loss=0.250 | 12: n=3 loss=0.333 | 13: n=3 loss=0.667 | 14: n=3 loss=0.667 | 16: n=1 loss=0.000 | 17: n=1 loss=1.000
+
+== continuous fields: loss rate by quintile (known rows, non-missing) and for missing ==
+gp_commitment            | [0.23,1.21] n=114 0.404 | [1.21,1.82] n=114 0.333 | [1.82,2.42] n=114 0.333 | [2.42,3.34] n=113 0.310 | [3.34,10.4] n=115 0.191
+response_days            | [1,4] n=67 0.299 | [4,5] n=38 0.316 | [5,8] n=121 0.331 | [8,12] n=81 0.420 | [12,46] n=78 0.397 | NaN n=185 0.227
+days_to_decide           | [3,10] n=112 0.339 | [10,13] n=95 0.337 | [13,17] n=130 0.323 | [17,22] n=113 0.327 | [22,85] n=120 0.250
+syndicate_breadth        | [1,2] n=68 0.235 | [2,3] n=117 0.239 | [3,4] n=105 0.286 | [4,6] n=137 0.277 | [6,17] n=143 0.469
+data_room_size           | [88,354] n=114 0.281 | [354,528] n=111 0.297 | [528,762] n=117 0.393 | [762,1.11e+03] n=114 0.272 | [1.11e+03,4.71e+03] n=114 0.325
+deck_pages               | [15,48.8] n=114 0.307 | [48.8,58] n=109 0.349 | [58,68] n=110 0.336 | [68,78] n=113 0.265 | [78,119] n=124 0.315
+deal_to_fund_ratio       | [0.008,0.0378] n=114 0.342 | [0.0378,0.052] n=113 0.319 | [0.052,0.07] n=110 0.291 | [0.07,0.1] n=116 0.302 | [0.1,0.4] n=117 0.316
+leverage                 | [1.7,4.1] n=102 0.255 | [4.1,4.7] n=116 0.259 | [4.7,5.2] n=114 0.316 | [5.2,5.8] n=109 0.358 | [5.8,8.6] n=129 0.372
+entry_multiple           | [5.6,8.98] n=114 0.246 | [8.98,10.5] n=107 0.271 | [10.5,12.3] n=118 0.246 | [12.3,14.2] n=114 0.351 | [14.2,26.7] n=117 0.453
+sector_median_multiple   | [7.9,9.6] n=105 0.286 | [9.6,11.1] n=123 0.244 | [11.1,11.8] n=107 0.318 | [11.8,12.9] n=119 0.387 | [12.9,14.9] n=116 0.336
+management_rollover      | [0,18] n=102 0.343 | [18,29] n=108 0.222 | [29,38] n=103 0.330 | [38,49.2] n=115 0.391 | [49.2,93] n=107 0.318 | NaN n=35 0.200
+revenue_growth           | [-24.6,-0.28] n=108 0.259 | [-0.28,5.6] n=106 0.368 | [5.6,9.62] n=108 0.333 | [9.62,15.2] n=106 0.321 | [15.2,29.6] n=109 0.257 | NaN n=33 0.424
+ebitda_margin            | [2,15.4] n=109 0.303 | [15.4,19.6] n=109 0.358 | [19.6,23.6] n=107 0.318 | [23.6,28.3] n=111 0.270 | [28.3,45.1] n=111 0.342 | NaN n=23 0.217
+customer_concentration   | [2,8] n=50 0.280 | [8,12] n=74 0.338 | [12,15] n=56 0.321 | [15,23] n=75 0.347 | [23,90] n=70 0.314 | NaN n=245 0.302
+ceo_tenure               | [0.1,2.9] n=97 0.299 | [2.9,4.9] n=101 0.307 | [4.9,7.1] n=104 0.308 | [7.1,10.4] n=100 0.290 | [10.4,35.8] n=103 0.320 | NaN n=65 0.385
+company_age              | [2,13] n=111 0.315 | [13,19] n=113 0.265 | [19,26] n=108 0.380 | [26,40] n=123 0.350 | [40,151] n=115 0.261
+employees                | [55,366] n=112 0.357 | [366,704] n=115 0.270 | [704,1.1e+03] n=115 0.322 | [1.1e+03,2.03e+03] n=114 0.325 | [2.03e+03,1.42e+04] n=114 0.298
+rel_price=em/smm         | [0.562,0.836] n=114 0.228 | [0.836,0.957] n=114 0.289 | [0.957,1.07] n=114 0.246 | [1.07,1.23] n=114 0.395 | [1.23,2.19] n=114 0.412
+debt_to_value=lev/em     | [0.129,0.337] n=114 0.386 | [0.337,0.398] n=114 0.333 | [0.398,0.465] n=114 0.281 | [0.465,0.553] n=114 0.281 | [0.553,1.16] n=114 0.289
+
+== add_ons (post-decision) by level ==
+add_ons                  | 0: n=95 loss=0.589 | 1: n=144 loss=0.458 | 2: n=133 loss=0.241 | 3: n=89 loss=0.202 | 4: n=62 loss=0.097 | 5: n=26 loss=0.038 | 6: n=15 loss=0.000 | 7: n=4 loss=0.000 | 8: n=2 loss=0.000

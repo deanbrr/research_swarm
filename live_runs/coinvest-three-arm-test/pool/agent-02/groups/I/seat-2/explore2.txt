@@ -1,0 +1,128 @@
+-- null model: n=570 loglik=-354.71
+   const                        b=-0.781 se=0.090 z=-8.66 OR=0.458
+
+== each note alone (univariate, with const) ==
+-- N01+N09 (claims: ln1.5=+0.405, ln0.65=-0.431): n=570 loglik=-348.38
+   const                        b=-0.622 se=0.109 z=-5.72 OR=0.537 clSE=0.158 clz=-3.94
+   N01 log2(resp/6)             b=+0.185 se=0.113 z=+1.64 OR=1.203 clSE=0.106 clz=+1.74
+   N09 resp missing             b=-0.604 se=0.206 z=-2.92 OR=0.547 clSE=0.210 clz=-2.87
+-- N02 (claim ln2.5=+0.916): n=570 loglik=-347.09
+   const                        b=-1.089 se=0.126 z=-8.63 OR=0.337 clSE=0.132 clz=-8.26
+   N02 log2(synd/2)             b=+0.380 se=0.100 z=+3.82 OR=1.462 clSE=0.148 clz=+2.57
+-- N03 linear + N04 (claims ln2.2=+0.788; missing vs established -0.357): n=570 loglik=-350.49
+   const                        b=-1.219 se=0.189 z=-6.45 OR=0.296 clSE=0.193 clz=-6.33
+   N03 quartile linear 0..1     b=+0.659 se=0.292 z=+2.26 OR=1.934 clSE=0.254 clz=+2.60
+   N04 quartile missing         b=+0.708 se=0.256 z=+2.77 OR=2.030 clSE=0.205 clz=+3.45
+-- quartile dummies vs q1: n=570 loglik=-348.81
+   const                        b=-1.421 se=0.243 z=-5.85 OR=0.241 clSE=0.299 clz=-4.75
+   q2                           b=+0.546 se=0.326 z=+1.67 OR=1.726 clSE=0.428 clz=+1.28
+   q3                           b=+0.869 se=0.311 z=+2.79 OR=2.384 clSE=0.292 clz=+2.97
+   q4                           b=+0.653 se=0.324 z=+2.02 OR=1.921 clSE=0.345 clz=+1.89
+   missing                      b=+0.911 se=0.298 z=+3.06 OR=2.486 clSE=0.287 clz=+3.17
+-- bottom step (field note): n=570 loglik=-352.90
+   const                        b=-0.914 se=0.123 z=-7.45 OR=0.401 clSE=0.137 clz=-6.67
+   q4 only                      b=+0.146 se=0.247 z=+0.59 OR=1.157 clSE=0.210 clz=+0.69
+   missing                      b=+0.403 se=0.211 z=+1.91 OR=1.497 clSE=0.167 clz=+2.41
+-- top step: n=570 loglik=-349.46
+   const                        b=-0.722 se=0.120 z=-6.04 OR=0.486 clSE=0.122 clz=-5.91
+   q1 only                      b=-0.700 se=0.271 z=-2.58 OR=0.497 clSE=0.314 clz=-2.23
+   missing                      b=+0.211 se=0.210 z=+1.01 OR=1.235 clSE=0.196 clz=+1.07
+-- N05 pooled (claim ln1.5=+0.405): n=570 loglik=-350.99
+   const                        b=-0.786 se=0.091 z=-8.63 OR=0.456 clSE=0.123 clz=-6.37
+   N05 leverage-5               b=+0.246 se=0.091 z=+2.70 OR=1.278 clSE=0.094 clz=+2.62
+-- N05 by sector group: n=570 loglik=-348.47
+   const                        b=-0.842 se=0.113 z=-7.42 OR=0.431 clSE=0.132 clz=-6.40
+   cyc                          b=+0.172 se=0.192 z=+0.90 OR=1.187 clSE=0.162 clz=+1.06
+   lev in cyc(1,4,6)            b=+0.497 se=0.158 z=+3.14 OR=1.643 clSE=0.209 clz=+2.38
+   lev in rest                  b=+0.110 se=0.114 z=+0.97 OR=1.117 clSE=0.092 clz=+1.20
+-- N07 (claim ln1.4=+0.336): n=570 loglik=-348.22
+   const                        b=-0.813 se=0.092 z=-8.80 OR=0.443 clSE=0.126 clz=-6.45
+   N07 log(em/smm)/log1.25      b=+0.332 se=0.094 z=+3.54 OR=1.394 clSE=0.075 clz=+4.42
+-- N07 levels: n=570 loglik=-347.20
+   const                        b=-0.835 se=0.094 z=-8.86 OR=0.434 clSE=0.126 clz=-6.60
+   log em                       b=+1.477 se=0.421 z=+3.51 OR=4.381 clSE=0.336 clz=+4.39
+   log smm                      b=-0.592 se=0.755 z=-0.78 OR=0.553 clSE=0.519 clz=-1.14
+-- N08 (claim ln0.8=-0.223): n=570 loglik=-353.26
+   const                        b=-0.746 se=0.093 z=-8.05 OR=0.474 clSE=0.127 clz=-5.89
+   N08 rollover/10              b=+0.035 se=0.051 z=+0.68 OR=1.036 clSE=0.044 clz=+0.80
+   rollover missing             b=-0.641 se=0.433 z=-1.48 OR=0.527 clSE=0.319 clz=-2.01
+-- N10 (claim ln1.4=+0.336): n=570 loglik=-352.81
+   const                        b=-0.798 se=0.091 z=-8.74 OR=0.450 clSE=0.118 clz=-6.77
+   N10 halvings of days         b=+0.232 se=0.120 z=+1.94 OR=1.261 clSE=0.117 clz=+1.99
+-- N11 (claim ln1.6=+0.470): n=570 loglik=-354.70
+   const                        b=-0.779 se=0.096 z=-8.13 OR=0.459 clSE=0.123 clz=-6.33
+   N11 hinge 10-20% per 5pt     b=-0.019 se=0.247 z=-0.08 OR=0.981 clSE=0.163 clz=-0.12
+-- N11 linear: n=570 loglik=-354.67
+   const                        b=-0.781 se=0.090 z=-8.65 OR=0.458 clSE=0.123 clz=-6.37
+   dtf linear per 5pt           b=-0.027 se=0.105 z=-0.25 OR=0.974 clSE=0.073 clz=-0.36
+-- N12 (claim ln0.45=-0.799): n=570 loglik=-347.63
+   const                        b=-0.799 se=0.092 z=-8.69 OR=0.450 clSE=0.124 clz=-6.46
+   N12 log2(gp/2)               b=-0.396 se=0.107 z=-3.71 OR=0.673 clSE=0.115 clz=-3.45
+
+== all usable notes jointly ==
+-- joint notes: n=570 loglik=-323.21
+   const                        b=-1.289 se=0.244 z=-5.28 OR=0.276 clSE=0.263 clz=-4.89
+   N01 log2(resp/6)             b=+0.099 se=0.135 z=+0.73 OR=1.105 clSE=0.124 clz=+0.80
+   N09 resp missing             b=-0.560 se=0.223 z=-2.51 OR=0.571 clSE=0.210 clz=-2.67
+   N02 log2(synd/2)             b=+0.370 se=0.114 z=+3.26 OR=1.448 clSE=0.179 clz=+2.07
+   N03 quartile lin             b=+0.544 se=0.308 z=+1.76 OR=1.723 clSE=0.269 clz=+2.02
+   N04 q missing                b=+0.514 se=0.277 z=+1.85 OR=1.671 clSE=0.209 clz=+2.46
+   N05 lev-5                    b=+0.175 se=0.099 z=+1.77 OR=1.191 clSE=0.095 clz=+1.84
+   N07 relprice                 b=+0.291 se=0.104 z=+2.80 OR=1.337 clSE=0.086 clz=+3.38
+   N08 rollover/10              b=+0.031 se=0.054 z=+0.57 OR=1.032 clSE=0.038 clz=+0.82
+   N08 roll missing             b=-0.530 se=0.456 z=-1.16 OR=0.588 clSE=0.369 clz=-1.44
+   N10 halvings                 b=+0.015 se=0.151 z=+0.10 OR=1.015 clSE=0.095 clz=+0.16
+   N11 hinge                    b=+0.005 se=0.261 z=+0.02 OR=1.005 clSE=0.176 clz=+0.03
+   N12 log2(gp/2)               b=-0.420 se=0.114 z=-3.70 OR=0.657 clSE=0.119 clz=-3.52
+   LR vs null: 62.99 df 12
+
+== joint, field-note variants ==
+-- joint variant: n=570 loglik=-321.17
+   const                        b=-0.920 se=0.211 z=-4.36 OR=0.398 clSE=0.177 clz=-5.19
+   N01 log2(resp/6)             b=+0.102 se=0.134 z=+0.76 OR=1.107 clSE=0.127 clz=+0.80
+   N09 resp missing             b=-0.542 se=0.224 z=-2.42 OR=0.582 clSE=0.224 clz=-2.42
+   N02 log2(synd/2)             b=+0.357 se=0.114 z=+3.13 OR=1.428 clSE=0.176 clz=+2.03
+   q1 top                       b=-0.580 se=0.296 z=-1.96 OR=0.560 clSE=0.347 clz=-1.67
+   q4 bottom                    b=-0.064 se=0.272 z=-0.24 OR=0.938 clSE=0.198 clz=-0.32
+   q missing                    b=+0.119 se=0.245 z=+0.49 OR=1.126 clSE=0.191 clz=+0.62
+   cyc                          b=+0.096 se=0.203 z=+0.47 OR=1.101 clSE=0.217 clz=+0.44
+   lev in cyc                   b=+0.437 se=0.167 z=+2.62 OR=1.549 clSE=0.185 clz=+2.37
+   lev in rest                  b=+0.015 se=0.125 z=+0.12 OR=1.015 clSE=0.101 clz=+0.15
+   N07 relprice                 b=+0.306 se=0.105 z=+2.93 OR=1.359 clSE=0.089 clz=+3.44
+   N10 halvings                 b=+0.029 se=0.152 z=+0.19 OR=1.030 clSE=0.099 clz=+0.29
+   N11 hinge                    b=-0.017 se=0.261 z=-0.07 OR=0.983 clSE=0.162 clz=-0.11
+   N12 log2(gp/2)               b=-0.414 se=0.114 z=-3.62 OR=0.661 clSE=0.127 clz=-3.25
+
+== correlations among the notes' signals (known rows) ==
+              resp respMiss     synd     qLin    qMiss      lev      rel     roll     halv     dtfH       gp
+     resp     1.00    -0.08     0.28    -0.01     0.01    -0.01    -0.02    -0.05     0.44    -0.03     0.06
+ respMiss    -0.08     1.00    -0.08     0.08    -0.25     0.00     0.04    -0.07    -0.08    -0.09    -0.00
+     synd     0.28    -0.08     1.00     0.03    -0.03     0.00     0.02     0.03     0.37    -0.00     0.06
+     qLin    -0.01     0.08     0.03     1.00    -0.56     0.01     0.06    -0.02     0.00    -0.04     0.01
+    qMiss     0.01    -0.25    -0.03    -0.56     1.00     0.03    -0.02     0.02    -0.03     0.01    -0.05
+      lev    -0.01     0.00     0.00     0.01     0.03     1.00     0.28    -0.06    -0.01    -0.01    -0.01
+      rel    -0.02     0.04     0.02     0.06    -0.02     0.28     1.00    -0.04    -0.01     0.01    -0.07
+     roll    -0.05    -0.07     0.03    -0.02     0.02    -0.06    -0.04     1.00     0.02     0.02    -0.05
+     halv     0.44    -0.08     0.37     0.00    -0.03    -0.01    -0.01     0.02     1.00    -0.01    -0.04
+     dtfH    -0.03    -0.09    -0.00    -0.04     0.01    -0.01     0.01     0.02    -0.01     1.00     0.03
+       gp     0.06    -0.00     0.06     0.01    -0.05    -0.01    -0.07    -0.05    -0.04     0.03     1.00
+
+== deal_to_fund_ratio bands ==
+   [0.000,0.050) n=210 loss=0.324
+   [0.050,0.100) n=243 loss=0.305
+   [0.100,0.125) n=64 loss=0.281
+   [0.125,0.150) n=24 loss=0.417
+   [0.150,0.200) n=21 loss=0.333
+   [0.200,0.410) n=8 loss=0.250
+== leverage bands by sector group ==
+   cyclical 1,4,6: [0,4.2) n=44 0.227 | [4.2,5.0) n=57 0.246 | [5.0,5.8) n=56 0.393 | [5.8,10) n=42 0.500
+   rest: [0,4.2) n=73 0.260 | [4.2,5.0) n=106 0.302 | [5.0,5.8) n=105 0.324 | [5.8,10) n=87 0.310
+== leverage slope by sector ==
+   sector 0: n=60 loss=0.433 lev slope=+0.399 se=0.296
+   sector 1: n=61 loss=0.344 lev slope=+0.877 se=0.324
+   sector 2: n=104 loss=0.365 lev slope=+0.131 se=0.205
+   sector 3: n=74 loss=0.176 lev slope=+0.195 se=0.288
+   sector 4: n=82 loss=0.354 lev slope=+0.528 se=0.238
+   sector 5: n=66 loss=0.273 lev slope=+0.159 se=0.273
+   sector 6: n=56 loss=0.304 lev slope=+0.026 se=0.296
+   sector 7: n=67 loss=0.254 lev slope=-0.558 se=0.334

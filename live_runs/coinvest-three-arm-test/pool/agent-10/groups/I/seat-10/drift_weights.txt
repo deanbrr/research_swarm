@@ -1,0 +1,23 @@
+drift weight per decision quarter (rule: |z| <= 2 -> 1, else (2/|z|)^2); z from yearly flag rates, resolved years vs later years
+  period 20 (year 5 q1): f_noreq w=1.00  f_first w=1.00
+  period 24 (year 6 q1): f_noreq w=1.00  f_first w=1.00
+  period 28 (year 7 q1): f_noreq w=1.00  f_first w=1.00
+  period 32 (year 8 q1): f_noreq w=1.00  f_first w=1.00
+  period 36 (year 9 q1): f_noreq w=1.00  f_first w=1.00
+  period 40 (year 10 q1): f_noreq w=1.00  f_first w=1.00
+  period 43 (year 10 q4): f_noreq w=1.00  f_first w=0.75
+  period 44 (year 11 q1): f_noreq w=1.00  f_first w=1.00
+  period 45 (year 11 q2): f_noreq w=1.00  f_first w=0.62
+  period 46 (year 11 q3): f_noreq w=1.00  f_first w=0.53
+  period 48 (year 12 q1): f_noreq w=1.00  f_first w=1.00
+  period 51 (year 12 q4): f_noreq w=1.00  f_first w=0.91
+  period 52 (year 13 q1): f_noreq w=1.00  f_first w=1.00
+  period 55 (year 13 q4): f_noreq w=1.00  f_first w=0.78
+  period 56 (year 14 q1): f_noreq w=1.00  f_first w=1.00
+  period 60 (year 15 q1): f_noreq w=1.00  f_first w=1.00
+  period 64 (year 16 q1): f_noreq w=1.00  f_first w=1.00
+  period 68 (year 17 q1): f_noreq w=1.00  f_first w=1.00
+  period 72 (year 18 q1): f_noreq w=1.00  f_first w=1.00
+  period 76 (year 19 q1): f_noreq w=1.00  f_first w=1.00
+  period 79 (year 19 q4): f_noreq w=1.00  f_first w=0.74
+  period 80 (year 20 q1): f_noreq w=1.00  f_first w=0.74

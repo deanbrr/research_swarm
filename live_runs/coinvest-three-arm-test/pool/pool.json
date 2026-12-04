@@ -1,0 +1,105 @@
+{
+  "ts": "2026-12-04T06:59:35Z",
+  "problem": "coinvest-screen",
+  "regime": "statistical",
+  "split": "confirm_3",
+  "split_is": "a confirmation slice that the kit has shown to no agent of the pool",
+  "independent_root": "<record>/pool",
+  "independent_agents": 12,
+  "independent_agents_without_a_finalist": 0,
+  "agents_compared": 12,
+  "runs_with_held_out_looks_before": 0,
+  "independent_blackboard_reads": 0,
+  "pool": [
+    {
+      "seat": "I.1",
+      "run": "agent-01",
+      "cand_id": "9186a870e7c3",
+      "compared": true
+    },
+    {
+      "seat": "I.2",
+      "run": "agent-02",
+      "cand_id": "829a76719fe6",
+      "compared": true
+    },
+    {
+      "seat": "I.3",
+      "run": "agent-03",
+      "cand_id": "616481994f19",
+      "compared": true
+    },
+    {
+      "seat": "I.4",
+      "run": "agent-04",
+      "cand_id": "52fa0966fc80",
+      "compared": true
+    },
+    {
+      "seat": "I.5",
+      "run": "agent-05",
+      "cand_id": "80bb5a815f66",
+      "compared": true
+    },
+    {
+      "seat": "I.6",
+      "run": "agent-06",
+      "cand_id": "766dc21c391f",
+      "compared": true
+    },
+    {
+      "seat": "I.7",
+      "run": "agent-07",
+      "cand_id": "6d44a2de3a3e",
+      "compared": true
+    },
+    {
+      "seat": "I.8",
+      "run": "agent-08",
+      "cand_id": "d59e1381f538",
+      "compared": true
+    },
+    {
+      "seat": "I.9",
+      "run": "agent-09",
+      "cand_id": "e7942e376dde",
+      "compared": true
+    },
+    {
+      "seat": "I.10",
+      "run": "agent-10",
+      "cand_id": "665f6884c129",
+      "compared": true
+    },
+    {
+      "seat": "I.11",
+      "run": "agent-11",
+      "cand_id": "b02330a90e7a",
+      "compared": true
+    },
+    {
+      "seat": "I.12",
+      "run": "agent-12",
+      "cand_id": "40ea5cc1b754",
+      "compared": true
+    }
+  ],
+  "spread": {
+    "measured": true,
+    "agents": 12,
+    "distinct_candidates": 12,
+    "units": 487,
+    "pairs": 66,
+    "pairs_told_apart": 0,
+    "pairs_untested": 0,
+    "pairs_apart_by_less_than_min_effect": 0,
+    "z_needed": 3.367847180032718,
+    "verdict": "level",
+    "agents_differ": false,
+    "test": "the contract's paired test (gate.se = cluster) on every pair of distinct candidates, each p-value made two-sided and multiplied by the number of pairs. Apart: the smallest is at most 0.05, for a gain above gate.min_effect = 0.002. Level: it is above 0.5. Unclear: in between, or a pair could not be tested. This holds its error rate only as well as the contract's test holds its level on the data."
+  },
+  "verdict": "level",
+  "agents_differ": false,
+  "details_for_the_host": "<record>/pool/.pool/scoring/.host/pool_spread.json",
+  "reading": "On confirm_3, a confirmation slice that the kit has shown to no agent of the pool, the 12 independent agents could not be told apart from each other (the contract's paired test tells apart none of the 66 pairs of agents once the number of pairs is allowed for; two agents have to be about 3.4 standard errors apart to be told apart here). Selection among attempts like these has nothing to work with, and a ladder on this problem would have little to separate. This compares agents that were all given one brief with each other. It is not a result, and it says nothing about what a swarm would find."
+}

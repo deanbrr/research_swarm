@@ -1,0 +1,16 @@
+{
+  "posted": "M000006",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda6.txt",
+    "artifact_sha256": "c510269d05a77a621375f2274f1d9ae54e8d707a89393a6949b34c8ed2b5de7e",
+    "quotes": [
+      "sponsor ANOVA on OLS residuals: k=96 F=1.184 p=0.132 var_between=0.0128 var_within=0.4096 ICC=0.030",
+      "time-respecting sponsor shrunk mean residual (k=3) as OLS regressor: coef 0.038 (0.265) t=0.14; deals with prior info 211",
+      "year ANOVA on OLS residuals: F=2.131 p=0.0093"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda6.py > groups/I/seat-3/eda6.txt"
+  },
+  "warnings": []
+}

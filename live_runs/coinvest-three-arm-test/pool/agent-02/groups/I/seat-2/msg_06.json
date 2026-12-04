@@ -1,0 +1,5 @@
+{"kind": "result", "author": "I.2", "round": 1,
+ "subtask": "Do sector effects shrunk to zero add to the notes-based Bayesian logit walk-forward on dev (no research note names sector; the field notes expect no industry effect)?",
+ "result": "A small gain. Eight sector intercepts with prior mean 0 and sd 0.30 added to the model of E000006: dev -0.19546 (se 0.00908), AUC 0.6831. Paired against E000006: +0.00146, se 0.00105 from yearly sums (t +1.38), positive in 8 of 10 decision years (year 12: -0.0084). On the public table (years 0-14) sector dummies added to the eight-term logit give LR 13.63 on 7 df, and in the regression of log multiple F(7,554) = 3.01; business services lose least (0.200 and 0.138 in years 0-7 and 8-14), software most (0.419 and 0.448).",
+ "rationale": "E000009 is cand_e6_sector.py; E000006 the same model without sector terms. Public-table figures are in explore3.txt, explore4.txt and explore6.txt of this seat.",
+ "refs": ["E000009", "E000006"], "evidence": {"eval_id": "E000009"}, "tags": ["sector", "random-effects", "un-noted"]}

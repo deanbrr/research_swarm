@@ -1,0 +1,19 @@
+{
+  "posted": "M000009",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-2/explore2.txt",
+    "artifact_sha256": "80568f6455ca6050831c44c0d1bfce9225501457e344085da09783656fcef04d",
+    "quotes": [
+      "q2 b=+0.546 se=0.326 z=+1.67 OR=1.726 clSE=0.428 clz=+1.28",
+      "q3 b=+0.869 se=0.311 z=+2.79 OR=2.384 clSE=0.292 clz=+2.97",
+      "q4 b=+0.653 se=0.324 z=+2.02 OR=1.921 clSE=0.345 clz=+1.89",
+      "missing b=+0.911 se=0.298 z=+3.06 OR=2.486 clSE=0.287 clz=+3.17",
+      "q4 only b=+0.146 se=0.247 z=+0.59 OR=1.157 clSE=0.210 clz=+0.69",
+      "q1 only b=-0.700 se=0.271 z=-2.58 OR=0.497 clSE=0.314 clz=-2.23"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore2.py > groups/I/seat-2/explore2.txt"
+  },
+  "warnings": []
+}

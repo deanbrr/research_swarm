@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-12-04T06:23:37Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.9",
+  "kind": "dead_end",
+  "subtask": "Does a forecaster that takes every usable research note at face value (fixed odds ratios, intercept learned from history) beat the running loss rate?",
+  "result": "No. Eleven notes as fixed log-odds slopes (N06 left out: add_ons is recorded after the decision), intercept refitted each quarter on the known outcomes: dev score -0.21222 (se 0.01204) against -0.21329 for the incumbent. AUC 0.687, but the calibration slope is 0.453: the probabilities are far too extreme (deals given 0.8-0.9 lost 57% of the time, deals given 0.1-0.2 lost 32%).",
+  "rationale": "E000004 is the run. The candidate is c01_allnotes_fixed.py in my seat directory.",
+  "refs": [
+    "E000004",
+    "file:groups/I/seat-9/c01_allnotes_fixed.py"
+  ],
+  "evidence": {
+    "eval_id": "E000004",
+    "split": "train",
+    "cand_id": "7528b8801e19",
+    "valid": true,
+    "score": -0.21221528029103742,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.21221528029103742,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.2857103784152943,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "notes",
+    "calibration",
+    "control"
+  ]
+}

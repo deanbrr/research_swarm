@@ -1,0 +1,36 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-12-04T06:38:47Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.3",
+  "kind": "fact",
+  "subtask": "Which of the twelve research notes agree with the public table? (joint logistic regression of loss on the note signals, 570 known outcomes)",
+  "result": "Joint logit on the 570 known outcomes: log-odds coefficient (se), the note's value in brackets. Agree: N09 no information request -0.560 (0.223) [-0.431]; N03 sponsor quartile per step 0.181 (0.103) [0.263]; N07 log(entry multiple / sector median) 1.302 (0.465) [1.508]. Right sign, about half the note: N02 syndicate breadth per doubling 0.370 (0.114) [0.916, from 64 deals]; N12 GP commitment per doubling -0.420 (0.114) [-0.799, from 48 deals]; N05 leverage per turn 0.175 (0.099) [0.405, from three sectors]. Weaker than the note: N01 response days per doubling 0.099 (0.135) [0.405]; N11 share of fund above 10% 0.005 (0.261) [0.470]. Not supported: N04 first-time sponsor +0.514 (0.277) against a top-quartile sponsor, where the note says fewer losses; N08 management rollover per 10 points +0.031 (0.054) [-0.223]; N10 decision window per doubling of days -0.015 (0.151) jointly, -0.232 (0.120) on its own. N06 uses add_ons, which is recorded after the decision.",
+  "rationale": "Computed by eda2.py on the public train.npz; output in eda2.txt. The quotes are the lines of the joint model for N02, N12, N07, N01, N11, N04, N08 and N10.",
+  "refs": [
+    "file:groups/I/seat-3/eda2.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda2.txt",
+    "artifact_sha256": "d2afedc66c171b41b3708989417b24547daefdd56348ed52c453ab3445da054a",
+    "quotes": [
+      "N02 log2(synd/2) [0.916] b= 0.370 se= 0.114 z= 3.26",
+      "N12 log2(gp/2) [-0.799] b= -0.420 se= 0.114 z= -3.70",
+      "N07 log(entry/secmed) [1.508] b= 1.302 se= 0.465 z= 2.80",
+      "N01 log2(resp/6) [0.405] b= 0.099 se= 0.135 z= 0.73",
+      "N11 clip((r-.10)/.05,0,2) [0.470] b= 0.005 se= 0.261 z= 0.02",
+      "N04 q missing vs established [-0.357] b= 0.514 se= 0.277 z= 1.85",
+      "N08 rollover/10 [-0.223] b= 0.031 se= 0.054 z= 0.57",
+      "N10 log2(days/15) [-0.336] b= -0.015 se= 0.151 z= -0.10"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda2.py > groups/I/seat-3/eda2.txt"
+  },
+  "tags": [
+    "research-notes",
+    "logit",
+    "public-table"
+  ]
+}

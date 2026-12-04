@@ -1,0 +1,74 @@
+correlations among note features (all 773 deals):
+             lresp respmiss    lsynd    qstep    qmiss      lev     prem    ldays      dfr      lgp
+lresp         1.00    -0.07     0.27     0.02     0.02    -0.02    -0.03    -0.45    -0.02     0.08
+respmiss     -0.07     1.00    -0.12     0.03    -0.22    -0.01     0.04     0.10    -0.04    -0.05
+lsynd         0.27    -0.12     1.00     0.04    -0.01     0.03     0.04    -0.34    -0.01     0.06
+qstep         0.02     0.03     0.04     1.00    -0.56     0.04     0.04     0.01    -0.04     0.03
+qmiss         0.02    -0.22    -0.01    -0.56     1.00     0.00    -0.03     0.01     0.03    -0.04
+lev          -0.02    -0.01     0.03     0.04     0.00     1.00     0.28    -0.01    -0.01    -0.01
+prem         -0.03     0.04     0.04     0.04    -0.03     0.28     1.00     0.00    -0.01    -0.04
+ldays        -0.45     0.10    -0.34     0.01     0.01    -0.01     0.00     1.00    -0.00    -0.00
+dfr          -0.02    -0.04    -0.01    -0.04     0.03    -0.01    -0.01    -0.00     1.00    -0.03
+lgp           0.08    -0.05     0.06     0.03    -0.04    -0.01    -0.04    -0.00    -0.03     1.00
+correlation of other fields with note features:
+sector3      -0.00     0.02     0.07    -0.03     0.00     0.01    -0.03     0.01    -0.06     0.02
+fee1         -0.02     0.02     0.06    -0.02     0.00     0.01     0.01     0.05     0.01     0.04
+auction      -0.04    -0.01     0.00    -0.06     0.04     0.08     0.05     0.02     0.06    -0.08
+advisor      -0.01    -0.04     0.00    -0.01    -0.01    -0.07    -0.05     0.01    -0.05    -0.07
+ldataroom     0.04     0.02     0.05    -0.06    -0.03     0.02     0.02    -0.09     0.03    -0.03
+deck         -0.02    -0.02     0.09    -0.03     0.00     0.03    -0.00    -0.04    -0.02     0.00
+site         -0.02     0.05     0.05     0.04    -0.02    -0.03    -0.04    -0.01     0.01    -0.00
+board         0.02     0.06    -0.05    -0.04     0.05    -0.03    -0.04     0.05     0.01    -0.02
+lemp         -0.04     0.02    -0.05     0.02    -0.01     0.07     0.00    -0.00    -0.07    -0.04
+year         -0.05    -0.05    -0.05     0.19    -0.11     0.03    -0.06     0.06     0.05    -0.05
+rawdfr       -0.04    -0.05    -0.01    -0.03     0.04    -0.04     0.02    -0.01     0.84    -0.03
+lentry        0.03     0.00     0.05     0.06     0.01     0.21     0.82    -0.04     0.01    -0.03
+lsecmed       0.09    -0.05     0.04     0.04     0.05    -0.03     0.01    -0.08     0.03     0.01
+joint (10 feats): {'int': np.float64(-1.321), 'lresp': np.float64(0.112), 'respmiss': np.float64(-0.563), 'lsynd': np.float64(0.37), 'qstep': np.float64(0.184), 'qmiss': np.float64(0.526), 'lev': np.float64(0.177), 'prem': np.float64(1.291), 'ldays': np.float64(0.004), 'dfr': np.float64(-0.023), 'lgp': np.float64(-0.426)}
+leverage x cyclical(1,4,6): lev main 0.020 (0.125), cyc 0.088 (0.203), lev*cyc 0.431 (0.206), dLL 2.41
+leverage slope by sector (joint model with per-sector slope):
+  sector 0: n= 60 loss=0.43 main-lev 0.164 ind 0.579 (0.304) extra slope 0.067 (0.328) dLL 1.88
+  sector 1: n= 61 loss=0.34 main-lev 0.106 ind 0.127 (0.330) extra slope 0.690 (0.347) dLL 2.45
+  sector 2: n=104 loss=0.37 main-lev 0.188 ind 0.326 (0.245) extra slope -0.103 (0.248) dLL 0.90
+  sector 3: n= 74 loss=0.18 main-lev 0.205 ind -0.919 (0.334) extra slope -0.183 (0.312) dLL 4.61
+  sector 4: n= 82 loss=0.35 main-lev 0.109 ind -0.020 (0.277) extra slope 0.423 (0.273) dLL 1.27
+  sector 5: n= 66 loss=0.27 main-lev 0.185 ind -0.154 (0.306) extra slope -0.081 (0.298) dLL 0.16
+  sector 6: n= 56 loss=0.30 main-lev 0.203 ind 0.002 (0.336) extra slope -0.258 (0.326) dLL 0.32
+  sector 7: n= 67 loss=0.25 main-lev 0.248 ind -0.222 (0.325) extra slope -0.840 (0.367) dLL 3.19
+quadratic term added one at a time:
+  lresp^2: -0.180 (0.099) dLL 1.81
+  lsynd^2: 0.108 (0.092) dLL 0.68
+  lev^2: 0.047 (0.066) dLL 0.25
+  prem^2: 0.641 (1.474) dLL 0.09
+  ldays^2: -0.131 (0.125) dLL 0.58
+  lgp^2: 0.018 (0.093) dLL 0.02
+  replace dfr by dfr linear*10: -0.079 (0.219)  n>thr=
+  replace dfr by dfr>0.10: -0.051 (0.245)  n>thr=111
+  replace dfr by dfr>0.15: 0.030 (0.435)  n>thr=29
+  replace dfr by log dfr: -0.082 (0.162)  n>thr=
+deals with r>0.10: 111 r>0.15: 29 r>0.20: 8 loss rates: 0.3063063063063063 0.3103448275862069 0.3159041394335512
+years 0-7 n=306: int=-1.23(0.33) lresp=0.08(0.18) respmiss=-0.90(0.31) lsynd=0.47(0.16) qstep=0.16(0.15) qmiss=0.56(0.38) lev=-0.05(0.14) prem=1.15(0.66) ldays=-0.12(0.20) dfr=-0.22(0.39) lgp=-0.44(0.16)
+years 8-14 n=264: int=-1.46(0.37) lresp=0.13(0.21) respmiss=-0.16(0.34) lsynd=0.26(0.17) qstep=0.22(0.15) qmiss=0.49(0.43) lev=0.45(0.15) prem=1.44(0.69) ldays=0.09(0.23) dfr=0.08(0.36) lgp=-0.47(0.16)
+years 0-4 n=196: int=-1.24(0.43) lresp=-0.04(0.22) respmiss=-0.69(0.39) lsynd=0.44(0.20) qstep=0.11(0.18) qmiss=0.69(0.46) lev=-0.11(0.17) prem=0.90(0.82) ldays=-0.07(0.25) dfr=-0.06(0.46) lgp=-0.41(0.20)
+years 5-9 n=196: int=-1.02(0.40) lresp=0.52(0.26) respmiss=-0.87(0.40) lsynd=0.32(0.20) qstep=0.20(0.19) qmiss=-0.01(0.50) lev=0.31(0.19) prem=2.16(0.92) ldays=-0.12(0.28) dfr=-0.54(0.70) lgp=-0.56(0.21)
+years 10-14 n=178: int=-1.67(0.50) lresp=-0.19(0.26) respmiss=-0.16(0.41) lsynd=0.29(0.20) qstep=0.25(0.20) qmiss=0.66(0.57) lev=0.35(0.18) prem=1.15(0.79) ldays=0.02(0.28) dfr=0.17(0.38) lgp=-0.52(0.21)
+add sponsor-mean lgp, sponsor-mean lsynd, log sponsor deal count:
+  lgp within -0.338 (0.121) | sponsor-mean lgp -0.667 (0.331) | lsynd within 0.424 (0.119) | sponsor-mean lsynd -0.383 (0.340) | log n_sponsor 0.175 (0.116) dLL 4.76
+sponsor prior shrunk residual (known-at-time, k=4): coef -0.488 (1.912) dLL 0.03 ; share with prior_n>0: 0.37
+sponsor leave-one-out shrunk residual: coef 1.605 (0.901) dLL 1.59
+year: n, obs loss, model-expected loss, z
+   0  42 0.167 0.315 z=-2.15
+   1  33 0.364 0.339 z= 0.32
+   2  42 0.429 0.350 z= 1.14
+   3  39 0.231 0.273 z=-0.62
+   4  40 0.450 0.323 z= 1.82
+   5  31 0.226 0.280 z=-0.70
+   6  42 0.476 0.304 z= 2.63
+   7  37 0.162 0.284 z=-1.71
+   8  41 0.366 0.316 z= 0.73
+   9  45 0.289 0.292 z=-0.05
+  10  35 0.314 0.297 z= 0.24
+  11  40 0.350 0.317 z= 0.47
+  12  28 0.179 0.360 z=-2.13
+  13  39 0.308 0.341 z=-0.45
+  14  36 0.333 0.329 z= 0.05

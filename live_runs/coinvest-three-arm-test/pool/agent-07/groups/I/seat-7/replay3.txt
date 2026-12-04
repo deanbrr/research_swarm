@@ -1,0 +1,15 @@
+Offline replay diagnostics on the public table (NOT evaluator scores). gain = Brier(reference) - Brier(candidate).
+== WALK-FORWARD years 5-14 ==
+B  base (R1 + a_scale 0.9)         n=374 ref=0.21708 brier=0.19711 gain=+0.01997 t_year=+2.39 pos=9/10 b=+1.145 (se 0.262) S=0.01548
+R7a sponsor effect tau 0.3         n=374 ref=0.21708 brier=0.19692 gain=+0.02016 t_year=+2.43 pos=9/10 b=+1.168 (se 0.268) S=0.01509
+R7b sponsor effect tau 0.5         n=374 ref=0.21708 brier=0.19692 gain=+0.02016 t_year=+2.48 pos=8/10 b=+1.202 (se 0.279) S=0.01435
+R7c sponsor tau 0.3, min 6         n=374 ref=0.21708 brier=0.19705 gain=+0.02003 t_year=+2.42 pos=9/10 b=+1.157 (se 0.264) S=0.01525
+R4a sector effects n=400           n=374 ref=0.21708 brier=0.19554 gain=+0.02153 t_year=+2.46 pos=9/10 b=+1.170 (se 0.264) S=0.01608
+R4a+R7a sector + sponsor           n=374 ref=0.21708 brier=0.19552 gain=+0.02156 t_year=+2.49 pos=9/10 b=+1.190 (se 0.271) S=0.01562
+== BLOCK-CV 5 x 3 years ==
+B  base (R1 + a_scale 0.9)         n=570 ref=0.21561 brier=0.19933 gain=+0.01628 t_year=+2.71 pos=11/15 b=+1.039 (se 0.203) S=0.01509
+R7a sponsor effect tau 0.3         n=570 ref=0.21561 brier=0.19757 gain=+0.01804 t_year=+2.90 pos=12/15 b=+1.066 (se 0.200) S=0.01595
+R7b sponsor effect tau 0.5         n=570 ref=0.21561 brier=0.19647 gain=+0.01914 t_year=+3.06 pos=12/15 b=+1.081 (se 0.197) S=0.01646
+R7c sponsor tau 0.3, min 6         n=570 ref=0.21561 brier=0.19789 gain=+0.01772 t_year=+2.84 pos=12/15 b=+1.058 (se 0.202) S=0.01587
+R4a sector effects n=400           n=570 ref=0.21561 brier=0.19646 gain=+0.01915 t_year=+3.05 pos=12/15 b=+1.078 (se 0.192) S=0.01657
+R4a+R7a sector + sponsor           n=570 ref=0.21561 brier=0.19486 gain=+0.02075 t_year=+3.24 pos=12/15 b=+1.099 (se 0.188) S=0.01733

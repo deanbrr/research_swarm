@@ -1,0 +1,22 @@
+{
+ "kind": "result",
+ "subtask": "Do the published claims, taken at face value as fixed log odds ratios with only the base rate fitted, beat the running loss rate walk-forward on the dev split?",
+ "result": "Prior-only candidate: the eleven usable claims (N06 left out, add_ons is known only at resolution) as fixed coefficients on the notes' scales; centres multiplied by the van Zwet factor for z = claim/s (s^2 = 1/(n_note*0.21*residual variance of the cue)); N10 entered as a prior on the combination a univariable comparison estimates; intercept refitted every quarter from resolved history with a prior worth 10 deals at 0.30. No slope is learned from local outcomes. Paired with the incumbent on the 374 dev deals (evaluator series, year-clustered): +0.02098 per deal, se 0.01303, 7 of 10 years positive; first five dev years +0.03338, last five +0.00732. AUC 0.694, calibration slope 0.71: the probabilities are too extreme.",
+ "rationale": "Scored as E000005. E000001 is the incumbent's dev evaluation used for the pairing. cmp_e1e2e3.txt holds the by-year paired differences computed from the two series files.",
+ "refs": [
+  "E000005",
+  "E000001",
+  "file:groups/I/seat-1/cmp_e1e2e3.txt",
+  "file:groups/I/seat-1/cands/e1_prior_only_wf.py"
+ ],
+ "evidence": {
+  "eval_id": "E000005"
+ },
+ "tags": [
+  "claims",
+  "prior-only",
+  "walk-forward"
+ ],
+ "author": "I.1",
+ "round": 1
+}

@@ -1,0 +1,21 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "How do the eleven usable research notes score when taken at face value, with only the base rate learned from history?",
+ "result": "Static log-odds model with the notes' odds ratios as fixed coefficients (N01-N05, N07-N12; N06 is unusable at decision time) and the intercept fitted walk-forward. The ranking is informative, the sizes are far too extreme: calibration slope 0.456 on the dev split. Paired against the incumbent's dev evaluation E000001 the gain is +0.006307 with a year-clustered standard error of 0.018839.",
+ "rationale": "Scored as E000004. Paired difference from the evaluator's series files of E000004 and E000001 (pair_01.txt).",
+ "refs": [
+  "E000004",
+  "E000001",
+  "file:groups/I/seat-5/pair_01.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000004"
+ },
+ "tags": [
+  "research-notes",
+  "face-value",
+  "calibration"
+ ]
+}

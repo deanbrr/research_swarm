@@ -1,0 +1,18 @@
+{
+  "posted": "M000002",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-5/explore2.txt",
+    "artifact_sha256": "0ea01c65a3a624c355e86140938e63783c0d8085b72db3c70b15a8439b75ee84",
+    "quotes": [
+      "sponsors with >=2 deals: 92; median distinct gp values per sponsor: 6.0; share with 1 value: 0.000",
+      "sd of log2 gp: overall 0.856; mean within-sponsor sd 0.705",
+      "gp [0.0,1.0): n= 70 loss=0.471",
+      "gp [4.0,99.0): n= 72 loss=0.153",
+      "gp [2.0,2.5): n= 88 loss=0.307"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore2.py > groups/I/seat-5/explore2.txt"
+  },
+  "warnings": []
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000013",
+  "ts": "2026-12-04T06:35:31Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "result",
+  "subtask": "How much do note-centred prior means add over priors centred at zero in a walk-forward loss-probability model?",
+  "result": "Same model as E000008 (logistic and log-multiple average, sector effects) but every note term's prior mean set to 0 (sd 0.30). Dev AUC 0.6584 against 0.7100. Paired against E000008: -0.010757, year-clustered se 0.004509. The yearly differences are -0.0095, -0.0380, -0.0056, -0.0249, -0.0105 in decision years 5-9 and +0.0037, -0.0160, +0.0108, +0.0006, -0.0069 in years 10-14: the note-centred means pay while few outcomes are known (17 at the start of year 5) and are close to neutral once 200 or more are known. On later splits, where 577 or more outcomes are known from the first quarter, less should be expected from them.",
+  "rationale": "Scored as E000011. E000008 is the same model with note-centred means; the paired difference comes from the series files of both (pair_03.txt).",
+  "refs": [
+    "E000011",
+    "E000008",
+    "file:groups/I/seat-5/pair_03.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000011",
+    "split": "train",
+    "cand_id": "8fcb1e90e24f",
+    "valid": true,
+    "score": -0.20102350985938766,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.20102350985938766,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.32295637280178136,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "priors",
+    "research-notes",
+    "ablation"
+  ]
+}

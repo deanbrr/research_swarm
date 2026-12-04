@@ -1,0 +1,133 @@
+{
+  "id": "E000012",
+  "ts": "2026-12-04T06:37:22Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.11",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "a9c95bb201b9",
+  "valid": true,
+  "error": null,
+  "n_units": 374,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.534,
+  "public_score": -0.21326285980884852,
+  "score_se": 0.013987785162947346,
+  "public_metrics": {
+    "brier": 0.21326285980884852,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.2861367313565799,
+    "n_deals": 374,
+    "n_years": 10
+  },
+  "champion_correlation": {
+    "champion": "f4a76fe15768",
+    "correlation": 0.97072,
+    "max_abs_unit_difference": 0.14596130238576366
+  },
+  "score": -0.21326285980884852,
+  "reported_score": -0.21326285980884852,
+  "metrics": {
+    "brier": 0.21326285980884852,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.2861367313565799,
+    "n_deals": 374,
+    "n_years": 10
+  },
+  "diagnostics": {
+    "log_score": -0.6184560130558733,
+    "auc": 0.5411784455262716,
+    "calibration": {
+      "intercept": -0.36343363162988274,
+      "slope": 0.4818787985449712,
+      "expected_calibration_error": 0.04967625470248691,
+      "mean_probability": 0.2861367313565799,
+      "loss_rate": 0.3074866310160428
+    },
+    "reliability": [
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 57,
+        "mean_probability": 0.16659089660920587,
+        "loss_rate": 0.21052631578947367
+      },
+      {
+        "from": 0.2,
+        "to": 0.30000000000000004,
+        "n": 154,
+        "mean_probability": 0.26767810407526405,
+        "loss_rate": 0.33766233766233766
+      },
+      {
+        "from": 0.30000000000000004,
+        "to": 0.4,
+        "n": 133,
+        "mean_probability": 0.3312927632898208,
+        "loss_rate": 0.3007518796992481
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "n": 30,
+        "mean_probability": 0.4078363625166444,
+        "loss_rate": 0.36666666666666664
+      }
+    ],
+    "decisions": [
+      {
+        "decline_at": 0.25,
+        "share_declined": 0.7540106951871658,
+        "loss_rate_accepted": 0.22826086956521738,
+        "loss_rate_declined": 0.3333333333333333,
+        "mean_multiple_accepted": 2.005652173913043
+      },
+      {
+        "decline_at": 0.35,
+        "share_declined": 0.11764705882352941,
+        "loss_rate_accepted": 0.30606060606060603,
+        "loss_rate_declined": 0.3181818181818182,
+        "mean_multiple_accepted": 1.8313030303030304
+      },
+      {
+        "decline_at": 0.5,
+        "share_declined": 0.0,
+        "loss_rate_accepted": 0.3074866310160428,
+        "loss_rate_declined": null,
+        "mean_multiple_accepted": 1.7911497326203207
+      }
+    ],
+    "brier_by_year": {
+      "5": 0.18151560231231662,
+      "6": 0.29776766559465595,
+      "7": 0.1310854130988114,
+      "8": 0.23404142497708014,
+      "9": 0.20806443378652312,
+      "10": 0.21862875118824837,
+      "11": 0.2211731794910527,
+      "12": 0.18280055667690925,
+      "13": 0.20874680620721092,
+      "14": 0.22388475590212847
+    },
+    "loss_rate_brier": 0.21293860276244675,
+    "note": "over the deals with a usable probability. log_score: mean log-likelihood, probabilities clipped to [1e-6, 1 - 1e-6]. calibration: logistic regression of the outcome on the log-odds of the probability (intercept 0 and slope 1 when calibrated; null when it cannot be fitted); expected_calibration_error over ten equal-width bins. decisions: every deal with a probability at or above decline_at is declined. loss_rate_brier: the Brier score of the constant that equals the loss rate of these deals."
+  },
+  "evaluator_sha256": "df3cda8beaac62d061d745c7b2ff810f3b0c234b36135dae82dee1548c959a2a",
+  "proc": {
+    "runtime_s": 2.534,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

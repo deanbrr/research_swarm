@@ -1,0 +1,162 @@
+{
+  "schema": "swarm-contract/1",
+  "domain": "predictive",
+  "regime": "statistical",
+  "objective": {
+    "metric": "negative Brier score of the probability that a co-investment loses capital",
+    "aggregate": "mean",
+    "periods_per_year": 1.0,
+    "description": "One unit per deal: minus the squared difference between the probability given at decision time and the outcome five years later (1 = worth less than the capital put in). Higher is better; a constant equal to the loss rate scores about -0.21."
+  },
+  "candidate": {
+    "kind": "python_file",
+    "entry": "candidate.py",
+    "interface_doc": "<problem>/CANDIDATE.md",
+    "max_bytes": 200000,
+    "policy": {
+      "lint": true,
+      "allowed_imports": [
+        "numpy",
+        "scipy",
+        "math",
+        "statistics",
+        "itertools",
+        "functools",
+        "collections",
+        "bisect",
+        "heapq"
+      ],
+      "extra_banned_names": [
+        "__file__",
+        "__array_interface__",
+        "__array_struct__"
+      ],
+      "extra_banned_attrs": [
+        "testing",
+        "rundocs",
+        "doctest",
+        "extbuild",
+        "test",
+        "get_type_hints",
+        "stride_tricks",
+        "as_strided"
+      ]
+    }
+  },
+  "evaluator": {
+    "dir": "<record>/pool/agent-11/evaluator",
+    "command": [
+      "{python}",
+      "{evaluator_dir}/evaluate.py",
+      "--candidate",
+      "{candidate}",
+      "--split",
+      "{split}",
+      "--out",
+      "{out}",
+      "--public",
+      "{public_dir}",
+      "--sealed",
+      "{sealed_dir}"
+    ],
+    "timeout_s": 300,
+    "deterministic": true,
+    "source_dir": "<problem>/evaluator",
+    "sha256": "df3cda8beaac62d061d745c7b2ff810f3b0c234b36135dae82dee1548c959a2a"
+  },
+  "data": {
+    "public_dir": "<problem>/data/public",
+    "sealed_dir": "<problem>/data/sealed",
+    "manifest": "<problem>/data/manifest.json",
+    "fingerprint": {
+      "public": {
+        "files": 2,
+        "bytes": 164168,
+        "sha256": "27cac60857da57692f70e42c77b1a38c269be46ac8c384a6634456b7f23d1b58"
+      },
+      "sealed": {
+        "files": 3,
+        "bytes": 502940,
+        "sha256": "f5bbba2301a29eb9654f04196045c9a408e87526c8a3ede5da8a4687b6a51f0a"
+      }
+    }
+  },
+  "splits": {
+    "dev": "train",
+    "selection": "selection",
+    "confirm": [
+      "confirm_1",
+      "confirm_2",
+      "confirm_3"
+    ],
+    "vault": "vault",
+    "aux": [],
+    "placebo": [
+      "placebo"
+    ]
+  },
+  "placebo": {
+    "reference": "<problem>/baseline/placebo_reference.py",
+    "z": 2.326
+  },
+  "gate": {
+    "aggregate": "mean",
+    "se": "cluster",
+    "z": 1.645,
+    "min_effect": 0.002,
+    "hac_lags": null,
+    "ewc_dof": null,
+    "block": null,
+    "bootstrap_B": 2000,
+    "max_challengers": 1,
+    "reuse": "fresh",
+    "exact_tolerance": 1e-09,
+    "require_wilcoxon": false,
+    "min_shared_units": 1.0,
+    "alpha_schedule": "fixed"
+  },
+  "selection_feedback": {
+    "mechanism": "bucket",
+    "step_se": 1.0,
+    "min_step": 0.0,
+    "budget_per_stage": 2
+  },
+  "health": [
+    {
+      "metric": "coverage",
+      "op": ">=",
+      "value": 1.0,
+      "why": "every deal needs a usable probability: the score averages over the deals a candidate answers, so declining the hard ones raises it"
+    },
+    {
+      "metric": "bad_probability_share",
+      "op": "<=",
+      "value": 0.0,
+      "why": "every answer must be a probability: finite and inside [0, 1]"
+    }
+  ],
+  "baseline": {
+    "path": "<problem>/baseline/candidate.py",
+    "sha256": "f4a76fe157688a23b2a55290942f8ea2d9fbf51abd7218c7ab77f8205afe2560"
+  },
+  "verification": {
+    "profile": "predictive",
+    "options": {
+      "horizon": 1
+    }
+  },
+  "defaults": {
+    "groups": 3,
+    "seats": 2,
+    "rounds": 3
+  },
+  "blackboard": {
+    "read_budget_per_stage": 12,
+    "decay": 0.9
+  },
+  "name": "coinvest-screen",
+  "problem_statement": "<problem>/PROBLEM.md",
+  "_contract_path": "<problem>/contract.json",
+  "_contract_dir": "<problem>",
+  "_sha256": "cc31a02c5b7355d428715562b3fa40d8022b620606bdac98aff72b41976a97ba"
+}

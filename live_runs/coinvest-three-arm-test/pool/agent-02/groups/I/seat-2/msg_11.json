@@ -1,0 +1,24 @@
+{
+ "kind": "dead_end",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "Can the loss rate of a decision year be shifted by the year's credit-cycle level (year-mean leverage, year-mean sector multiple), as the leverage literature suggests?",
+ "result": "Not on 15 known years. Yearly residuals of the eight-term logit (observed minus expected losses, standardised): sum of squares 24.64 on 15 years, so the year matters (best year sd about 0.3 on the log-odds), but the residuals do not follow the level of the year: correlation +0.232 with the year's mean leverage, -0.367 with its mean sector multiple and -0.418 with its mean entry multiple (expensive years lost less, the opposite of the buy-high reading). Lag-1 autocorrelation of the yearly residuals -0.465, and outcomes arrive five years late, so nothing about the current year is knowable from the last one either. No year-level term went into any candidate.",
+ "rationale": "Computed by explore3.py on train.npz; output in explore3.txt (block 'year effect').",
+ "evidence": {
+  "artifact": "groups/I/seat-2/explore3.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore3.py > groups/I/seat-2/explore3.txt",
+  "quotes": [
+   "sum z^2 = 24.64 on 15 years",
+   "lag-1 autocorrelation of yearly z: -0.465",
+   "corr(yearly z, year mean leverage) = 0.232",
+   "corr(yearly z, year mean sector multiple) = -0.367",
+   "corr(yearly z, year mean entry multiple) = -0.418"
+  ]
+ },
+ "tags": [
+  "year-effect",
+  "credit-cycle",
+  "field-notes"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "posted": "M000007",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-9/explore8.txt",
+    "artifact_sha256": "22184fcde6b547c8b3150f3582af676c083846ca8df25ff3210835b146fdc760",
+    "quotes": [
+      "sector_5 dev drop= 7.66 slope=-0.208",
+      "log_customer_concentration dev drop= 4.00 slope=+0.143",
+      "sector_3 dev drop= 3.19 slope=-0.131",
+      "management_rollover dev drop= 3.05 slope=+0.056",
+      "auction_rounds dev drop= 0.41 slope=+0.047",
+      "log_data_room_size dev drop= 0.00 slope=+0.002"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-9/explore8.py"
+  },
+  "warnings": []
+}

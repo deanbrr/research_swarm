@@ -1,0 +1,13 @@
+calls ok: 60 quarters, 577 deals, 0.3s; P min 0.019 mean 0.318 max 0.872 sd 0.167
+coefficients at the last call: const:+0.097 rd_log2:-0.177 rd_miss:+0.226 q_c:-0.149 prem:-0.773 dfr_band:-0.191 lev_seg:-0.186 lev_out:-0.031 syn_log2:-0.166 gp_log2:+0.181 dtd_halv:-0.019 roll:-0.016 q_miss:-0.050 roll_miss:+0.126
+sector effects at the last call: -0.151 -0.116 -0.029 +0.143 -0.006 +0.227 -0.075 +0.007
+LR check on years 5-14, n=374: bias(partial-whole) -0.0295 index units; dispersion b = cov(whole,partial)/var(partial) = 0.858; corr 0.937
+   years 5-7: n=110 bias -0.184 b 0.763 corr 0.895 | years 8-10: n=121 bias -0.008 b 0.987 corr 0.982 | years 11-14: n=143 bias +0.071 b 1.003 corr 0.983
+   realised log multiple on issued index (-z): slope 0.5004 (in log-multiple units per index unit), corr 0.3912
+calibration line years 5-14: n=374 intercept -0.075 (se 0.159) slope 0.895 (se 0.148); mean P 0.3077 loss rate 0.3075; sd of P 0.1691
+calibration line years 5-9: n=196 intercept +0.349 (se 0.262) slope 1.094 (se 0.213); mean P 0.2656 loss rate 0.3112; sd of P 0.1642
+calibration line years 10-14: n=178 intercept -0.343 (se 0.206) slope 0.826 (se 0.233); mean P 0.3540 loss rate 0.3034; sd of P 0.1622
+calibration line years 12-14: n=103 intercept -0.523 (se 0.258) slope 0.851 (se 0.308); mean P 0.3721 loss rate 0.2816; sd of P 0.1686
+fallbacks used: 0
+mean P by decision year: 5:0.213 6:0.242 7:0.247 8:0.302 9:0.306 10:0.314 11:0.343 12:0.391 13:0.377 14:0.351 15:0.345 16:0.332 17:0.273 18:0.374 19:0.349
+digest of the issued probabilities: 7b21a20d09077cec

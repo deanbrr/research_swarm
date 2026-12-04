@@ -1,0 +1,9 @@
+max |final - c5_year| over the public walk-forward: 0.000e+00
+third of multiples missing: finite True, range [0.044, 0.578], corr with full 0.9939, mean |diff| 0.0125
+all multiples missing: finite True, range [0.058, 0.582], corr with full 0.9825
+damaged current fields: finite True, range [0.042, 0.575], first three [0.239 0.201 0.405] vs clean [0.312 0.332 0.504]
+no known outcomes: finite True, range [0.064, 0.597], mean 0.290
+empty history: finite True, shape (17,), range [0.078, 0.663]
+zero and huge multiple: finite True, mean |diff| to full 0.00268
+deterministic: True
+posterior mean (sd) at period 79: intercept=-0.871(0.158)  resp_log2=+0.248(0.085)  no_request=-0.455(0.111)  quart_c=+0.888(0.171)  prem=+0.318(0.065)  dtf_hinge=+0.298(0.139)  lev_cyc=+0.325(0.092)  lev_non=+0.081(0.089)  synd_log2=+0.356(0.080)  gp_log2=-0.332(0.082)  first_time=+0.140(0.150)  roll10=+0.033(0.039)  dtd_halv=+0.035(0.095)  sector0=+0.289(0.214)  sector1=+0.213(0.210)  sector2=+0.055(0.189)  sector3=-0.260(0.204)  sector4=+0.021(0.199)  sector5=-0.450(0.212)  sector6=+0.141(0.219)  sector7=-0.020(0.210)

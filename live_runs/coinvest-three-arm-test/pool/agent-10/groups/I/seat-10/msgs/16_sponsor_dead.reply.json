@@ -1,0 +1,17 @@
+{
+  "posted": "M000016",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore4.txt",
+    "artifact_sha256": "23837558a3e9d36aed035d4480bfbf4bdc4c76100a112c767ceff4a287a0728b",
+    "quotes": [
+      "x_synd n=384: usual +0.458 (0.307) departure +0.400 (0.123) sd usual 0.42 sd departure 1.08",
+      "f_noreq n=384: usual +0.040 (0.543) departure -0.769 (0.254) sd usual 0.23 sd departure 0.51",
+      "x_gp n=384: usual -0.633 (0.305) departure -0.317 (0.134) sd usual 0.41 sd departure 0.95",
+      "x_site n=384: usual -0.513 (0.252) departure +0.012 (0.112) sd usual 0.53 sd departure 1.13"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py"
+  },
+  "warnings": []
+}

@@ -1,0 +1,17 @@
+{
+  "posted": "M000019",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-5/yearmix.txt",
+    "artifact_sha256": "037b72fd97a157c8ef9c939f620d8a7ae997a925aed1006ed83f62ef2b942f68",
+    "quotes": [
+      "12 28 0.399 0.185 0.319 0.179",
+      "13 39 0.379 0.176 0.318 0.308",
+      "14 36 0.361 0.159 0.318 0.333",
+      "corr over years 5-14 of (mean p - running rate) with (loss rate - running rate): 0.174"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/yearmix.py > groups/I/seat-5/yearmix.txt"
+  },
+  "warnings": []
+}

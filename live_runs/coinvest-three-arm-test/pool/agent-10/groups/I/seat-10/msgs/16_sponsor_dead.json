@@ -1,0 +1,26 @@
+{
+ "kind": "dead_end",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Is a process cue better coded as the sponsor's usual level plus the deal's departure from it, and does a sponsor's earlier loss record predict its later deals?",
+ "result": "Neither, in the public table. Usual level = mean of the cue over the sponsor's earlier offers (at least two; 384 of 570 resolved deals qualify), departure = deal minus usual, logistic fit with year dummies. Breadth: usual +0.458 (se 0.307), departure +0.400 (0.123). No-request flag: usual +0.040 (0.543), departure -0.769 (0.254). GP commitment: usual -0.633 (0.305), departure -0.317 (0.134). The two slopes differ by less than 1.5 standard errors for seven of the eight cues tried and by 1.9 for site visits (usual -0.513, se 0.252; departure +0.012, se 0.112), so the split spends a parameter per cue and loses the 186 deals without two earlier offers. Sponsor memory: the shrunken loss rate of the same sponsor's earlier resolved deals has z between -0.49 and -0.11 beside the eight cues, and sponsor loss counts are no more dispersed than binomial (p = 0.273). Checked on coefficients only; no candidate was scored.",
+ "rationale": "Computed by explore4.py part (c), output in explore4.txt; the sponsor-memory lines are in file:groups/I/seat-10/explore3.txt part 4. Tests the 'usual level and departure' coding proposed in field note 'Process cues as their own block, tested against reported values'.",
+ "refs": [
+  "file:groups/I/seat-10/explore4.txt",
+  "file:groups/I/seat-10/explore3.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-10/explore4.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py",
+  "quotes": [
+   "x_synd   n=384: usual +0.458 (0.307)  departure +0.400 (0.123)  sd usual 0.42 sd departure 1.08",
+   "f_noreq  n=384: usual +0.040 (0.543)  departure -0.769 (0.254)  sd usual 0.23 sd departure 0.51",
+   "x_gp     n=384: usual -0.633 (0.305)  departure -0.317 (0.134)  sd usual 0.41 sd departure 0.95",
+   "x_site   n=384: usual -0.513 (0.252)  departure +0.012 (0.112)  sd usual 0.53 sd departure 1.13"
+  ]
+ },
+ "tags": [
+  "sponsor",
+  "process-cues"
+ ]
+}

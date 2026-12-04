@@ -1,0 +1,43 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-12-04T06:32:39Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.4",
+  "kind": "dead_end",
+  "subtask": "Does a random sponsor effect (the sire of genetic evaluation) improve the loss probability beyond the sponsor's prior quartile?",
+  "result": "No. Adding sponsor classes with variance ratio 0.03 to candidate v1 changes the dev score from -0.191710 to -0.191666: paired difference +0.000044, year-clustered se 0.000672 (t +0.07). The host flags the two candidates as behaviour twins (correlation 0.99844). The REML profile on the 570 resolved public deals already put the sponsor ratio at 0.02 with nothing gained over 0, and sponsors' first-half and second-half residual means correlate -0.015.",
+  "rationale": "E000009 is v1 with sponsor classes, E000004 is v1. M000002 holds the variance-component evidence.",
+  "refs": [
+    "E000009",
+    "E000004",
+    "M000002",
+    "file:groups/I/seat-4/paired_abl2.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000009",
+    "split": "train",
+    "cand_id": "aecd16bc77fa",
+    "valid": true,
+    "score": -0.1916659928605477,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1916659928605477,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.3051134492468401,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "sponsor-effect",
+    "mixed-model",
+    "sire"
+  ],
+  "provenance": {
+    "M000002": "own"
+  }
+}

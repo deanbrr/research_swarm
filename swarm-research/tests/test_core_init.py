@@ -75,7 +75,23 @@ def test_baseline_is_snapshotted_by_content_and_becomes_the_incumbent(shared_lab
     champion = shared_lab.ledger.champion()
     assert champion["cand_id"] == champion["baseline_cand_id"] == expected_id
     assert champion["since_round"] == 0 and champion["gate_id"] is None and len(champion["history"]) == 1
-    assert shared_lab.state["champion"] == {"cand_id": expected_id, "since_round": 0, "is_baseline": True, "releases": 0}
+    in_state = shared_lab.state["champion"]
+    assert {k: in_state[k] for k in ("cand_id", "since_round", "is_baseline", "releases")} == {
+        "cand_id": expected_id, "since_round": 0, "is_baseline": True, "releases": 0}
+
+
+def test_state_names_the_incumbents_dev_score_apart_from_its_selection_score(shared_lab):
+    # A seat compares its dev scores with the incumbent's dev score.  The two scores under selection_feedback are on the
+    # selection split, on its grid; "public" there means what a seat is shown.  In a recorded pool of twelve agents,
+    # eight first took the selection figure for the dev score, because state named no dev score at all.
+    champion = shared_lab.state["champion"]
+    assert champion["dev_score"] == pytest.approx(statistics.fmean(shared_lab.units("train", 0.0)), rel=1e-12)
+    record = shared_lab.ledger.get(champion["dev_eval"])
+    assert record["cand_id"] == champion["cand_id"] and record["split"] == "train" and record["split_role"] == "dev"
+    assert record["public_score"] == champion["dev_score"]
+    fb = shared_lab.state["selection_feedback"]
+    assert fb["split"] == "selection" and "champion.dev_score" in fb["note"]
+    assert abs(fb["incumbent_public_score"] - champion["dev_score"]) > 1e-6, "the fixture must tell the two apart"
 
 
 def test_baseline_dev_score_is_exact(shared_lab):
@@ -94,8 +110,9 @@ def test_selection_step_is_one_baseline_standard_error(shared_lab, kit):
     assert manifest["baseline_selection_public"] == pytest.approx(kit.bucket_of(raw, step), abs=1e-9)
     assert abs(manifest["baseline_selection_public"] - raw) > 1e-6, "the published value must be the bucket, not the score"
     assert shared_lab.state["baseline"]["selection_public_score"] == manifest["baseline_selection_public"]
-    assert shared_lab.state["selection_feedback"] == {
-        "mechanism": "bucket", "step": manifest["selection_step"], "budget_per_stage": 2,
+    fb = shared_lab.state["selection_feedback"]
+    assert {k: v for k, v in fb.items() if k != "note"} == {
+        "mechanism": "bucket", "step": manifest["selection_step"], "budget_per_stage": 2, "split": "selection",
         "baseline_public_score": manifest["baseline_selection_public"],
         "incumbent_public_score": manifest["baseline_selection_public"]}  # the baseline is the incumbent until a release
 
@@ -287,11 +304,22 @@ def _judgment_problem(tmp_path, with_evaluator_dir: bool) -> Path:
     return problem
 
 
+def test_state_says_when_the_selection_split_is_the_dev_split(new_lab):
+    # facility-location scores dev and selection on one split; there the scores under selection_feedback are dev scores
+    lab = new_lab(regime="exact", overrides={"splits": {"selection": "train"}})
+    state = run_state(lab.paths)
+    fb, champion = state["selection_feedback"], state["champion"]
+    assert fb["split"] == "train" and "selection split is its dev split" in fb["note"]
+    assert fb["step"] == 0.0 and fb["incumbent_public_score"] == pytest.approx(champion["dev_score"], rel=1e-12)
+
+
 def test_judgment_regime_runs_without_a_baseline(tmp_path):
     problem = _judgment_problem(tmp_path, with_evaluator_dir=True)
     state = init_run(str(problem / "contract.json"), str(tmp_path / "run"))
     assert state["regime"] == "judgment" and state["baseline"] == {}
     assert state["champion"]["cand_id"] is None and state["ledger"]["evaluations"] == 0
+    assert state["champion"]["dev_score"] is None and state["selection_feedback"]["split"] is None
+    assert state["selection_feedback"]["note"] is None
     assert RunPaths(tmp_path / "run").host_token.exists()
 
 

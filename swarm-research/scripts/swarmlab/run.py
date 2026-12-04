@@ -217,6 +217,29 @@ def run_state(paths: RunPaths) -> dict:
         incumbent_public = champion_selection_public(paths, ledger, contract, manifest)
     except Exception:
         incumbent_public = manifest.get("baseline_selection_public")
+    # The incumbent's score on the dev split, which every seat is shown exactly: the number a seat compares its own dev
+    # scores with.  (In a recorded pool of twelve agents, eight first wrote the coarse selection score below down as the
+    # incumbent's dev score, and one posted a comparison against it before finding the mistake.)
+    # The first such evaluation, as everywhere else the kit reads the incumbent's scores (``ledger.find(...)[0]``): with an
+    # evaluator that is not deterministic, a later one by any seat would otherwise move everyone's number.
+    dev_score, dev_eval = None, None
+    if champion.get("cand_id") and sp.get("dev"):
+        for e in ledger.evals():
+            if (e.get("cand_id") == champion["cand_id"] and e.get("split") == sp["dev"] and e.get("split_role") == "dev"
+                    and e.get("valid") and e.get("public_score") is not None):
+                dev_score, dev_eval = e["public_score"], e.get("id")
+                break
+    # What the two scores under selection_feedback are.  "public" in their names means what a seat is shown, not the
+    # public data.  A problem may use one split for both roles (facility-location does), and a judgment run has none.
+    fb_split = sp.get("selection") or sp.get("dev")
+    if contract.get("regime") == "judgment" or not champion.get("cand_id"):
+        fb_split, fb_note = None, None
+    elif fb_split == sp.get("dev"):
+        fb_note = ("this run's selection split is its dev split: these are the incumbent's dev scores as a seat is shown them "
+                   "(coarse when step is above 0); champion.dev_score is the exact one")
+    else:
+        fb_note = ("these are scores on the selection split as a seat is shown them (coarse when step is above 0), not dev "
+                   "scores: the incumbent's dev score is champion.dev_score")
     return {
         "run_dir": paths.root.as_posix(), "run_id": manifest.get("run_id"), "name": contract.get("name"),
         "domain": contract.get("domain"), "regime": contract.get("regime"), "kit_root": manifest.get("kit_root"),
@@ -231,7 +254,9 @@ def run_state(paths: RunPaths) -> dict:
         "closed": bool(ledger.vault_opens()), "acceptance_run": bool(manifest.get("acceptance_run")),
         "champion": {"cand_id": champion.get("cand_id"), "since_round": champion.get("since_round"),
                      "is_baseline": champion.get("cand_id") == champion.get("baseline_cand_id"),
-                     "releases": max(0, len(champion.get("history", [])) - 1)},
+                     "releases": max(0, len(champion.get("history", [])) - 1),
+                     # exact, on the dev split; dev_eval is the evaluation that holds its per-unit scores
+                     "dev_score": dev_score, "dev_eval": dev_eval},
         "rounds_completed": last_round, "rounds_with_messages": rounds_seen,
         "gates": {"total": len(gates), "released": sum(1 for g in gates if g.get("decision") == "released"),
                   "flat_streak": flat_streak},
@@ -240,8 +265,10 @@ def run_state(paths: RunPaths) -> dict:
         "selection_feedback": {"mechanism": contract["selection_feedback"].get("mechanism"),
                                "step": manifest.get("selection_step"),
                                "budget_per_stage": contract["selection_feedback"].get("budget_per_stage"),
+                               "split": fb_split,
                                "baseline_public_score": manifest.get("baseline_selection_public"),
-                               "incumbent_public_score": incumbent_public},
+                               "incumbent_public_score": incumbent_public,
+                               "note": fb_note},
         "read_budget_per_stage": contract.get("blackboard", {}).get("read_budget_per_stage"),
         "defaults": contract.get("defaults"),
         # a file is named only if it exists: a judgment problem has no candidate interface, and a prompt must not send

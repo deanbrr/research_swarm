@@ -1,0 +1,16 @@
+{
+  "posted": "M000005",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-5/explore4.txt",
+    "artifact_sha256": "a7cda85b81fd517f9797dbb4f457229a802122adef7f2fbea4d96d8e8ab2c9d4",
+    "quotes": [
+      "resp window 0.568 (n=529)",
+      "breadth window 0.344 (n=773)",
+      "resp breadth 0.312 (n=529)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore4.py > groups/I/seat-5/explore4.txt"
+  },
+  "warnings": []
+}

@@ -1,0 +1,9 @@
+leave-three-years-out gain without sponsor effect +0.016279 ; increment from the real sponsor effect (tau 0.3) +0.001501 ; overdispersion statistic (chi-square minus count) +18.708
+  done 25
+  done 50
+  done 75
+  done 100
+null K=1 (one permuted sponsor factor, 100 draws): increment mean=-0.000229 sd=0.000880 p95=+0.001359 max=+0.002852 ; real increment exceeds 95 of 100
+null K=20 (best of 20 permuted sponsor factors, 100 draws): increment mean=+0.001063 sd=0.000783 p95=+0.002405 max=+0.003324 ; real increment exceeds 75 of 100
+null K=1: overdispersion statistic mean=-1.090 p95=+14.907 ; real statistic exceeds 96 of 100
+null K=20: statistic of the screened factor mean=+19.073 p50=+18.900 p95=+30.136 ; real statistic exceeds 49 of 100

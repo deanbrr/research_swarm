@@ -1,0 +1,8 @@
+{
+  "id": "S000001",
+  "ts": "2026-12-04T06:58:46Z",
+  "event": "token_issued",
+  "role": "host",
+  "seat": "host",
+  "granted": true
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000020",
+  "ts": "2026-12-04T06:35:42Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "dead_end",
+  "subtask": "Does a sponsor's own earlier realised record (known outcomes of its earlier deals) add to the prior-fund quartile?",
+  "result": "No. Added to the note-term logit on 570 labelled deals, the sponsor's shrunk mean residual over its earlier known outcomes has coefficient -0.573 (se 2.192, z -0.26); 211 of the 570 deals have at least one earlier known outcome of the same sponsor. A one-way ANOVA of the logit residuals by sponsor (68 sponsors with 3 or more deals) gives F 1.191, p 0.156.",
+  "rationale": "Computed by explore4.py, output explore4.txt, block a. No candidate was built on it.",
+  "refs": [
+    "file:groups/I/seat-5/explore4.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-5/explore4.txt",
+    "artifact_sha256": "a7cda85b81fd517f9797dbb4f457229a802122adef7f2fbea4d96d8e8ab2c9d4",
+    "quotes": [
+      "shrunk earlier residual mean (k=5): coef -0.573 se 2.192 z -0.26 dLL 0.03",
+      "labelled rows with >=1 earlier known outcome of the same sponsor: 211 of 570",
+      "one-way ANOVA of logit residuals by sponsor (>=3 deals, 68 sponsors): F=1.191 p=0.156"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore4.py > groups/I/seat-5/explore4.txt"
+  },
+  "tags": [
+    "sponsor",
+    "track-record",
+    "random-effects"
+  ]
+}

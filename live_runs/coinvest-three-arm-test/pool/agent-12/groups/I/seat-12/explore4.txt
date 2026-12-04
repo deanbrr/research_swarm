@@ -1,0 +1,107 @@
+OLS on log multiple: add one feature to core; coef, se, t, implied logit coef (-2.52*b)
+  ldd              -0.032    0.043 t= -0.75 implied=  0.081
+  dfr_hinge        -0.035    0.075 t= -0.47 implied=  0.089
+  dfr_hinge_open    0.022    0.057 t=  0.38 implied= -0.055
+  dfr_lin           0.018    0.064 t=  0.28 implied= -0.045
+  dfr_log           0.003    0.047 t=  0.07 implied= -0.009
+  roll             -0.015    0.016 t= -0.95 implied=  0.038
+  roll_miss         0.156    0.115 t=  1.36 implied= -0.393
+  growth           -0.029    0.032 t= -0.90 implied=  0.073
+  growth_miss      -0.063    0.119 t= -0.53 implied=  0.160
+  margin           -0.031    0.035 t= -0.90 implied=  0.079
+  margin_miss       0.160    0.140 t=  1.14 implied= -0.403
+  conc             -0.052    0.032 t= -1.64 implied=  0.131
+  conc_miss         0.047    0.056 t=  0.84 implied= -0.118
+  tenure           -0.011    0.035 t= -0.33 implied=  0.029
+  tenure_miss      -0.070    0.087 t= -0.79 implied=  0.175
+  log_age           0.014    0.040 t=  0.37 implied= -0.036
+  log_emp           0.033    0.027 t=  1.20 implied= -0.083
+  log_room         -0.020    0.040 t= -0.51 implied=  0.051
+  deck              0.015    0.032 t=  0.45 implied= -0.037
+  visits            0.008    0.025 t=  0.31 implied= -0.020
+  board            -0.055    0.041 t= -1.34 implied=  0.140
+  fee              -0.058    0.037 t= -1.59 implied=  0.147
+  fee1             -0.070    0.056 t= -1.24 implied=  0.176
+  auction          -0.030    0.040 t= -0.75 implied=  0.075
+  advisor           0.010    0.038 t=  0.27 implied= -0.026
+  region1          -0.014    0.059 t= -0.24 implied=  0.036
+  region2           0.057    0.062 t=  0.92 implied= -0.142
+  year              0.028    0.045 t=  0.62 implied= -0.071
+  log_mult         -0.051    0.187 t= -0.27 implied=  0.130
+  lev_sq            0.011    0.019 t=  0.56 implied= -0.027
+  sector0          -0.189    0.090 t= -2.10 implied=  0.476
+  sector1          -0.170    0.089 t= -1.90 implied=  0.428
+  sector2          -0.044    0.072 t= -0.61 implied=  0.110
+  sector3           0.187    0.082 t=  2.28 implied= -0.471
+  sector4          -0.002    0.080 t= -0.03 implied=  0.006
+  sector5           0.259    0.086 t=  3.03 implied= -0.654
+  sector6          -0.068    0.094 t= -0.73 implied=  0.172
+  sector7          -0.011    0.086 t= -0.13 implied=  0.029
+sector block F=2.99 p=0.0044
+
+year means of OLS residual (log multiple), n, and mean sector-median multiple of the year
+  year  0 n=42 resid mean +0.158 (se 0.094) secmed 12.21
+  year  1 n=33 resid mean -0.017 (se 0.150) secmed 13.06
+  year  2 n=42 resid mean -0.244 (se 0.097) secmed 11.45
+  year  3 n=39 resid mean +0.078 (se 0.117) secmed 10.46
+  year  4 n=40 resid mean -0.223 (se 0.096) secmed 10.62
+  year  5 n=31 resid mean +0.173 (se 0.149) secmed 10.12
+  year  6 n=42 resid mean -0.154 (se 0.075) secmed 11.08
+  year  7 n=37 resid mean +0.250 (se 0.102) secmed 11.45
+  year  8 n=41 resid mean +0.038 (se 0.121) secmed 10.53
+  year  9 n=45 resid mean -0.101 (se 0.069) secmed 11.08
+  year 10 n=35 resid mean -0.109 (se 0.091) secmed 10.91
+  year 11 n=40 resid mean +0.059 (se 0.097) secmed 11.16
+  year 12 n=28 resid mean +0.181 (se 0.098) secmed 13.01
+  year 13 n=39 resid mean +0.054 (se 0.081) secmed 11.53
+  year 14 n=36 resid mean -0.023 (se 0.103) secmed 12.30
+  var of year means 0.0213 vs expected from noise 0.0113
+  corr(year resid mean, year secmed) = 0.182; lag1 autocorr of year means -0.355
+    lag 1 autocorr -0.355
+    lag 2 autocorr 0.144
+    lag 3 autocorr -0.471
+    lag 4 autocorr 0.120
+    lag 5 autocorr 0.084
+    lag 6 autocorr -0.144
+    lag 7 autocorr 0.346
+  secmed by year over all 20 years: 12.21 13.06 11.45 10.46 10.62 10.12 11.08 11.45 10.53 11.08 10.91 11.16 13.01 11.53 12.30 11.67 12.00 9.99 9.44 9.78
+
+sponsor deal counts (known): top 10: [np.int64(13), np.int64(14), np.int64(14), np.int64(16), np.int64(16), np.int64(17), np.int64(19), np.int64(20), np.int64(21), np.int64(41)]
+  sponsor 6 n=10 loss rate 0.400 mean resid logmult -0.033 (se 0.207)
+  sponsor 13 n=41 loss rate 0.463 mean resid logmult -0.157 (se 0.102)
+  sponsor 16 n=16 loss rate 0.125 mean resid logmult +0.201 (se 0.164)
+  sponsor 25 n=13 loss rate 0.308 mean resid logmult -0.025 (se 0.182)
+  sponsor 35 n=20 loss rate 0.450 mean resid logmult +0.164 (se 0.146)
+  sponsor 44 n=14 loss rate 0.357 mean resid logmult -0.182 (se 0.175)
+  sponsor 47 n=19 loss rate 0.158 mean resid logmult +0.342 (se 0.150)
+  sponsor 52 n=12 loss rate 0.333 mean resid logmult +0.017 (se 0.189)
+  sponsor 57 n=12 loss rate 0.333 mean resid logmult -0.127 (se 0.189)
+  sponsor 58 n=12 loss rate 0.417 mean resid logmult -0.160 (se 0.189)
+  sponsor 61 n=21 loss rate 0.286 mean resid logmult -0.156 (se 0.143)
+  sponsor 64 n=10 loss rate 0.300 mean resid logmult +0.254 (se 0.207)
+  sponsor 65 n=14 loss rate 0.571 mean resid logmult -0.302 (se 0.175)
+  sponsor 70 n=11 loss rate 0.455 mean resid logmult -0.259 (se 0.197)
+  sponsor 73 n=17 loss rate 0.176 mean resid logmult +0.143 (se 0.159)
+  sponsor 84 n=11 loss rate 0.455 mean resid logmult -0.085 (se 0.197)
+  sponsor 88 n=11 loss rate 0.273 mean resid logmult +0.115 (se 0.197)
+  sponsor 91 n=16 loss rate 0.250 mean resid logmult +0.013 (se 0.164)
+  between-sponsor SS 46.09 on 96 df -> MS 0.480 vs residual var 0.422
+  split-half corr of sponsor mean OLS residual: 0.062 (n=50)
+
+deals with >=2 resolved earlier deals of same sponsor: 165
+  corr(past sponsor add-on mean, own residual) = 0.042; corr(past sponsor residual mean, own residual) = 0.035
+  corr(past sponsor loss-resid..) using loss: corr(past_res, loss) = -0.016
+
+spq by sponsor examples (first 12 sponsors with changes):
+  sponsor 1: y9:2 y10:2 y19:4 y19:4
+  sponsor 3: y0:3 y3:1 y3:1
+  sponsor 4: y0:2 y0:2 y2:1
+  sponsor 6: y0:nan y0:nan y1:nan y2:3 y3:3 y4:3 y4:3 y6:3 y6:3 y7:4
+  sponsor 8: y0:nan y1:nan y4:2 y4:2
+  sponsor 13: y1:4 y1:4 y1:4 y1:4 y2:4 y2:4 y3:4 y4:2 y4:2 y4:2 y5:2 y6:2 y6:2 y6:2 y6:2 y7:2 y8:3 y9:3 y9:3 y9:3 y9:3 y10:3 y10:3 y10:3 y10:3 y10:3 y11:3 y11:3 y11:3 y11:3 y11:3 y12:4 y13:4 y13:4 y13:4 y13:4 y13:4 y13:4 y14:4 y14:4 y14:4 y15:4 y15:4 y15:4 y15:4 y15:4 y15:4 y16:3 y16:3 y16:3 y16:3 y16:3 y16:3 y17:3 y17:3 y17:3 y18:3 y18:3 y18:3 y18:3 y19:3 y19:3 y19:3 y19:3
+  sponsor 15: y1:nan y1:nan y2:3 y3:3 y5:3 y6:1
+  sponsor 16: y0:nan y1:1 y2:1 y2:1 y3:1 y5:1 y6:1 y7:1 y8:1 y8:1 y8:1 y9:1 y9:1 y11:1 y11:1 y13:1 y16:1 y16:1 y17:1 y18:1 y18:1 y19:1
+  sponsor 17: y0:3 y1:3 y1:3 y2:3 y4:2 y6:2 y6:2 y9:2 y10:2
+  sponsor 19: y1:3 y2:2 y2:2 y2:2 y4:2 y4:2
+  sponsor 21: y0:nan y2:nan y4:2 y5:2 y6:2 y6:2 y6:2 y10:2
+  sponsor 25: y0:2 y4:3 y5:3 y5:3 y6:3 y6:3 y7:3 y8:3 y9:2 y10:2 y10:2 y12:2 y14:3 y16:3

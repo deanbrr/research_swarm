@@ -1,0 +1,6 @@
+{"kind": "result", "author": "I.4", "round": 1,
+ "subtask": "Do sector classes, shrunk as a random effect, add to the loss forecast once the noted cues are in?",
+ "result": "Yes. Removing the eight sector classes (variance ratio 0.03) from candidate v1 lowers the dev score from -0.191710 to -0.194609: paired difference -0.002899, year-clustered se 0.001110 (t -2.61); years 10-14 -0.002095. At the last public quarter the shrunk sector effects on the normal-score liability are: software -0.146, industrials -0.114, healthcare -0.033, business services +0.145, consumer discretionary -0.009, consumer staples +0.226, energy and materials -0.073, financial services +0.003. REML on the 570 resolved public deals gains 5.64 to 5.74 in 2 log-likelihood at ratios 0.02 to 0.04.",
+ "rationale": "E000013 is v1 without sector classes, E000004 is v1. wf_v1.txt holds the sector effects, explore3.txt section A the REML profile.",
+ "refs": ["E000013", "E000004", "file:groups/I/seat-4/wf_v1.txt", "file:groups/I/seat-4/explore3.txt", "file:groups/I/seat-4/paired_abl3.txt"],
+ "evidence": {"eval_id": "E000013"}, "tags": ["sector", "random-effect", "mixed-model"]}

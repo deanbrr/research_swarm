@@ -203,6 +203,15 @@ certification and the ladder, `warn` if there were refused attempts or if the ho
 issued through `swarm token` in a run with seat keys, otherwise `pass`. A `pass` means the log is
 clean, not that nothing read the files.
 
+The same holds for a problem's answer. The role cards tell every agent to read, of the kit, its
+`roles/` folder and the files its brief names, and of the problem only the files under
+`<run>/context/` and the public data directory; nothing enforces that either. For a shipped
+example it matters: its public data sits inside the kit's `examples/` folder, beside the
+example's answer key, generator and test candidates. For a strict test on a shipped example,
+launch with `kit` set to a copy of the plugin without `examples/` and `tests/`, and with the
+contract in a copy of the `problem/` folder alone. `live_runs/coinvest-three-arm-test` was run
+that way.
+
 ## Token accounting
 
 Two counts exist, and they are not the same thing.
@@ -325,8 +334,11 @@ What to keep in mind when you read a verdict:
   and the ladder cannot detect that. For a strict comparison run a fresh pool afterwards.
 - Under a test that resamples (`gate.se: bootstrap`, or a median or RMSE objective) every pair
   costs a resampling run, so a pool of several dozen agents takes minutes to compare.
-- The command has been run on copies of recorded runs and against stub agents. The workflow
-  that launches the agents for it has not been run live.
+- The command has been run on copies of recorded runs, against stub agents, and once on a live
+  pool: twelve agents on the coinvest-screen example, which it called `level`
+  (`live_runs/coinvest-three-arm-test`; those agents were given three different briefs, so that
+  is a use the check was not written for). The workflow that launches the agents for it has not
+  been run live.
 
 ## How different the lines were
 

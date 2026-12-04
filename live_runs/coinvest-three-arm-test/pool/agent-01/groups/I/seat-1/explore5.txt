@@ -1,0 +1,26 @@
+(A) within the non-loss deals (multiple >= 1): OLS of log multiple on cues; and within loss deals
+  non-loss n=391: resp:-0.029(-0.8) noreq:+0.092(+1.7) synd:-0.046(-1.6) quart:-0.099(-3.9) first:-0.010(-0.2) lev:-0.000(-0.0) price:-0.063(-2.3) roll:-0.004(-0.3) days:-0.035(-0.9) dfr:-0.048(-0.7) gp:+0.030(+1.0)
+     overall F(11,379) = 3.27
+  loss n=179: resp:-0.077(-1.8) noreq:-0.052(-0.7) synd:-0.012(-0.3) quart:-0.026(-0.7) first:+0.034(+0.5) lev:-0.018(-0.6) price:-0.029(-0.9) roll:-0.015(-0.9) days:-0.001(-0.0) dfr:-0.011(-0.1) gp:+0.066(+1.9)
+     overall F(11,167) = 1.00
+
+(B) threshold-specific logits minus the threshold-1.0 logit; year-cluster bootstrap se (400 draws)
+  rates at thresholds: [0.177, 0.314, 0.498, 0.688]
+  thr 0.75: diff vs 1.0 (z) resp:+0.31(+3.2) noreq:+0.08(+0.4) synd:-0.09(-0.8) quart:+0.02(+0.2) first:-0.13(-0.4) lev:+0.09(+0.9) price:-0.00(-0.0) roll:+0.08(+1.5) days:-0.23(-2.1) dfr:+0.09(+0.4) gp:-0.03(-0.4)
+  thr 1.0: coef resp:+0.12 noreq:-0.56 synd:+0.37 quart:+0.19 first:+0.25 lev:+0.18 price:+0.29 roll:+0.03 days:-0.01 dfr:-0.02 gp:-0.42
+  thr 1.35: diff vs 1.0 (z) resp:+0.23(+1.6) noreq:-0.14(-0.7) synd:-0.08(-0.5) quart:+0.37(+3.9) first:-0.36(-2.5) lev:+0.02(+0.2) price:-0.05(-0.6) roll:+0.02(+0.5) days:+0.11(+0.9) dfr:+0.03(+0.2) gp:+0.01(+0.1)
+  thr 1.8: diff vs 1.0 (z) resp:-0.07(-0.5) noreq:-0.03(-0.1) synd:+0.05(+0.3) quart:+0.37(+3.3) first:-0.15(-0.7) lev:-0.16(-1.1) price:+0.12(+0.8) roll:-0.03(-0.8) days:+0.21(+1.7) dfr:+0.00(+0.0) gp:+0.11(+1.4)
+
+(C) cumulative-logit (proportional odds) fit with these 4 thresholds vs binary logit: coef and model se
+  PO cut intercepts: [-1.87  -1.037 -0.143  0.799]
+  resp   PO +0.204 (se 0.108) | binary +0.118 (se 0.134) | se ratio^2 1.56
+  noreq  PO -0.611 (se 0.173) | binary -0.556 (se 0.223) | se ratio^2 1.66
+  synd   PO +0.330 (se 0.088) | binary +0.369 (se 0.113) | se ratio^2 1.65
+  quart  PO +0.403 (se 0.082) | binary +0.186 (se 0.103) | se ratio^2 1.58
+  first  PO +0.159 (se 0.181) | binary +0.253 (se 0.221) | se ratio^2 1.49
+  lev    PO +0.158 (se 0.078) | binary +0.180 (se 0.099) | se ratio^2 1.61
+  price  PO +0.311 (se 0.082) | binary +0.290 (se 0.104) | se ratio^2 1.61
+  roll   PO +0.046 (se 0.044) | binary +0.032 (se 0.055) | se ratio^2 1.51
+  days   PO +0.059 (se 0.116) | binary -0.006 (se 0.150) | se ratio^2 1.68
+  dfr    PO +0.019 (se 0.206) | binary -0.020 (se 0.260) | se ratio^2 1.59
+  gp     PO -0.385 (se 0.089) | binary -0.423 (se 0.113) | se ratio^2 1.64

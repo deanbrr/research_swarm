@@ -1,0 +1,17 @@
+{
+  "posted": "M000012",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-3/paired_all.txt",
+    "artifact_sha256": "04f1cc2eba63d3a0a3bb53ad4e4483695e67da79e6119b4bd789f74ad83f7571",
+    "quotes": [
+      "E000006 - E000008: n=374 mean diff=+0.00224 deal se=0.00157 year-cluster se=0.00126 t_cl=+1.78 years won 6/10",
+      "E000006 - E000010: n=374 mean diff=+0.00122 deal se=0.00092 year-cluster se=0.00079 t_cl=+1.55 years won 6/10",
+      "E000009 - E000006: n=374 mean diff=+0.00015 deal se=0.00134 year-cluster se=0.00166 t_cl=+0.09 years won 6/10",
+      "E000012 - E000006: n=374 mean diff=+0.00054 deal se=0.00037 year-cluster se=0.00035 t_cl=+1.54 years won 6/10"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/paired.py E000004 E000001 E000005 E000004 E000006 E000005 E000007 E000006 E000006 E000008 E000006 E000010 E000009 E000006 E000012 E000006 E000011 E000001 E000013 E000011 E000013 E000001 E000014 E000013 > groups/I/seat-3/paired_all.txt"
+  },
+  "warnings": []
+}

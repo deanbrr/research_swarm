@@ -1,0 +1,30 @@
+{
+ "kind": "fact",
+ "author": "I.8",
+ "round": 1,
+ "subtask": "Which of the twelve research notes (N01-N12) hold in the public table, and at what size, when their signals enter one logit together?",
+ "result": "Multivariate logit of loss on the notes' transformed signals, 570 matured deals (coefficient in log-odds, standard error, then the note's claim): syndicate breadth per doubling 0.372 (0.114) vs 0.916; GP commitment per doubling -0.417 (0.114) vs -0.799; entry premium per 25% 0.287 (0.104) vs 0.336; no information request -0.548 (0.224) vs -0.431; response days per doubling 0.090 (0.136) vs 0.405; prior quartile per step 0.177 (0.103) vs 0.263; first-time sponsor +0.245 (0.221) vs -0.357; rollover per 10 points 0.032 (0.054) vs -0.223; decision window per halving 0.013 (0.151) vs 0.336 (0.232 when alone); deal-to-fund hinge 0.002 (0.260) vs 0.470. Leverage per turn: 0.442 (0.176) in sectors 1, 4, 6 (the sample of N05) and 0.009 (0.130) in the other five sectors. N06 rests on add_ons, which is recorded after the decision.",
+ "rationale": "Computed by look3.py on the public table; output in look3.txt. In-sample estimates, no evaluator score involved.",
+ "refs": [
+  "file:groups/I/seat-8/look3.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-8/look3.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-8/look3.py",
+  "quotes": [
+   "synd_log2      coef=  0.372 se= 0.114 z=  3.27  claim=  0.916",
+   "gp_log2        coef= -0.417 se= 0.114 z= -3.66  claim= -0.799",
+   "first_time     coef=  0.245 se= 0.221 z=  1.11  claim= -0.357",
+   "roll10         coef=  0.032 se= 0.054 z=  0.58  claim= -0.223",
+   "dtd_halvings   coef=  0.013 se= 0.151 z=  0.08  claim=  0.336",
+   "dtf_hinge      coef=  0.002 se= 0.260 z=  0.01  claim=  0.470",
+   "sectors 1,4,6 n=199 lev coef=0.442 se=0.176",
+   "other sectors n=371 lev coef=0.009 se=0.130"
+  ]
+ },
+ "tags": [
+  "research-notes",
+  "provenance",
+  "logit"
+ ]
+}

@@ -1,0 +1,1 @@
+E000010 minus E000009: n=374 mean gain per deal=+0.000217 yearly sums G=[+0.001 +0.017 +0.015 -0.065 +0.067 -0.001 +0.050 +0.020 -0.015 -0.009] t_year=+0.709 years positive=6/10

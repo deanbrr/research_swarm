@@ -1,0 +1,20 @@
+{
+ "kind": "dead_end",
+ "author": "I.8",
+ "round": 1,
+ "subtask": "Does a RiskCalc-style scorecard (each field replaced by its own loss-frequency class from matured history, equal weights, one fitted multiplier and the level) beat the running loss rate walk-forward?",
+ "result": "No. 26 characteristics cut in terciles of the matured deals (a missing class for response_days and sponsor_prior_quartile, the average value for other missing fields), class log-odds smoothed with 20 pseudo-deals, multiplier fitted on leave-one-out scores: dev walk-forward AUC 0.5095, calibration slope -0.067, per-deal scores correlated 0.986 with the incumbent's. Paired gain over the incumbent's dev run (E000001) +0.001261 with year-cluster standard error 0.001375; identical to the incumbent until year 11. With 17 to about 390 known outcomes, empirical classes carry too little; the forms have to come from outside the table.",
+ "rationale": "E000006 is the class scorecard on the dev split; the paired figures come from the evaluator's per-deal score files of E000006 and E000001 (groups/I/seat-8/paired_wf.txt). M000004 shows the tercile tables it is built from are unstable.",
+ "refs": [
+  "E000006",
+  "M000004"
+ ],
+ "evidence": {
+  "eval_id": "E000006"
+ },
+ "tags": [
+  "riskcalc",
+  "classing",
+  "walk-forward"
+ ]
+}

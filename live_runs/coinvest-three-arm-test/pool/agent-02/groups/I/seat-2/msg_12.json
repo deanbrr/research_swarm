@@ -1,0 +1,23 @@
+{
+ "kind": "result",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "How does the Bayesian logit score on dev when it keeps only the notes that survived the public-table check (N01, N02, N03, N04 at zero, N05 in cyclical sectors, N07, N09, N12) plus sector effects and sponsor deal flow?",
+ "result": "Dev -0.18838 (se 0.00879), AUC 0.7168, calibration slope 1.075. Paired against the model with all weighted notes, sectors and pace (E000010): +0.00582, se 0.00193 from yearly sums (t +3.02); years 5-9 +0.00734, years 10-14 +0.00414, years 12, 13, 14: -0.0004, -0.0006, +0.0008. Paired against the incumbent: +0.02869, se 0.01411 (t +2.03). Changes from E000010: N08, N10, N11, leverage outside cyclical sectors and the quartile-4 step removed; N07 at the note's size (+0.336) instead of zero; quartile linear at +0.60. These choices were made on the public table, which contains the dev outcomes, so this gain is partly in-sample; it is gone once about 300 outcomes are known.",
+ "rationale": "E000011 is cand_e8_survivors.py; E000010 the model before pruning; E000002 the incumbent on dev. M000008 and M000009 are the public-table checks behind the pruning.",
+ "refs": [
+  "E000011",
+  "E000010",
+  "E000002",
+  "M000008",
+  "M000009"
+ ],
+ "evidence": {
+  "eval_id": "E000011"
+ },
+ "tags": [
+  "pruning",
+  "priors",
+  "in-sample-caution"
+ ]
+}

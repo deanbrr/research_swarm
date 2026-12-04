@@ -1,0 +1,48 @@
+core model + year FE: resid sd 0.602; skew 0.091; excess kurt 0.723
+raw log multiple: sd 0.704 skew 0.183 kurt 1.337; min -2.120 max 3.005
+resid quantiles / sd: [-2.45 -1.66 -1.25 -0.57  0.02  0.53  1.24  1.77  2.68]  normal: [-2.33 -1.64 -1.28 -0.67  0.    0.67  1.28  1.64  2.33]
+
+== dispersion of residual by sector: sd, mean resid, loss rate, share mult>3
+0 n= 60 sd=0.610 mean=-0.144 loss=0.433 big=0.067 mean_logm=0.118
+1 n= 61 sd=0.538 mean=-0.116 loss=0.344 big=0.033 mean_logm=0.173
+2 n=104 sd=0.576 mean=-0.031 loss=0.365 big=0.106 mean_logm=0.261
+3 n= 74 sd=0.639 mean=0.147 loss=0.176 big=0.162 mean_logm=0.458
+4 n= 82 sd=0.479 mean=-0.020 loss=0.354 big=0.085 mean_logm=0.223
+5 n= 66 sd=0.617 mean=0.216 loss=0.273 big=0.152 mean_logm=0.532
+6 n= 56 sd=0.623 mean=-0.070 loss=0.304 big=0.125 mean_logm=0.300
+7 n= 67 sd=0.659 mean=-0.011 loss=0.254 big=0.149 mean_logm=0.349
+Levene across sectors: LeveneResult(statistic=np.float64(0.9120723022064013), pvalue=np.float64(0.49651657205450805))
+
+== dispersion by tercile of other fields: sd of resid (low, mid, high)
+leverage                 0.561 0.645 0.596  | abs-resid corr 0.035  miss sd nan n=0
+entry_multiple           0.606 0.629 0.569  | abs-resid corr -0.038  miss sd nan n=0
+sector_median_multiple   0.643 0.591 0.562  | abs-resid corr -0.045  miss sd nan n=0
+syndicate_breadth        0.611 0.559 0.619  | abs-resid corr -0.025  miss sd nan n=0
+gp_commitment            0.650 0.601 0.550  | abs-resid corr -0.038  miss sd nan n=0
+deal_to_fund_ratio       0.579 0.603 0.623  | abs-resid corr 0.002  miss sd nan n=0
+employees                0.551 0.652 0.596  | abs-resid corr -0.020  miss sd nan n=0
+company_age              0.602 0.600 0.601  | abs-resid corr -0.034  miss sd nan n=0
+revenue_growth           0.613 0.630 0.544  | abs-resid corr -0.035  miss sd 0.664 n=33
+ebitda_margin            0.625 0.582 0.607  | abs-resid corr -0.016  miss sd 0.476 n=23
+days_to_decide           0.623 0.594 0.586  | abs-resid corr -0.023  miss sd nan n=0
+data_room_size           0.569 0.612 0.623  | abs-resid corr -0.007  miss sd nan n=0
+customer_concentration   0.664 0.541 0.470  | abs-resid corr -0.091  miss sd 0.645 n=245
+management_rollover      0.591 0.601 0.618  | abs-resid corr 0.018  miss sd 0.565 n=35
+ceo_tenure               0.575 0.550 0.631  | abs-resid corr 0.018  miss sd 0.711 n=65
+response_days            0.613 0.577 0.590  | abs-resid corr -0.017  miss sd 0.614 n=185
+region                   0.0:0.588(n=232) 1.0:0.641(n=181) 2.0:0.576(n=157) 
+fee_terms                0.0:0.590(n=217) 1.0:0.619(n=230) 2.0:0.584(n=123) 
+auction_rounds           1.0:0.561(n=157) 2.0:0.602(n=287) 3.0:0.642(n=126) 
+advisor_tier             1.0:0.623(n=134) 2.0:0.556(n=267) 3.0:0.652(n=169) 
+board_seats              0.0:0.594(n=266) 1.0:0.607(n=243) 2.0:0.610(n=61) 
+sponsor_prior_quartile   1.0:0.619(n=108) 2.0:0.626(n=102) 3.0:0.620(n=115) 4.0:0.566(n=101) miss:0.578
+
+== year effects: FE coefficients [ 0.137 -0.067 -0.235  0.076 -0.225  0.187 -0.156  0.261  0.009 -0.114 -0.109  0.045  0.166  0.053 -0.028]
+corr of year FE with year mean sector_median_multiple: 0.12483785452190864
+corr of year FE with year mean entry premium: 0.3117430036123345
+year FE lag corr: [np.float64(-0.376), np.float64(0.183), np.float64(-0.463), np.float64(0.073), np.float64(0.112), np.float64(-0.144), np.float64(0.343)]
+
+== sponsor effect: corr(resid, leave-one-out sponsor mean resid) all=0.030 (n=556); with >=5 others=0.015 (n=417)
+anova sponsor F: F_onewayResult(statistic=np.float64(1.0567799581485726), pvalue=np.float64(0.3569347419006883))
+past-only sponsor mean resid: n with past=211 corr=-0.042 ; with >=3 past: n=132 corr=0.065
+biggest sponsors: [(64, 13), (32, 35), (26, 61), (24, 91), (23, 47), (22, 16), (19, 88), (17, 73)]

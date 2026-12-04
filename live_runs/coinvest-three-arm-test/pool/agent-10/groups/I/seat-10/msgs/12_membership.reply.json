@@ -1,0 +1,16 @@
+{
+  "posted": "M000012",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore4.txt",
+    "artifact_sha256": "23837558a3e9d36aed035d4480bfbf4bdc4c76100a112c767ceff4a287a0728b",
+    "quotes": [
+      "c-statistic (in-sample) years 15-19 vs 0-14: 0.658; five random whole years: mean 0.593, 95th pct 0.630, share >= observed 0.005",
+      "absence rate resolved vs unresolved: f_noreq 0.325/0.291 f_first 0.253/0.123",
+      "f_noreq -0.40 (0.19) x_resp +0.13 (0.12) f_first -0.95 (0.24)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py"
+  },
+  "warnings": []
+}

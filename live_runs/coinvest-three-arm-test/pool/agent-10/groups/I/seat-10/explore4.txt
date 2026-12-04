@@ -1,0 +1,53 @@
+(a) TIME PROFILE of core coefficients
+  OLS log multiple years 0-4   n=196: f_noreq +0.149 (0.120)  x_resp -0.051 (0.067)  f_first -0.060 (0.121)  x_quart -0.145 (0.055)  x_synd -0.150 (0.057)  x_lev +0.020 (0.054)  x_prem -0.131 (0.055)  x_gp +0.100 (0.062)
+  logistic loss    years 0-4   n=196: f_noreq -0.541 (0.408)  x_resp -0.008 (0.210)  f_first +0.475 (0.384)  x_quart +0.117 (0.187)  x_synd +0.458 (0.194)  x_lev -0.111 (0.181)  x_prem +0.214 (0.186)  x_gp -0.395 (0.205)
+  OLS log multiple years 5-9   n=196: f_noreq +0.160 (0.104)  x_resp -0.116 (0.067)  f_first -0.084 (0.119)  x_quart -0.073 (0.051)  x_synd -0.102 (0.052)  x_lev -0.062 (0.050)  x_prem -0.076 (0.054)  x_gp +0.126 (0.057)
+  logistic loss    years 5-9   n=196: f_noreq -0.814 (0.403)  x_resp +0.517 (0.257)  f_first -0.051 (0.453)  x_quart +0.212 (0.189)  x_synd +0.321 (0.196)  x_lev +0.317 (0.193)  x_prem +0.549 (0.214)  x_gp -0.596 (0.219)
+  OLS log multiple years 10-14 n=178: f_noreq +0.149 (0.101)  x_resp -0.031 (0.061)  f_first -0.013 (0.115)  x_quart -0.117 (0.048)  x_synd -0.086 (0.049)  x_lev -0.097 (0.045)  x_prem -0.139 (0.043)  x_gp +0.151 (0.051)
+  logistic loss    years 10-14 n=178: f_noreq -0.253 (0.417)  x_resp -0.174 (0.248)  f_first +0.229 (0.457)  x_quart +0.281 (0.209)  x_synd +0.333 (0.207)  x_lev +0.342 (0.181)  x_prem +0.316 (0.184)  x_gp -0.486 (0.211)
+  OLS log multiple years 0-7   n=306: f_noreq +0.220 (0.088)  x_resp -0.056 (0.053)  f_first -0.071 (0.095)  x_quart -0.123 (0.044)  x_synd -0.140 (0.043)  x_lev +0.004 (0.042)  x_prem -0.091 (0.042)  x_gp +0.122 (0.048)
+  logistic loss    years 0-7   n=306: f_noreq -0.799 (0.322)  x_resp +0.069 (0.177)  f_first +0.458 (0.325)  x_quart +0.157 (0.158)  x_synd +0.496 (0.157)  x_lev -0.084 (0.153)  x_prem +0.300 (0.155)  x_gp -0.468 (0.173)
+  OLS log multiple years 8-14  n=264: f_noreq +0.072 (0.086)  x_resp -0.072 (0.052)  f_first -0.023 (0.093)  x_quart -0.098 (0.039)  x_synd -0.087 (0.041)  x_lev -0.104 (0.038)  x_prem -0.137 (0.039)  x_gp +0.128 (0.042)
+  logistic loss    years 8-14  n=264: f_noreq -0.204 (0.342)  x_resp +0.119 (0.201)  f_first +0.093 (0.363)  x_quart +0.274 (0.157)  x_synd +0.282 (0.168)  x_lev +0.445 (0.152)  x_prem +0.382 (0.162)  x_gp -0.456 (0.167)
+  raw loss rate, no request vs request, by 5-year block:
+    years 0-4: no request 0.209 (n=67)  request 0.388 (n=129)
+    years 5-9: no request 0.212 (n=66)  request 0.362 (n=130)
+    years 10-14: no request 0.269 (n=52)  request 0.317 (n=126)
+
+(b) LOSS RATE by response_days
+     1- 2 days: n= 25 loss=0.200 mean log multiple=+0.353
+     3- 4 days: n= 80 loss=0.338 mean log multiple=+0.347
+     5- 6 days: n= 92 loss=0.326 mean log multiple=+0.322
+     7- 9 days: n= 73 loss=0.370 mean log multiple=+0.202
+    10-14 days: n= 74 loss=0.446 mean log multiple=+0.118
+    15-24 days: n= 29 loss=0.414 mean log multiple=-0.049
+    25-99 days: n= 12 loss=0.250 mean log multiple=+0.165
+    no request: n=185 loss=0.227 mean log multiple=+0.451
+
+(c) SPONSOR usual level and departure (usual = mean over the sponsor's other deals offered earlier; needs >=2 earlier deals)
+    x_synd   n=384: usual +0.458 (0.307)  departure +0.400 (0.123)  sd usual 0.42 sd departure 1.08
+    f_noreq  n=384: usual +0.040 (0.543)  departure -0.769 (0.254)  sd usual 0.23 sd departure 0.51
+    x_dtd    n=384: usual -0.053 (0.329)  departure -0.225 (0.152)  sd usual 0.40 sd departure 0.85
+    x_room   n=384: usual -0.045 (0.280)  departure -0.048 (0.114)  sd usual 0.46 sd departure 1.09
+    x_deck   n=384: usual -0.204 (0.318)  departure -0.097 (0.132)  sd usual 0.40 sd departure 0.94
+    x_site   n=384: usual -0.513 (0.252)  departure +0.012 (0.112)  sd usual 0.53 sd departure 1.13
+    x_gp     n=384: usual -0.633 (0.305)  departure -0.317 (0.134)  sd usual 0.41 sd departure 0.95
+    x_resp   n=384: usual -0.195 (0.366)  departure +0.249 (0.159)  sd usual 0.37 sd departure 0.85
+
+(d) MEMBERSHIP model: resolved (years 0-14) vs unresolved (years 15-19)
+    c-statistic (in-sample) years 15-19 vs 0-14: 0.658; five random whole years: mean 0.593, 95th pct 0.630, share >= observed 0.005
+    membership coefficients (se): f_noreq -0.40 (0.19)  x_resp +0.13 (0.12)  f_first -0.95 (0.24)  f_roll +0.19 (0.33)  f_growth -0.62 (0.44)  f_margin -0.67 (0.56)  f_conc -0.05 (0.17)  f_tenure +0.13 (0.25)  x_dtd +0.25 (0.13)  x_room +0.03 (0.08)  x_deck -0.07 (0.10)  x_site +0.23 (0.07)  x_synd -0.13 (0.10)  x_board -0.33 (0.13)
+    absence rate resolved vs unresolved: f_noreq 0.325/0.291  f_first 0.253/0.123  f_roll 0.061/0.074  f_growth 0.058/0.034  f_margin 0.040/0.020  f_conc 0.430/0.419  f_tenure 0.114/0.133
+
+(e) LOG MULTIPLE residual shape (OLS without year dummies, core 8)
+    residual sd 0.650; quantiles 1/5/25/50/75/95/99 of standardised residual: [-2.49 -1.52 -0.57  0.01  0.46  1.64  2.91] (normal: -2.33 -1.64 -0.67 0 0.67 1.64 2.33)
+    yearly mean residuals: [ 0.17 -0.01 -0.25  0.08 -0.23  0.17 -0.15  0.26  0.04 -0.11 -0.11  0.06
+  0.19  0.05 -0.03]
+    within-year sd 0.641; year component sd 0.114
+    Student t fit to within-year residuals: df 4.48, scale 0.484
+
+(f) NESTED BLOCKS, logistic with year dummies; LR statistic of each block and its within-year shuffle null
+    values alone (4 df)       : LR  19.00; shuffled-within-year mean   4.16, 95th pct  10.77, share >= observed 0.003
+    process alone (13 df)     : LR  33.28; shuffled-within-year mean  13.46, 95th pct  22.26, share >= observed 0.003
+    process added to values   : LR  34.84; shuffled-within-year mean  13.55, 95th pct  22.59, share >= observed 0.003
+    values added to process   : LR  20.56; shuffled-within-year mean   4.25, 95th pct  11.06, share >= observed 0.003

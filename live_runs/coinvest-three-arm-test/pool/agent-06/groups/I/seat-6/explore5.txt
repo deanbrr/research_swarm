@@ -1,0 +1,114 @@
+== OLS of log multiple on all features + year dummies (n=570): coefficient, se, z
+resp_log2     -0.043 (0.041) z=-1.05
+no_request    +0.149 (0.062) z=+2.39 *
+synd_log2     -0.120 (0.032) z=-3.78 *
+quart_01      -0.343 (0.090) z=-3.81 *
+first_time    -0.220 (0.083) z=-2.64 *
+lev           -0.001 (0.036) z=-0.02
+lev_cyc       -0.076 (0.058) z=-1.31
+prem          -0.120 (0.029) z=-4.16 *
+roll10        -0.013 (0.016) z=-0.82
+dtd_halv      -0.038 (0.043) z=-0.88
+dtf_hinge     -0.041 (0.076) z=-0.54
+gp_log2       +0.118 (0.033) z=+3.59 *
+secmed        -0.118 (0.084) z=-1.40
+fee           -0.071 (0.037) z=-1.90
+auction       -0.021 (0.040) z=-0.53
+advisor       +0.001 (0.039) z=+0.03
+dataroom_log  -0.028 (0.041) z=-0.70
+deck          +0.016 (0.032) z=+0.48
+site          -0.003 (0.026) z=-0.13
+board         -0.066 (0.042) z=-1.58
+growth        -0.025 (0.033) z=-0.76
+growth_miss   -0.093 (0.120) z=-0.78
+margin        -0.033 (0.028) z=-1.18
+margin_miss   +0.213 (0.141) z=+1.51
+conc_log      -0.144 (0.061) z=-2.34 *
+conc_miss     +0.035 (0.057) z=+0.61
+tenure_log    -0.014 (0.035) z=-0.41
+tenure_miss   -0.057 (0.089) z=-0.65
+roll_miss     +0.162 (0.118) z=+1.38
+age_log       +0.002 (0.040) z=+0.06
+emp_log       +0.032 (0.028) z=+1.16
+region1       +0.010 (0.067) z=+0.16
+region2       +0.041 (0.069) z=+0.59
+sector1       -0.156 (0.168) z=-0.93
+sector2       +0.221 (0.138) z=+1.60
+sector3       +0.237 (0.125) z=+1.90
+sector4       +0.196 (0.126) z=+1.55
+sector5       +0.368 (0.122) z=+3.02 *
+sector6       +0.206 (0.143) z=+1.44
+sector7       -0.038 (0.170) z=-0.22
+residual sd 0.638
+residual skew 0.211 exkurt 1.424
+
+== spread model: OLS of log(res^2) on features: coefficient (on log variance), se, z
+const         -2.410 (0.390) z=-6.18
+resp_log2     +0.087 (0.133) z=+0.65
+no_request    +0.099 (0.207) z=+0.48
+synd_log2     -0.035 (0.106) z=-0.33
+quart_01      -0.049 (0.295) z=-0.17
+first_time    +0.027 (0.271) z=+0.10
+lev           +0.064 (0.120) z=+0.53
+lev_cyc       -0.070 (0.192) z=-0.36
+prem          -0.079 (0.097) z=-0.82
+roll10        -0.035 (0.053) z=-0.65
+dtd_halv      -0.256 (0.144) z=-1.78
+dtf_hinge     -0.120 (0.253) z=-0.47
+gp_log2       -0.071 (0.108) z=-0.66
+secmed        -0.006 (0.153) z=-0.04
+fee           +0.107 (0.124) z=+0.86
+auction       +0.094 (0.132) z=+0.71
+advisor       +0.144 (0.129) z=+1.12
+dataroom_log  +0.094 (0.134) z=+0.70
+deck          +0.059 (0.108) z=+0.54
+site          +0.207 (0.085) z=+2.44 *
+board         +0.122 (0.138) z=+0.88
+growth        -0.114 (0.108) z=-1.06
+growth_miss   +0.335 (0.401) z=+0.84
+margin        -0.023 (0.094) z=-0.24
+margin_miss   -0.108 (0.467) z=-0.23
+conc_log      -0.167 (0.205) z=-0.82
+conc_miss     +0.084 (0.188) z=+0.45
+tenure_log    +0.050 (0.118) z=+0.42
+tenure_miss   +0.350 (0.292) z=+1.20
+roll_miss     -0.233 (0.389) z=-0.60
+age_log       -0.010 (0.132) z=-0.07
+emp_log       +0.225 (0.092) z=+2.45 *
+region1       +0.161 (0.223) z=+0.72
+region2       -0.129 (0.229) z=-0.56
+sector1       -0.201 (0.461) z=-0.44
+sector2       -0.339 (0.397) z=-0.85
+sector3       +0.012 (0.397) z=+0.03
+sector4       -0.210 (0.381) z=-0.55
+sector5       +0.159 (0.396) z=+0.40
+sector6       +0.001 (0.431) z=+0.00
+sector7       +0.072 (0.455) z=+0.16
+
+== residual sd by group
+leverage [1.7,4.1) n=102 sd=0.549 mean=-0.001
+leverage [4.1,4.7) n=116 sd=0.598 mean=+0.027
+leverage [4.7,5.2) n=114 sd=0.553 mean=-0.059
+leverage [5.2,5.8) n=109 sd=0.726 mean=+0.029
+leverage [5.8,8.6) n=129 sd=0.588 mean=+0.004
+sector 0 n=60 resid sd=0.591  raw sd=0.737 raw mean=+0.110 loss rate=0.433
+sector 1 n=61 resid sd=0.546  raw sd=0.664 raw mean=+0.162 loss rate=0.344
+sector 2 n=104 resid sd=0.584  raw sd=0.689 raw mean=+0.270 loss rate=0.365
+sector 3 n=74 resid sd=0.686  raw sd=0.721 raw mean=+0.470 loss rate=0.176
+sector 4 n=82 resid sd=0.480  raw sd=0.612 raw mean=+0.223 loss rate=0.354
+sector 5 n=66 resid sd=0.654  raw sd=0.705 raw mean=+0.546 loss rate=0.273
+sector 6 n=56 resid sd=0.613  raw sd=0.670 raw mean=+0.303 loss rate=0.304
+sector 7 n=67 resid sd=0.691  raw sd=0.739 raw mean=+0.345 loss rate=0.254
+cyc=0 leverage [0,4.5) n=112 raw mean=+0.427 raw sd=0.678 loss rate=0.277
+cyc=0 leverage [4.5,5.5) n=134 raw mean=+0.318 raw sd=0.757 loss rate=0.306
+cyc=0 leverage [5.5,10) n=125 raw mean=+0.306 raw sd=0.739 loss rate=0.320
+cyc=1 leverage [0,4.5) n=68 raw mean=+0.374 raw sd=0.610 loss rate=0.250
+cyc=1 leverage [4.5,5.5) n=74 raw mean=+0.165 raw sd=0.678 loss rate=0.311
+cyc=1 leverage [5.5,10) n=57 raw mean=+0.132 raw sd=0.618 loss rate=0.474
+
+== sponsor variance component on residuals: F=1.12 p=0.2254 within sd=0.601 between-sponsor sd=0.086
+   without quartile/first-time/gp in the mean: F=1.24 between-sponsor sd=0.125
+   prior sponsor residual mean (>= 1 earlier known outcomes) vs own residual: n=211 corr=-0.044 (se about 0.069)
+   prior sponsor residual mean (>= 3 earlier known outcomes) vs own residual: n=132 corr=+0.056 (se about 0.087)
+   prior sponsor residual mean (>= 5 earlier known outcomes) vs own residual: n=86 corr=+0.087 (se about 0.108)
+   leave-one-out sponsor residual mean vs own residual: n=556 corr=+0.030

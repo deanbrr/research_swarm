@@ -24,6 +24,10 @@ live_runs/**/.host/token
 live_runs/**/.host/seat_secret
 live_runs/**/tmp/
 
+# live_runs: the scores of fresh worlds that a record's own scoring script writes when it is run again
+live_runs/coinvest-three-arm-test/analysis/worlds/
+live_runs/coinvest-three-arm-test/analysis/worlds_dev/
+
 # live_runs: the papers, pages and data sets the research agents downloaded are other people's
 # work. From the agents' working folders in the two runs that did web research, only their own
 # notebooks and scripts are published.

@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-12-04T06:30:43Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.8",
+  "kind": "result",
+  "subtask": "Red-team test: does the scorecard learner still beat the running loss rate walk-forward when the notes' odds ratios are removed from its prior (prior means zero)?",
+  "result": "Yes, at about 60% of the gain. Same transformed characteristics, same two members and sector effect, prior means zero and prior standard deviations twice the base values: dev walk-forward AUC 0.6522, calibration slope 0.768. Paired gain over the incumbent's dev run (E000001) +0.014703 with year-cluster standard error 0.009352, 6 of 10 years better, against +0.024756 (se 0.013325, 7 of 10 years) for the same learner with the notes as prior (E000014). The functional forms still come from the notes, and the feature list was chosen with all 570 matured outcomes in view.",
+  "rationale": "Scored as E000015; E000014 is the learner with the provenance-weighted prior of M000007. Paired figures in groups/I/seat-8/paired_final.txt.",
+  "refs": [
+    "E000015",
+    "E000014",
+    "M000007"
+  ],
+  "evidence": {
+    "eval_id": "E000015",
+    "split": "train",
+    "cand_id": "d4678c1d1aba",
+    "valid": true,
+    "score": -0.2023739198213204,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.2023739198213204,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.29984124831028314,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "red-team",
+    "prior",
+    "walk-forward"
+  ],
+  "provenance": {
+    "M000007": "own"
+  }
+}

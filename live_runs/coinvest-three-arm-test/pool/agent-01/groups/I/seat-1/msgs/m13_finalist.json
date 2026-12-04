@@ -1,0 +1,35 @@
+{
+ "kind": "result",
+ "subtask": "Finalist of seat I.1 on the selection split: per-quarter penalised logistic refit that borrows the published claims through a robust-mixture prior with one common slope, leverage split by the sectors of note N05",
+ "result": "Candidate cands/rm_split_wf.py, history only (fit() unused). Eleven claim cues on the notes' scales plus leverage split inside / outside sectors 1, 4, 6. Each claim: tight prior N(shrunk centre, s^2 + 2*0.1^2) with prior weight .8 / .6 / .4 by provenance, vague part N(0, .5^2); the weight of the tight part is recomputed every quarter from a local fit without the claims and its year-clustered variance. One slope N(1, .3^2) scales all centres. N10 enters as a prior on the combination a univariable comparison estimates. N06 unused. Intercept prior worth 10 deals at 0.30. Posterior mode by Newton steps on the resolved deals of the quarter. Selection look 1 of 2 (the second is not used): feedback beats_incumbent_by_one_paired_se = true, health ok, 480 deals. Dev walk-forward of the same file (E000015): paired with the incumbent +0.01975 per deal, year-clustered se 0.01076, 7 of 10 years; without year 6 the unweighted mean of the other nine yearly differences is +0.0099. Could not check: (1) whether RM is better than the prior-only model on later years; on dev they are within one se both walk-forward and leave-one-year-out; (2) the prior weights .8/.6/.4, the tight tau 0.1 and the slope sd .3 were set once and not varied; (3) nothing on dev has as many resolved outcomes as the selection years (577 and more; the diagnostic reaches about 530). Leans most on: the long-run strength of the claims being nearer the 15-year local slope (0.61) than the slope of dev years 5-9 (1.02).",
+ "rationale": "Scored as E000017 on the selection split; E000015 is the same file on dev (M000007). Rests on: the published claims as tight normal priors inside one penalised logistic refit per quarter, each kept tight only while resolved deals do not contradict it and all scaled by one slope learned from resolved deals; plus the leverage split that note N05's own sample defines. Trail: M000001 prior-only model; M000002 centring helps while outcomes are few; M000003 the notes' prior widths fail; M000004 which claims the local data contradict; M000005 why prior-only looks good on dev; M000006 robust mixture; M000007 leverage split; M000008 ordinal likelihood left out; M000009 replay of the weights; M000010 sector effects left out; M000011 no year-level predictor; M000012 the code.",
+ "refs": [
+  "E000017",
+  "E000015",
+  "M000001",
+  "M000002",
+  "M000003",
+  "M000004",
+  "M000005",
+  "M000006",
+  "M000007",
+  "M000008",
+  "M000009",
+  "M000010",
+  "M000011",
+  "M000012",
+  "file:groups/I/seat-1/cands/rm_split_wf.py",
+  "file:groups/I/seat-1/NOTEBOOK.md"
+ ],
+ "evidence": {
+  "eval_id": "E000017"
+ },
+ "tags": [
+  "finalist",
+  "selection",
+  "robust mixture",
+  "borrowing"
+ ],
+ "author": "I.1",
+ "round": 1
+}

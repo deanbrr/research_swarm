@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "I.11",
+ "round": 1,
+ "subtask": "With 570 outcomes known, how wide should the prior around the haircut note slopes be, and which box, if the slopes are refitted from history?",
+ "result": "A model-based risk, not a score: the expected squared error of a design's probabilities against the true ones (x 1e4), averaged over the 773 public deals and over the posterior of the logistic model given the 570 outcomes, for six beliefs s0 about how far the haircut schedule may be off (0.03 to 0.25 log odds per standard deviation of a signal). Regret against the best design under each belief: fixed haircut slopes 0.00, 4.08, 11.76, 21.03, 36.12, 51.33; prior sd 0.10 with the box from zero to the note's face value 10.56, 5.06, 1.03, 0.74, 3.90, 8.75; prior sd 0.15 with the box from zero to the haircut slope 17.68, 11.16, 5.75, 4.14, 5.55, 8.67; prior sd 0.075 with the face-value box 5.08, 1.61, 0.06, 1.81, 7.65, 14.82. Fixed slopes are best only if the schedule is nearly exact (s0 0.03); for s0 from 0.05 to 0.15 the sd 0.10 face-value box stays within 5.06 (0.0005 in Brier units) of the best. The analysis describes the state at the first quarter after year 19 and assumes a normal belief; it does not use any held-out outcome.",
+ "rationale": "risk.py computes the table (output risk.txt) from the public table with the fitting code of the candidates; slopes.txt lists the slopes each design holds at that state.",
+ "refs": [
+  "file:groups/I/seat-11/risk.txt",
+  "file:groups/I/seat-11/slopes.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-11/risk.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B risk.py <problem>/data/public/train.npz",
+  "quotes": [
+   "fixed haircut (E2)              0.00     4.08    11.76    21.03    36.12    51.33   max 51.33",
+   "sd 0.100 box [0,face]          10.56     5.06     1.03     0.74     3.90     8.75   max 10.56",
+   "sd 0.150 box [0,haircut]       17.68    11.16     5.75     4.14     5.55     8.67   max 17.68",
+   "sd 0.075 box [0,face]           5.08     1.61     0.06     1.81     7.65    14.82   max 14.82"
+  ]
+ },
+ "tags": [
+  "prior-width",
+  "decision-analysis",
+  "not-a-score"
+ ]
+}

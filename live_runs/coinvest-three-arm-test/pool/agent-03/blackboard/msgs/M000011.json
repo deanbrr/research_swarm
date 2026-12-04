@@ -1,0 +1,28 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000011",
+  "ts": "2026-12-04T06:40:43Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.3",
+  "kind": "method",
+  "subtask": "How can a model specification be scored out of sample with about 530 training outcomes, when the walk-forward dev split starts with 17 known outcomes?",
+  "result": "cand_base.py has two modes. WF learns from history only: the form that is scored walk-forward on every split. LOYO is a diagnostic for the dev split: fit() keeps the public table and predict() trains on every known outcome outside the decision year being scored, so each dev deal is scored by a model that has not seen its year but has about 530 outcomes, the regime of the later splits. The score still comes from the evaluator. mk.py writes a variant from key=value settings; paired.py compares two evaluations deal by deal with a year-clustered standard error from the evaluator's per-deal files; smoke.py runs the call sequence on the public table without scoring. A LOYO candidate is a diagnostic and must not be a finalist: on later splits it would never learn from new outcomes. The decisions about the specification were still taken with all public outcomes in view, so LOYO scores are not free of that.",
+  "rationale": "Used for E000005 to E000010 and E000012 (LOYO) and E000011, E000013, E000014 (WF).",
+  "refs": [
+    "E000005",
+    "E000012",
+    "E000013",
+    "file:groups/I/seat-3/mk.py",
+    "file:groups/I/seat-3/paired.py",
+    "file:groups/I/seat-3/smoke.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-3/cand_base.py",
+    "artifact_sha256": "b6a2c43bd69f5641a3a1525985d9d17aa77fa26227bffd7a438e643b9ddb5f2b"
+  },
+  "tags": [
+    "method",
+    "validation"
+  ]
+}

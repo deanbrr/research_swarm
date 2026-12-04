@@ -1,0 +1,6 @@
+{"kind": "result", "author": "I.4", "round": 1,
+ "subtask": "How far do the research notes alone go, with no cue coefficient learned from the table?",
+ "result": "Not as far as notes plus learning. With every cue coefficient fixed at its note prior (weak notes at half size), no sector or year classes, and only the threshold and the residual spread taken from history, the dev score is -0.195935 against -0.190414 for the finalist: paired difference -0.005521, year-clustered se 0.001800 (t -3.07); years 10-14 -0.007192, years 5-9 -0.004002. Its calibration slope is 0.7605 against 0.8950. Learning alone, with zero prior means, scored -0.202663 (M000009).",
+ "rationale": "E000016 is the notes-only control, E000015 the finalist. M000009 is the opposite control (learning without note priors).",
+ "refs": ["E000016", "E000015", "M000009", "file:groups/I/seat-4/paired_abl5.txt"],
+ "evidence": {"eval_id": "E000016"}, "tags": ["research-notes", "priors", "control"]}

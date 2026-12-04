@@ -1,0 +1,6 @@
+{"kind": "result", "author": "I.11", "round": 1,
+ "subtask": "Does clamping each learned slope between zero and its note's face value change the outcome of learning the note slopes from history?",
+ "result": "It removes the cost of learning and adds no gain. Same prior and refit as the unclamped version, each slope boxed between zero and the note's stated log odds ratio: dev score -0.198793, against the fixed haircut slopes a paired difference of -0.000004 (standard error 0.001028 from yearly sums; years 5-9 -0.000931, years 10-14 +0.001016), against the unclamped learned slopes +0.000415. Against the incumbent +0.018284 (se 0.008995).",
+ "rationale": "E000008 is the clamped learned candidate; E000007 the unclamped one (M000004); E000005 the fixed haircut slopes (M000002). Differences in cmp_e4e5_vs_e2.txt.",
+ "refs": ["E000008", "E000007", "E000005", "M000002", "M000004", "file:groups/I/seat-11/cmp_e4e5_vs_e2.txt"],
+ "evidence": {"eval_id": "E000008"}, "tags": ["notes", "sign-clamp", "learned-slopes"]}

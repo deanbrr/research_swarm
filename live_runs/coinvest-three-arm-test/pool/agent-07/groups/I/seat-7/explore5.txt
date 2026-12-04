@@ -1,0 +1,46 @@
+log multiple: mean 0.305 sd 0.704 skew 0.183 kurt 1.337
+quantiles of multiple: [ 0.12    0.46    0.569   0.798   0.967   0.99    1.0108  1.08    1.18    1.35    1.544   1.83    2.28    3.121   4.3015 20.19  ]
+losers: n=179 mean logM -0.456 sd 0.403 | winners: n=391 mean logM 0.653 sd 0.512
+  [-2.12,-1.91)   4 ####
+  [-1.91,-1.69)   1 #
+  [-1.69,-1.48)   1 #
+  [-1.48,-1.27)   2 ##
+  [-1.27,-1.05)   3 ###
+  [-1.05,-0.84)  10 ##########
+  [-0.84,-0.63)  27 ###########################
+  [-0.63,-0.41)  33 #################################
+  [-0.41,-0.20)  43 ###########################################
+  [-0.20,+0.02)  59 ###########################################################
+  [+0.02,+0.23)  71 #######################################################################
+  [+0.23,+0.44)  89 #########################################################################################
+  [+0.44,+0.66)  65 #################################################################
+  [+0.66,+0.87)  64 ################################################################
+  [+0.87,+1.08)  33 #################################
+  [+1.08,+1.30)  29 #############################
+  [+1.30,+1.51)  10 ##########
+  [+1.51,+1.72)   9 #########
+  [+1.72,+1.94)   4 ####
+  [+1.94,+2.15)   7 #######
+  [+2.15,+2.36)   2 ##
+  [+2.36,+2.58)   0 
+  [+2.58,+2.79)   2 ##
+  [+2.79,+3.01)   2 ##
+
+OLS with year FE: z of each cue for three outcomes: loss (LPM), log multiple (sign flipped), log multiple among winners only, among losers only
+N01 log2(resp/6)         z(loss)=+0.60  z(-logM)=+1.29  z(-logM | winners)=+0.54  z(-logM | losers)=+1.83
+N09 resp missing         z(loss)=-2.31  z(-logM)=-2.37  z(-logM | winners)=-1.39  z(-logM | losers)=+0.88
+N03 quartile step        z(loss)=+1.79  z(-logM)=+3.92  z(-logM | winners)=+3.58  z(-logM | losers)=+1.36
+N04 quartile missing     z(loss)=+1.39  z(-logM)=+1.00  z(-logM | winners)=+0.37  z(-logM | losers)=-1.00
+N05 lev (sect 1,4,6)     z(loss)=+2.51  z(-logM)=+1.72  z(-logM | winners)=-0.16  z(-logM | losers)=+0.17
+N05x lev (other sect)    z(loss)=+0.09  z(-logM)=+0.64  z(-logM | winners)=+0.23  z(-logM | losers)=+1.23
+N07 log prem/log1.25     z(loss)=+3.26  z(-logM)=+4.04  z(-logM | winners)=+2.39  z(-logM | losers)=+0.82
+N02 log2(synd/2)         z(loss)=+3.30  z(-logM)=+3.54  z(-logM | winners)=+1.75  z(-logM | losers)=+1.04
+N12 log2(gp/2)           z(loss)=-3.78  z(-logM)=-3.70  z(-logM | winners)=-0.87  z(-logM | losers)=-1.82
+N10 -log2(days/15)       z(loss)=+0.20  z(-logM)=+0.72  z(-logM | winners)=+0.96  z(-logM | losers)=-0.58
+N11 dtf hinge            z(loss)=+0.27  z(-logM)=+0.80  z(-logM | winners)=+1.04  z(-logM | losers)=+0.24
+residual sd of log multiple (year FE + cues): 0.647
+
+add_ons: distribution [ 95 144 133  89  62  26  15   4   2]
+loss rate by add_ons: [0.589, 0.458, 0.241, 0.202, 0.097, 0.038, 0.0]
+LPM coef of add_ons given cues + year FE: -0.0864 (se 0.0114)
+z of cues for add_ons (OLS, year FE): N01:-1.0 N09:+2.1 N03:-1.6 N04:-1.0 N05:-0.4 N05:-2.2 N07:-3.1 N02:-3.7 N12:+0.8 N10:+1.1 N11:+0.0

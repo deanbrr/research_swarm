@@ -1,0 +1,21 @@
+{
+ "kind": "dead_end",
+ "author": "I.3",
+ "round": 1,
+ "subtask": "Do the research notes taken at face value, with only the intercept learned from outcomes, beat the running loss rate walk-forward?",
+ "result": "No. Eleven usable notes at face value (N06 left out because add_ons is recorded after the decision), intercept refitted every quarter on the known outcomes. Dev score -0.21261 against -0.21708 for the incumbent: paired difference +0.00446 with a year-clustered standard error of 0.01670, ahead in 6 of 10 years. AUC 0.687, but calibration slope 0.443 and expected calibration error 0.123: the notes rank deals usefully and their probabilities are more than twice too extreme.",
+ "rationale": "E000004 is the walk-forward evaluation of c01_notes_face_value.py; E000001 is the incumbent on the same dev deals. The paired difference comes from the evaluator's per-deal files (paired.py, paired_1.txt).",
+ "refs": [
+  "E000004",
+  "E000001",
+  "file:groups/I/seat-3/c01_notes_face_value.py",
+  "file:groups/I/seat-3/paired_1.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000004"
+ },
+ "tags": [
+  "research-notes",
+  "calibration"
+ ]
+}

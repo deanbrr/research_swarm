@@ -1,0 +1,56 @@
+== logistic vs OLS(log multiple) z-values (sign flipped for OLS so that + = more loss)
+intercept    logit beta=-1.250 z=-5.12 | ols beta=+0.513 z(flipped)=-7.76
+resp_log2    logit beta=+0.093 z=+0.69 | ols beta=-0.067 z(flipped)=+1.70
+no_request   logit beta=-0.547 z=-2.43 | ols beta=+0.162 z(flipped)=-2.64
+synd_log2    logit beta=+0.398 z=+3.45 | ols beta=-0.114 z(flipped)=+3.60
+quart_01     logit beta=+0.570 z=+1.83 | ols beta=-0.353 z(flipped)=+4.10
+first_time   logit beta=+0.561 z=+2.00 | ols beta=-0.233 z(flipped)=+2.95
+lev_cyc      logit beta=+0.451 z=+2.72 | ols beta=-0.098 z(flipped)=+2.17
+lev_non      logit beta=+0.022 z=+0.17 | ols beta=-0.010 z(flipped)=+0.29
+prem         logit beta=+0.286 z=+2.76 | ols beta=-0.108 z(flipped)=+3.76
+dtd_halv     logit beta=+0.019 z=+0.13 | ols beta=-0.030 z(flipped)=+0.70
+dtf_hinge    logit beta=-0.039 z=-0.15 | ols beta=-0.027 z(flipped)=+0.36
+gp_log2      logit beta=-0.418 z=-3.62 | ols beta=+0.122 z(flipped)=-3.82
+sector3      logit beta=-0.925 z=-2.77 | ols beta=+0.184 z(flipped)=-2.24
+ols residual sd 0.653, R2 0.159
+
+== within outcome group: corr(log multiple, logistic eta)
+loss=0: n=391 corr=-0.224 (se about 0.051); mean log multiple +0.653 sd 0.512
+loss=1: n=179 corr=-0.123 (se about 0.075); mean log multiple -0.456 sd 0.403
+loss=0: year-demeaned corr(log multiple, eta) = -0.206
+loss=1: year-demeaned corr(log multiple, eta) = -0.148
+distribution of multiple among losses: quantiles [0.12  0.43  0.525 0.69  0.85  0.93  0.99 ]
+distribution of multiple among non-losses: quantiles [ 1.    1.15  1.32  1.67  2.39  3.56 20.19]
+
+== year shock: within-group mean log multiple by year (non-losses / losses) and loss rate
+0 lossrate 0.167 win mean 0.611 loss mean -0.311
+1 lossrate 0.364 win mean 0.708 loss mean -0.594
+2 lossrate 0.429 win mean 0.452 loss mean -0.620
+3 lossrate 0.231 win mean 0.746 loss mean -0.548
+4 lossrate 0.450 win mean 0.572 loss mean -0.532
+5 lossrate 0.226 win mean 0.910 loss mean -0.591
+6 lossrate 0.476 win mean 0.675 loss mean -0.370
+7 lossrate 0.162 win mean 0.795 loss mean -0.211
+8 lossrate 0.366 win mean 0.827 loss mean -0.456
+9 lossrate 0.289 win mean 0.448 loss mean -0.299
+10 lossrate 0.314 win mean 0.550 loss mean -0.470
+11 lossrate 0.350 win mean 0.766 loss mean -0.429
+12 lossrate 0.179 win mean 0.577 loss mean -0.487
+13 lossrate 0.308 win mean 0.567 loss mean -0.318
+14 lossrate 0.333 win mean 0.603 loss mean -0.480
+
+== sponsor effect beyond covariates
+sponsors with known outcomes: 96  sum((sum resid)^2)/sum(var) = 1.441 (1.0 = no sponsor effect)
+sponsors with >=5 known: 42, ratio = 1.599
+simulated ratio under no sponsor effect: mean 0.995 sd 0.199; p(sim >= obs) = 0.022
+without sponsor covariates: ratio = 1.457
+deals with a prior known outcome of the same sponsor: 211; corr(resid, prior mean resid) = -0.049
+with >=3 prior outcomes: 132; corr = 0.081
+sponsor 13: n=41 loss rate 0.463 model mean 0.318
+sponsor 61: n=21 loss rate 0.286 model mean 0.264
+sponsor 35: n=20 loss rate 0.450 model mean 0.353
+sponsor 47: n=19 loss rate 0.158 model mean 0.288
+sponsor 73: n=17 loss rate 0.176 model mean 0.284
+sponsor 91: n=16 loss rate 0.250 model mean 0.384
+sponsor 16: n=16 loss rate 0.125 model mean 0.173
+sponsor 65: n=14 loss rate 0.571 model mean 0.293

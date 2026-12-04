@@ -1,0 +1,37 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-12-04T06:37:55Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.7",
+  "kind": "dead_end",
+  "subtask": "Do sector effects (eight shrunk sector intercepts) add to the note-cue loss model, once the screen that suggested them is repeated under a null?",
+  "result": "Not shown. Sector effects came out of my own screen of about 20 non-note fields (sector 3: z=-2.83). In leave-three-years-out replay they add +0.003010 per deal. Null with the screen repeated: 150 draws, each the best of 20 random 8-level factors by in-sample chi-square, given the same shrunk intercepts: increment mean +0.001465, sd 0.001382, 95th percentile +0.003626, max +0.007268. The real increment exceeds 134 of 150 draws; the real factor's chi-square (14.352 on 7 df) is below the median of the screened random factors (14.834). A screened random factor 'adds' +0.0015 on average, so cross-validating after screening overstates by about half the apparent gain. Sector effects left out of the candidate.",
+  "rationale": "null_sector.py on train.npz; replay diagnostics of an increment, not candidate scores. M000001 holds the screen (sector 3 z=-2.83).",
+  "refs": [
+    "M000001",
+    "file:groups/I/seat-7/null_sector.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-7/null_sector.txt",
+    "artifact_sha256": "066a858e91447e32f2e9095c8ac7ffd37267202791f5c6a9de000b315154cc6c",
+    "quotes": [
+      "block-CV gain without sector effects +0.016224 ; with real sector effects (n=400) +0.019234 ; increment +0.003010",
+      "null (best of 20 random 8-level factors, 150 draws): increment mean=+0.001465 sd=0.001382 p50=+0.001404 p95=+0.003626 max=+0.007268",
+      "null: chi-square of the screened factor mean=15.602 p50=14.834 p95=22.680",
+      "real increment exceeds 134 of 150 null draws",
+      "in-sample chi-square of the real sector factor (7 df): 14.352"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-7/null_sector.py groups/I/seat-7/cand_base.py 150"
+  },
+  "tags": [
+    "screening",
+    "sector",
+    "artificial-skill"
+  ],
+  "provenance": {
+    "M000001": "own"
+  }
+}

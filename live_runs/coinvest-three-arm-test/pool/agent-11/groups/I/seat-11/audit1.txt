@@ -1,0 +1,100 @@
+deals 773 known 570 loss rate known 0.3140
+
+== missing share (all 773) and dtype
+add_ons                  nan 0.263  min 0.000  med 2.000  max 8.000
+advisor_tier             int  nunique 3  min 1  med 2.0  max 3
+auction_rounds           int  nunique 3  min 1  med 2.0  max 3
+board_seats              int  nunique 3  min 0  med 1.0  max 2
+ceo_tenure               nan 0.119  min 0.100  med 6.100  max 42.700
+company_age              int  nunique 96  min 2  med 22.0  max 153
+customer_concentration   nan 0.427  min 2.000  med 14.000  max 90.000
+data_room_size           int  nunique 589  min 88  med 631.0  max 5646
+days_to_decide           int  nunique 51  min 3  med 15.0  max 98
+deal_id                  int  nunique 773  min 0  med 386.0  max 772
+deal_to_fund_ratio       nan 0.000  min 0.008  med 0.059  max 0.400
+deck_pages               int  nunique 87  min 15  med 63.0  max 119
+ebitda_margin            nan 0.035  min 2.000  med 21.750  max 45.100
+employees                int  nunique 672  min 55  med 871.0  max 14653
+entry_multiple           nan 0.000  min 5.000  med 11.000  max 26.700
+fee_terms                int  nunique 3  min 0  med 1.0  max 2
+gp_commitment            nan 0.000  min 0.230  med 2.070  max 10.370
+leverage                 nan 0.000  min 1.700  med 5.000  max 8.800
+loss                     nan 0.263  min 0.000  med 0.000  max 1.000
+management_rollover      nan 0.065  min 0.000  med 34.000  max 93.000
+multiple                 nan 0.263  min 0.120  med 1.350  max 20.190
+outcome_period           int  nunique 61  min -1  med 38.0  max 79
+period                   int  nunique 80  min 0  med 39.0  max 79
+quarter                  int  nunique 4  min 1  med 3.0  max 4
+region                   int  nunique 3  min 0  med 1.0  max 2
+response_days            nan 0.316  min 1.000  med 6.000  max 46.000
+revenue_growth           nan 0.052  min -24.600  med 7.500  max 29.900
+sector                   int  nunique 8  min 0  med 3.0  max 7
+sector_median_multiple   nan 0.000  min 7.200  med 11.100  max 14.900
+site_visits              int  nunique 7  min 0  med 1.0  max 6
+sponsor                  int  nunique 106  min 1  med 61.0  max 125
+sponsor_prior_quartile   nan 0.219  min 1.000  med 3.000  max 4.000
+syndicate_breadth        int  nunique 18  min 1  med 3.0  max 20
+year                     int  nunique 20  min 0  med 9.0  max 19
+
+== loss rate by decision year (known years)
+year  0  n  42  loss rate 0.167  mean multiple 2.021
+year  1  n  33  loss rate 0.364  mean multiple 2.351
+year  2  n  42  loss rate 0.429  mean multiple 1.269
+year  3  n  39  loss rate 0.231  mean multiple 1.978
+year  4  n  40  loss rate 0.450  mean multiple 1.324
+year  5  n  31  loss rate 0.226  mean multiple 2.431
+year  6  n  42  loss rate 0.476  mean multiple 1.503
+year  7  n  37  loss rate 0.162  mean multiple 2.282
+year  8  n  41  loss rate 0.366  mean multiple 2.158
+year  9  n  45  loss rate 0.289  mean multiple 1.421
+year 10  n  35  loss rate 0.314  mean multiple 1.463
+year 11  n  40  loss rate 0.350  mean multiple 1.955
+year 12  n  28  loss rate 0.179  mean multiple 1.752
+year 13  n  39  loss rate 0.308  mean multiple 1.544
+year 14  n  36  loss rate 0.333  mean multiple 1.552
+deals per year 15-19: [38, 40, 37, 38, 50]
+
+== one-signal logit fits on known outcomes, note scale: slope (se) z | note log-OR | first half yrs0-7 | second half yrs8-14
+half sizes 306 264
+N01 log2(resp/6) [asked]         n 385  b +0.185 (0.113) z +1.64 | note +0.405 | h1 +0.237 (0.148) | h2 +0.080 (0.177) | sd(x) 0.953
+N02 log2(synd/2)                 n 570  b +0.380 (0.100) z +3.82 | note +0.916 | h1 +0.488 (0.137) | h2 +0.252 (0.146) | sd(x) 0.952
+N03 (quartile-1)/3 [has prior]   n 426  b +0.659 (0.292) z +2.26 | note +0.788 | h1 +0.636 (0.415) | h2 +0.691 (0.418) | sd(x) 0.370
+N04 first-time (quartile nan)    n 570  b +0.368 (0.202) z +1.82 | note -0.357 | h1 +0.475 (0.271) | h2 +0.232 (0.306) | sd(x) 0.435
+N05 leverage turns               n 570  b +0.246 (0.091) z +2.70 | note +0.405 | h1 +0.030 (0.123) | h2 +0.505 (0.140) | sd(x) 1.012
+N07 log(prem)/log1.25            n 570  b +0.332 (0.094) z +3.54 | note +0.336 | h1 +0.254 (0.127) | h2 +0.425 (0.141) | sd(x) 0.998
+N08 rollover/10                  n 535  b +0.035 (0.051) z +0.68 | note -0.223 | h1 +0.081 (0.069) | h2 -0.022 (0.076) | sd(x) 1.805
+N09 no request (resp nan)        n 570  b -0.632 (0.205) z -3.08 | note -0.431 | h1 -0.987 (0.283) | h2 -0.203 (0.301) | sd(x) 0.468
+N10 -log2(days_to_decide)        n 570  b +0.232 (0.120) z +1.94 | note +0.336 | h1 +0.388 (0.158) | h2 +0.006 (0.188) | sd(x) 0.757
+N11 clip(ratio,.10,.20)/.05      n 570  b -0.019 (0.247) z -0.08 | note +0.470 | h1 -0.075 (0.357) | h2 +0.035 (0.341) | sd(x) 0.367
+N12 log2(gp_commitment)          n 570  b -0.396 (0.107) z -3.71 | note -0.799 | h1 -0.376 (0.148) | h2 -0.421 (0.155) | sd(x) 0.865
+
+N01+N09 joint: slope per doubling +0.185 (0.113), no-request vs 6-day -0.604 (0.206)
+N03+N04 joint: bottom vs top +0.659 (0.292), first-time vs top-quartile +0.708 (0.256)
+  quartile 1 n 108 loss 0.194
+  quartile 2 n 102 loss 0.294
+  quartile 3 n 115 loss 0.365
+  quartile 4 n 101 loss 0.317
+  first-time n 144 loss 0.375 ; established n 426 loss 0.293
+  no request n 185 loss 0.227 ; asked n 385 loss 0.356
+
+== N05 leverage slope by sector group (note sample: sectors 1,4,6)
+  sectors 1,4,6  n 199  slope/turn +0.497 (0.158)  loss rate 0.337
+  other sectors  n 371  slope/turn +0.110 (0.114)  loss rate 0.302
+  sector 0 n  60 loss 0.433 lev slope +0.399 (0.296) mean lev 5.06
+  sector 1 n  61 loss 0.344 lev slope +0.877 (0.324) mean lev 4.94
+  sector 2 n 104 loss 0.365 lev slope +0.131 (0.205) mean lev 5.08
+  sector 3 n  74 loss 0.176 lev slope +0.195 (0.288) mean lev 4.93
+  sector 4 n  82 loss 0.354 lev slope +0.528 (0.238) mean lev 4.98
+  sector 5 n  66 loss 0.273 lev slope +0.159 (0.273) mean lev 4.87
+  sector 6 n  56 loss 0.304 lev slope +0.026 (0.296) mean lev 4.74
+  sector 7 n  67 loss 0.254 lev slope -0.558 (0.334) mean lev 5.08
+
+== N11 shape: loss rate by deal_to_fund_ratio bin
+  (0.000, 0.050] n 217 loss 0.336
+  (0.050, 0.100] n 242 loss 0.298
+  (0.100, 0.125] n  59 loss 0.271
+  (0.125, 0.150] n  23 loss 0.391
+  (0.150, 0.175] n  16 loss 0.375
+  (0.175, 0.200] n   5 loss 0.200
+  (0.200, 0.250] n   5 loss 0.200
+  (0.250, 0.410] n   3 loss 0.333

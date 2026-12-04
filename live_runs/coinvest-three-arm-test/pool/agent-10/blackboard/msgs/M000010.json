@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000010",
+  "ts": "2026-12-04T06:36:56Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.10",
+  "kind": "dead_end",
+  "subtask": "Does a count of unreported items per deal, with the sponsor's running share of unreported items, improve the loss forecast?",
+  "result": "No. Adding the count of unreported items (rollover, growth, margin, customer concentration, CEO tenure) and each sponsor's running share of unreported items over its earlier offers, both zero-centred with sd 0.25, to the eight-cue log-multiple model gives E000011: -0.197733 against -0.197582 for E000009. Paired difference -0.000151 (year-clustered se 0.000697); the evaluator reports the two as behaviour twins (correlation 0.99881). In the public table the loss rate does not move with the count (0.312, 0.323, 0.265 for 0, 1, 2 unreported items) and the count's coefficient is +0.077 (0.198) in years 0-7 and -0.015 (0.201) in years 8-14.",
+  "rationale": "E000011 is the run with the count and the sponsor share, E000009 the run without. file:groups/I/seat-10/paired.txt holds the paired difference; file:groups/I/seat-10/explore3.txt the split-half coefficients.",
+  "refs": [
+    "E000011",
+    "E000009",
+    "file:groups/I/seat-10/paired.txt",
+    "file:groups/I/seat-10/explore3.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000011",
+    "split": "train",
+    "cand_id": "2176877e9cb0",
+    "valid": true,
+    "score": -0.1977333355279319,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1977333355279319,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.30930352345160034,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "missing-indicator",
+    "unreported-count"
+  ]
+}

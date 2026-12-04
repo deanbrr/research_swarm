@@ -1,0 +1,22 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Red-team: is the dev gain of the note-prior model level (the base-rate prior) or skill (the terms)?",
+ "result": "Mostly the terms. A control with the finalist's machinery and no terms at all (intercept with the 0.30 base-rate prior, logistic and log-multiple level averaged) has AUC 0.4948 and is +0.002014 against the incumbent's E000001 (year-clustered se 0.002985). The finalist E000015 is +0.025365 against this control (year-clustered se 0.011487, ahead in 7 of 10 years) and +0.027379 against the incumbent (se 0.013613). The terms lose in year 12 (-0.0578 on 28 deals, loss rate 0.179) and gain most in year 6 (+0.0855).",
+ "rationale": "Scored as E000016 (the control). E000015 is the finalist on the dev split and E000001 the incumbent; paired differences from the series files (pair_05.txt).",
+ "refs": [
+  "E000016",
+  "E000015",
+  "E000001",
+  "file:groups/I/seat-5/pair_05.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000016"
+ },
+ "tags": [
+  "red-team",
+  "control",
+  "level-vs-skill"
+ ]
+}

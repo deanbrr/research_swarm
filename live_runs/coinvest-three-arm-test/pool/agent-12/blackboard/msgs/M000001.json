@@ -1,0 +1,36 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000001",
+  "ts": "2026-12-04T06:28:21Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.12",
+  "kind": "fact",
+  "subtask": "Which of the twelve research notes does the public table (570 known outcomes, years 0-14) support, and at what size?",
+  "result": "Multivariate logit of loss on the eleven decision-time note signals, coefficient (se) against the note's log odds ratio: response_days per doubling 0.099 (0.135) vs 0.405; no request -0.560 (0.223) vs -0.431; syndicate breadth per doubling 0.370 (0.114) vs 0.916; prior quartile bottom-vs-top 0.544 (0.308) vs 0.788; first-time sponsor +0.241 (0.221) vs -0.357; leverage per turn 0.175 (0.099) vs 0.405; entry premium per 25% 0.291 (0.104) vs 0.336; rollover per 10 points +0.031 (0.054) vs -0.223; decision window per halving 0.015 (0.151) vs 0.336; deal-to-fund hinge 0.005 (0.261) vs 0.470; GP commitment per doubling -0.420 (0.114) vs -0.799. Columns of the quoted lines: coefficient, se, z, note value, (coefficient - note)/se. N06 (add_ons) is recorded after the decision and is not in `current`.",
+  "rationale": "Computed by explore2.py on train.npz; output in explore2.txt. In-sample coefficients, not a score.",
+  "refs": [
+    "file:groups/I/seat-12/explore2.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-12/explore2.txt",
+    "artifact_sha256": "360bf1e7fa0fdbf74ca78efd2f97ba85930d2fc7c26a0c64ebdd8633d4dbb285",
+    "quotes": [
+      "lrd 0.099 0.135 0.73 0.405 -2.26",
+      "lsb 0.370 0.114 3.26 0.916 -4.81",
+      "first 0.241 0.221 1.09 -0.357 2.71",
+      "prem 0.291 0.104 2.80 0.336 -0.44",
+      "roll 0.031 0.054 0.57 -0.223 4.67",
+      "ldd 0.015 0.151 0.10 0.336 -2.12",
+      "dfr 0.005 0.261 0.02 0.470 -1.79",
+      "lgp -0.420 0.114 -3.70 -0.799 3.34"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-12/explore2.py"
+  },
+  "tags": [
+    "notes",
+    "logit",
+    "public-table"
+  ]
+}

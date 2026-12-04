@@ -1,0 +1,6 @@
+<record>/pool\agent-04\groups\I\seat-4\paired.py:36: RuntimeWarning: invalid value encountered in scalar divide
+  print(f"{eid} minus {ref_id}: n={n} mean {a.mean():.6f} vs {b.mean():.6f}; diff {diff.mean():+.6f}, cluster se {se:.6f}, t {diff.mean() / se:+.2f}; "
+E000004 minus E000001: n=374 mean -0.191710 vs -0.217077; diff +0.025367, cluster se 0.013139, t +1.93; years 10-14 diff +0.011269 (mean -0.200509); years 5-9 diff +0.038169
+   by year: 5:-0.0064 6:+0.1006 7:+0.0168 8:+0.0542 9:+0.0134 10:-0.0107 11:+0.0374 12:-0.0513 13:+0.0305 14:+0.0314
+E000002 minus E000001: n=374 mean -0.217077 vs -0.217077; diff +0.000000, cluster se 0.000000, t +nan; years 10-14 diff +0.000000 (mean -0.211778); years 5-9 diff +0.000000
+   by year: 5:+0.0000 6:+0.0000 7:+0.0000 8:+0.0000 9:+0.0000 10:+0.0000 11:+0.0000 12:+0.0000 13:+0.0000 14:+0.0000

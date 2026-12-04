@@ -1,0 +1,29 @@
+{
+ "kind": "fact",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Does the deal mix drift across decision years, and does the model's yearly mean probability follow the realised loss rate?",
+ "result": "The mix drifts. From decision year 12 the finalist's mean probability sits above the running loss rate: 0.399, 0.379, 0.361 in years 12-14 against a running rate of about 0.318, while the realised loss rates were 0.179, 0.308, 0.333. Over years 5-14 the yearly deviation of the mean probability from the running rate correlates 0.174 with the realised deviation (10 years: not resolvable). The main mover is the sponsor quartile mix, which worsens from year 11 (trend t 4.19 over 20 years), with fewer first-time sponsors late (0.08 in years 17-19).",
+ "rationale": "Table by yearmix.py (yearmix.txt): the finalist's probabilities on the public quarters, no score. Yearly term means are in drift.txt (drift.py). This is the open risk of the finalist E000015 on later data.",
+ "refs": [
+  "file:groups/I/seat-5/yearmix.txt",
+  "file:groups/I/seat-5/drift.txt",
+  "E000015"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-5/yearmix.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/yearmix.py > groups/I/seat-5/yearmix.txt",
+  "quotes": [
+   "12  28   0.399   0.185   0.319   0.179",
+   "13  39   0.379   0.176   0.318   0.308",
+   "14  36   0.361   0.159   0.318   0.333",
+   "corr over years 5-14 of (mean p - running rate) with (loss rate - running rate): 0.174"
+  ]
+ },
+ "tags": [
+  "drift",
+  "calibration",
+  "sponsor_prior_quartile",
+  "vintage"
+ ]
+}

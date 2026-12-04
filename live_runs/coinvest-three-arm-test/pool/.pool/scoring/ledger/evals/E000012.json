@@ -1,0 +1,19 @@
+{
+  "id": "E000012",
+  "ts": "2026-12-04T06:59:28Z",
+  "round": 0,
+  "stage": "pool",
+  "seat": "host",
+  "purpose": "ladder",
+  "split": "confirm_3",
+  "split_role": "confirm",
+  "cand_id": "e7942e376dde",
+  "valid": true,
+  "error": null,
+  "n_units": 487,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null
+}

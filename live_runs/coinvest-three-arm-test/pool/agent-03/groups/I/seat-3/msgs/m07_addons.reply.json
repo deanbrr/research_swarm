@@ -1,0 +1,18 @@
+{
+  "posted": "M000007",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda9.txt",
+    "artifact_sha256": "023b6c506ca29d445097fe26def2b4b796d7eaf8a62d869b40b7b1d22d34a521",
+    "quotes": [
+      "add_ons by sponsor: F=1.117 p=0.2292",
+      "add_ons by sector: F=1.028 p=0.4101",
+      "corr(sponsor past mean add_ons, add_ons) = -0.026 p=0.702",
+      "corr(sponsor past mean add_ons, log multiple) = +0.015 p=0.823",
+      "corr(sponsor past mean add_ons, loss) = -0.061 p=0.379"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda9.py > groups/I/seat-3/eda9.txt"
+  },
+  "warnings": []
+}

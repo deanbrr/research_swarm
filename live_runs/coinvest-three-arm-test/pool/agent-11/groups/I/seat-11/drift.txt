@@ -1,0 +1,59 @@
+feature: slope on year (se) t | between-year share of variance | haircut tilt contribution per year-trend
+n01  -0.0073 (0.0050) t -1.47 | between-year share 0.054 (F 2.25, p 0.0018) | tilt trend/yr -0.0024
+n09  -0.0042 (0.0029) t -1.48 | between-year share 0.019 (F 0.78, p 0.7281) | tilt trend/yr +0.0015
+n02  -0.0079 (0.0058) t -1.36 | between-year share 0.021 (F 0.87, p 0.6238) | tilt trend/yr -0.0027
+n03  +0.0086 (0.0020) t +4.36 | between-year share 0.070 (F 2.98, p 0.0000) | tilt trend/yr +0.0056
+n04  -0.0076 (0.0025) t -3.02 | between-year share 0.071 (F 3.04, p 0.0000) | tilt trend/yr +0.0011
+n05  +0.0057 (0.0063) t +0.91 | between-year share 0.022 (F 0.87, p 0.6182) | tilt trend/yr +0.0010
+n07  -0.0095 (0.0061) t -1.56 | between-year share 0.025 (F 1.00, p 0.4607) | tilt trend/yr -0.0026
+n08  +0.0178 (0.0109) t +1.64 | between-year share 0.013 (F 0.51, p 0.9576) | tilt trend/yr -0.0015
+n10  -0.0071 (0.0046) t -1.54 | between-year share 0.022 (F 0.90, p 0.5862) | tilt trend/yr -0.0009
+n11  +0.0030 (0.0024) t +1.26 | between-year share 0.030 (F 1.22, p 0.2363) | tilt trend/yr +0.0012
+n12  -0.0066 (0.0053) t -1.25 | between-year share 0.034 (F 1.38, p 0.1280) | tilt trend/yr +0.0020
+
+yearly mean of the haircut tilt (centred on all 773 deals) and its parts with the largest between-year share
+year  0 n 42 tilt +0.091 | n02 +0.020 n12 +0.029 n05 +0.000 n07 +0.024 n01 +0.034 n09 -0.023 n03 -0.024 n04 +0.008 n08 +0.010 n10 +0.001 n11 +0.013 | loss 0.167
+year  1 n 33 tilt +0.169 | n02 +0.071 n12 -0.054 n05 -0.008 n07 +0.047 n01 +0.092 n09 -0.017 n03 +0.033 n04 -0.012 n08 +0.031 n10 +0.026 n11 -0.039 | loss 0.364
+year  2 n 42 tilt +0.070 | n02 -0.017 n12 +0.097 n05 -0.024 n07 -0.026 n01 +0.044 n09 +0.036 n03 +0.012 n04 -0.013 n08 -0.005 n10 +0.001 n11 -0.033 | loss 0.429
+year  3 n 39 tilt -0.094 | n02 +0.032 n12 -0.100 n05 -0.010 n07 +0.014 n01 +0.049 n09 -0.052 n03 -0.055 n04 -0.017 n08 +0.022 n10 +0.011 n11 +0.012 | loss 0.231
+year  4 n 40 tilt +0.055 | n02 +0.063 n12 -0.050 n05 -0.003 n07 +0.024 n01 +0.077 n09 +0.006 n03 -0.070 n04 -0.012 n08 +0.020 n10 +0.010 n11 -0.009 | loss 0.450
+year  5 n 31 tilt -0.292 | n02 -0.057 n12 +0.045 n05 -0.027 n07 -0.031 n01 -0.155 n09 +0.009 n03 -0.093 n04 -0.011 n08 +0.014 n10 -0.006 n11 +0.020 | loss 0.226
+year  6 n 42 tilt +0.015 | n02 +0.068 n12 -0.048 n05 +0.028 n07 -0.006 n01 +0.034 n09 -0.040 n03 -0.040 n04 +0.015 n08 +0.003 n10 +0.016 n11 -0.016 | loss 0.476
+year  7 n 37 tilt -0.207 | n02 -0.028 n12 -0.040 n05 +0.020 n07 +0.060 n01 -0.067 n09 -0.042 n03 -0.090 n04 -0.016 n08 +0.010 n10 -0.021 n11 +0.005 | loss 0.162
+year  8 n 41 tilt -0.121 | n02 +0.006 n12 +0.000 n05 -0.004 n07 +0.002 n01 -0.004 n09 +0.025 n03 -0.072 n04 -0.011 n08 -0.029 n10 -0.003 n11 -0.032 | loss 0.366
+year  9 n 45 tilt -0.142 | n02 -0.027 n12 -0.032 n05 -0.020 n07 +0.031 n01 -0.058 n09 +0.010 n03 -0.026 n04 +0.009 n08 -0.008 n10 +0.004 n11 -0.025 | loss 0.289
+year 10 n 35 tilt -0.069 | n02 -0.087 n12 +0.032 n05 +0.013 n07 +0.000 n01 -0.061 n09 +0.011 n03 -0.026 n04 +0.015 n08 -0.001 n10 -0.004 n11 +0.039 | loss 0.314
+year 11 n 40 tilt +0.003 | n02 -0.058 n12 +0.010 n05 +0.017 n07 +0.013 n01 -0.054 n09 +0.006 n03 +0.062 n04 +0.014 n08 -0.006 n10 -0.021 n11 +0.020 | loss 0.350
+year 12 n 28 tilt +0.260 | n02 +0.058 n12 -0.010 n05 -0.020 n07 +0.110 n01 +0.027 n09 +0.023 n03 +0.057 n04 +0.006 n08 +0.007 n10 +0.019 n11 -0.017 | loss 0.179
+year 13 n 39 tilt +0.150 | n02 +0.092 n12 -0.028 n05 -0.004 n07 -0.047 n01 +0.040 n09 +0.003 n03 +0.075 n04 -0.013 n08 -0.009 n10 +0.022 n11 +0.018 | loss 0.308
+year 14 n 36 tilt +0.011 | n02 -0.015 n12 +0.062 n05 -0.050 n07 +0.005 n01 +0.001 n09 +0.004 n03 +0.002 n04 -0.041 n08 +0.032 n10 -0.000 n11 +0.011 | loss 0.333
+year 15 n 38 tilt +0.155 | n02 -0.022 n12 -0.007 n05 +0.025 n07 -0.048 n01 +0.073 n09 -0.000 n03 +0.089 n04 -0.003 n08 -0.020 n10 +0.005 n11 +0.062 | loss pending
+year 16 n 40 tilt -0.039 | n02 -0.027 n12 -0.008 n05 +0.037 n07 -0.053 n01 -0.017 n09 +0.006 n03 +0.070 n04 +0.010 n08 -0.020 n10 -0.024 n11 -0.013 | loss pending
+year 17 n 37 tilt -0.248 | n02 +0.006 n12 +0.022 n05 -0.040 n07 -0.111 n01 -0.114 n09 +0.016 n03 +0.001 n04 +0.020 n08 -0.003 n10 -0.018 n11 -0.028 | loss pending
+year 18 n 38 tilt +0.180 | n02 -0.023 n12 +0.071 n05 +0.054 n07 +0.007 n01 +0.065 n09 -0.000 n03 +0.044 n04 +0.021 n08 -0.023 n10 -0.018 n11 -0.016 | loss pending
+year 19 n 50 tilt +0.066 | n02 -0.042 n12 +0.012 n05 +0.004 n07 +0.008 n01 -0.021 n09 +0.020 n03 +0.044 n04 +0.020 n08 -0.008 n10 +0.004 n11 +0.026 | loss pending
+sd of yearly mean tilt 0.1514 ; expected from deal-level sd 0.7892 over ~39 deals: 0.1269
+correlation of yearly mean tilt with yearly loss rate (15 years): 0.185
+regression of yearly logit loss rate on yearly mean tilt: slope +0.561 (se 0.917)
+
+other time-varying fields: sector_median_multiple, entry_multiple by year
+year  0 smm 12.21 em 12.61 lev 5.01 synd 4.14 gp 2.10 days 16.5 resp 9.8 noask 0.38 firsttime 0.17
+year  1 smm 13.06 em 13.83 lev 4.96 synd 4.61 gp 2.87 days 15.2 resp 11.4 noask 0.36 firsttime 0.30
+year  2 smm 11.45 em 11.47 lev 4.86 synd 3.93 gp 1.86 days 18.3 resp 8.6 noask 0.21 firsttime 0.31
+year  3 smm 10.46 em 10.90 lev 4.95 synd 4.15 gp 2.88 days 16.1 resp 9.7 noask 0.46 firsttime 0.33
+year  4 smm 10.62 em 11.21 lev 4.99 synd 4.42 gp 2.52 days 15.9 resp 9.9 noask 0.30 firsttime 0.30
+year  5 smm 10.12 em 10.05 lev 4.84 synd 4.23 gp 2.01 days 17.5 resp 5.2 noask 0.29 firsttime 0.29
+year  6 smm 11.08 em 11.29 lev 5.17 synd 4.88 gp 2.63 days 15.8 resp 9.5 noask 0.43 firsttime 0.12
+year  7 smm 11.45 em 12.18 lev 5.12 synd 3.57 gp 2.48 days 18.8 resp 6.1 noask 0.43 firsttime 0.32
+year  8 smm 10.53 em 10.69 lev 4.98 synd 4.07 gp 2.34 days 16.3 resp 7.2 noask 0.24 firsttime 0.29
+year  9 smm 11.08 em 11.56 lev 4.88 synd 3.78 gp 2.58 days 16.7 resp 7.1 noask 0.29 firsttime 0.16
+year 10 smm 10.91 em 11.08 lev 5.08 synd 3.54 gp 2.16 days 16.9 resp 6.3 noask 0.29 firsttime 0.11
+year 11 smm 11.16 em 11.56 lev 5.11 synd 3.42 gp 2.31 days 18.1 resp 6.2 noask 0.30 firsttime 0.12
+year 12 smm 13.01 em 14.62 lev 4.89 synd 4.68 gp 2.32 days 15.6 resp 9.1 noask 0.25 firsttime 0.18
+year 13 smm 11.53 em 11.43 lev 4.98 synd 4.69 gp 2.61 days 14.6 resp 8.1 noask 0.31 firsttime 0.31
+year 14 smm 12.30 em 12.59 lev 4.71 synd 3.78 gp 2.11 days 16.8 resp 9.0 noask 0.31 firsttime 0.50
+year 15 smm 11.67 em 11.41 lev 5.16 synd 3.76 gp 2.31 days 16.1 resp 10.0 noask 0.32 firsttime 0.24
+year 16 smm 12.00 em 11.74 lev 5.22 synd 3.67 gp 2.41 days 18.6 resp 7.8 noask 0.30 firsttime 0.15
+year 17 smm 9.99 em 9.31 lev 4.76 synd 3.97 gp 2.23 days 19.2 resp 5.9 noask 0.27 firsttime 0.08
+year 18 smm 9.44 em 9.64 lev 5.33 synd 3.95 gp 2.00 days 20.2 resp 10.6 noask 0.32 firsttime 0.08
+year 19 smm 9.78 em 10.06 lev 5.03 synd 3.84 gp 2.19 days 16.2 resp 7.4 noask 0.26 firsttime 0.08

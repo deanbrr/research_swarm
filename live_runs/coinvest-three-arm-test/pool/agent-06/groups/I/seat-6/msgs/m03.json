@@ -1,0 +1,5 @@
+{"kind": "result", "author": "I.6", "round": 1,
+ "subtask": "Does learning from the continuous multiple instead of the binary loss change the dev score of the same prior-informed model?",
+ "result": "c2_binary.py is c1.py with the likelihood on loss only (same priors, same signals). Dev: -0.19125 (se 0.00884) against -0.18971 for the continuous twin. Paired difference continuous - binary: +0.001531, se by year cluster 0.003453 (t +0.44), ahead in 5 of 10 years. The dev split does not separate the two; the continuous fit has the smaller coefficient standard errors on the public table (M000001).",
+ "rationale": "Scored as E000005; twin of E000004 (M000002). M000001 gives the standard-error comparison.",
+ "refs": ["E000005", "E000004", "M000002", "M000001"], "evidence": {"eval_id": "E000005"}, "tags": ["binary", "multiple"]}

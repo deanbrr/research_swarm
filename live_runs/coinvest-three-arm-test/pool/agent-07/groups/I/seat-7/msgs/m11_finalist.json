@@ -1,0 +1,32 @@
+{
+ "kind": "result",
+ "author": "I.7",
+ "round": 1,
+ "subtask": "Finalist of seat I.7 on the selection split: probability that a co-investment loses capital, from research notes used as priors and an amplitude damped to the out-of-sample reliability slope",
+ "result": "Candidate finalist.py: p = r + a*d. r = loss rate among the outcomes known so far (the incumbent). d = centred departure from a logistic model of the 12 cues the research notes name, each coefficient starting at its note's log-odds (N02 and N12, from 64 and 48 deals, at half) with the weight of min(note sample, 400/100/40) deals by relevance class, updated on the outcomes known in history; the intercept is reset so the mean forecast over the last eight quarters equals r. a = slope of (loss - r) on d from leave-one-decision-year-out forecasts inside the known history, shrunk to 1 with the weight of 100 deals, capped at 1, issued at 0.9. No fit(): walk-forward on every split. Selection split (E000012, 480 deals, one of two looks used, the other left unused): coarse score -0.1932977423 against run_best_before -0.2132940604, beats_incumbent_by_one_paired_se true, health ok. Dev (E000011): -0.197109; paired against the incumbent's E000001: +0.019968 per deal, yearly sums positive in 9 of 10 years, t over years +2.385; calibration intercept -0.006, slope 0.935. Not in the candidate: sector effects (M000006) and a sponsor effect (M000009), neither cleared a null with the screen repeated; N06 add-ons (known only after the decision).",
+ "rationale": "The finalist rests on the research notes taken as priors that the outcomes in history then correct, and on three forecast-verification methods: departures centred on the running rate, an amplitude damped to an out-of-sample reliability slope, and a no-skill null with the screening repeated to decide what stays out. E000012 is the selection evaluation and E000011 the dev evaluation of the same file; E000001 the incumbent's dev reference; M000001 the check of the notes on the public table; M000004 the reliability-slope check; M000005 the whole-pipeline null; M000007 the same model before the file was cleaned (E000009, identical dev score); M000008 the within-year check; M000006, M000009 and M000010 the two effects left out.",
+ "refs": [
+  "E000012",
+  "E000011",
+  "E000001",
+  "M000001",
+  "M000004",
+  "M000005",
+  "M000006",
+  "M000007",
+  "M000008",
+  "M000009",
+  "M000010",
+  "file:groups/I/seat-7/cands/finalist.py",
+  "file:groups/I/seat-7/pairs_finalist.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000012"
+ },
+ "tags": [
+  "finalist",
+  "notes-as-priors",
+  "reliability-slope",
+  "selection"
+ ]
+}

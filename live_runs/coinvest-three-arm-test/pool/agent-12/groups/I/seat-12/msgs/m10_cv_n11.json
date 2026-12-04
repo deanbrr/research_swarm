@@ -1,0 +1,21 @@
+{
+ "kind": "fact",
+ "author": "I.12",
+ "round": 1,
+ "subtask": "Does the deal-to-fund hinge of note N11 help when the model is trained on about 530 outcomes (leave-one-year-out on the public table)?",
+ "result": "No. In the leave-one-year-out diagnostic (cross-validated, not walk-forward) removing the hinge changes the score by +0.00038 per deal (year-cluster se 0.00037) against the run that keeps it with prior mean 0.35, sd 0.25.",
+ "rationale": "E000014 is the diagnostic without the hinge, E000011 the diagnostic with it. Replicates M000007 (walk-forward ablation, +0.00052) in the data-rich regime.",
+ "refs": [
+  "E000014",
+  "E000011",
+  "M000007"
+ ],
+ "evidence": {
+  "eval_id": "E000014"
+ },
+ "tags": [
+  "N11",
+  "leave-one-year-out",
+  "diagnostic"
+ ]
+}

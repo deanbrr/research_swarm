@@ -1,0 +1,12 @@
+config overrides: {'ss_discount': 0.5, 'a_scale': 0.9}
+real: gain=+0.019968 t_year=+2.385 b=+1.145
+  done 50
+  done 100
+  done 150
+  done 200
+  done 250
+  done 300
+null (outcomes shuffled within decision year, 300 draws): gain mean=-0.003255 sd=0.003007 p95=+0.000857 p99=+0.002857 max=+0.004495
+null: t_year mean=-1.089 p95=+0.353 max=+1.903 ; slope b mean=-0.000
+real gain exceeds 300 of 300 null draws
+real t_year exceeds 300 of 300 null draws

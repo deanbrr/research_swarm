@@ -1,0 +1,21 @@
+{
+ "kind": "dead_end",
+ "author": "I.6",
+ "round": 1,
+ "subtask": "Can the sector effects be dropped from the walk-forward location model?",
+ "result": "No. c7_nosector.py (the year-effect model without the eight shrunk sector effects) scores -0.190914 on dev against -0.188698 with them: paired difference -0.002216, se by year cluster 0.001171 (t -1.89), ahead in 3 of 10 years, auc 0.7010 against 0.7112. On the public table the sector dummies are jointly significant for log(multiple) (F=2.83, p=0.0067; business services and consumer staples above software).",
+ "rationale": "E000010 is the run without sector effects, E000008 (M000006) the run with them; F test in explore6.txt (M000007).",
+ "refs": [
+  "E000010",
+  "E000008",
+  "M000006",
+  "M000007"
+ ],
+ "evidence": {
+  "eval_id": "E000010"
+ },
+ "tags": [
+  "sector",
+  "ablation"
+ ]
+}

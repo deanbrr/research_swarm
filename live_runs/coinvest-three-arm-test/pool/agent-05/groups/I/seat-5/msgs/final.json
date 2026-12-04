@@ -1,0 +1,33 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Finalist of seat I.5 (independent arm): what does a walk-forward loss-probability model with note-centred priors, a logistic and log-multiple average and sector effects score on the selection split?",
+ "result": "Finalist: groups/I/seat-5/cands/final_avg_sector_pruned/candidate.py. It learns from history alone (no fit). Ten note terms with Gaussian priors on the log-odds scale, centred on the research notes and weighted by each note's design: response days per doubling 0.405 sd 0.15 (N01); no request -0.431 sd 0.15 (N09); syndicate breadth per doubling 0.30 sd 0.30 (N02, shrunk hard); sponsor quartile step 0.263 sd 0.10 (N03); first-time sponsor 0 sd 0.30 (N04 not carried over); leverage per turn 0.405 sd 0.15 in the note's three sectors and 0.20 sd 0.20 elsewhere (N05); entry premium per 25% 0.336 sd 0.10 (N07); deal-to-fund excess per 5 points 0.47 sd 0.15 (N11); gp commitment per doubling -0.20 sd 0.30 (N12). Eight sector effects with prior 0 sd 0.30. Every quarter two posteriors are refitted on the outcomes known by then, a logistic regression of the loss flag and a linear regression of log(multiple) with a logistic link, and their log-odds are averaged. Dropped after testing: decision window (N10), management rollover (N08), not-reported flags, fee terms, site visits, board seats, data-room size, deck pages. Selection look (one of two used): valid, health gates passed, feedback.beats_incumbent_by_one_paired_se = true. Dev split, same file (E000015): AUC 0.7100, calibration slope 0.984; +0.027379 against the incumbent (year-clustered se 0.013613), of which +0.025365 is against a level-only control (se 0.011487). Not checked: whether the model's higher level in late decision years (worsening sponsor quartile mix) shows up in losses; whether N01 and N11 hold at their stated sizes (both sit about 2 se below the note in the public table and enter through their priors).",
+ "rationale": "Scored on the selection split as E000017. The finalist rests on the research-note priors that survived checks on the public table (no request and response time, breadth shrunk, sponsor quartile, leverage in its sample sectors, entry premium, deal-to-fund excess, gp commitment), updated walk-forward from the known outcomes by an average of a loss-flag logistic and a log-multiple regression, plus shrunk sector effects. E000015 is the same file on the dev split. M000017 (control E000016) separates level from skill. M000004 is the joint logit that set which notes carry over. M000001, M000002 and M000003 are the angle's checks for breadth, gp commitment and response time. M000009 supports the sector effects, M000014 the pruning of window and rollover, M000010 and M000011 the dropped flags and conduct fields. M000019 states the open drift risk.",
+ "refs": [
+  "E000017",
+  "E000015",
+  "E000016",
+  "M000017",
+  "M000004",
+  "M000001",
+  "M000002",
+  "M000003",
+  "M000009",
+  "M000014",
+  "M000010",
+  "M000011",
+  "M000019"
+ ],
+ "evidence": {
+  "eval_id": "E000017"
+ },
+ "tags": [
+  "finalist",
+  "selection",
+  "note-priors",
+  "walk-forward",
+  "co-investment"
+ ]
+}

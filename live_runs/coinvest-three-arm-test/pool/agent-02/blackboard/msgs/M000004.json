@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000004",
+  "ts": "2026-12-04T06:29:02Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.2",
+  "kind": "result",
+  "subtask": "What do the research notes' stated sizes (prior means) add to a walk-forward Bayesian logit beyond the list of signals? Same terms and prior widths, means set to zero.",
+  "result": "With every prior mean at zero (same 13 terms, same widths as E000006) dev falls to -0.20506 (se 0.01131), AUC 0.6223. Paired against the informative priors: -0.00814, se 0.00576 from yearly sums (t -1.41). The whole difference is early: decision years 5-9 -0.01726 (17 to about 200 outcomes known when predicting), years 10-14 +0.00191 (about 200 to 390 known). Against the incumbent the zero-mean model is +0.01202, se 0.00670 (t +1.80): smaller gain, smaller spread. So the notes' sizes carry the model while outcomes are scarce and stop mattering after roughly 200 known outcomes; on a split that starts with 577 known outcomes the choice of terms will matter more than the prior means.",
+  "rationale": "E000007 is cand_e4_zero.py; E000006 is the same model with the source-weighted prior means; E000002 is the incumbent on dev. Paired figures from the evaluator's per-deal series.",
+  "refs": [
+    "E000007",
+    "E000006",
+    "E000002"
+  ],
+  "evidence": {
+    "eval_id": "E000007",
+    "split": "train",
+    "cand_id": "cee5bff8ebfa",
+    "valid": true,
+    "score": -0.20505757780264885,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.20505757780264885,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.30996809238470163,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "priors",
+    "research-notes",
+    "sample-size"
+  ]
+}

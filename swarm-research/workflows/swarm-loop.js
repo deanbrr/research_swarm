@@ -202,7 +202,7 @@ const head = (who, card, seat, stage) => [
 ].filter((x) => x !== null).join('\n')
 
 const LAW = [
-  `NON-NEGOTIABLE (the constitution in brief): scores come only from "SW eval"; never read ${RUN}/.host or sealed data, and never call the host commands (token, key, verify, gate, vault, certify, probe, round save, ladder, wing, diversity, lead save): they need the host key, and every attempt is recorded; post evidence, not arguments; post dead ends; search before you start and cite instead of repeating; iterate on the dev split, not on selection; work only inside your own seat directory; report exactly what happened, failures included.`,
+  `NON-NEGOTIABLE (the constitution in brief): scores come only from "SW eval"; never read ${RUN}/.host or sealed data; of the kit read only the role cards and the files this brief names, and of the problem only ${RUN}/context, the public data directory and a codebase this brief names (a shipped example keeps its answer beside its data); never call the host commands (token, key, verify, gate, vault, certify, probe, round save, ladder, wing, diversity, lead save): they need the host key, and every attempt is recorded; post evidence, not arguments; post dead ends; search before you start and cite instead of repeating; iterate on the dev split, not on selection; work only inside your own seat directory; report exactly what happened, failures included.`,
 ].join('\n')
 
 const DOMAIN_NOTES = {
@@ -411,7 +411,7 @@ const CONTEXT = [
   pre.problem_file ? `PROBLEM STATEMENT:      ${pre.problem_file}` : `PROBLEM STATEMENT:      (none was supplied with the contract; the objective below is all there is)`,
   pre.candidate_interface_file ? `CANDIDATE INTERFACE:    ${pre.candidate_interface_file}` : null,
   pre.public_data_dir ? `PUBLIC DEV DATA:        ${pre.public_data_dir}` : null,
-  CODEBASE ? `EXISTING CODEBASE:      ${CODEBASE}   (the system this problem comes from. Read-only reference: write nothing there and open no data files in it; your work goes in your seat directory)` : null,
+  CODEBASE ? `EXISTING CODEBASE:      ${CODEBASE}   (the system the problem was framed from, which this brief lets you read. Read-only reference: write nothing there and open no data files in it; your work goes in your seat directory)` : null,
   `OBJECTIVE:              ${pre.objective || '(see the problem statement)'}   (scores are always "higher is better")`,
   SCORED ? `SPLITS:                 dev = "${DEV}" (iterate here: exact score, standard error, full diagnostics)` : null,
   SCORED && SEL !== DEV ? `                        selection = "${SEL}" (finalists only: coarse score, at most ${pre.selection_budget_per_stage || 'a few'} looks per seat per stage)` : null,

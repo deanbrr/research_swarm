@@ -1,0 +1,86 @@
+resolved deals 570 loss rate 0.3140
+
+cue sd on the note's scale, share nonzero
+  resp   sd=0.785 mean=+0.086 min=-2.58 max=+2.94
+  noreq  sd=0.468 mean=+0.325 min=+0.00 max=+1.00
+  synd   sd=0.952 mean=+0.745 min=-1.00 max=+3.09
+  quart  sd=0.959 mean=-0.007 min=-1.50 max=+1.50
+  first  sd=0.435 mean=+0.253 min=+0.00 max=+1.00
+  lev    sd=1.012 mean=-0.027 min=-3.30 max=+3.60
+  price  sd=0.998 mean=+0.035 min=-2.58 max=+3.51
+  roll   sd=1.749 mean=-0.056 min=-3.50 max=+5.80
+  days   sd=0.757 mean=+0.046 min=-2.50 max=+2.32
+  dfr    sd=0.367 mean=+0.132 min=+0.00 max=+2.00
+  gp     sd=0.865 mean=+0.009 min=-3.12 max=+2.37
+
+correlation matrix of claim cues
+          resp  noreq   synd  quart  first    lev  price   roll   days    dfr     gp
+  resp   +1.00  -0.08  +0.28  -0.01  +0.01  -0.01  -0.02  -0.05  +0.44  -0.03  +0.06
+  noreq  -0.08  +1.00  -0.08  -0.07  -0.25  +0.00  +0.04  -0.07  -0.08  -0.09  -0.00
+  synd   +0.28  -0.08  +1.00  +0.02  -0.03  +0.00  +0.02  +0.03  +0.37  -0.00  +0.06
+  quart  -0.01  -0.07  +0.02  +1.00  +0.00  +0.03  +0.05  -0.01  -0.02  -0.04  -0.03
+  first  +0.01  -0.25  -0.03  +0.00  +1.00  +0.03  -0.02  +0.02  -0.03  +0.01  -0.05
+  lev    -0.01  +0.00  +0.00  +0.03  +0.03  +1.00  +0.28  -0.06  -0.01  -0.01  -0.01
+  price  -0.02  +0.04  +0.02  +0.05  -0.02  +0.28  +1.00  -0.04  -0.01  +0.01  -0.07
+  roll   -0.05  -0.07  +0.03  -0.01  +0.02  -0.06  -0.04  +1.00  +0.02  +0.02  -0.05
+  days   +0.44  -0.08  +0.37  -0.02  -0.03  -0.01  -0.01  +0.02  +1.00  -0.01  -0.04
+  dfr    -0.03  -0.09  -0.00  -0.04  +0.01  -0.01  +0.01  +0.02  -0.01  +1.00  +0.03
+  gp     +0.06  -0.00  +0.06  -0.03  -0.05  -0.01  -0.07  -0.05  -0.04  +0.03  +1.00
+
+UNIVARIABLE local ln OR (year-clustered se) vs claim centre
+  resp   N01 local=+0.185 se_cl=0.106 se_model=0.113 claim=+0.405 n_note=2300
+  noreq  N09 local=-0.604 se_cl=0.210 se_model=0.206 claim=-0.431 n_note=2300
+  synd   N02 local=+0.380 se_cl=0.148 se_model=0.100 claim=+0.916 n_note=64
+  quart  N03 local=+0.220 se_cl=0.085 se_model=0.097 claim=+0.263 n_note=3100
+  first  N04 local=+0.378 se_cl=0.177 se_model=0.203 claim=-0.357 n_note=410
+  lev    N05 local=+0.246 se_cl=0.094 se_model=0.091 claim=+0.405 n_note=880
+  price  N07 local=+0.332 se_cl=0.075 se_model=0.094 claim=+0.336 n_note=2700
+  roll   N08 local=+0.035 se_cl=0.044 se_model=0.051 claim=-0.223 n_note=520
+  days   N10 local=+0.232 se_cl=0.117 se_model=0.120 claim=+0.336 n_note=1150
+  dfr    N11 local=-0.019 se_cl=0.163 se_model=0.247 claim=+0.470 n_note=2900
+  gp     N12 local=-0.396 se_cl=0.115 se_model=0.107 claim=-0.799 n_note=48
+
+MULTIVARIABLE (11 claim cues + intercept), unpenalised
+  resp   N01 local=+0.118 se_cl=0.119 se_model=0.134 claim=+0.405 (local-claim)/se=-2.42 local/se=+0.99
+  noreq  N09 local=-0.556 se_cl=0.210 se_model=0.223 claim=-0.431 (local-claim)/se=-0.59 local/se=-2.64
+  synd   N02 local=+0.369 se_cl=0.175 se_model=0.113 claim=+0.916 (local-claim)/se=-3.13 local/se=+2.11
+  quart  N03 local=+0.186 se_cl=0.089 se_model=0.103 claim=+0.263 (local-claim)/se=-0.87 local/se=+2.10
+  first  N04 local=+0.253 se_cl=0.187 se_model=0.221 claim=-0.357 (local-claim)/se=+3.26 local/se=+1.35
+  lev    N05 local=+0.180 se_cl=0.097 se_model=0.099 claim=+0.405 (local-claim)/se=-2.33 local/se=+1.85
+  price  N07 local=+0.290 se_cl=0.086 se_model=0.104 claim=+0.336 (local-claim)/se=-0.54 local/se=+3.39
+  roll   N08 local=+0.032 se_cl=0.038 se_model=0.055 claim=-0.223 (local-claim)/se=+6.68 local/se=+0.83
+  days   N10 local=-0.006 se_cl=0.096 se_model=0.150 claim=+0.336 (local-claim)/se=-3.59 local/se=-0.06
+  dfr    N11 local=-0.020 se_cl=0.158 se_model=0.260 claim=+0.470 (local-claim)/se=-3.09 local/se=-0.13
+  gp     N12 local=-0.423 se_cl=0.120 se_model=0.113 claim=-0.799 (local-claim)/se=+3.14 local/se=-3.54
+  intercept -1.046
+
+MULTIVARIABLE with year fixed effects (within-year estimates)
+  resp   N01 local=+0.098 se_model=0.142 claim=+0.405
+  noreq  N09 local=-0.523 se_model=0.231 claim=-0.431
+  synd   N02 local=+0.383 se_model=0.118 claim=+0.916
+  quart  N03 local=+0.213 se_model=0.109 claim=+0.263
+  first  N04 local=+0.294 se_model=0.237 claim=-0.357
+  lev    N05 local=+0.167 se_model=0.103 claim=+0.405
+  price  N07 local=+0.340 se_model=0.108 claim=+0.336
+  roll   N08 local=+0.027 se_model=0.057 claim=-0.223
+  days   N10 local=-0.012 se_model=0.155 claim=+0.336
+  dfr    N11 local=+0.044 se_model=0.273 claim=+0.470
+  gp     N12 local=-0.431 se_model=0.119 claim=-0.799
+
+POOLED 2tau^2 CHECK (multivariable local, year-clustered se; s^2 = 1/(n_note * i), i = 0.21 * resid var of cue)
+  resp   N01 diff=-0.288 se=0.119 s=0.066 resid_var=0.482 diff^2-se^2-s^2=+0.0645  -> tau_single=0.180
+  noreq  N09 diff=-0.125 se=0.210 s=0.102 resid_var=0.199 diff^2-se^2-s^2=-0.0390  -> tau_single=0.000
+  synd   N02 diff=-0.547 se=0.175 s=0.314 resid_var=0.755 diff^2-se^2-s^2=+0.1703  -> tau_single=0.292
+  quart  N03 diff=-0.077 se=0.089 s=0.041 resid_var=0.908 diff^2-se^2-s^2=-0.0037  -> tau_single=0.000
+  first  N04 diff=+0.610 se=0.187 s=0.257 resid_var=0.176 diff^2-se^2-s^2=+0.2705  -> tau_single=0.368
+  lev    N05 diff=-0.226 se=0.097 s=0.076 resid_var=0.939 diff^2-se^2-s^2=+0.0358  -> tau_single=0.134
+  price  N07 diff=-0.046 se=0.086 s=0.044 resid_var=0.907 diff^2-se^2-s^2=-0.0072  -> tau_single=0.000
+  roll   N08 diff=+0.255 se=0.038 s=0.055 resid_var=3.006 diff^2-se^2-s^2=+0.0604  -> tau_single=0.174
+  days   N10 diff=-0.343 se=0.096 s=0.100 resid_var=0.417 diff^2-se^2-s^2=+0.0983  -> tau_single=0.222
+  dfr    N11 diff=-0.490 se=0.158 s=0.111 resid_var=0.133 diff^2-se^2-s^2=+0.2029  -> tau_single=0.319
+  gp     N12 diff=+0.375 se=0.120 s=0.369 resid_var=0.730 diff^2-se^2-s^2=-0.0094  -> tau_single=0.000
+  mean excess (all 11) = 0.0767 -> pooled tau = 0.196
+  mean excess (keep group N01,N03,N07,N11) = 0.0641 -> tau = 0.179
+  mean excess (medium N09,N10,N05) = 0.0317 -> tau = 0.126
+  mean excess (large N04,N08) = 0.1654 -> tau = 0.288
+  mean excess (tiny-sample N02,N12) = 0.0805 -> tau = 0.201

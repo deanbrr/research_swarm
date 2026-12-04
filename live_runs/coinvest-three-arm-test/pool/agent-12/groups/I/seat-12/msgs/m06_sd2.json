@@ -1,0 +1,19 @@
+{
+ "kind": "dead_end",
+ "author": "I.12",
+ "round": 1,
+ "subtask": "Does loosening the note priors (prior sd doubled) help the walk-forward logistic model on the dev split?",
+ "result": "No. With every prior sd doubled the paired difference to E000004 is -0.00309 per deal (year-cluster se 0.00186). The dev split starts with 17 known outcomes and ends near 390, so the data alone are too thin there.",
+ "rationale": "E000009 is the run with doubled prior sd, E000004 the reference.",
+ "refs": [
+  "E000009",
+  "E000004"
+ ],
+ "evidence": {
+  "eval_id": "E000009"
+ },
+ "tags": [
+  "prior-strength",
+  "ablation"
+ ]
+}

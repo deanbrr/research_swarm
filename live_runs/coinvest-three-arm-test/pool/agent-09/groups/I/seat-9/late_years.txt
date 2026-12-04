@@ -1,0 +1,9 @@
+deals per year: {5: 31, 6: 42, 7: 37, 8: 41, 9: 45, 10: 35, 11: 40, 12: 28, 13: 39, 14: 36}
+c02 fixed                E000005 years 5-9: 0.1857  years 10-14: 0.2036  all (check vs brier 0.19418): 0.19418
+c03 binary x1            E000006 years 5-9: 0.1876  years 10-14: 0.2004  all (check vs brier 0.19369): 0.19369
+c11 binary x0.5          E000012 years 5-9: 0.1855  years 10-14: 0.2015  all (check vs brier 0.19313): 0.19313
+c05 ordinal x1           E000008 years 5-9: 0.1871  years 10-14: 0.2019  all (check vs brier 0.19416): 0.19416
+c06 ordinal x0.5         E000009 years 5-9: 0.1851  years 10-14: 0.2018  all (check vs brier 0.19305): 0.19305
+c07 ordinal x2           E000010 years 5-9: 0.1924  years 10-14: 0.2045  all (check vs brier 0.19817): 0.19817
+c10 face-value control   E000011 years 5-9: 0.1885  years 10-14: 0.2038  all (check vs brier 0.19581): 0.19581
+c04 data only            E000007 years 5-9: 0.2113  years 10-14: 0.2049  all (check vs brier 0.20825): 0.20825

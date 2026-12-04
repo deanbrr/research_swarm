@@ -1,0 +1,5 @@
+{"kind": "dead_end", "author": "I.6", "round": 1,
+ "subtask": "What happens if every usable research note is taken at face value and the slopes are not learned?",
+ "result": "c3_facevalue.py: slopes fixed at the notes' odds ratios (N01, N02 0.916, N03, N04 -0.357, N05 in all sectors, N07, N08 -0.223, N09, N10 0.336, N11, N12 -0.799), only the level learned, no sector effects. Dev: -0.209534 (se 0.012864), auc 0.6920, calibration slope 0.486 (probabilities far too extreme), log score -0.6089. That is 0.0198 worse than the discounted-and-learned priors of E000004 (-0.18971) and only 0.0075 better than the incumbent's dev series (-0.217077).",
+ "rationale": "E000006 is the face-value run; E000004 (M000002) the run with discounted priors and learning.",
+ "refs": ["E000006", "E000004", "M000002"], "evidence": {"eval_id": "E000006"}, "tags": ["notes", "overconfidence"]}

@@ -1,0 +1,32 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000007",
+  "ts": "2026-12-04T06:40:09Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.3",
+  "kind": "dead_end",
+  "subtask": "Can note N06 (add-on acquisitions) be used at decision time, for example through a sponsor's add-on record on its resolved deals?",
+  "result": "No. add_ons is recorded with the outcome. It is not a sponsor trait: analysis of variance of add_ons by sponsor F=1.117, p=0.2292, and by sector F=1.028, p=0.4101. A sponsor's mean add_ons on its earlier resolved deals does not predict its later deals (211 of them): correlation -0.026 (p=0.702) with their add_ons, +0.015 (p=0.823) with log multiple, -0.061 (p=0.379) with loss.",
+  "rationale": "Computed by eda9.py; output in eda9.txt (quotes: the two ANOVA lines and the three correlations).",
+  "refs": [
+    "file:groups/I/seat-3/eda9.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda9.txt",
+    "artifact_sha256": "023b6c506ca29d445097fe26def2b4b796d7eaf8a62d869b40b7b1d22d34a521",
+    "quotes": [
+      "add_ons by sponsor: F=1.117 p=0.2292",
+      "add_ons by sector: F=1.028 p=0.4101",
+      "corr(sponsor past mean add_ons, add_ons) = -0.026 p=0.702",
+      "corr(sponsor past mean add_ons, log multiple) = +0.015 p=0.823",
+      "corr(sponsor past mean add_ons, loss) = -0.061 p=0.379"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda9.py > groups/I/seat-3/eda9.txt"
+  },
+  "tags": [
+    "add_ons",
+    "n06"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000011",
+  "ts": "2026-12-04T06:26:37Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "dead_end",
+  "subtask": "Do fee_terms, site_visits, board_seats, data_room_size or deck_pages add anything to the loss probability?",
+  "result": "No. Adding the five as linear terms with prior 0 (sd 0.15) to E000007 changes the dev score by -0.000066 (year-clustered se 0.000885). Offline, each added alone to the note-term regression of log(multiple) stays below |t| = 2: fee_terms t -1.55, site_visits t 0.27, board_seats t -1.35, log2 data room t -0.48, deck pages t 0.49. Of 44 extra terms tried that way none reaches |t| = 2.",
+  "rationale": "E000010 is the run with the five fields, E000007 the run without; paired difference in pair_02.txt; t-statistics in explore6.txt. The field notes found no literature on these fields; the table shows no effect either.",
+  "refs": [
+    "E000010",
+    "E000007",
+    "file:groups/I/seat-5/pair_02.txt",
+    "file:groups/I/seat-5/explore6.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000010",
+    "split": "train",
+    "cand_id": "de420734a9ad",
+    "valid": true,
+    "score": -0.1924195810284482,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1924195810284482,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.3192604817250262,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "fee_terms",
+    "site_visits",
+    "board_seats",
+    "data_room_size",
+    "deck_pages"
+  ]
+}

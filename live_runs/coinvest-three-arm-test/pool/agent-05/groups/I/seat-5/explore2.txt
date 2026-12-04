@@ -1,0 +1,96 @@
+== 1a. syndicate_breadth x deal_to_fund_ratio band ==
+corr(log2 breadth, dfr) all rows: -0.011
+corr(log2 breadth, log dfr) all rows: -0.019
+dfr [0.000,0.045):  | br 1-2 n=  46 loss=0.130 (se 0.050) | br 3-4 n=  62 loss=0.306 (se 0.059) | br 5-7 n=  46 loss=0.413 (se 0.073) | br 8-99 n=  20 loss=0.600 (se 0.110)
+dfr [0.045,0.075):  | br 1-2 n=  67 loss=0.328 (se 0.057) | br 3-4 n=  58 loss=0.276 (se 0.059) | br 5-7 n=  45 loss=0.244 (se 0.064) | br 8-99 n=  21 loss=0.381 (se 0.106)
+dfr [0.075,0.100):  | br 1-2 n=  30 loss=0.267 (se 0.081) | br 3-4 n=  31 loss=0.290 (se 0.082) | br 5-7 n=  21 loss=0.381 (se 0.106) | br 8-99 n=   6 loss=0.667 (se 0.192)
+dfr [0.100,0.410):  | br 1-2 n=  42 loss=0.190 (se 0.061) | br 3-4 n=  32 loss=0.344 (se 0.084) | br 5-7 n=  28 loss=0.321 (se 0.088) | br 8-99 n=  15 loss=0.600 (se 0.126)
+dfr bands alone:
+  dfr [0.000,0.030): n=  65 loss=0.354 (se 0.059)
+  dfr [0.030,0.050): n= 145 loss=0.310 (se 0.038)
+  dfr [0.050,0.075): n= 155 loss=0.290 (se 0.036)
+  dfr [0.075,0.100): n=  88 loss=0.330 (se 0.050)
+  dfr [0.100,0.125): n=  64 loss=0.281 (se 0.056)
+  dfr [0.125,0.150): n=  24 loss=0.417 (se 0.101)
+  dfr [0.150,0.200): n=  21 loss=0.333 (se 0.103)
+  dfr [0.200,0.410): n=   8 loss=0.250 (se 0.153)
+
+== 1b. days_to_decide x auction_rounds ==
+rounds 1: median window 15, mean log2 window 3.923
+rounds 2: median window 14, mean log2 window 3.833
+rounds 3: median window 16, mean log2 window 3.968
+rounds 1:  | win 0-9 n=  27 loss=0.222 (se 0.080) | win 10-14 n=  46 loss=0.326 (se 0.069) | win 15-20 n=  40 loss=0.275 (se 0.071) | win 21-999 n=  44 loss=0.227 (se 0.063)
+rounds 2:  | win 0-9 n=  63 loss=0.365 (se 0.061) | win 10-14 n=  89 loss=0.315 (se 0.049) | win 15-20 n=  75 loss=0.240 (se 0.049) | win 21-999 n=  60 loss=0.367 (se 0.062)
+rounds 3:  | win 0-9 n=  22 loss=0.409 (se 0.105) | win 10-14 n=  31 loss=0.484 (se 0.090) | win 15-20 n=  36 loss=0.361 (se 0.080) | win 21-999 n=  37 loss=0.243 (se 0.071)
+window alone:
+  win 0-7: n=  59 loss=0.305 (se 0.060)
+  win 8-10: n=  85 loss=0.365 (se 0.052)
+  win 11-14: n= 134 loss=0.351 (se 0.041)
+  win 15-20: n= 151 loss=0.278 (se 0.036)
+  win 21-29: n=  87 loss=0.379 (se 0.052)
+  win 30-999: n=  54 loss=0.148 (se 0.048)
+
+== 2. gp_commitment within sponsor ==
+sponsors with >=2 deals: 92; median distinct gp values per sponsor: 6.0; share with 1 value: 0.000
+sd of log2 gp: overall 0.856; mean within-sponsor sd 0.705
+  sponsor 13: n=64 gp by year: 1:2.12 1:2.77 1:2.46 1:2.55 2:2.10 2:1.23 3:6.86 4:2.84 4:2.73 4:2.73 5:2.14 6:4.72 6:3.74 6:2.47 6:2.77 7:4.53 8:3.09 9:5.67 9:1.38 9:4.78 9:2.50 10:0.83 10:1.56 10:0.61 10:1.95 10:1.61 11:1.94 11:1.15 11:0.68 11:0.81 11:4.12 12:2.76 13:1.74 13:2.04 13:1.70 13:2.77 13:2.28 13:1.03 14:0.52 14:4.03 14:3.08 15:1.79 15:2.86 15:0.59 15:2.25 15:2.29 15:3.42 16:1.40 16:1.72 16:2.79 16:2.75 16:2.49 16:1.88 17:0.99 17:1.80 17:1.90 18:1.61 18:1.36 18:2.21 18:1.02 19:2.35 19:0.82 19:1.60 19:1.70
+  sponsor 16: n=22 gp by year: 0:0.80 1:6.24 2:1.04 2:0.84 3:1.82 5:4.30 6:1.90 7:1.13 8:0.85 8:2.99 8:4.13 9:4.02 9:2.25 11:1.23 11:3.72 13:2.80 16:1.67 16:1.84 17:1.47 18:0.84 18:1.79 19:3.36
+  sponsor 35: n=32 gp by year: 0:1.93 1:7.62 2:0.94 2:2.03 3:3.39 3:1.01 3:1.76 5:1.37 6:2.53 6:0.67 7:3.16 8:1.48 8:3.26 8:1.26 9:0.53 11:2.28 13:1.29 13:1.68 14:1.27 14:0.97 15:4.36 15:0.96 15:1.33 16:1.98 16:2.21 17:1.17 19:2.54 19:2.37 19:3.86 19:3.96 19:2.28 19:3.66
+  sponsor 47: n=23 gp by year: 0:0.73 0:3.62 1:0.39 2:1.35 2:1.14 3:2.20 3:1.54 3:4.06 3:2.79 4:2.32 5:2.66 6:0.91 8:5.51 9:0.54 9:2.61 11:2.35 11:1.03 13:1.49 14:0.42 17:1.85 18:1.27 18:2.40 19:1.91
+  gp [0.0,1.0): n=  70 loss=0.471 (se 0.060)
+  gp [1.0,1.5): n= 100 loss=0.310 (se 0.046)
+  gp [1.5,2.0): n=  98 loss=0.347 (se 0.048)
+  gp [2.0,2.5): n=  88 loss=0.307 (se 0.049)
+  gp [2.5,3.0): n=  69 loss=0.304 (se 0.055)
+  gp [3.0,4.0): n=  73 loss=0.301 (se 0.054)
+  gp [4.0,99.0): n=  72 loss=0.153 (se 0.042)
+
+== 3. response_days ==
+  days 1-2: n=  25 loss=0.200 (se 0.080)
+  days 3-4: n=  80 loss=0.338 (se 0.053)
+  days 5-6: n=  92 loss=0.326 (se 0.049)
+  days 7-9: n=  73 loss=0.370 (se 0.057)
+  days 10-14: n=  74 loss=0.446 (se 0.058)
+  days 15-99: n=  41 loss=0.366 (se 0.075)
+  no request: n= 185 loss=0.227 (se 0.031)
+  request   : n= 385 loss=0.356 (se 0.024)
+  rows with sponsor's earlier median (>=2 earlier answers), labelled: 219
+  corr(loss, log2(days/6)) on those rows: 0.142
+  corr(loss, log2(days/own earlier median)) on those rows: 0.125
+  corr(loss, log2(own earlier median/6)) on those rows: -0.013
+  rel [-9.00,-0.75): n=  54 loss=0.296 (se 0.062)
+  rel [-0.75,-0.25): n=  42 loss=0.310 (se 0.071)
+  rel [-0.25,0.25): n=  44 loss=0.364 (se 0.073)
+  rel [0.25,0.75): n=  34 loss=0.500 (se 0.086)
+  rel [0.75,9.00): n=  45 loss=0.422 (se 0.074)
+  sd of log2 days: overall 0.979
+  mean within-sponsor sd of log2 days (sponsors with >=4 answers, n=55): 0.859
+
+== 4. missing flags ==
+  management_rollover      missing: n=  35 loss=0.200 (se 0.068) | reported: n= 535 loss=0.321 (se 0.020)
+  revenue_growth           missing: n=  33 loss=0.424 (se 0.086) | reported: n= 537 loss=0.307 (se 0.020)
+  ebitda_margin            missing: n=  23 loss=0.217 (se 0.086) | reported: n= 547 loss=0.318 (se 0.020)
+  customer_concentration   missing: n= 245 loss=0.302 (se 0.029) | reported: n= 325 loss=0.323 (se 0.026)
+  ceo_tenure               missing: n=  65 loss=0.385 (se 0.060) | reported: n= 505 loss=0.305 (se 0.020)
+  sponsor_prior_quartile   missing: n= 144 loss=0.375 (se 0.040) | reported: n= 426 loss=0.293 (se 0.022)
+  response_days            missing: n= 185 loss=0.227 (se 0.031) | reported: n= 385 loss=0.356 (se 0.024)
+  count of not-reported company fields = 0: n= 234 loss=0.312 (se 0.030)
+  count of not-reported company fields = 1: n= 279 loss=0.323 (se 0.028)
+  count of not-reported company fields = 2: n=  49 loss=0.265 (se 0.063)
+  count of not-reported company fields = 3: n=   8 loss=0.375 (se 0.171)
+  count of not-reported company fields = 4: n=   0
+
+== 5. others (terciles) ==
+  data_room_size           [88.0..] 0.281(n114) [354.4..] 0.297(n111) [528.0..] 0.393(n117) [762.4..] 0.272(n114) [1108.0..] 0.325(n114)
+  deck_pages               [15.0..] 0.307(n114) [48.8..] 0.349(n109) [58.0..] 0.336(n110) [68.0..] 0.265(n113) [78.0..] 0.315(n124)
+  leverage                 [1.7..] 0.255(n102) [4.1..] 0.259(n116) [4.7..] 0.316(n114) [5.2..] 0.358(n109) [5.8..] 0.372(n129)
+  management_rollover      [0.0..] 0.343(n102) [18.0..] 0.222(n108) [29.0..] 0.330(n103) [38.0..] 0.391(n115) [49.2..] 0.318(n107)
+  revenue_growth           [-24.6..] 0.259(n108) [-0.3..] 0.368(n106) [5.6..] 0.333(n108) [9.6..] 0.321(n106) [15.2..] 0.257(n109)
+  ebitda_margin            [2.0..] 0.303(n109) [15.4..] 0.358(n109) [19.6..] 0.318(n107) [23.6..] 0.270(n111) [28.3..] 0.342(n111)
+  customer_concentration   [2.0..] 0.280(n50) [8.0..] 0.338(n74) [12.0..] 0.321(n56) [15.0..] 0.347(n75) [23.0..] 0.314(n70)
+  ceo_tenure               [0.1..] 0.299(n97) [2.9..] 0.307(n101) [4.9..] 0.308(n104) [7.1..] 0.290(n100) [10.4..] 0.320(n103)
+  company_age              [2.0..] 0.315(n111) [13.0..] 0.265(n113) [19.0..] 0.380(n108) [26.0..] 0.350(n123) [40.0..] 0.261(n115)
+  employees                [55.0..] 0.357(n112) [366.0..] 0.270(n115) [704.0..] 0.322(n115) [1099.2..] 0.325(n114) [2033.8..] 0.298(n114)
+  entry_multiple           [5.6..] 0.246(n114) [9.0..] 0.271(n107) [10.5..] 0.246(n118) [12.3..] 0.351(n114) [14.2..] 0.453(n117)
+  sector_median_multiple   [7.9..] 0.286(n105) [9.6..] 0.244(n123) [11.1..] 0.318(n107) [11.8..] 0.387(n119) [12.9..] 0.336(n116)
+  log(entry/sector med)    [-0.58..] 0.228(n114) [-0.18..] 0.289(n114) [-0.04..] 0.246(n114) [0.07..] 0.395(n114) [0.20..] 0.412(n114)

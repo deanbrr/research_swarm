@@ -1,0 +1,135 @@
+{
+  "id": "E000009",
+  "ts": "2026-12-04T06:36:41Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.7",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "0e389342276b",
+  "valid": true,
+  "error": null,
+  "n_units": 374,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 2.226,
+  "public_score": -0.19710865810465944,
+  "score_se": 0.010676307380733812,
+  "public_metrics": {
+    "brier": 0.19710865810465944,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.2987482262491003,
+    "n_deals": 374,
+    "n_years": 10
+  },
+  "champion_correlation": {
+    "champion": "f4a76fe15768",
+    "correlation": 0.83167,
+    "max_abs_unit_difference": 0.4292713869535605
+  },
+  "diagnostics": {
+    "log_score": -0.5791909712952152,
+    "auc": 0.6749706227967097,
+    "calibration": {
+      "intercept": -0.006052123769690614,
+      "slope": 0.9350854178580529,
+      "expected_calibration_error": 0.02728044097117953,
+      "mean_probability": 0.2987482262491003,
+      "loss_rate": 0.3074866310160428
+    },
+    "reliability": [
+      {
+        "from": 0.0,
+        "to": 0.1,
+        "n": 11,
+        "mean_probability": 0.07896660373401426,
+        "loss_rate": 0.18181818181818182
+      },
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 89,
+        "mean_probability": 0.15948119465184735,
+        "loss_rate": 0.1348314606741573
+      },
+      {
+        "from": 0.2,
+        "to": 0.30000000000000004,
+        "n": 109,
+        "mean_probability": 0.2482971430176512,
+        "loss_rate": 0.27522935779816515
+      },
+      {
+        "from": 0.30000000000000004,
+        "to": 0.4,
+        "n": 83,
+        "mean_probability": 0.3457512648510987,
+        "loss_rate": 0.37349397590361444
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "n": 50,
+        "mean_probability": 0.45479816156874464,
+        "loss_rate": 0.46
+      },
+      {
+        "from": 0.5,
+        "to": 0.6000000000000001,
+        "n": 22,
+        "mean_probability": 0.5406450707224827,
+        "loss_rate": 0.5454545454545454
+      },
+      {
+        "from": 0.6000000000000001,
+        "to": 0.7000000000000001,
+        "n": 10,
+        "mean_probability": 0.6273534446177911,
+        "loss_rate": 0.5
+      }
+    ],
+    "decisions": [
+      {
+        "decline_at": 0.25,
+        "share_declined": 0.5748663101604278,
+        "loss_rate_accepted": 0.18238993710691823,
+        "loss_rate_declined": 0.4,
+        "mean_multiple_accepted": 2.2632075471698117
+      },
+      {
+        "decline_at": 0.35,
+        "share_declined": 0.3181818181818182,
+        "loss_rate_accepted": 0.23137254901960785,
+        "loss_rate_declined": 0.47058823529411764,
+        "mean_multiple_accepted": 2.0034509803921567
+      },
+      {
+        "decline_at": 0.5,
+        "share_declined": 0.0855614973262032,
+        "loss_rate_accepted": 0.28654970760233917,
+        "loss_rate_declined": 0.53125,
+        "mean_multiple_accepted": 1.8267836257309942
+      }
+    ],
+    "brier_by_year": {
+      "5": 0.17793903266854658,
+      "6": 0.26645164702051305,
+      "7": 0.13779324102370386,
+      "8": 0.189408751213744,
+      "9": 0.19997729456677477,
+      "10": 0.2148654594313864,
+      "11": 0.19375309636901286,
+      "12": 0.19565709220835265,
+      "13": 0.18641284401888195,
+      "14": 0.1980432649161507
+    },
+    "loss_rate_brier": 0.21293860276244675,
+    "note": "over the deals with a usable probability. log_score: mean log-likelihood, probabilities clipped to [1e-6, 1 - 1e-6]. calibration: logistic regression of the outcome on the log-odds of the probability (intercept 0 and slope 1 when calibrated; null when it cannot be fitted); expected_calibration_error over ten equal-width bins. decisions: every deal with a probability at or above decline_at is declined. loss_rate_brier: the Brier score of the constant that equals the loss rate of these deals."
+  },
+  "series_file": "<record>/pool/agent-07/ledger/series/E000009.json"
+}

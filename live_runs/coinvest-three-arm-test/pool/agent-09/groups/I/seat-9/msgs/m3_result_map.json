@@ -1,0 +1,7 @@
+{"kind": "result", "author": "I.9", "round": 1,
+ "subtask": "How much do the research notes add as priors of a logistic regression that is refitted each quarter on the outcomes known so far, compared with the same regression without them?",
+ "result": "Logistic regression on ten features, refitted at every call on history only (walk-forward on dev), Gaussian priors centred on the notes: large multivariate samples at face value (N01, N03, N07, N09, N11; N05 only in its three sectors), tiny samples halved (N02, N12), N04/N08/N10 centred at zero or dropped. Dev: calibration slope 0.838, AUC 0.694. Same means with slopes fixed (no learning): E000005, calibration slope 0.780. Twelve features with zero-centred priors of sd 0.5 (no note sizes): E000007, calibration slope 0.603, AUC 0.615. Dev history is short (17 to 392 known outcomes), so the dev comparison favours priors more than a later split would. The prior means were set after looking at the whole public table (my fact on the notes), so dev is not a clean test of them.",
+ "rationale": "E000006 is the candidate with note priors (c03_map.py); E000005 the fixed-slope version (c02_trusted_fixed.py); E000007 the data-only control (c04_dataonly.py). Scores are in the ledger under those ids.",
+ "refs": ["E000006", "E000005", "E000007", "file:groups/I/seat-9/c03_map.py"],
+ "evidence": {"eval_id": "E000006"},
+ "tags": ["notes-as-priors", "logistic", "walk-forward"]}

@@ -8,7 +8,7 @@ a first result, then to your own problems. Longer explanations are in
 
 | path | what it is |
 |---|---|
-| `swarm-research/` | the plugin: three skills, two workflows, ten role agents, the Python host, three example problems, the reference documents and the tests |
+| `swarm-research/` | the plugin: three skills, two workflows, ten role agents, the Python host, six example problems, the reference documents and the tests |
 | `.claude-plugin/marketplace.json` | lets Claude Code install the plugin from this folder |
 | `README.md` | a short overview of the folder |
 | `live_runs/` | records of the live test runs, with an index in `live_runs/README.md` |
@@ -208,21 +208,24 @@ folder keeps everything already posted; launching again on the same folder carri
   host command yourself after a run, the solve skill does it for you with the run's own token.
 - **Tests.** From `swarm-research/`:
   `uv run --no-project --python 3.12 --with numpy --with scipy --with pytest python -m pytest tests examples -q -p no:cacheprovider`
-  (1,821 tests; 8 to 20 minutes on the machine this was written on) and
+  (1,823 tests; 8 to 25 minutes on the machine this was written on) and
   `uv run tests/check_workflows.py` (a free dry run of the workflow scripts).
 
 ## 11. What has been run live, and what has not
 
 Run live with real agents on the current build: a two-round run on the trading example ending in
-a certificate; deep research, long-shot hypotheses and the plan; two sessions on one run; a
-question with no scorer. The records are in `live_runs/`.
+a certificate; a first round again under the different-starts rule; deep research, long-shot
+hypotheses and the plan; two sessions on one run; a question with no scorer; and twelve
+independent agents, with no swarm, on the co-investment example, in a test of whether charging
+agents with another field of research helps (it was not shown to). The records are in
+`live_runs/`.
 
 Not yet run live: a `wide` run past its plan (the six lines, the gate and the certificate; only
-its research and plan were run), the `standard` and `deep` sizes, the facility-location,
-demand-forecast, coinvest-screen, nonlinear-forecast and trade-check examples, the ladder on the
-current build, the pool check (its command was run on copies of recorded runs, its workflow was
-not), research the director requests in later rounds, and the
-scout that maps an existing codebase. These pass the tests and the dry run only.
+its research and plan were run), the `standard` and `deep` sizes, a swarm on the
+facility-location, demand-forecast, coinvest-screen, nonlinear-forecast or trade-check examples,
+the ladder on the current build, the workflow of the pool check (its command was run on copies
+of recorded runs and on the twelve agents above), research the director requests in later
+rounds, and the scout that maps an existing codebase. These pass the tests and the dry run only.
 
 Not shown at all: that a swarm beats the same budget spent on independent agents. The one
 comparison made, on a toy problem with an earlier build, came out at the lowest level: the swarm

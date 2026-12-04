@@ -1,0 +1,12 @@
+{
+  "id": "S000002",
+  "ts": "2026-12-04T06:58:47Z",
+  "event": "host_command",
+  "command": "ladder",
+  "role": "host",
+  "seat": "host",
+  "granted": true,
+  "auth": "token",
+  "pool_only": true,
+  "independent": "<record>/pool"
+}

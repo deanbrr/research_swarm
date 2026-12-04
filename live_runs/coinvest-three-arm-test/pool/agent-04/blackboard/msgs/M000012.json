@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000012",
+  "ts": "2026-12-04T06:40:56Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.4",
+  "kind": "fact",
+  "subtask": "After the noted cues and sector are in a linear model of the liability, is there signal left in any raw field, derived sponsor cue or pairwise interaction?",
+  "result": "None found on the 570 resolved public deals (normal-score liability; fixed part: 12 noted cues, rollover-missing flag, sector classes; residual sd 0.9091). 26 raw fields in quintile bins: smallest F-test p-value 0.1097 (employees). 50 derived cues tested one at a time (sponsor deal counts, changes of quartile, count of missing fields, thresholds on leverage, breadth, decision window, growth, margin, concentration, tenure, age): none below p 0.05. 173 pairwise products of the main cues and cue-by-sector and cue-by-region interactions: none below p 0.01, where 1.7 are expected by chance. In-sample scan.",
+  "rationale": "Computed by explore4.py; output in explore4.txt.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/I/seat-4/explore4.txt",
+    "artifact_sha256": "f21108530b3e521b9a8539ebba9611055add442d4fd84f6a186074d031609581",
+    "quotes": [
+      "fixed part: 21 columns, resid sd 0.9091",
+      "employees p=0.1097 means -0.16(112) +0.16(115) -0.02(115) +0.00(114) +0.02(114)",
+      "50 tests; those with p<0.05:",
+      "173 tests; expected below 0.01 by chance: 1.7; those with p<0.01:"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py"
+  },
+  "tags": [
+    "residual-scan",
+    "interactions",
+    "nonlinearity"
+  ]
+}

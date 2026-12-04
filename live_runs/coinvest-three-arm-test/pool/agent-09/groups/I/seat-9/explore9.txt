@@ -1,0 +1,20 @@
+=== (1) extra slopes on the cuts 2.1 and 3.0 only (weak priors), 7-cut model ===
+all ten features: LR=15.21 on 10 df; extra slopes: resp_log2=-0.18 resp_missing=+0.13 synd_log2=+0.01 quart_lin=+0.23 first_time=+0.12 lev_cyc=-0.17 lev_other=-0.02 prem_25=+0.24 dtf_hinge=+0.07 gp_log2=+0.16
+   resp_log2      LR= 2.02 extra slope -0.114
+   resp_missing   LR= 0.27 extra slope +0.079
+   synd_log2      LR= 0.03 extra slope -0.014
+   quart_lin      LR= 1.60 extra slope +0.285
+   first_time     LR= 0.00 extra slope +0.009
+   lev_cyc        LR= 0.54 extra slope -0.092
+   lev_other      LR= 0.03 extra slope +0.015
+   prem_25        LR= 5.30 extra slope +0.197
+   dtf_hinge      LR= 0.00 extra slope -0.004
+   gp_log2        LR= 1.96 extra slope +0.122
+
+=== (2) leave-one-year-out: calibration of held-out log-odds ===
+binary fixed         held-out loglik -0.57967  calibration intercept -0.169 slope 0.763 (se 0.112)  mean p 0.315 vs loss rate 0.314
+binary sd x1 (c03)   held-out loglik -0.58232  calibration intercept -0.137 slope 0.807 (se 0.123)  mean p 0.314 vs loss rate 0.314
+ord5 q-step x1       held-out loglik -0.58018  calibration intercept -0.105 slope 0.829 (se 0.125)  mean p 0.310 vs loss rate 0.314
+ord7 q-step x1       held-out loglik -0.57962  calibration intercept -0.091 slope 0.853 (se 0.128)  mean p 0.311 vs loss rate 0.314
+ord5 q-step x0.5     held-out loglik -0.58003  calibration intercept -0.124 slope 0.805 (se 0.120)  mean p 0.311 vs loss rate 0.314
+ord5 q-step x2       held-out loglik -0.58067  calibration intercept -0.097 slope 0.837 (se 0.126)  mean p 0.310 vs loss rate 0.314

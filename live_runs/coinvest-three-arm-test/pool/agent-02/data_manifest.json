@@ -1,0 +1,533 @@
+{
+  "schema": "coinvest-screen-data/1",
+  "n_deals_public": 773,
+  "n_years_public": 20,
+  "quarters_to_outcome": 20,
+  "splits": {
+    "train": {
+      "role": "dev",
+      "n_deals": 374,
+      "n_years": 10
+    },
+    "selection": {
+      "role": "selection",
+      "n_deals": 480,
+      "n_years": 12
+    },
+    "confirm_1": {
+      "role": "confirm",
+      "n_deals": 489,
+      "n_years": 12
+    },
+    "confirm_2": {
+      "role": "confirm",
+      "n_deals": 464,
+      "n_years": 12
+    },
+    "confirm_3": {
+      "role": "confirm",
+      "n_deals": 487,
+      "n_years": 12
+    },
+    "vault": {
+      "role": "vault",
+      "n_deals": 490,
+      "n_years": 12
+    },
+    "placebo": {
+      "role": "placebo",
+      "n_deals": 480,
+      "n_years": 12
+    }
+  },
+  "files": {
+    "public/RESEARCH_NOTES.md": {
+      "bytes": 4638,
+      "sha256": "939e1178a674471cb871444cffe8fda983fd72350642040f47c0e2b49c0a7ab9"
+    },
+    "public/train.npz": {
+      "bytes": 159530,
+      "sha256": "7e65db4eec02d0e51f69b4e7f33a87abbfb74d26ded195cd9a2a7d9c93eae6af",
+      "arrays": {
+        "add_ons": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "advisor_tier": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "auction_rounds": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "board_seats": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "ceo_tenure": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "company_age": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "customer_concentration": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "data_room_size": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "days_to_decide": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "deal_id": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "deal_to_fund_ratio": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "deck_pages": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "ebitda_margin": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "employees": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "entry_multiple": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "fee_terms": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "gp_commitment": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "leverage": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "loss": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "management_rollover": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "multiple": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "outcome_period": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "period": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "quarter": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "region": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "response_days": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "revenue_growth": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "sector": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "sector_median_multiple": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "site_visits": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "sponsor": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "sponsor_prior_quartile": {
+          "dtype": "float64",
+          "shape": [
+            773
+          ]
+        },
+        "syndicate_breadth": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        },
+        "year": {
+          "dtype": "int32",
+          "shape": [
+            773
+          ]
+        }
+      }
+    },
+    "sealed/future.npz": {
+      "bytes": 488098,
+      "sha256": "5db2ae87bb51de701300c421320b706e2bfc31be1a91297eba82b3e3a34d016b",
+      "arrays": {
+        "add_ons": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "advisor_tier": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "auction_rounds": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "board_seats": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "ceo_tenure": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "company_age": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "customer_concentration": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "data_room_size": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "days_to_decide": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "deal_id": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "deal_to_fund_ratio": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "deck_pages": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "ebitda_margin": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "employees": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "entry_multiple": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "fee_terms": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "gp_commitment": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "leverage": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "loss": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "management_rollover": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "multiple": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "outcome_period": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "pending_add_ons": {
+          "dtype": "float64",
+          "shape": [
+            203
+          ]
+        },
+        "pending_deal_id": {
+          "dtype": "int32",
+          "shape": [
+            203
+          ]
+        },
+        "pending_loss": {
+          "dtype": "float64",
+          "shape": [
+            203
+          ]
+        },
+        "pending_multiple": {
+          "dtype": "float64",
+          "shape": [
+            203
+          ]
+        },
+        "pending_outcome_period": {
+          "dtype": "int32",
+          "shape": [
+            203
+          ]
+        },
+        "period": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "quarter": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "region": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "response_days": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "revenue_growth": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "sector": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "sector_median_multiple": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "site_visits": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "sponsor": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "sponsor_prior_quartile": {
+          "dtype": "float64",
+          "shape": [
+            2410
+          ]
+        },
+        "syndicate_breadth": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        },
+        "year": {
+          "dtype": "int32",
+          "shape": [
+            2410
+          ]
+        }
+      }
+    },
+    "sealed/placebo.npz": {
+      "bytes": 14362,
+      "sha256": "02d017fcbaa6a875ad5bfdfd5e9fb14894781a74ae77bf3521896edbd2897858",
+      "arrays": {
+        "add_ons": {
+          "dtype": "float64",
+          "shape": [
+            480
+          ]
+        },
+        "deal_id": {
+          "dtype": "int32",
+          "shape": [
+            480
+          ]
+        },
+        "loss": {
+          "dtype": "float64",
+          "shape": [
+            480
+          ]
+        },
+        "multiple": {
+          "dtype": "float64",
+          "shape": [
+            480
+          ]
+        }
+      }
+    },
+    "sealed/splits.json": {
+      "bytes": 480,
+      "sha256": "1f8f7b6e1b5bba6139ff672b703e9eee53b707c9caa5d36d0d8d8d5923fe20cd"
+    }
+  }
+}

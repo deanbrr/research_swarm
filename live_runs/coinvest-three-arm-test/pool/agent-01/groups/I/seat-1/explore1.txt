@@ -1,0 +1,140 @@
+n 773
+add_ons                    float64  nan=0.263 min=0.000 q25=1.000 med=2.000 q75=3.000 max=8.000 nuniq=9
+advisor_tier               int32    min=1 med=2.0 max=3 nuniq=3
+auction_rounds             int32    min=1 med=2.0 max=3 nuniq=3
+board_seats                int32    min=0 med=1.0 max=2 nuniq=3
+ceo_tenure                 float64  nan=0.119 min=0.100 q25=3.400 med=6.100 q75=9.800 max=42.700 nuniq=180
+company_age                int32    min=2 med=22.0 max=153 nuniq=96
+customer_concentration     float64  nan=0.427 min=2.000 q25=9.000 med=14.000 q75=20.000 max=90.000 nuniq=51
+data_room_size             int32    min=88 med=631.0 max=5646 nuniq=589
+days_to_decide             int32    min=3 med=15.0 max=98 nuniq=51
+deal_id                    int32    min=0 med=386.0 max=772 nuniq=773
+deal_to_fund_ratio         float64  nan=0.000 min=0.008 q25=0.041 med=0.059 q75=0.092 max=0.400 nuniq=166
+deck_pages                 int32    min=15 med=63.0 max=119 nuniq=87
+ebitda_margin              float64  nan=0.035 min=2.000 q25=16.400 med=21.750 q75=26.275 max=45.100 nuniq=287
+employees                  int32    min=55 med=871.0 max=14653 nuniq=672
+entry_multiple             float64  nan=0.000 min=5.000 q25=9.100 med=11.000 q75=13.400 max=26.700 nuniq=137
+fee_terms                  int32    min=0 med=1.0 max=2 nuniq=3
+gp_commitment              float64  nan=0.000 min=0.230 q25=1.340 med=2.070 q75=2.910 max=10.370 nuniq=372
+leverage                   float64  nan=0.000 min=1.700 q25=4.300 med=5.000 q75=5.700 max=8.800 nuniq=58
+loss                       float64  nan=0.263 min=0.000 q25=0.000 med=0.000 q75=1.000 max=1.000 nuniq=2
+management_rollover        float64  nan=0.065 min=0.000 q25=23.000 med=34.000 q75=47.000 max=93.000 nuniq=84
+multiple                   float64  nan=0.263 min=0.120 q25=0.893 med=1.350 q75=2.115 max=20.190 nuniq=274
+outcome_period             int32    min=-1 med=38.0 max=79 nuniq=61
+period                     int32    min=0 med=39.0 max=79 nuniq=80
+quarter                    int32    min=1 med=3.0 max=4 nuniq=4
+region                     int32    min=0 med=1.0 max=2 nuniq=3
+response_days              float64  nan=0.316 min=1.000 q25=4.000 med=6.000 q75=10.000 max=46.000 nuniq=34
+revenue_growth             float64  nan=0.052 min=-24.600 q25=1.600 med=7.500 q75=13.500 max=29.900 nuniq=304
+sector                     int32    min=0 med=3.0 max=7 nuniq=8
+sector_median_multiple     float64  nan=0.000 min=7.200 q25=9.800 med=11.100 q75=12.400 max=14.900 nuniq=66
+site_visits                int32    min=0 med=1.0 max=6 nuniq=7
+sponsor                    int32    min=1 med=61.0 max=125 nuniq=106
+sponsor_prior_quartile     float64  nan=0.219 min=1.000 q25=2.000 med=3.000 q75=4.000 max=4.000 nuniq=4
+syndicate_breadth          int32    min=1 med=3.0 max=20 nuniq=18
+year                       int32    min=0 med=9.0 max=19 nuniq=20
+known 570 loss rate 0.3140350877192982
+
+loss rate by year (n, known, rate, mean multiple)
+year  0 n= 42 known= 42 rate=0.167 mult=2.021 secmed=12.214 lev=5.007 em=12.612
+year  1 n= 33 known= 33 rate=0.364 mult=2.351 secmed=13.061 lev=4.958 em=13.830
+year  2 n= 42 known= 42 rate=0.429 mult=1.269 secmed=11.455 lev=4.862 em=11.474
+year  3 n= 39 known= 39 rate=0.231 mult=1.978 secmed=10.462 lev=4.949 em=10.903
+year  4 n= 40 known= 40 rate=0.450 mult=1.324 secmed=10.620 lev=4.987 em=11.207
+year  5 n= 31 known= 31 rate=0.226 mult=2.431 secmed=10.123 lev=4.842 em=10.055
+year  6 n= 42 known= 42 rate=0.476 mult=1.503 secmed=11.076 lev=5.174 em=11.293
+year  7 n= 37 known= 37 rate=0.162 mult=2.282 secmed=11.449 lev=5.124 em=12.181
+year  8 n= 41 known= 41 rate=0.366 mult=2.158 secmed=10.527 lev=4.980 em=10.690
+year  9 n= 45 known= 45 rate=0.289 mult=1.421 secmed=11.076 lev=4.884 em=11.558
+year 10 n= 35 known= 35 rate=0.314 mult=1.463 secmed=10.911 lev=5.083 em=11.083
+year 11 n= 40 known= 40 rate=0.350 mult=1.955 secmed=11.160 lev=5.107 em=11.558
+year 12 n= 28 known= 28 rate=0.179 mult=1.752 secmed=13.011 lev=4.886 em=14.618
+year 13 n= 39 known= 39 rate=0.308 mult=1.544 secmed=11.531 lev=4.985 em=11.426
+year 14 n= 36 known= 36 rate=0.333 mult=1.552 secmed=12.300 lev=4.708 em=12.594
+year 15 n= 38 known=  0 rate=nan mult=nan secmed=11.671 lev=5.158 em=11.413
+year 16 n= 40 known=  0 rate=nan mult=nan secmed=12.000 lev=5.225 em=11.735
+year 17 n= 37 known=  0 rate=nan mult=nan secmed=9.986 lev=4.765 em=9.308
+year 18 n= 38 known=  0 rate=nan mult=nan secmed=9.445 lev=5.326 em=9.642
+year 19 n= 50 known=  0 rate=nan mult=nan secmed=9.782 lev=5.028 em=10.058
+
+by sector
+0 60 0.433
+1 61 0.344
+2 104 0.365
+3 74 0.176
+4 82 0.354
+5 66 0.273
+6 56 0.304
+7 67 0.254
+
+by region
+0 232 0.315
+1 181 0.287
+2 157 0.344
+
+by fee_terms
+0 217 0.29
+1 230 0.348
+2 123 0.293
+
+by quartile
+1 108 0.194
+2 102 0.294
+3 115 0.365
+4 101 0.317
+nan 144 0.375
+
+by auction_rounds
+1 157 0.268
+2 287 0.317
+3 126 0.365
+
+by advisor_tier
+1 134 0.321
+2 267 0.337
+3 169 0.272
+
+by board_seats
+0 266 0.308
+1 243 0.321
+2 61 0.311
+
+by site_visits
+0 193 0.275
+1 202 0.351
+2 114 0.307
+3 41 0.317
+4 17 0.294
+5 2 1.0
+6 1 0.0
+
+by syndicate_breadth
+1 68 0.235
+2 117 0.239
+3 105 0.286
+4 78 0.321
+5 59 0.22
+6 50 0.44
+7 31 0.387
+8 21 0.619
+9 17 0.588
+10 9 0.333
+11 4 0.25
+12 3 0.333
+13 3 0.667
+14 3 0.667
+15 0 None
+16 1 0.0
+17 1 1.0
+20 0 None
+
+response_days missing vs not
+missing 185 0.227
+present 385 0.356
+
+sponsors: 106 deals per sponsor quantiles [ 1.    3.    5.    9.75 64.  ]
+management_rollover      missing n= 35 rate=0.200 | present n=535 rate=0.321
+revenue_growth           missing n= 33 rate=0.424 | present n=537 rate=0.307
+ebitda_margin            missing n= 23 rate=0.217 | present n=547 rate=0.318
+customer_concentration   missing n=245 rate=0.302 | present n=325 rate=0.323
+ceo_tenure               missing n= 65 rate=0.385 | present n=505 rate=0.305

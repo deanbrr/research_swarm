@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000003",
+  "ts": "2026-12-04T06:25:22Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.2",
+  "kind": "result",
+  "subtask": "Do the field-note corrections to the research notes (small samples shrunk, first-time sponsors and entry price centred on zero, leverage only in cyclical sectors, a bottom-quartile step) improve the walk-forward Bayesian logit on dev?",
+  "result": "Not distinguishably in score, but in calibration. Same model as E000005 with source-weighted priors: N02 and N12 at about a third of the claim (sd 0.30), N04 and N07 centred on 0, N05 as stated inside sectors 1, 4, 6 and centred on 0 elsewhere, a quartile-4 step (0.30) beside a small linear term, N08 and N10 nearly off. Dev: -0.19692 (se 0.00872), AUC 0.6751, calibration slope 0.923; paired against the incumbent +0.02016, se 0.01189 (t +1.70); paired against the as-stated priors +0.00071, se 0.00408 (t +0.17). By decision year against the incumbent: 5:-0.0011 6:+0.0914 7:+0.0115 8:+0.0445 9:+0.0008 10:-0.0122 11:+0.0312 12:-0.0459 13:+0.0224 14:+0.0288.",
+  "rationale": "E000006 is cand_e3_weighted.py; E000005 the as-stated priors; E000002 the incumbent on dev. Paired figures from the evaluator's per-deal series, se from yearly sums.",
+  "refs": [
+    "E000006",
+    "E000005",
+    "E000002"
+  ],
+  "evidence": {
+    "eval_id": "E000006",
+    "split": "train",
+    "cand_id": "d7634fc5c799",
+    "valid": true,
+    "score": -0.19692109888948195,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19692109888948195,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.309400253459921,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "research-notes",
+    "field-notes",
+    "bayesian-logit",
+    "calibration"
+  ]
+}

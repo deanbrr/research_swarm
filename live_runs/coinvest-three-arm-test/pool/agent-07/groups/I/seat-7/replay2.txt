@@ -1,0 +1,31 @@
+Offline replay diagnostics on the public table (NOT evaluator scores). gain = Brier(reference) - Brier(candidate).
+== WALK-FORWARD years 5-14 ==
+V5 reference                       n=374 ref=0.21708 brier=0.19806 gain=+0.01902 t_year=+1.69 pos=7/10 b=+0.898 (se 0.242) S=0.02390
+    damping factor a by call (period:a): 20:1.00 22:1.00 24:0.76 26:0.71 28:0.76 30:0.83 32:0.81 34:0.74 36:0.72 38:0.73 40:0.70 42:0.68 44:0.75 46:0.80 48:0.83 50:0.82 52:0.81 54:0.82 56:0.86 58:0.85
+R1 small-sample notes halved       n=374 ref=0.21708 brier=0.19680 gain=+0.02028 t_year=+2.19 pos=7/10 b=+1.030 (se 0.235) S=0.01912
+R2a cap_a 200                      n=374 ref=0.21708 brier=0.19893 gain=+0.01814 t_year=+1.61 pos=6/10 b=+0.890 (se 0.249) S=0.02324
+R2b cap_a 800                      n=374 ref=0.21708 brier=0.19763 gain=+0.01945 t_year=+1.73 pos=7/10 b=+0.898 (se 0.236) S=0.02442
+R3a a_scale 0.85                   n=374 ref=0.21708 brier=0.19786 gain=+0.01921 t_year=+2.01 pos=7/10 b=+1.056 (se 0.284) S=0.01727
+R3b a_max 1.25                     n=374 ref=0.21708 brier=0.19806 gain=+0.01902 t_year=+1.69 pos=7/10 b=+0.898 (se 0.242) S=0.02390
+R3c a0 0.8                         n=374 ref=0.21708 brier=0.19773 gain=+0.01934 t_year=+1.99 pos=7/10 b=+1.014 (se 0.260) S=0.01883
+R4a sector effects n=400           n=374 ref=0.21708 brier=0.19644 gain=+0.02063 t_year=+1.77 pos=6/10 b=+0.917 (se 0.240) S=0.02477
+R4b sector effects n=1000          n=374 ref=0.21708 brier=0.19713 gain=+0.01994 t_year=+1.73 pos=6/10 b=+0.908 (se 0.241) S=0.02442
+R5a window 4                       n=374 ref=0.21708 brier=0.19921 gain=+0.01787 t_year=+1.81 pos=7/10 b=+0.912 (se 0.233) S=0.02169
+R5b window 16                      n=374 ref=0.21708 brier=0.19730 gain=+0.01978 t_year=+1.69 pos=6/10 b=+0.906 (se 0.241) S=0.02439
+R5c window all                     n=374 ref=0.21708 brier=0.19801 gain=+0.01907 t_year=+1.68 pos=6/10 b=+0.893 (se 0.238) S=0.02428
+R6 log sector median n=100         n=374 ref=0.21708 brier=0.19755 gain=+0.01953 t_year=+1.68 pos=7/10 b=+0.896 (se 0.241) S=0.02466
+== BLOCK-CV 5 x 3 years ==
+V5 reference                       n=570 ref=0.21561 brier=0.19913 gain=+0.01649 t_year=+2.35 pos=10/15 b=+0.927 (se 0.184) S=0.01929
+    damping factor a by call (period:a): 68:0.82 71:0.82 74:0.82 77:0.82 68:0.85 71:0.85 74:0.85 77:0.85 68:0.73 71:0.73 74:0.73 77:0.73 68:0.85 71:0.85 74:0.85 77:0.85 68:0.85 71:0.85 74:0.85 77:0.85
+R1 small-sample notes halved       n=570 ref=0.21561 brier=0.19939 gain=+0.01622 t_year=+2.43 pos=11/15 b=+0.935 (se 0.182) S=0.01863
+R2a cap_a 200                      n=570 ref=0.21561 brier=0.19933 gain=+0.01628 t_year=+2.31 pos=10/15 b=+0.931 (se 0.189) S=0.01888
+R2b cap_a 800                      n=570 ref=0.21561 brier=0.19910 gain=+0.01652 t_year=+2.38 pos=11/15 b=+0.921 (se 0.179) S=0.01963
+R3a a_scale 0.85                   n=570 ref=0.21561 brier=0.19914 gain=+0.01647 t_year=+2.77 pos=11/15 b=+1.091 (se 0.216) S=0.01394
+R3b a_max 1.25                     n=570 ref=0.21561 brier=0.19913 gain=+0.01649 t_year=+2.35 pos=10/15 b=+0.927 (se 0.184) S=0.01929
+R3c a0 0.8                         n=570 ref=0.21561 brier=0.19909 gain=+0.01652 t_year=+2.47 pos=10/15 b=+0.968 (se 0.192) S=0.01764
+R4a sector effects n=400           n=570 ref=0.21561 brier=0.19612 gain=+0.01949 t_year=+2.67 pos=11/15 b=+0.961 (se 0.174) S=0.02111
+R4b sector effects n=1000          n=570 ref=0.21561 brier=0.19706 gain=+0.01856 t_year=+2.57 pos=11/15 b=+0.953 (se 0.178) S=0.02050
+R5a window 4                       n=570 ref=0.21561 brier=0.20107 gain=+0.01454 t_year=+2.08 pos=10/15 b=+0.901 (se 0.198) S=0.01815
+R5b window 16                      n=570 ref=0.21561 brier=0.19952 gain=+0.01609 t_year=+2.24 pos=10/15 b=+0.936 (se 0.200) S=0.01843
+R5c window all                     n=570 ref=0.21561 brier=0.19969 gain=+0.01592 t_year=+2.14 pos=9/15 b=+0.919 (se 0.200) S=0.01901
+R6 log sector median n=100         n=570 ref=0.21561 brier=0.19935 gain=+0.01626 t_year=+2.19 pos=10/15 b=+0.914 (se 0.193) S=0.01962

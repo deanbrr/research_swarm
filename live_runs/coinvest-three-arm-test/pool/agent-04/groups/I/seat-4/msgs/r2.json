@@ -1,0 +1,6 @@
+{"kind": "result", "author": "I.4", "round": 1,
+ "subtask": "Is the continuous record (log multiple) worth more than the yes/no loss record for forecasting the loss probability?",
+ "result": "A little, and not beyond noise on 10 dev years. The same mixed model run on the 0/1 loss record (linear probability, same cues, priors converted to the probability scale) scores -0.194193 against -0.191710 for the liability record: paired difference -0.002483, year-clustered se 0.002596 (t -0.96); years 10-14 -0.000886, years 5-9 -0.003933. Its calibration slope is 0.7242 against 0.8959. On the 570 resolved public deals the t-values of the noted cues are larger on the liability than on loss for 11 of 12 cues (prior quartile -4.12 against +1.56).",
+ "rationale": "E000007 is the yes/no record, E000004 the liability record (v1). explore3.txt section C holds the t-values.",
+ "refs": ["E000007", "E000004", "file:groups/I/seat-4/explore3.txt", "file:groups/I/seat-4/paired_abl1.txt"],
+ "evidence": {"eval_id": "E000007"}, "tags": ["liability", "binary-record", "threshold-model"]}

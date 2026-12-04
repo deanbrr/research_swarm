@@ -1,0 +1,20 @@
+{
+ "kind": "result",
+ "author": "I.6",
+ "round": 1,
+ "subtask": "Does a walk-forward location model of log(multiple) with note-centred priors beat the running loss rate on the dev split?",
+ "result": "c1.py: at every quarter refit z = g*log(multiple) + a + x'b with logistic errors on the outcomes known so far (no fit(), so the dev score is walk-forward), slopes b in log odds with priors from the notes (credible notes at face value with sd 0.12-0.25; N02 and N12 halved with sd 0.35; N04, N08, N10 centred on zero; leverage split by the note's sectors), 8 shrunk sector effects, probability = sigmoid of the index integrated over its posterior variance. Dev: -0.18971 (se 0.00783), auc 0.7091, calibration intercept -0.172 and slope 0.918, mean probability 0.3306 against a loss rate of 0.3075. Paired against the incumbent's dev series E000001 (-0.217077): +0.027362 per deal, se by year cluster 0.017366 (t +1.58), ahead in 7 of 10 years; year 6 +0.1354, year 12 -0.0629.",
+ "rationale": "Scored as E000004. Priors follow M000001 only in which notes to discount, by each note's own sample description; the table itself reaches the model through history.",
+ "refs": [
+  "E000004",
+  "M000001"
+ ],
+ "evidence": {
+  "eval_id": "E000004"
+ },
+ "tags": [
+  "location-model",
+  "priors",
+  "walk-forward"
+ ]
+}

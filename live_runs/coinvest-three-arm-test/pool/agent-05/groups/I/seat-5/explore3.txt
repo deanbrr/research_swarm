@@ -1,0 +1,111 @@
+== A. note terms only == n=570 loglik=-323.21
+  term                           coef      se      z     note (c-n)/se
+  intercept                    -1.292   0.245
+  resp_log2(days/6)             0.099   0.135   0.73    0.405    -2.26
+  no_request                   -0.560   0.223  -2.51   -0.431    -0.58
+  log2(breadth/2)               0.370   0.114   3.26    0.916    -4.81
+  quartile-1 (0 if first)       0.181   0.103   1.76    0.263    -0.79
+  first_time                    0.514   0.277   1.85   -0.357     3.14
+  leverage-5                    0.175   0.099   1.77    0.405    -2.33
+  premium/log1.25               0.291   0.104   2.80    0.336    -0.44
+  (rollover-34)/10              0.031   0.054   0.57   -0.223     4.67
+  rollover_missing             -0.527   0.456  -1.15
+  -log2(window/15)              0.015   0.151   0.10    0.336    -2.13
+  dfr_excess/0.05               0.005   0.261   0.02    0.470    -1.79
+  log2(gp/2)                   -0.420   0.114  -3.70   -0.799     3.33
+
+== B. note terms + year fixed effects == loglik=-310.16
+  resp_log2(days/6)             0.081   0.143   0.57
+  no_request                   -0.529   0.231  -2.29
+  log2(breadth/2)               0.383   0.118   3.25
+  quartile-1 (0 if first)       0.205   0.109   1.88
+  first_time                    0.590   0.296   1.99
+  leverage-5                    0.161   0.104   1.55
+  premium/log1.25               0.340   0.108   3.13
+  (rollover-34)/10              0.026   0.056   0.46
+  rollover_missing             -0.440   0.475  -0.93
+  -log2(window/15)              0.009   0.157   0.06
+  dfr_excess/0.05               0.063   0.273   0.23
+  log2(gp/2)                   -0.428   0.119  -3.60
+
+== C. note terms + extras == n=570 loglik=-317.11
+  term                           coef      se      z     note (c-n)/se
+  intercept                    -1.355   0.295
+  resp_log2(days/6)             0.116   0.139   0.83    0.405    -2.08
+  no_request                   -0.549   0.230  -2.39   -0.431    -0.51
+  log2(breadth/2)               0.395   0.117   3.37    0.916    -4.44
+  quartile-1 (0 if first)       0.191   0.106   1.81    0.263    -0.68
+  first_time                    0.528   0.287   1.84   -0.357     3.08
+  leverage-5                    0.153   0.103   1.49    0.405    -2.46
+  premium/log1.25               0.310   0.107   2.91    0.336    -0.25
+  (rollover-34)/10              0.028   0.056   0.50   -0.223     4.47
+  rollover_missing             -0.515   0.468  -1.10
+  -log2(window/15)              0.015   0.156   0.10    0.336    -2.06
+  dfr_excess/0.05              -0.004   0.265  -0.02    0.470    -1.79
+  log2(gp/2)                   -0.408   0.117  -3.48   -0.799     3.33
+  fee_terms                     0.102   0.131   0.78
+  site_visits                   0.083   0.093   0.89
+  board_seats                   0.099   0.151   0.66
+  auction_rounds                0.204   0.142   1.44
+  advisor_tier                 -0.105   0.137  -0.77
+  log2(data_room/630)          -0.023   0.101  -0.23
+  deck_pages/20                -0.077   0.114  -0.67
+  growth/10                    -0.001   0.116  -0.01
+  growth_missing                0.666   0.401   1.66
+  margin/10                     0.020   0.122   0.16
+  margin_missing               -0.634   0.552  -1.15
+  conc/10                       0.039   0.114   0.35
+  conc_missing                 -0.012   0.203  -0.06
+  tenure/5                      0.052   0.104   0.50
+  tenure_missing                0.397   0.297   1.34
+  log2(age/22)                 -0.053   0.100  -0.53
+  log2(emp/870)                -0.022   0.067  -0.32
+  log(sector_med/11)            0.083   0.153   0.54
+  region1                      -0.078   0.240  -0.32
+  region2                       0.046   0.241   0.19
+
+== D. note terms + sector dummies (ref software) == loglik=-316.67 (A: -323.21; 7 extra df)
+  sector 1   -0.363   0.403  -0.90
+  sector 2   -0.273   0.359  -0.76
+  sector 3   -1.327   0.427  -3.11
+  sector 4   -0.492   0.377  -1.30
+  sector 5   -0.665   0.406  -1.64
+  sector 6   -0.489   0.425  -1.15
+  sector 7   -0.745   0.414  -1.80
+
+== E. leverage split by N05 sample sectors == n=570 loglik=-320.71
+  term                           coef      se      z     note (c-n)/se
+  intercept                    -1.311   0.254
+  resp_log2(days/6)             0.088   0.136   0.65    0.405    -2.34
+  no_request                   -0.550   0.224  -2.45   -0.431    -0.53
+  log2(breadth/2)               0.363   0.114   3.19    0.916    -4.85
+  quartile-1 (0 if first)       0.176   0.103   1.70    0.263    -0.84
+  first_time                    0.526   0.280   1.88   -0.357     3.15
+  premium/log1.25               0.301   0.105   2.87    0.336    -0.34
+  (rollover-34)/10              0.027   0.055   0.49   -0.223     4.58
+  rollover_missing             -0.578   0.460  -1.26
+  -log2(window/15)              0.050   0.153   0.32    0.336    -1.87
+  dfr_excess/0.05               0.024   0.262   0.09    0.470    -1.70
+  log2(gp/2)                   -0.412   0.114  -3.61   -0.799     3.39
+  lev_in_N05_sectors(1,4,6)     0.456   0.168   2.72
+  lev_other_sectors             0.013   0.125   0.10
+  in_N05_sectors                0.085   0.204   0.42
+  leverage slope by sector (univariate logit):
+    sector 0 n= 60  slope   0.399 (se 0.296)  mean lev 5.06
+    sector 1 n= 61  slope   0.877 (se 0.324)  mean lev 4.94
+    sector 2 n=104  slope   0.131 (se 0.205)  mean lev 5.08
+    sector 3 n= 74  slope   0.195 (se 0.288)  mean lev 4.93
+    sector 4 n= 82  slope   0.528 (se 0.238)  mean lev 4.98
+    sector 5 n= 66  slope   0.159 (se 0.273)  mean lev 4.87
+    sector 6 n= 56  slope   0.026 (se 0.296)  mean lev 4.74
+    sector 7 n= 67  slope  -0.558 (se 0.334)  mean lev 5.08
+
+== F. shape checks ==
+  gp: add (log2 gp)^2                      coef   0.019 se 0.093 z  0.21  dLL 0.02
+  breadth: add (log2 br)^2                 coef   0.107 se 0.092 z  1.15  dLL 0.66
+  resp: add (log2 d)^2 among requests      coef  -0.177 se 0.100 z -1.76  dLL 1.71
+  window: flag >=30 days                   coef  -0.807 se 0.465 z -1.74  dLL 1.63
+  dfr: linear log2(dfr/0.06)               coef  -0.082 se 0.142 z -0.58  dLL 0.17
+  entry level log(entry/11)/log1.25        coef   0.113 se 0.147 z  0.77  dLL 0.30
+  quartile 4 flag                          coef  -0.598 se 0.399 z -1.50  dLL 1.12
+  breadth x dfr_excess                     coef   0.761 se 0.364 z  2.09  dLL 2.71

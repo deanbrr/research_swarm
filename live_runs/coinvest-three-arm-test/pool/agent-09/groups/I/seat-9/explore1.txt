@@ -1,0 +1,134 @@
+n 773
+add_ons                    float64  nan=0.263 min=0.000 q25=1.000 med=2.000 q75=3.000 max=8.000 nuniq=9
+advisor_tier               int32    min=1 med=2.0 max=3 nuniq=3
+auction_rounds             int32    min=1 med=2.0 max=3 nuniq=3
+board_seats                int32    min=0 med=1.0 max=2 nuniq=3
+ceo_tenure                 float64  nan=0.119 min=0.100 q25=3.400 med=6.100 q75=9.800 max=42.700 nuniq=180
+company_age                int32    min=2 med=22.0 max=153 nuniq=96
+customer_concentration     float64  nan=0.427 min=2.000 q25=9.000 med=14.000 q75=20.000 max=90.000 nuniq=51
+data_room_size             int32    min=88 med=631.0 max=5646 nuniq=589
+days_to_decide             int32    min=3 med=15.0 max=98 nuniq=51
+deal_id                    int32    min=0 med=386.0 max=772 nuniq=773
+deal_to_fund_ratio         float64  nan=0.000 min=0.008 q25=0.041 med=0.059 q75=0.092 max=0.400 nuniq=166
+deck_pages                 int32    min=15 med=63.0 max=119 nuniq=87
+ebitda_margin              float64  nan=0.035 min=2.000 q25=16.400 med=21.750 q75=26.275 max=45.100 nuniq=287
+employees                  int32    min=55 med=871.0 max=14653 nuniq=672
+entry_multiple             float64  nan=0.000 min=5.000 q25=9.100 med=11.000 q75=13.400 max=26.700 nuniq=137
+fee_terms                  int32    min=0 med=1.0 max=2 nuniq=3
+gp_commitment              float64  nan=0.000 min=0.230 q25=1.340 med=2.070 q75=2.910 max=10.370 nuniq=372
+leverage                   float64  nan=0.000 min=1.700 q25=4.300 med=5.000 q75=5.700 max=8.800 nuniq=58
+loss                       float64  nan=0.263 min=0.000 q25=0.000 med=0.000 q75=1.000 max=1.000 nuniq=2
+management_rollover        float64  nan=0.065 min=0.000 q25=23.000 med=34.000 q75=47.000 max=93.000 nuniq=84
+multiple                   float64  nan=0.263 min=0.120 q25=0.893 med=1.350 q75=2.115 max=20.190 nuniq=274
+outcome_period             int32    min=-1 med=38.0 max=79 nuniq=61
+period                     int32    min=0 med=39.0 max=79 nuniq=80
+quarter                    int32    min=1 med=3.0 max=4 nuniq=4
+region                     int32    min=0 med=1.0 max=2 nuniq=3
+response_days              float64  nan=0.316 min=1.000 q25=4.000 med=6.000 q75=10.000 max=46.000 nuniq=34
+revenue_growth             float64  nan=0.052 min=-24.600 q25=1.600 med=7.500 q75=13.500 max=29.900 nuniq=304
+sector                     int32    min=0 med=3.0 max=7 nuniq=8
+sector_median_multiple     float64  nan=0.000 min=7.200 q25=9.800 med=11.100 q75=12.400 max=14.900 nuniq=66
+site_visits                int32    min=0 med=1.0 max=6 nuniq=7
+sponsor                    int32    min=1 med=61.0 max=125 nuniq=106
+sponsor_prior_quartile     float64  nan=0.219 min=1.000 q25=2.000 med=3.000 q75=4.000 max=4.000 nuniq=4
+syndicate_breadth          int32    min=1 med=3.0 max=20 nuniq=18
+year                       int32    min=0 med=9.0 max=19 nuniq=20
+known 570 loss rate 0.3140350877192982
+
+by year: n, known, loss rate, mean multiple
+  0   42   42 0.167 2.021
+  1   33   33 0.364 2.351
+  2   42   42 0.429 1.269
+  3   39   39 0.231 1.978
+  4   40   40 0.450 1.324
+  5   31   31 0.226 2.431
+  6   42   42 0.476 1.503
+  7   37   37 0.162 2.282
+  8   41   41 0.366 2.158
+  9   45   45 0.289 1.421
+ 10   35   35 0.314 1.463
+ 11   40   40 0.350 1.955
+ 12   28   28 0.179 1.752
+ 13   39   39 0.308 1.544
+ 14   36   36 0.333 1.552
+ 15   38    0 nan nan
+ 16   40    0 nan nan
+ 17   37    0 nan nan
+ 18   38    0 nan nan
+ 19   50    0 nan nan
+
+sector: n, loss rate
+0 60 0.433
+1 61 0.344
+2 104 0.365
+3 74 0.176
+4 82 0.354
+5 66 0.273
+6 56 0.304
+7 67 0.254
+
+region
+0 232 0.315
+1 181 0.287
+2 157 0.344
+
+fee_terms
+0 217 0.29
+1 230 0.348
+2 123 0.293
+
+sponsor_prior_quartile
+1 108 0.194
+2 102 0.294
+3 115 0.365
+4 101 0.317
+nan 144 0.375
+
+response_days missing
+nan 185 0.227
+present 385 0.356
+
+auction_rounds
+1 157 0.268
+2 287 0.317
+3 126 0.365
+
+advisor_tier
+1 134 0.321
+2 267 0.337
+3 169 0.272
+
+board_seats
+0 266 0.308
+1 243 0.321
+2 61 0.311
+
+site_visits
+0 193 0.275
+1 202 0.351
+2 114 0.307
+3 41 0.317
+4 17 0.294
+5 2 1.0
+6 1 0.0
+
+syndicate_breadth
+1 68 0.235
+2 117 0.239
+3 105 0.286
+4 78 0.321
+5 59 0.22
+6 50 0.44
+7 31 0.387
+8 21 0.619
+9 17 0.588
+10 9 0.333
+11 4 0.25
+12 3 0.333
+13 3 0.667
+14 3 0.667
+16 1 0.0
+17 1 1.0
+
+sponsors: 106
+deals per sponsor: min/med/max 1 5.0 64

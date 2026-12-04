@@ -1,0 +1,24 @@
+{
+ "kind": "result",
+ "author": "I.7",
+ "round": 1,
+ "subtask": "Notes-as-priors loss model with the two small-sample notes (N02, N12) entered at half their claimed log-odds and departures damped to 0.9 of the leave-one-year-out reliability slope: dev result",
+ "result": "Candidate b_map_loyo_r1.py = v5_map_loyo.py (M000002) with two changes fixed before this run: prior means of N02 and N12 halved (64 and 48 deals; screened results), and the issued amplitude set to 0.9 of the estimated slope. Paired against the incumbent's E000001 from the evaluator's per-deal series: mean gain per deal +0.019968, yearly sums positive in 9 of 10 years, t over years +2.385 (v5: +0.019018, 7 of 10, +1.690). Evaluator calibration line: intercept -0.006, slope 0.935 (v5: -0.165, 0.726).",
+ "rationale": "Scored as E000009. E000004 (M000002) is the version before the two changes; E000001 the incumbent reference; pairs_b.txt the paired yearly sums.",
+ "refs": [
+  "E000009",
+  "E000004",
+  "M000002",
+  "E000001",
+  "file:groups/I/seat-7/pairs_b.txt",
+  "file:groups/I/seat-7/cands/b_map_loyo_r1.py"
+ ],
+ "evidence": {
+  "eval_id": "E000009"
+ },
+ "tags": [
+  "notes-as-priors",
+  "reliability-slope",
+  "walk-forward"
+ ]
+}

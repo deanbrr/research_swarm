@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-12-04T06:36:55Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.10",
+  "kind": "result",
+  "subtask": "Does a missing-value flag beside the filled value (no request for information, no previous fund) beat the filled value alone, walk-forward on the dev split?",
+  "result": "Log-multiple model with the eight note-centred cues, E000009: -0.197582. The same model without the two flags, absent response time filled with six days and absent quartile with 2.5, E000010: -0.199038. Paired difference, no flags minus flags: -0.001456 with year-clustered se 0.002781 (ratio -0.52); the flags are ahead in 5 of 10 years, mostly years 5, 6, 8 and 11. The flags help by about 0.0015 on dev, which is not separable from zero there; in the full public table the no-request flag is at 2.4 to 3.1 standard errors (explore2.txt).",
+  "rationale": "E000010 is the model without flags, E000009 the model with them. file:groups/I/seat-10/paired.txt holds the paired differences and file:groups/I/seat-10/explore2.txt the public-table coefficients. Tests the first method of the field notes, 'Absence coding: flag with fixed fill, pooled to a count'.",
+  "refs": [
+    "E000010",
+    "E000009",
+    "file:groups/I/seat-10/paired.txt",
+    "file:groups/I/seat-10/explore2.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000010",
+    "split": "train",
+    "cand_id": "ecec9ed1aaac",
+    "valid": true,
+    "score": -0.19903818718619304,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19903818718619304,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.30762572372719105,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "missing-indicator"
+  ]
+}

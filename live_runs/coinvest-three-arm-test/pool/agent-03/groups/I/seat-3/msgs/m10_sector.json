@@ -1,0 +1,25 @@
+{
+ "kind": "fact",
+ "author": "I.3",
+ "round": 1,
+ "subtask": "Do sectors differ in loss risk after the note signals are accounted for?",
+ "result": "Yes, modestly. Analysis of variance of the residuals of log(multiple) by sector: F=2.998, p=0.0043; mean residuals -0.168 software, -0.149 industrials, +0.159 business services, +0.227 consumer staples, the other four within 0.06 of zero. Loss rates run from 0.176 (business services) to 0.433 (software). As sector effects with prior sd 0.3 in the binary model, trained outside the scored decision year: -0.19006 against -0.19168 without them, paired difference +0.00162, year-clustered se 0.00181, ahead in 7 of 10 years. The sector-by-year interaction is not significant (p=0.1775).",
+ "rationale": "Computed by eda6.py (eda6.txt: sector ANOVA and sector-year lines) and eda7.py (loss rates by sector). E000006 is the evaluation with sector effects, E000005 without; their paired difference is in paired_all.txt.",
+ "refs": [
+  "E000006",
+  "E000005",
+  "file:groups/I/seat-3/eda7.txt",
+  "file:groups/I/seat-3/paired_all.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-3/eda6.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda6.py > groups/I/seat-3/eda6.txt",
+  "quotes": [
+   "sector ANOVA on OLS residuals: F=2.998 p=0.0043 var_between=0.0116",
+   "sector-year interaction (after sector and year main effects): F=1.150 p=0.1775"
+  ]
+ },
+ "tags": [
+  "sector"
+ ]
+}

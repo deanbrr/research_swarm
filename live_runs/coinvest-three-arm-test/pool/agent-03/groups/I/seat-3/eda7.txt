@@ -1,0 +1,32 @@
+global drift F-test (10 feature x trend interactions), OLS log multiple: F=1.161 p=0.314
+  interactions t: lresp=0.28 respmiss=-1.23 lsynd=0.78 qstep=0.96 qmiss=0.91 lev_cyc=-2.03 lev_oth=-1.03 prem=-0.35 dfr=-1.46 lgp=-0.30
+global drift LR test, binary logit: 2*dLL=8.65 df=10 p=0.565
+  interactions z: lresp=-0.15 respmiss=1.18 lsynd=-0.22 qstep=0.27 qmiss=-0.52 lev_cyc=1.85 lev_oth=1.10 prem=0.10 dfr=0.56 lgp=0.16
+  synd form log2(s/2)                  OLS rss= 240.210 t=[-3.82]  logit ll= -321.81 z=[3.38] coef=[0.368]
+  synd form hinge max(0,log2(s/2))     OLS rss= 239.802 t=[-3.95]  logit ll= -321.28 z=[3.57] coef=[0.467]
+  synd form s>=7                       OLS rss= 240.956 t=[-3.58]  logit ll= -321.38 z=[3.58] coef=[0.919]
+  synd form linear s                   OLS rss= 240.093 t=[-3.86]  logit ll= -321.20 z=[3.57] coef=[0.135]
+  synd form sqrt s                     OLS rss= 239.804 t=[-3.94]  logit ll= -321.20 z=[3.58] coef=[0.582]
+  synd form log2 + s>=7                OLS rss= 239.104 t=[-2.08, -1.61]  logit ll= -320.13 z=[1.57, 1.83] coef=[0.214, 0.598]
+  gp form log2(gp/2)     OLS rss= 240.210 t=[3.99]  logit ll= -321.81 z=[-3.71]
+  gp form gp<1           OLS rss= 243.974 t=[-2.66]  logit ll= -324.73 z=[2.93]
+  gp form linear gp      OLS rss= 241.246 t=[3.67]  logit ll= -322.73 z=[-3.32]
+  gp form both           OLS rss= 240.202 t=[2.96, -0.13]  logit ll= -321.68 z=[-2.44, 0.51]
+  resp form log2(r/6)      OLS rss= 240.210 t=-2.18 logit ll= -321.81 z=0.93 coef=0.115
+  resp form log2 capped 24 OLS rss= 239.865 t=-2.36 logit ll= -321.59 z=1.14 coef=0.146
+  resp form log2 capped 12 OLS rss= 239.820 t=-2.38 logit ll= -321.18 z=1.45 coef=0.214
+  resp form r>6            OLS rss= 239.912 t=-2.33 logit ll= -321.68 z=1.07 coef=0.244
+  resp form linear         OLS rss= 241.344 t=-1.45 logit ll= -322.23 z=-0.16 coef=-0.017
+  prem form log ratio              OLS rss= 240.210 t=-3.82 logit ll= -321.81 z=2.89 coef=1.347
+  prem form ratio-1                OLS rss= 240.387 t=-3.76 logit ll= -321.69 z=2.95 coef=1.286
+  prem form log ratio clipped +-0.4 OLS rss= 240.696 t=-3.66 logit ll= -322.16 z=2.78 coef=1.356
+  prem form premium>0.1            OLS rss= 240.229 t=-3.81 logit ll= -321.56 z=3.02 coef=0.615
+  sector 0: n= 60 loss=0.433 mean logm=0.110 sd logm=0.737 mean resid=-0.168 sd resid=0.648
+  sector 1: n= 61 loss=0.344 mean logm=0.162 sd logm=0.664 mean resid=-0.149 sd resid=0.555
+  sector 2: n=104 loss=0.365 mean logm=0.270 sd logm=0.689 mean resid=-0.034 sd resid=0.622
+  sector 3: n= 74 loss=0.176 mean logm=0.470 sd logm=0.721 mean resid=0.159 sd resid=0.733
+  sector 4: n= 82 loss=0.354 mean logm=0.223 sd logm=0.612 mean resid=-0.002 sd resid=0.512
+  sector 5: n= 66 loss=0.273 mean logm=0.546 sd logm=0.705 mean resid=0.227 sd resid=0.665
+  sector 6: n= 56 loss=0.304 mean logm=0.303 sd logm=0.670 mean resid=-0.059 sd resid=0.644
+  sector 7: n= 67 loss=0.254 mean logm=0.345 sd logm=0.739 mean resid=-0.008 sd resid=0.709
+ridge(sd 0.3) sector effects in binary logit: [ 0.283  0.078  0.18  -0.403 -0.003 -0.075  0.037 -0.098]

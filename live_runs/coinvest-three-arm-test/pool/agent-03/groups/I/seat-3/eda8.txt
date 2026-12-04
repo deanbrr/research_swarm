@@ -1,0 +1,55 @@
+base model: 10 note features + sector dummies. Tests of additions (continuous target | binary target):
+  days_to_decide (quintile bins)     df=4 OLS F= 1.32 p=0.2611 | logit LR= 6.81 p=0.1461
+  data_room_size (quintile bins)     df=4 OLS F= 0.63 p=0.6419 | logit LR= 1.58 p=0.8131
+  deck_pages (quintile bins)         df=4 OLS F= 0.47 p=0.7588 | logit LR= 3.42 p=0.4901
+  site_visits (quintile bins)        df=2 OLS F= 0.09 p=0.9174 | logit LR= 2.21 p=0.3313
+  board_seats (quintile bins)        df=1 OLS F= 0.88 p=0.3483 | logit LR= 0.23 p=0.6336
+  management_rollover (quintile bins+miss) df=5 OLS F= 0.79 p=0.5601 | logit LR= 3.26 p=0.6605
+  revenue_growth (quintile bins+miss) df=5 OLS F= 0.34 p=0.8907 | logit LR= 5.43 p=0.3656
+  ebitda_margin (quintile bins+miss) df=5 OLS F= 1.40 p=0.2239 | logit LR= 4.42 p=0.4901
+  customer_concentration (quintile bins+miss) df=5 OLS F= 1.15 p=0.3319 | logit LR= 1.20 p=0.9454
+  ceo_tenure (quintile bins+miss)    df=5 OLS F= 0.72 p=0.6051 | logit LR= 4.79 p=0.4425
+  company_age (quintile bins)        df=4 OLS F= 0.78 p=0.5391 | logit LR= 4.34 p=0.3618
+  employees (quintile bins)          df=4 OLS F= 2.06 p=0.0842 | logit LR= 2.17 p=0.7048
+  entry_multiple (quintile bins)     df=4 OLS F= 0.50 p=0.7351 | logit LR= 3.71 p=0.4469
+  sector_median_multiple (quintile bins) df=4 OLS F= 0.39 p=0.8167 | logit LR= 3.34 p=0.5020
+  leverage (quintile bins)           df=4 OLS F= 0.45 p=0.7744 | logit LR= 1.40 p=0.8447
+  deal_to_fund_ratio (quintile bins) df=4 OLS F= 0.24 p=0.9163 | logit LR= 1.58 p=0.8132
+  gp_commitment (quintile bins)      df=4 OLS F= 0.49 p=0.7416 | logit LR= 1.43 p=0.8393
+  syndicate_breadth (quintile bins)  df=4 OLS F= 0.66 p=0.6195 | logit LR= 5.88 p=0.2081
+  response_days (quintile bins+miss) collinear
+  auction_rounds (quintile bins)     df=2 OLS F= 1.35 p=0.2605 | logit LR= 1.24 p=0.5384
+  advisor_tier (quintile bins)       df=2 OLS F= 0.76 p=0.4671 | logit LR= 2.28 p=0.3203
+  fee_terms (quintile bins)          df=2 OLS F= 1.95 p=0.1429 | logit LR= 3.78 p=0.1513
+  region (quintile bins)             df=2 OLS F= 0.30 p=0.7442 | logit LR= 0.40 p=0.8171
+  quarter (quintile bins)            df=3 OLS F= 1.41 p=0.2378 | logit LR= 0.87 p=0.8322
+  deals in the quarter               df=1 OLS F= 0.09 p=0.7622 | logit LR= 0.13 p=0.7143
+  deals in trailing 4 quarters       df=1 OLS F= 0.04 p=0.8379 | logit LR= 0.02 p=0.8755
+  deals in trailing 8 quarters       df=1 OLS F= 1.05 p=0.3054 | logit LR= 2.26 p=0.1324
+  sector heat (secmed vs own past)   df=1 OLS F= 0.73 p=0.3922 | logit LR= 1.72 p=0.1894
+  market heat (year mean secmed vs past) df=1 OLS F= 3.13 p=0.0772 | logit LR= 5.84 p=0.0157
+  log secmed                         df=1 OLS F= 0.04 p=0.8485 | logit LR= 0.57 p=0.4483
+  trailing-4q mean of leverage       df=1 OLS F= 1.72 p=0.1904 | logit LR= 1.84 p=0.1753
+  trailing-4q mean of syndicate_breadth df=1 OLS F= 0.88 p=0.3477 | logit LR= 0.09 p=0.7642
+  trailing-4q mean of entry_multiple df=1 OLS F= 0.05 p=0.8206 | logit LR= 0.36 p=0.5502
+  trailing-4q mean of gp_commitment  df=1 OLS F= 0.12 p=0.7338 | logit LR= 0.70 p=0.4033
+  trailing-4q mean of days_to_decide df=1 OLS F= 0.87 p=0.3512 | logit LR= 0.04 p=0.8336
+  lsynd x lgp                        df=1 OLS F= 2.04 p=0.1540 | logit LR= 0.33 p=0.5631
+  lsynd x prem                       df=1 OLS F= 4.44 p=0.0355 | logit LR= 0.83 p=0.3612
+  lgp x prem                         df=1 OLS F= 1.80 p=0.1807 | logit LR= 0.93 p=0.3356
+  lsynd x respmiss                   df=1 OLS F= 0.69 p=0.4063 | logit LR= 1.97 p=0.1606
+  lgp x respmiss                     df=1 OLS F= 0.30 p=0.5813 | logit LR= 1.88 p=0.1702
+  prem x respmiss                    df=1 OLS F= 0.24 p=0.6272 | logit LR= 0.08 p=0.7821
+  qstep x lgp                        df=1 OLS F= 3.02 p=0.0828 | logit LR= 0.58 p=0.4444
+  qstep x lsynd                      df=1 OLS F= 1.01 p=0.3152 | logit LR= 3.54 p=0.0601
+  qstep x prem                       df=1 OLS F= 0.65 p=0.4198 | logit LR= 0.15 p=0.6993
+  lresp x lgp                        df=1 OLS F= 0.01 p=0.9258 | logit LR= 0.93 p=0.3339
+  lresp x prem                       df=1 OLS F= 0.07 p=0.7904 | logit LR= 0.27 p=0.6019
+  qmiss x lsynd                      df=1 OLS F= 2.08 p=0.1494 | logit LR= 2.08 p=0.1492
+  qmiss x lgp                        df=1 OLS F= 0.11 p=0.7410 | logit LR= 0.05 p=0.8295
+  qmiss x prem                       df=1 OLS F= 0.41 p=0.5204 | logit LR= 0.52 p=0.4692
+  lev x prem                         df=1 OLS F= 0.53 p=0.4690 | logit LR= 0.89 p=0.3456
+  lev x lsynd                        df=1 OLS F= 0.69 p=0.4055 | logit LR= 0.41 p=0.5240
+  lev x lgp                          df=1 OLS F= 0.52 p=0.4694 | logit LR= 0.00 p=0.9614
+  fee dummies                        df=2 OLS F= 1.95 p=0.1429 | logit LR= 3.78 p=0.1513
+  fee x lsynd                        df=2 OLS F= 1.78 p=0.1691 | logit LR= 5.54 p=0.0626

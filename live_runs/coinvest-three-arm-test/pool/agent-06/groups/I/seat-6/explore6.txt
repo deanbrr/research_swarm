@@ -1,0 +1,48 @@
+== base model (year dummies + 10 features), n=570
+resp_log2   -0.062 (0.037) z=-1.69
+no_request  +0.148 (0.062) z=+2.41
+synd_log2   -0.118 (0.030) z=-3.92
+quart_c     -0.343 (0.088) z=-3.90
+first_time  -0.064 (0.067) z=-0.96
+lev_cyc     -0.074 (0.045) z=-1.66
+lev_non     -0.025 (0.036) z=-0.69
+prem        -0.116 (0.029) z=-4.03
+dtf_hinge   -0.060 (0.075) z=-0.79
+gp_log2     +0.122 (0.032) z=+3.79
+resid sd 0.646
+
+== added blocks (F test against the base model)
+sector dummies (vs software)       df=7 F=2.83 p=0.0067 | +0.027(0.118)  +0.137(0.105)  +0.324(0.113)  +0.125(0.112)  +0.386(0.116)  +0.083(0.122)  +0.147(0.116)
+region dummies                     df=2 F=0.19 p=0.8298 | -0.000(0.065)  +0.038(0.069)
+cyclical dummy                     df=1 F=3.79 p=0.0522 | -0.114(0.059)
+quartile 2,3 deviations from line  df=2 F=0.60 p=0.5474 | -0.003(0.081)  -0.083(0.079)
+synd_log2 squared                  df=1 F=1.25 p=0.2640 | -0.029(0.026)
+gp_log2 squared                    df=1 F=0.02 p=0.8872 | +0.004(0.026)
+prem squared                       df=1 F=0.12 p=0.7242 | +0.007(0.020)
+resp_log2 squared                  df=1 F=0.06 p=0.8044 | +0.006(0.026)
+resp_log2 positive part            df=1 F=0.08 p=0.7815 | -0.033(0.117)
+leverage squared                   df=1 F=0.10 p=0.7579 | +0.006(0.019)
+log deal_to_fund                   df=1 F=0.27 p=0.6030 | +0.030(0.059)
+dtf hinge uncapped                 df=1 F=4.49 p=0.0346 | +0.322(0.152)
+dtf > 10% dummy                    df=1 F=0.07 p=0.7869 | +0.028(0.102)
+entry multiple level               df=1 F=1.24 p=0.2651 | -0.058(0.052)
+sector median level                df=1 F=0.97 p=0.3248 | -0.028(0.029)
+dtd halvings                       df=1 F=0.52 p=0.4732 | -0.030(0.042)
+rollover /10                       df=1 F=0.79 p=0.3736 | -0.014(0.016)
+customer conc log + missing        df=2 F=2.12 p=0.1205 | -0.121(0.061)  +0.033(0.056)
+fee terms                          df=1 F=2.91 p=0.0887 | -0.062(0.036)
+fee dummies                        df=2 F=1.56 p=0.2108 | -0.085(0.062)  -0.117(0.074)
+board seats                        df=1 F=1.53 p=0.2162 | -0.051(0.041)
+auction rounds                     df=1 F=0.34 p=0.5620 | -0.023(0.039)
+prem x lev_cyc                     df=1 F=0.03 p=0.8739 | +0.007(0.046)
+prem x lev                         df=1 F=0.87 p=0.3517 | +0.025(0.027)
+synd x no_request                  df=1 F=1.16 p=0.2816 | -0.070(0.065)
+gp x first_time                    df=1 F=0.30 p=0.5829 | -0.039(0.071)
+time trend in synd/gp/prem slopes  df=3 F=0.39 p=0.7611 | +0.032(0.049)  -0.006(0.052)  -0.039(0.045)
+
+== standardized base residual quantiles vs normal
+p        0.010  0.025  0.050  0.100  0.200  0.300  0.400  0.500  0.600  0.700  0.800  0.900  0.950  0.975  0.990
+resid    -2.55  -1.91  -1.61  -1.20  -0.74  -0.42  -0.18  +0.03  +0.18  +0.39  +0.64  +1.20  +1.69  +2.12  +2.79
+normal   -2.33  -1.96  -1.64  -1.28  -0.84  -0.52  -0.25  +0.00  +0.25  +0.52  +0.84  +1.28  +1.64  +1.96  +2.33
+t fit to base residuals: df=4.42 loc=-0.008 scale=0.481
+logistic fit scale: 0.338 (sd-equivalent 0.613)

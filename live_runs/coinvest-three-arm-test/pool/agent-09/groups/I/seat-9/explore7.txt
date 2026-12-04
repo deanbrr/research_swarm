@@ -1,0 +1,36 @@
+gradient check (should be ~1e-5 or less): 1.4749932355343493e-05
+converged: True Optimization terminated successfully. iterations 26
+
+=== likelihood-ratio tests of extra slopes on the cuts above 1 (weak priors: sd 10 on slopes) ===
+cuts 0.6..1.6: extra slope for quartile, step           LR=  4.45 df=1 gamma=[0.443]  quart loss-slope +0.676 (PO +0.986)  lev_cyc +0.335 (PO +0.332)
+cuts 0.6..1.6: extra slope for quartile, ramp           LR=  6.82 df=1 gamma=[0.392]  quart loss-slope +0.530 (PO +0.986)  lev_cyc +0.337 (PO +0.332)
+cuts 0.6..1.6: extra slope for lev_cyc, step            LR=  0.94 df=1 gamma=[-0.119]  quart loss-slope +0.983 (PO +0.986)  lev_cyc +0.398 (PO +0.332)
+cuts 0.6..1.6: extra slope for quartile+lev_cyc, step   LR=  5.87 df=2 gamma=[ 0.471 -0.15 ]  quart loss-slope +0.651 (PO +0.986)  lev_cyc +0.418 (PO +0.332)
+cuts 0.6..1.6: extra slope for all ten, step            LR= 11.82 df=10 gamma=[ 0.077 -0.208  0.001  0.484 -0.239 -0.102  0.139 -0.065  0.049 -0.017]  quart loss-slope +0.649 (PO +0.986)  lev_cyc +0.392 (PO +0.332)
+cuts 0.6..3.0: extra slope for quartile, step           LR=  4.47 df=1 gamma=[0.441]  quart loss-slope +0.661 (PO +0.981)  lev_cyc +0.291 (PO +0.288)
+cuts 0.6..3.0: extra slope for quartile, ramp           LR=  3.81 df=1 gamma=[0.214]  quart loss-slope +0.633 (PO +0.981)  lev_cyc +0.290 (PO +0.288)
+cuts 0.6..3.0: extra slope for lev_cyc, step            LR=  1.20 df=1 gamma=[-0.133]  quart loss-slope +0.978 (PO +0.981)  lev_cyc +0.367 (PO +0.288)
+cuts 0.6..3.0: extra slope for quartile+lev_cyc, step   LR=  6.21 df=2 gamma=[ 0.472 -0.164]  quart loss-slope +0.634 (PO +0.981)  lev_cyc +0.388 (PO +0.288)
+cuts 0.6..3.0: extra slope for all ten, step            LR= 11.36 df=10 gamma=[ 0.059 -0.186  0.007  0.469 -0.227 -0.121  0.127 -0.046  0.051  0.003]  quart loss-slope +0.643 (PO +0.981)  lev_cyc +0.362 (PO +0.288)
+
+=== leave-one-year-out held-out log-likelihood per deal ===
+binary sd x1 (c03)     mean loglik -0.58232   minus c03 +0.00000 (year-clustered se 0.00000)
+binary fixed           mean loglik -0.57967   minus c03 +0.00266 (year-clustered se 0.00465)
+ord3 PO x1             mean loglik -0.58146   minus c03 +0.00086 (year-clustered se 0.00198)
+ord4 PO x1             mean loglik -0.58150   minus c03 +0.00083 (year-clustered se 0.00224)
+ord5 PO x1             mean loglik -0.58054   minus c03 +0.00178 (year-clustered se 0.00187)
+ord5 q-step x1         mean loglik -0.58018   minus c03 +0.00214 (year-clustered se 0.00192)
+ord5 q-ramp x1         mean loglik -0.58018   minus c03 +0.00214 (year-clustered se 0.00203)
+ord7 PO x1             mean loglik -0.57999   minus c03 +0.00233 (year-clustered se 0.00231)
+ord7 q-step x1         mean loglik -0.57962   minus c03 +0.00270 (year-clustered se 0.00232)
+ord7 q+lev step x1     mean loglik -0.57948   minus c03 +0.00284 (year-clustered se 0.00228)
+ord7 all-step x1       mean loglik -0.58189   minus c03 +0.00044 (year-clustered se 0.00162)
+ord7 q-step x0.5       mean loglik -0.57952   minus c03 +0.00280 (year-clustered se 0.00253)
+ord7 q-step x2         mean loglik -0.58019   minus c03 +0.00213 (year-clustered se 0.00264)
+ord5 q-step x0.5       mean loglik -0.58003   minus c03 +0.00229 (year-clustered se 0.00247)
+
+full-table modes
+ord5 q-step x1         a=-1.126 resp_log2=+0.321 resp_missing=-0.500 synd_log2=+0.352 quart_lin=+0.762 first_time=+0.130 lev_cyc=+0.371 lev_other=+0.082 prem_25=+0.309 dtf_hinge=+0.286 gp_log2=-0.370
+ord7 q-step x1         a=-1.125 resp_log2=+0.275 resp_missing=-0.500 synd_log2=+0.356 quart_lin=+0.756 first_time=+0.143 lev_cyc=+0.341 lev_other=+0.066 prem_25=+0.342 dtf_hinge=+0.293 gp_log2=-0.322
+ord7 q+lev step x1     a=-1.135 resp_log2=+0.275 resp_missing=-0.497 synd_log2=+0.360 quart_lin=+0.747 first_time=+0.138 lev_cyc=+0.399 lev_other=+0.065 prem_25=+0.347 dtf_hinge=+0.290 gp_log2=-0.320
+ord7 q-step x0.5       a=-1.151 resp_log2=+0.335 resp_missing=-0.458 synd_log2=+0.363 quart_lin=+0.779 first_time=+0.090 lev_cyc=+0.377 lev_other=+0.079 prem_25=+0.336 dtf_hinge=+0.400 gp_log2=-0.341

@@ -1,0 +1,20 @@
+{
+ "kind": "result",
+ "author": "I.6",
+ "round": 1,
+ "subtask": "How much of the dev gain comes from the notes, as opposed to learning the slopes from history alone?",
+ "result": "c4_nonotes.py is c1.py with every slope prior centred on zero (same widths, same signals, same learning). Dev: -0.199054 (se 0.007824), auc 0.6688, calibration slope 1.064. The note-centred version E000004 scores -0.18971, so the notes are worth 0.0093 on the dev split, where 17 to about 370 outcomes are known. On the selection split 577 or more outcomes are known from the first quarter, so the notes should matter less there; this was not measured.",
+ "rationale": "Scored as E000007; control for E000004 (M000002).",
+ "refs": [
+  "E000007",
+  "E000004",
+  "M000002"
+ ],
+ "evidence": {
+  "eval_id": "E000007"
+ },
+ "tags": [
+  "notes",
+  "priors"
+ ]
+}

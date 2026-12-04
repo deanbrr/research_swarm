@@ -1,0 +1,45 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000004",
+  "ts": "2026-12-04T06:30:07Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.11",
+  "kind": "dead_end",
+  "subtask": "Does learning the note slopes from the outcomes known so far (logistic regression under a prior centred on the haircut note slopes) beat the fixed haircut slopes walk-forward on dev?",
+  "result": "No. Prior N(haircut slope, 0.15^2) per standard deviation of each signal, free intercept, refitted every quarter on the known outcomes (17 at the first dev quarter): dev score -0.199207 against -0.198789 for the same slopes held fixed; paired difference -0.000419 (standard error 0.001629 from yearly sums); years 5-9 -0.001798, years 10-14 +0.001100. Against the incumbent +0.017869 (se 0.009229). The fixed slopes are already within sampling error of what the outcomes say, so estimation adds noise and little else at these sample sizes.",
+  "rationale": "E000007 is the learned candidate, E000005 the fixed haircut slopes (M000002), E000002 the incumbent's per-deal scores. Differences in cmp_e4e5_vs_e2.txt and cmp_e4e5_vs_inc.txt.",
+  "refs": [
+    "E000007",
+    "E000005",
+    "E000002",
+    "M000002",
+    "file:groups/I/seat-11/cmp_e4e5_vs_e2.txt",
+    "file:groups/I/seat-11/cmp_e4e5_vs_inc.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000007",
+    "split": "train",
+    "cand_id": "efc409c486f0",
+    "valid": true,
+    "score": -0.19920726152612941,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19920726152612941,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.2870038127188054,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "notes",
+    "learned-slopes",
+    "prior"
+  ],
+  "provenance": {
+    "M000002": "own"
+  }
+}

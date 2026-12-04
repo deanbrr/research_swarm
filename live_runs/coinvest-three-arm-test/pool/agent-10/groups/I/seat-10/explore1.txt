@@ -1,0 +1,110 @@
+n deals 773
+add_ons                    dtype=float64  nan= 203 min=     0.000 med=     2.000 mean=     2.086 max=     8.000 nuniq=9
+advisor_tier               dtype=int32    nan=   0 min=     1.000 med=     2.000 mean=     2.071 max=     3.000 nuniq=3
+auction_rounds             dtype=int32    nan=   0 min=     1.000 med=     2.000 mean=     1.948 max=     3.000 nuniq=3
+board_seats                dtype=int32    nan=   0 min=     0.000 med=     1.000 mean=     0.605 max=     2.000 nuniq=3
+ceo_tenure                 dtype=float64  nan=  92 min=     0.100 med=     6.100 mean=     7.232 max=    42.700 nuniq=180
+company_age                dtype=int32    nan=   0 min=     2.000 med=    22.000 mean=    27.794 max=   153.000 nuniq=96
+customer_concentration     dtype=float64  nan= 330 min=     2.000 med=    14.000 mean=    16.530 max=    90.000 nuniq=51
+data_room_size             dtype=int32    nan=   0 min=    88.000 med=   631.000 mean=   778.215 max=  5646.000 nuniq=589
+days_to_decide             dtype=int32    nan=   0 min=     3.000 med=    15.000 mean=    16.961 max=    98.000 nuniq=51
+deal_id                    dtype=int32    nan=   0 min=     0.000 med=   386.000 mean=   386.000 max=   772.000 nuniq=773
+deal_to_fund_ratio         dtype=float64  nan=   0 min=     0.008 med=     0.059 mean=     0.071 max=     0.400 nuniq=166
+deck_pages                 dtype=int32    nan=   0 min=    15.000 med=    63.000 mean=    62.580 max=   119.000 nuniq=87
+ebitda_margin              dtype=float64  nan=  27 min=     2.000 med=    21.750 mean=    21.495 max=    45.100 nuniq=287
+employees                  dtype=int32    nan=   0 min=    55.000 med=   871.000 mean=  1455.449 max= 14653.000 nuniq=672
+entry_multiple             dtype=float64  nan=   0 min=     5.000 med=    11.000 mean=    11.400 max=    26.700 nuniq=137
+fee_terms                  dtype=int32    nan=   0 min=     0.000 med=     1.000 mean=     0.859 max=     2.000 nuniq=3
+gp_commitment              dtype=float64  nan=   0 min=     0.230 med=     2.070 mean=     2.346 max=    10.370 nuniq=372
+leverage                   dtype=float64  nan=   0 min=     1.700 med=     5.000 mean=     5.006 max=     8.800 nuniq=58
+loss                       dtype=float64  nan= 203 min=     0.000 med=     0.000 mean=     0.314 max=     1.000 nuniq=2
+management_rollover        dtype=float64  nan=  50 min=     0.000 med=    34.000 mean=    35.071 max=    93.000 nuniq=84
+multiple                   dtype=float64  nan= 203 min=     0.120 med=     1.350 mean=     1.782 max=    20.190 nuniq=274
+outcome_period             dtype=int32    nan=   0 min=    -1.000 med=    38.000 mean=    35.925 max=    79.000 nuniq=61
+period                     dtype=int32    nan=   0 min=     0.000 med=    39.000 mean=    39.838 max=    79.000 nuniq=80
+quarter                    dtype=int32    nan=   0 min=     1.000 med=     3.000 mean=     2.530 max=     4.000 nuniq=4
+region                     dtype=int32    nan=   0 min=     0.000 med=     1.000 mean=     0.902 max=     2.000 nuniq=3
+response_days              dtype=float64  nan= 244 min=     1.000 med=     6.000 mean=     8.193 max=    46.000 nuniq=34
+revenue_growth             dtype=float64  nan=  40 min=   -24.600 med=     7.500 mean=     7.615 max=    29.900 nuniq=304
+sector                     dtype=int32    nan=   0 min=     0.000 med=     3.000 mean=     3.369 max=     7.000 nuniq=8
+sector_median_multiple     dtype=float64  nan=   0 min=     7.200 med=    11.100 mean=    11.147 max=    14.900 nuniq=66
+site_visits                dtype=int32    nan=   0 min=     0.000 med=     1.000 mean=     1.184 max=     6.000 nuniq=7
+sponsor                    dtype=int32    nan=   0 min=     1.000 med=    61.000 mean=    60.455 max=   125.000 nuniq=106
+sponsor_prior_quartile     dtype=float64  nan= 169 min=     1.000 med=     3.000 mean=     2.596 max=     4.000 nuniq=4
+syndicate_breadth          dtype=int32    nan=   0 min=     1.000 med=     3.000 mean=     4.043 max=    20.000 nuniq=18
+year                       dtype=int32    nan=   0 min=     0.000 med=     9.000 mean=     9.577 max=    19.000 nuniq=20
+
+year  n  known  lossrate  | NaN share: resp  quart  roll  growth  margin  conc  tenure | n_unreported mean
+   0  42   42    0.167   |  0.38   0.17   0.07   0.07   0.05   0.33   0.02 |  0.55
+   1  33   33    0.364   |  0.36   0.30   0.00   0.06   0.03   0.45   0.06 |  0.61
+   2  42   42    0.429   |  0.21   0.31   0.05   0.05   0.12   0.40   0.19 |  0.81
+   3  39   39    0.231   |  0.46   0.33   0.05   0.03   0.05   0.56   0.05 |  0.74
+   4  40   40    0.450   |  0.30   0.30   0.07   0.05   0.03   0.47   0.20 |  0.82
+   5  31   31    0.226   |  0.29   0.29   0.06   0.06   0.03   0.55   0.13 |  0.84
+   6  42   42    0.476   |  0.43   0.12   0.02   0.02   0.02   0.29   0.07 |  0.43
+   7  37   37    0.162   |  0.43   0.32   0.11   0.05   0.03   0.49   0.11 |  0.78
+   8  41   41    0.366   |  0.24   0.29   0.02   0.07   0.05   0.34   0.22 |  0.71
+   9  45   45    0.289   |  0.29   0.16   0.02   0.04   0.02   0.44   0.07 |  0.60
+  10  35   35    0.314   |  0.29   0.11   0.06   0.09   0.03   0.40   0.09 |  0.66
+  11  40   40    0.350   |  0.30   0.12   0.15   0.05   0.07   0.40   0.20 |  0.88
+  12  28   28    0.179   |  0.25   0.18   0.07   0.07   0.00   0.57   0.07 |  0.79
+  13  39   39    0.308   |  0.31   0.31   0.13   0.05   0.00   0.44   0.13 |  0.74
+  14  36   36    0.333   |  0.31   0.50   0.03   0.11   0.06   0.39   0.08 |  0.67
+  15  38    0      nan   |  0.32   0.24   0.05   0.05   0.03   0.42   0.11 |  0.66
+  16  40    0      nan   |  0.30   0.15   0.05   0.05   0.00   0.40   0.12 |  0.62
+  17  37    0      nan   |  0.27   0.08   0.11   0.03   0.03   0.57   0.22 |  0.95
+  18  38    0      nan   |  0.32   0.08   0.08   0.03   0.03   0.32   0.03 |  0.47
+  19  50    0      nan   |  0.26   0.08   0.08   0.02   0.02   0.40   0.18 |  0.70
+overall loss rate (known) 0.3140350877192982 n known 570
+dev (years 5-14) loss rate 0.3074866310160428 n 374
+
+unreported count distribution (all): [321 373  71   8]
+unreported count distribution (known): [234 279  49   8]
+  U=0: n= 234 loss rate=0.312
+  U=1: n= 279 loss rate=0.323
+  U=2: n=  49 loss rate=0.265
+  U=3: n=   8 loss rate=0.375
+
+absence patterns among resolved deals (resp NaN, quart NaN, roll, growth, margin, conc, tenure):
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) 107 loss=0.327
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0)) 86 loss=0.349
+   (np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) 66 loss=0.227
+   (np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0)) 65 loss=0.246
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) 52 loss=0.404
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0)) 38 loss=0.289
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) 20 loss=0.550
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0)) 10 loss=0.200
+   (np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) 9 loss=0.222
+   (np.int64(1), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) 9 loss=0.222
+   (np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(1), np.int64(0)) 8 loss=0.375
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0)) 7 loss=0.857
+   (np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) 7 loss=0.143
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1)) 7 loss=0.429
+   (np.int64(1), np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0)) 6 loss=0.333
+   (np.int64(1), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0)) 6 loss=0.333
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) 6 loss=0.333
+   (np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) 6 loss=0.333
+   (np.int64(1), np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0)) 5 loss=0.000
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(0)) 5 loss=0.600
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1)) 5 loss=0.600
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(1), np.int64(0)) 3 loss=0.333
+   (np.int64(0), np.int64(1), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(0)) 3 loss=0.000
+   (np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(0), np.int64(0)) 3 loss=0.333
+   (np.int64(1), np.int64(0), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(0)) 3 loss=0.000
+number of distinct patterns: 46  patterns with >=50 resolved: 5
+
+single flags among resolved: n_missing, loss|missing, loss|present
+  response_days              n_miss= 185  loss|miss=0.227  loss|present=0.356
+  sponsor_prior_quartile     n_miss= 144  loss|miss=0.375  loss|present=0.293
+  management_rollover        n_miss=  35  loss|miss=0.200  loss|present=0.321
+  revenue_growth             n_miss=  33  loss|miss=0.424  loss|present=0.307
+  ebitda_margin              n_miss=  23  loss|miss=0.217  loss|present=0.318
+  customer_concentration     n_miss= 245  loss|miss=0.302  loss|present=0.323
+  ceo_tenure                 n_miss=  65  loss|miss=0.385  loss|present=0.305
+
+sponsors: n distinct 106  deals per sponsor:  [64 32 26 24 23 22 19 17 15 15 14 14 14 13 12 11 11 11 11 11 11 11 10 10
+ 10 10 10  9  9  9  9  9  8  8  8  8  7  7  7  7]
+sector counts [ 84  82 152  91 114  92  77  81] region counts [303 243 227]
+fee_terms [288 306 179] auction [  0 212 389 172] advisor [  0 179 360 234] board [384 310  79] site [250 266 160  64  29   3   1]
+syndicate [  0  92 162 152 105  87  58  37  25  22  14   5   3   4   3   1   1   1
+   0   0   1]

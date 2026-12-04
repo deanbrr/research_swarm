@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "Which of the research notes N01-N12 hold on the public table (decision years 0-14, 570 known outcomes) when their signals are fitted jointly in one logit of the loss?",
+ "result": "Joint logit of the eleven notes usable at decision time (N06, add-ons, is known only after the decision). Log-odds per unit of each note's own scale, se, and the note's claim in brackets: N01 response time per doubling +0.099 se 0.135 [+0.405]; N09 no request -0.560 se 0.223 [-0.431]; N02 syndicate per doubling +0.370 se 0.114 [+0.916]; N07 price premium per 25% +0.291 se 0.104 [+0.336]; N08 rollover per 10 points +0.031 se 0.054 [-0.223]; N10 window per halving +0.015 se 0.151 [+0.336]; N11 fund-share hinge per 5 points +0.005 se 0.261 [+0.470]; N12 GP commitment per doubling -0.420 se 0.114 [-0.799]. LR against the constant 62.99 on 12 df. At about the stated size: N07, N09. Stated direction at about half the size or less: N02, N12, N01. Not visible: N08, N11, and N10, which is +0.232 (se 0.120) alone and vanishes beside response time and syndicate breadth (its correlations with them are 0.44 and 0.37).",
+ "rationale": "Computed by explore2.py on train.npz; output in explore2.txt (block 'all usable notes jointly').",
+ "evidence": {
+  "artifact": "groups/I/seat-2/explore2.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore2.py > groups/I/seat-2/explore2.txt",
+  "quotes": [
+   "N01 log2(resp/6)             b=+0.099 se=0.135 z=+0.73 OR=1.105 clSE=0.124 clz=+0.80",
+   "N09 resp missing             b=-0.560 se=0.223 z=-2.51 OR=0.571 clSE=0.210 clz=-2.67",
+   "N02 log2(synd/2)             b=+0.370 se=0.114 z=+3.26 OR=1.448 clSE=0.179 clz=+2.07",
+   "N07 relprice                 b=+0.291 se=0.104 z=+2.80 OR=1.337 clSE=0.086 clz=+3.38",
+   "N08 rollover/10              b=+0.031 se=0.054 z=+0.57 OR=1.032 clSE=0.038 clz=+0.82",
+   "N10 halvings                 b=+0.015 se=0.151 z=+0.10 OR=1.015 clSE=0.095 clz=+0.16",
+   "N11 hinge                    b=+0.005 se=0.261 z=+0.02 OR=1.005 clSE=0.176 clz=+0.03",
+   "N12 log2(gp/2)               b=-0.420 se=0.114 z=-3.70 OR=0.657 clSE=0.119 clz=-3.52"
+  ]
+ },
+ "tags": [
+  "research-notes",
+  "public-table",
+  "logit"
+ ]
+}

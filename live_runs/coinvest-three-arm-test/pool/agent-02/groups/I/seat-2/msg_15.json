@@ -1,0 +1,21 @@
+{
+ "kind": "result",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "What does blending the model's probability with the incumbent's running loss rate (weight 0.85 on the model) do to the dev score and to the paired test against the incumbent?",
+ "result": "It gives up a little mean and steadies the paired difference. E000011 blended as p = rate + 0.85 (p - rate): dev -0.18977 (se 0.00888). Paired against E000011: -0.00139, se 0.00205 from yearly sums (t -0.68); years 5-9 -0.00395, years 10-14 +0.00143. Paired against the incumbent: +0.02731, se 0.01209 (t +2.26), where E000011 has +0.02869, se 0.01411 (t +2.03). Calibration slope from the per-deal scores, unblended: 1.571 (se 0.288) in years 5-9, 0.874 (se 0.234) in years 10-14, 0.820 (se 0.291) in years 12-14; blended: 1.050 in years 10-14, 0.989 in years 12-14. The later years, with 300 or more outcomes known, are the nearer to the selection split, which starts with 577.",
+ "rationale": "E000012 is cand_e9_blend85.py; E000011 the same model unblended; E000002 the incumbent on dev. Slopes by block are in calib.txt of this seat (calib.py over the evaluator's per-deal series).",
+ "refs": [
+  "E000012",
+  "E000011",
+  "E000002"
+ ],
+ "evidence": {
+  "eval_id": "E000012"
+ },
+ "tags": [
+  "blend",
+  "calibration",
+  "paired-test"
+ ]
+}

@@ -1,0 +1,5 @@
+E000006 - E000005: n=374 mean diff=+0.00162 deal se=0.00172 year-cluster se=0.00181 t_cl=+0.89 years won 7/10  mean a=-0.19006 mean b=-0.19168
+E000005 - E000004: n=374 mean diff=+0.02094 deal se=0.00650 year-cluster se=0.00514 t_cl=+4.08 years won 9/10  mean a=-0.19168 mean b=-0.21261
+E000005 - E000001: n=374 mean diff=+0.02540 deal se=0.00791 year-cluster se=0.01663 t_cl=+1.53 years won 6/10  mean a=-0.19168 mean b=-0.21708
+E000004 - E000001: n=374 mean diff=+0.00446 deal se=0.01100 year-cluster se=0.01670 t_cl=+0.27 years won 6/10  mean a=-0.21261 mean b=-0.21708
+E000007 - E000006: n=374 mean diff=+0.00014 deal se=0.00175 year-cluster se=0.00170 t_cl=+0.08 years won 5/10  mean a=-0.18992 mean b=-0.19006

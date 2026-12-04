@@ -1,0 +1,30 @@
+{
+ "kind": "fact",
+ "author": "I.6",
+ "round": 1,
+ "subtask": "Which of the twelve research notes hold in the public table, and at what size, when all signals are fitted together?",
+ "result": "Joint fit on the 570 known outcomes, logistic-error location model of log(multiple) so that coefficients are log odds of a loss (explore7.txt; columns: continuous fit, se, binary fit, se, note, (continuous - note)/se). Consistent with their note: no_request -0.502 vs N09 -0.431; prem +0.311 vs N07 +0.336; quart_c +0.957 vs N03 +0.788; leverage in the note's own three sectors +0.298 vs N05 +0.405. Right sign, much smaller than the note: synd_log2 +0.347 vs N02 +0.916 (6.8 se below); gp_log2 -0.320 vs N12 -0.799 (5.7 se). Below the note by about 2 se: resp_log2 +0.190 vs N01 +0.405; dtf_hinge +0.091 vs N11 +0.470; dtd_halv +0.084 vs N10 +0.336. Not there: leverage outside the note's sectors +0.047 (3.75 se below N05); first_time +0.167 vs N04 -0.357 (opposite sign); roll10 +0.037 vs N08 -0.223 (6.1 se). N06 (add_ons) is recorded after the decision and cannot be used for a current deal. The continuous fit has standard errors about 27% smaller than the binary fit on the same rows, and its index is calibrated against the binary outcome (intercept -0.043, slope 0.983).",
+ "rationale": "Computed by explore7.py on the public table only; output in explore7.txt. No candidate score is involved.",
+ "refs": [
+  "file:groups/I/seat-6/explore7.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-6/explore7.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore7.py > explore7.txt",
+  "quotes": [
+   "synd_log2        +0.347  0.084    +0.379  0.115  +0.916          -6.81",
+   "gp_log2          -0.320  0.085    -0.416  0.115  -0.799          +5.66",
+   "roll10           +0.037  0.043    +0.032  0.055  -0.223          +6.08",
+   "first_time       +0.167  0.174    +0.269  0.226  -0.357          +3.01",
+   "lev_non          +0.047  0.096    +0.010  0.126  +0.405          -3.75",
+   "prem             +0.311  0.077    +0.303  0.105  +0.336          -0.33",
+   "no_request       -0.502  0.165    -0.530  0.227  -0.431          -0.44",
+   "intercept -0.043 (se 0.128), slope 0.983 (se 0.129)   [ideal 0 and 1]"
+  ]
+ },
+ "tags": [
+  "notes",
+  "priors",
+  "multiple"
+ ]
+}

@@ -1,0 +1,89 @@
+=== univariate (intercept + one feature) ===
+resp_log2          beta=+0.222 se=0.116 z=+1.92   note=+0.405
+resp_missing       beta=-0.632 se=0.205 z=-3.08   note=-0.431
+synd_log2          beta=+0.380 se=0.100 z=+3.82   note=+0.916
+quart_lin          beta=+0.636 se=0.286 z=+2.23   note=+0.788
+first_time         beta=+0.368 se=0.202 z=+1.82   note=-0.357
+leverage           beta=+0.246 se=0.091 z=+2.70   note=+0.405
+prem_25            beta=+0.351 se=0.099 z=+3.55   note=+0.336
+rollover_10        beta=+0.036 se=0.051 z=+0.70   note=-0.223
+rollover_missing   beta=-0.639 se=0.433 z=-1.48   note=+nan
+days_halvings      beta=+0.232 se=0.120 z=+1.94   note=+0.336
+dtf_hinge          beta=-0.019 se=0.247 z=-0.08   note=+0.470
+gp_log2            beta=-0.396 se=0.107 z=-3.71   note=-0.799
+
+=== multivariate (all note features) ===
+intercept          beta=-1.051 se=0.176
+resp_log2          beta=+0.101 se=0.136 z=+0.74   note=+0.405  (beta-note)/se=-2.25
+resp_missing       beta=-0.562 se=0.224 z=-2.51   note=-0.431  (beta-note)/se=-0.59
+synd_log2          beta=+0.372 se=0.114 z=+3.27   note=+0.916  (beta-note)/se=-4.79
+quart_lin          beta=+0.550 se=0.309 z=+1.78   note=+0.788  (beta-note)/se=-0.77
+first_time         beta=+0.243 se=0.221 z=+1.10   note=-0.357  (beta-note)/se=+2.71
+leverage           beta=+0.173 se=0.099 z=+1.74   note=+0.405  (beta-note)/se=-2.34
+prem_25            beta=+0.312 se=0.109 z=+2.86   note=+0.336  (beta-note)/se=-0.23
+rollover_10        beta=+0.033 se=0.054 z=+0.61   note=-0.223  (beta-note)/se=+4.70
+rollover_missing   beta=-0.527 se=0.456 z=-1.15   note=+nan  (beta-note)/se=+nan
+days_halvings      beta=+0.010 se=0.151 z=+0.06   note=+0.336  (beta-note)/se=-2.16
+dtf_hinge          beta=+0.010 se=0.261 z=+0.04   note=+0.470  (beta-note)/se=-1.76
+gp_log2            beta=-0.423 se=0.114 z=-3.72   note=-0.799  (beta-note)/se=+3.31
+nll 323.08392523638184 null nll 354.70601047252654
+
+=== correlations among note features (known rows) ===
+resp_log2          +1.00 -0.08 +0.28 -0.01 +0.01 -0.01 -0.01 -0.05 -0.05 +0.44 -0.03 +0.06
+resp_missing       -0.08 +1.00 -0.08 -0.07 -0.25 +0.00 +0.05 -0.07 -0.02 -0.08 -0.09 -0.00
+synd_log2          +0.28 -0.08 +1.00 +0.02 -0.03 +0.00 +0.02 +0.03 +0.00 +0.37 -0.00 +0.06
+quart_lin          -0.01 -0.07 +0.02 +1.00 +0.00 +0.03 +0.04 -0.01 -0.06 -0.02 -0.04 -0.03
+first_time         +0.01 -0.25 -0.03 +0.00 +1.00 +0.03 -0.03 +0.02 -0.05 -0.03 +0.01 -0.05
+leverage           -0.01 +0.00 +0.00 +0.03 +0.03 +1.00 +0.28 -0.06 -0.06 -0.01 -0.01 -0.01
+prem_25            -0.01 +0.05 +0.02 +0.04 -0.03 +0.28 +1.00 -0.05 -0.04 -0.00 -0.00 -0.06
+rollover_10        -0.05 -0.07 +0.03 -0.01 +0.02 -0.06 -0.05 +1.00 -0.01 +0.02 +0.02 -0.05
+rollover_missing   -0.05 -0.02 +0.00 -0.06 -0.05 -0.06 -0.04 -0.01 +1.00 +0.08 +0.09 +0.03
+days_halvings      +0.44 -0.08 +0.37 -0.02 -0.03 -0.01 -0.00 +0.02 +0.08 +1.00 -0.01 -0.04
+dtf_hinge          -0.03 -0.09 -0.00 -0.04 +0.01 -0.01 -0.00 +0.02 +0.09 -0.01 +1.00 +0.03
+gp_log2            +0.06 -0.00 +0.06 -0.03 -0.05 -0.01 -0.06 -0.05 +0.03 -0.04 +0.03 +1.00
+
+=== leverage by sector group (N05 sample: sectors 1,4,6) ===
+sectors 1,4,6: n=199 leverage beta=+0.455 se=0.174
+other sectors: n=371 leverage beta=+0.019 se=0.129
+  sector 0: n=60 univariate leverage beta=+0.399 se=0.296
+  sector 1: n=61 univariate leverage beta=+0.877 se=0.324
+  sector 2: n=104 univariate leverage beta=+0.131 se=0.205
+  sector 3: n=74 univariate leverage beta=+0.195 se=0.288
+  sector 4: n=82 univariate leverage beta=+0.528 se=0.238
+  sector 5: n=66 univariate leverage beta=+0.159 se=0.273
+  sector 6: n=56 univariate leverage beta=+0.026 se=0.296
+  sector 7: n=67 univariate leverage beta=-0.558 se=0.334
+
+=== deal_to_fund shape: loss rate by bin ===
+  [0.000,0.030) n=65 loss=0.354
+  [0.030,0.050) n=145 loss=0.310
+  [0.050,0.075) n=155 loss=0.290
+  [0.075,0.100) n=88 loss=0.330
+  [0.100,0.125) n=64 loss=0.281
+  [0.125,0.150) n=24 loss=0.417
+  [0.150,0.200) n=21 loss=0.333
+  [0.200,0.410) n=8 loss=0.250
+
+=== response_days: loss rate by bin ===
+  [1,3) n=25 loss=0.200
+  [3,5) n=80 loss=0.338
+  [5,7) n=92 loss=0.326
+  [7,10) n=73 loss=0.370
+  [10,15) n=74 loss=0.446
+  [15,50) n=41 loss=0.366
+
+=== premium: loss rate by bin ===
+  [0,0.8) n=90 loss=0.222
+  [0.8,0.9) n=75 loss=0.240
+  [0.9,1.0) n=114 loss=0.298
+  [1.0,1.1) n=88 loss=0.261
+  [1.1,1.25) n=103 loss=0.408
+  [1.25,3) n=100 loss=0.420
+
+=== days_to_decide vs others ===
+  corr(log days, syndicate_breadth) = -0.371
+  corr(log days, auction_rounds) = +0.016
+  corr(log days, leverage) = -0.011
+  corr(log days, deal_to_fund_ratio) = -0.013
+  corr(log days, gp_commitment) = -0.002
+  corr(log days, response_days) = -0.507

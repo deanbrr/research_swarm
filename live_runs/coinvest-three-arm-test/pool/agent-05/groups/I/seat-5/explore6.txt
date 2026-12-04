@@ -1,0 +1,73 @@
+== base OLS on log multiple (leverage split) == resid sd 0.6483
+  resp          -0.071 (se 0.040) t -1.79  -> logit-equivalent 0.198
+  no_request     0.161 (se 0.062) t  2.61  -> logit-equivalent -0.449
+  breadth       -0.107 (se 0.032) t -3.39  -> logit-equivalent 0.300
+  quartile      -0.117 (se 0.029) t -4.05  -> logit-equivalent 0.326
+  first_time    -0.057 (se 0.066) t -0.87  -> logit-equivalent 0.160
+  lev_N05sec    -0.097 (se 0.045) t -2.14  -> logit-equivalent 0.270
+  lev_other     -0.014 (se 0.036) t -0.38  -> logit-equivalent 0.038
+  premium       -0.111 (se 0.029) t -3.85  -> logit-equivalent 0.311
+  rollover      -0.015 (se 0.016) t -0.92  -> logit-equivalent 0.041
+  window        -0.031 (se 0.043) t -0.73  -> logit-equivalent 0.087
+  dfr_excess    -0.035 (se 0.075) t -0.46  -> logit-equivalent 0.098
+  gp             0.124 (se 0.032) t  3.85  -> logit-equivalent -0.346
+
+== (a) sector residual means by time third ==
+  sector   y0-4          y5-9          y10-14        all
+  0       -0.196 (n 21)  -0.346 (n 15)  -0.033 (n 24)  -0.168 (n 60)
+  1       -0.192 (n 24)  -0.031 (n 22)  -0.248 (n 15)  -0.148 (n 61)
+  2       -0.106 (n 31)  -0.054 (n 32)   0.027 (n 41)  -0.037 (n104)
+  3        0.131 (n 33)   0.254 (n 24)   0.066 (n 17)   0.156 (n 74)
+  4       -0.256 (n 13)   0.066 (n 40)   0.021 (n 29)  -0.001 (n 82)
+  5        0.266 (n 30)   0.202 (n 15)   0.203 (n 21)   0.231 (n 66)
+  6       -0.237 (n 22)   0.037 (n 21)   0.105 (n 13)  -0.055 (n 56)
+  7       -0.106 (n 22)   0.015 (n 27)   0.072 (n 18)  -0.009 (n 67)
+  corr of sector residual means, years 0-7 vs 8-14: 0.899
+  corr thirds: 1v2 0.633, 2v3 0.467, 1v3 0.550
+  ANOVA of residual by sector-year cell (112 cells with >=2 deals): F=1.392 p=0.0105
+
+== (b) extras added one at a time to the base OLS (t-stat of the added term) ==
+  fee_terms (linear)             coef  -0.0568  t -1.55
+  fee_terms==0                   coef   0.1042  t  1.84
+  fee_terms==2                   coef  -0.0462  t -0.68
+  site_visits (cap 4)            coef   0.0071  t  0.27
+  site_visits==0                 coef   0.0076  t  0.13
+  board_seats                    coef  -0.0562  t -1.35
+  board_seats==0                 coef   0.0546  t  0.98
+  auction_rounds                 coef  -0.0273  t -0.69
+  advisor_tier                   coef   0.0092  t  0.24
+  log2 data_room                 coef  -0.0132  t -0.48
+  log2 data_room per employee    coef  -0.0206  t -1.31
+  deck_pages                     coef   0.0008  t  0.49
+  growth                         coef  -0.0026  t -0.81
+  growth_missing                 coef  -0.0683  t -0.57
+  margin                         coef  -0.0031  t -0.89
+  margin_missing                 coef   0.1580  t  1.12
+  concentration                  coef  -0.0050  t -1.58
+  conc_missing                   coef   0.0515  t  0.92
+  tenure                         coef  -0.0016  t -0.28
+  tenure_missing                 coef  -0.0672  t -0.77
+  rollover_missing               coef   0.1725  t  1.48
+  n company fields missing       coef   0.0397  t  0.97
+  log2 age                       coef   0.0092  t  0.33
+  log2 employees                 coef   0.0241  t  1.26
+  log sector median              coef  -0.0511  t -0.27
+  log entry multiple             coef  -0.0511  t -0.27
+  region==1                      coef  -0.0126  t -0.21
+  region==2                      coef   0.0526  t  0.85
+  quarter                        coef  -0.0067  t -0.27
+  year (trend)                   coef   0.0045  t  0.69
+  log dfr                        coef   0.0289  t  0.49
+  window>=30                     coef   0.2063  t  1.81
+  quartile==4                    coef   0.1489  t  1.29
+  resp^2                         coef   0.0078  t  0.30
+  resp>=10d                      coef  -0.1265  t -1.11
+  breadth>=6                     coef  -0.1308  t -1.42
+  gp<1                           coef  -0.0166  t -0.15
+  gp>=4                          coef   0.0796  t  0.77
+  breadth x no_request           coef  -0.0371  t -0.57
+  breadth x resp                 coef   0.0207  t  0.58
+  gp x first_time                coef  -0.0200  t -0.28
+  premium x leverage             coef   0.0214  t  0.80
+  premium^2                      coef   0.0026  t  0.13
+  lev^2                          coef   0.0113  t  0.59

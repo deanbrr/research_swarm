@@ -1,0 +1,5 @@
+{"kind": "result", "author": "I.6", "round": 1,
+ "subtask": "Does a random effect per decision year (vintage shock) improve the walk-forward location model?",
+ "result": "c5_year.py is c1.py plus one random effect per decision year with known outcomes (prior sd 0.3 in log odds); a current deal's year is unknown, so sd^2 is added to the variance the probability is integrated over. Dev: -0.188698 (se 0.007406), auc 0.7112, calibration intercept -0.134 and slope 0.973 (c1: slope 0.918). Paired against c1 (E000004): +0.001017 per deal, se by year cluster 0.000954 (t +1.07), ahead in 4 of 10 years. On the public table the year shock is visible in log(multiple): one-way anova F=2.37, p=0.0034, between-year sd 0.132 against 0.694 within; Laplace log-evidence +2.42 at year sd 0.25 and +2.22 at 0.4 relative to no year effect.",
+ "rationale": "Scored as E000008; extends E000004 (M000002) by the year effect. Anova in explore3.txt, evidence sweep in explore9.txt.",
+ "refs": ["E000008", "E000004", "M000002", "file:groups/I/seat-6/explore9.txt", "file:groups/I/seat-6/explore3.txt"], "evidence": {"eval_id": "E000008"}, "tags": ["year-effect", "vintage"]}

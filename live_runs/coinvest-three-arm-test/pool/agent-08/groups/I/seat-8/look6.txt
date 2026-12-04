@@ -1,0 +1,53 @@
+pairwise correlations (pairwise complete, all 773 deals), |r|>=0.15 only:
+  resp_log2    synd_log2    r= 0.312 n=529
+  resp_log2    dtd_halv     r= 0.568 n=529
+  no_request   first_time   r=-0.225 n=773
+  synd_log2    dtd_halv     r= 0.344 n=773
+  lev          prem25       r= 0.280 n=773
+
+response_days: loss rate by bin (matured)
+   1- 2 n= 25 loss=0.200 mean log mult=0.353
+   3- 4 n= 80 loss=0.338 mean log mult=0.340
+   5- 6 n= 92 loss=0.326 mean log mult=0.324
+   7- 9 n= 73 loss=0.370 mean log mult=0.192
+  10-14 n= 74 loss=0.446 mean log mult=0.125
+  15-50 n= 41 loss=0.366 mean log mult=0.024
+  none  n=185 loss=0.227 mean log mult=0.444
+syndicate_breadth: loss rate by value
+   1- 1 n= 68 loss=0.235 mean log mult=0.443
+   2- 2 n=117 loss=0.239 mean log mult=0.443
+   3- 3 n=105 loss=0.286 mean log mult=0.357
+   4- 4 n= 78 loss=0.321 mean log mult=0.281
+   5- 6 n=109 loss=0.321 mean log mult=0.255
+   7- 9 n= 69 loss=0.507 mean log mult=0.025
+  10-20 n= 24 loss=0.417 mean log mult=0.056
+deal_to_fund_ratio: loss rate by bin
+  0.00-0.04 n=138 loss=0.333 mean log mult=0.296
+  0.04-0.07 n=207 loss=0.309 mean log mult=0.273
+  0.07-0.10 n=114 loss=0.307 mean log mult=0.372
+  0.10-0.15 n= 82 loss=0.305 mean log mult=0.300
+  0.15-0.20 n= 21 loss=0.333 mean log mult=0.220
+  0.20-0.41 n=  8 loss=0.250 mean log mult=0.412
+gp_commitment: loss rate by bin
+  0.0-1.0 n= 73 loss=0.466 mean log mult=0.100
+  1.0-1.5 n=101 loss=0.327 mean log mult=0.273
+  1.5-2.0 n= 97 loss=0.320 mean log mult=0.245
+  2.0-3.0 n=155 loss=0.316 mean log mult=0.322
+  3.0-4.0 n= 74 loss=0.284 mean log mult=0.372
+  4.0-11.0 n= 70 loss=0.157 mean log mult=0.518
+entry premium: loss rate by bin
+  0.00-0.80 n= 90 loss=0.222 mean log mult=0.523
+  0.80-0.90 n= 77 loss=0.247 mean log mult=0.346
+  0.90-1.00 n=119 loss=0.286 mean log mult=0.355
+  1.00-1.10 n= 81 loss=0.272 mean log mult=0.357
+  1.10-1.25 n=103 loss=0.408 mean log mult=0.120
+  1.25-3.00 n=100 loss=0.420 mean log mult=0.151
+feature drift: mean by 5-year block (0-4,5-9,10-14,15-19)
+  synd_log2    0.814 0.708 0.710 0.655
+  gp_log2      0.029 0.048 -0.057 -0.070
+  prem25       0.042 0.035 0.028 -0.143
+  no_request   0.342 0.337 0.292 0.291
+  first_time   0.281 0.230 0.247 0.123
+  lev          4.952 5.005 4.960 5.099
+  dtf          0.068 0.069 0.075 0.071
+  dtd_halv     0.091 0.011 0.036 -0.057

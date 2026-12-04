@@ -1,0 +1,19 @@
+{
+  "posted": "M000018",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-5/explore4.txt",
+    "artifact_sha256": "a7cda85b81fd517f9797dbb4f457229a802122adef7f2fbea4d96d8e8ab2c9d4",
+    "quotes": [
+      "OLS of log multiple on note terms: resid sd 0.657, R2 0.150",
+      "quartile -0.117 0.029 -4.06 | 1.81",
+      "premium -0.109 0.029 -3.77 | 2.81",
+      "breadth -0.109 0.032 -3.45 | 3.26",
+      "gp 0.125 0.032 3.87 | -3.73",
+      "log multiple: mean 0.305 sd 0.704 skew 0.183 kurt 1.337 ; share<0 0.314"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore4.py > groups/I/seat-5/explore4.txt"
+  },
+  "warnings": []
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "fact",
+ "author": "I.3",
+ "round": 1,
+ "subtask": "How is the five-year multiple related to the loss indicator: one latent scale with the same coefficients at every threshold, or something else?",
+ "result": "log(multiple) is unimodal and continuous through multiple = 1. A location model with logistic noise fits it better than normal noise (log-likelihood -543.06 against -562.52; Student-t -540.59 with 4.10 degrees of freedom), and its scale 0.346 turns the regression coefficients into loss log-odds close to the binary logit's: syndicate 0.35, GP commitment -0.32, premium 1.40, no request -0.53. Binary logits of 1[multiple < c] for c from 0.6 to 3.5 give similar coefficients for syndicate breadth (0.23 to 0.43) and for the entry premium, but not for the sponsor quartile: 0.16 to 0.23 per step for c up to 1.15, then 0.55, 0.46, 0.51 for c = 1.35, 1.6, 2.0. Proportional odds holds near multiple = 1 and fails for the sponsor quartile on the upside.",
+ "rationale": "Computed by eda5.py; output in eda5.txt. Quotes: the three location-model fits and the threshold rows for c = 1.00 and c = 1.35 (columns lresp, respmiss, lsynd, qstep in that order).",
+ "refs": [
+  "file:groups/I/seat-3/eda5.py"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-3/eda5.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda5.py > groups/I/seat-3/eda5.txt",
+  "quotes": [
+   "location model logistic: loglik  -543.06 scale 0.346",
+   "location model normal  : loglik  -562.52 scale 0.649",
+   "location model t       : loglik  -540.59 scale 0.484 df=4.10",
+   "1.00  0.31   0.11(0.12)    -0.55(0.22)     0.37(0.11)     0.18(0.10)",
+   "1.35  0.50   0.37(0.13)    -0.71(0.21)     0.31(0.10)     0.55(0.10)"
+  ]
+ },
+ "tags": [
+  "multiple",
+  "proportional-odds"
+ ]
+}

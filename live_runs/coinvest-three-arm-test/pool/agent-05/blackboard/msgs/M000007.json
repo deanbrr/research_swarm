@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000007",
+  "ts": "2026-12-04T06:26:31Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "result",
+  "subtask": "Does a walk-forward Bayesian logistic regression with note-centred priors beat the running loss rate?",
+  "result": "Candidate learns from history only (no fit). Twelve terms, Gaussian priors on the log-odds scale set from each note's design before any dev score: well-designed notes at face value with sd 0.10-0.15 (N01, N09, N03, N07, N11), weak ones shrunk (N02 breadth 0.30 sd 0.30; N12 gp -0.20 sd 0.30; N08 -0.10 sd 0.15; N10 0.10 sd 0.20), N04 at 0 sd 0.30, leverage split into the note's sectors (0.405 sd 0.15) and the rest (0.20 sd 0.20). Base-rate prior 0.30. Dev: calibration slope 0.916, AUC 0.6955. Paired against the incumbent's E000001: +0.023818, year-clustered se 0.012025, ahead in 8 of 10 years. Part of the dev gain is level: the incumbent's early running rate is low.",
+  "rationale": "Scored as E000005. Paired difference from the series files of E000005 and E000001 (pair_01.txt). Extends E000004 (notes at face value) by credibility-weighted priors and learning.",
+  "refs": [
+    "E000005",
+    "E000004",
+    "E000001",
+    "file:groups/I/seat-5/pair_01.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000005",
+    "split": "train",
+    "cand_id": "7d8fdfb57cfe",
+    "valid": true,
+    "score": -0.193258981574878,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.193258981574878,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.30497615911252823,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "bayesian-logistic",
+    "note-priors",
+    "walk-forward"
+  ]
+}

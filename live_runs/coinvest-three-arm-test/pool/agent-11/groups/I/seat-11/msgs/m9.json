@@ -1,0 +1,6 @@
+{"kind": "result", "author": "I.11", "round": 1,
+ "subtask": "Red-team: how much of the note model's dev gain is the level of the quarter (the mix of deals offered) and how much is the ranking of deals within a quarter?",
+ "result": "About a fifth is level, four fifths is ranking. A control that gives every deal of a quarter the quarter's mean of the capped note model's probabilities scores -0.213263 on dev: +0.003814 against the incumbent (standard error 0.003667 from yearly sums, t 1.04; years 5-9 +0.007899, years 10-14 -0.000684). The full model against this control: +0.014273 (se 0.005638, t 2.53; years 5-9 +0.019301, years 10-14 +0.008737; behind in years 10 and 12). The level part is not distinguishable from zero; the within-quarter part is what a later split with a settled loss rate can be expected to keep.",
+ "rationale": "E000012 is the level-only control, E000010 the full model (M000007), E000002 the incumbent's per-deal scores. Differences in cmp_e9_vs_inc.txt and cmp_e7_vs_e9.txt.",
+ "refs": ["E000012", "E000010", "E000002", "M000007", "file:groups/I/seat-11/cmp_e9_vs_inc.txt", "file:groups/I/seat-11/cmp_e7_vs_e9.txt"],
+ "evidence": {"eval_id": "E000012"}, "tags": ["red-team", "control", "base-rate", "decomposition"]}

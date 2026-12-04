@@ -1,0 +1,10 @@
+series keys: ['unit_scores', 'unit_clusters'] units 374
+E000004.json minus E000002.json: mean diff +0.004347  cluster se 0.016146  t 0.27  (n 374, years 10)
+   by year: 5:-0.0394 6:+0.0914 7:+0.0190 8:+0.0475 9:-0.0162 10:-0.0570 11:+0.0228 12:-0.0957 13:+0.0036 14:+0.0199
+   first half (yrs<=9) +0.023142   second half (yrs>=10) -0.016348
+E000005.json minus E000002.json: mean diff +0.018288  cluster se 0.008816  t 2.07  (n 374, years 10)
+   by year: 5:-0.0001 6:+0.0649 7:+0.0201 8:+0.0417 9:+0.0118 10:-0.0134 11:+0.0264 12:-0.0452 13:+0.0222 14:+0.0264
+   first half (yrs<=9) +0.029115   second half (yrs>=10) +0.006366
+E000006.json minus E000002.json: mean diff +0.003808  cluster se 0.000795  t 4.79  (n 374, years 10)
+   by year: 5:+0.0017 6:+0.0077 7:+0.0033 8:+0.0063 9:+0.0035 10:+0.0008 11:+0.0046 12:-0.0016 13:+0.0047 14:+0.0045
+   first half (yrs<=9) +0.004664   second half (yrs>=10) +0.002865

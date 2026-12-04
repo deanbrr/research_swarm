@@ -1,0 +1,21 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Do shrunk sector effects add to the note terms?",
+ "result": "Adding eight sector effects with prior N(0, 0.30^2) on the log-odds scale to E000007. Dev AUC 0.7100 against 0.6994. Paired against E000007: +0.002087, year-clustered se 0.000859, ahead in 9 of 10 years. Offline, sector means of the log-multiple residual persist across time: correlation 0.899 between years 0-7 and years 8-14 (consumer staples and business services better, software and industrials worse).",
+ "rationale": "Scored as E000008. Paired difference from the series files of E000008 and E000007 (pair_02.txt); persistence from explore6.txt.",
+ "refs": [
+  "E000008",
+  "E000007",
+  "file:groups/I/seat-5/pair_02.txt",
+  "file:groups/I/seat-5/explore6.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000008"
+ },
+ "tags": [
+  "sector",
+  "random-effects"
+ ]
+}

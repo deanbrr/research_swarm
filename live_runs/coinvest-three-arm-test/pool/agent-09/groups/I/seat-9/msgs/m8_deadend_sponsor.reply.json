@@ -1,0 +1,19 @@
+{
+  "posted": "M000008",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-9/explore10.txt",
+    "artifact_sha256": "6b2f089e397b3e70de05ee5926cac14480b13b76a7557e9ca68d7ba8cdcc0ca9",
+    "quotes": [
+      "sponsors with >1 deal: 92; with a change of quartile: 74",
+      "known deals with at least one earlier known outcome of the same sponsor: 211 of 570",
+      "shrunk past loss residual of sponsor slope per sd -0.080 deviance drop 1.12",
+      "shrunk past log-multiple of sponsor slope per sd -0.025 deviance drop 0.12",
+      "mean earlier quartile minus current slope per sd +0.167 deviance drop 4.72",
+      "log(1+deals of sponsor in last 2 years) slope per sd +0.165 deviance drop 4.65"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-9/explore10.py"
+  },
+  "warnings": []
+}

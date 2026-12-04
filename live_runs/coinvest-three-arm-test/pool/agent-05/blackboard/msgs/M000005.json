@@ -1,0 +1,32 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000005",
+  "ts": "2026-12-04T06:26:24Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.5",
+  "kind": "fact",
+  "subtask": "Is the decision-window claim (note N10, 'nothing held fixed') confounded with other conduct fields?",
+  "result": "Yes. Over all 773 public deals a short window goes with a slow answer (corr of log2 response days with minus log2 window: 0.568 on 529 deals with a request) and with a broad syndicate (0.344); response days and breadth correlate 0.312. No other pair among 17 conduct, stake and deal fields reaches 0.3 in absolute value. With breadth and response time in the model the window's own coefficient is 0.015 (se 0.151), so a comparison on the window alone picks up the other two.",
+  "rationale": "Correlations by explore4.py (explore4.txt, block c). The joint coefficient is in explore3.txt and reported in the joint-logit fact.",
+  "refs": [
+    "file:groups/I/seat-5/explore4.txt",
+    "file:groups/I/seat-5/explore3.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-5/explore4.txt",
+    "artifact_sha256": "a7cda85b81fd517f9797dbb4f457229a802122adef7f2fbea4d96d8e8ab2c9d4",
+    "quotes": [
+      "resp window 0.568 (n=529)",
+      "breadth window 0.344 (n=773)",
+      "resp breadth 0.312 (n=529)"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore4.py > groups/I/seat-5/explore4.txt"
+  },
+  "tags": [
+    "days_to_decide",
+    "n10",
+    "confounding"
+  ]
+}

@@ -1,0 +1,8 @@
+{"kind": "fact", "author": "I.6", "round": 1,
+ "subtask": "Can the shock of a decision year (vintage) be predicted from anything known in that year?",
+ "result": "Not from the public table. Year mean of log(multiple) differs across the 15 known years (anova F=2.37, p=0.0034, between-year sd 0.132) but none of the year-level candidates tracks it: deal count r=+0.393 with the year loss rate (p=0.148), sector-adjusted market multiple level r=-0.196 (p=0.484), its change r=-0.219 (p=0.452), mean leverage r=+0.118 (p=0.675), mean log2 syndicate breadth r=+0.202 (p=0.470). Year means are not positively autocorrelated (lag 1 -0.453, lag 5 -0.100), and an outcome is only known five years on. Years 17 to 19 have sector-adjusted market levels of -1.37, -1.72 and -1.77, below every year with a known outcome (minimum -0.81), so later splits start outside the range the table covers on that variable; the finalist does not use it.",
+ "rationale": "explore11.py and explore3.py on the public table; no candidate score.",
+ "refs": ["file:groups/I/seat-6/explore11.txt", "file:groups/I/seat-6/explore3.txt"],
+ "evidence": {"artifact": "groups/I/seat-6/explore11.txt", "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore11.py > explore11.txt",
+              "quote_lines": [["explore11.txt", "deal count"], ["explore11.txt", "market level"], ["explore11.txt", "change in market level"], ["explore11.txt", "autocorrelation of year mean log multiple at lag 1"], ["explore11.txt", "17 37"], ["explore11.txt", "19 50"]]},
+ "tags": ["vintage", "year-effect"]}

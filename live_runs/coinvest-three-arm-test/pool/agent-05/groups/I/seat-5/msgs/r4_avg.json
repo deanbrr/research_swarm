@@ -1,0 +1,22 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Does averaging the log-odds of the loss-flag model and the log-multiple model help?",
+ "result": "Mean of the two log-odds (E000005's logistic model and E000006's log-multiple model, same terms and priors). Dev AUC 0.6994, calibration slope 0.946. Paired against E000005: +0.000906, year-clustered se 0.001844. Used as the base for the ablations because it halves each model's own weakness (binary target noise; link and level of the log-multiple model).",
+ "rationale": "Scored as E000007. It averages the log-odds of E000005 (the logistic model on the loss flag) and E000006 (the log-multiple model); the paired difference comes from the series files of E000007 and E000005 (pair_01.txt).",
+ "refs": [
+  "E000007",
+  "E000005",
+  "E000006",
+  "file:groups/I/seat-5/pair_01.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000007"
+ },
+ "tags": [
+  "ensemble",
+  "log-multiple",
+  "bayesian-logistic"
+ ]
+}

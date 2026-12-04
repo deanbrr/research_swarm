@@ -1,0 +1,62 @@
+== univariate logit (each feature alone; missing indicator jointly where relevant)
+resp_log2      coef=  0.222 se= 0.116 z=  1.92  claim=  0.405
+no_request     coef= -0.632 se= 0.205 z= -3.08  claim= -0.431
+synd_log2      coef=  0.380 se= 0.100 z=  3.82  claim=  0.916
+quart_steps    coef=  0.212 se= 0.095 z=  2.23  claim=  0.263
+first_time     coef=  0.368 se= 0.202 z=  1.82  claim= -0.357
+lev            coef=  0.246 se= 0.091 z=  2.70  claim=  0.405
+prem25         coef=  0.332 se= 0.094 z=  3.54  claim=  0.336
+secmed         coef=  0.082 se= 0.055 z=  1.50  claim=    nan
+roll10         coef=  0.035 se= 0.051 z=  0.68  claim= -0.223
+roll_miss      coef= -0.639 se= 0.433 z= -1.48  claim=    nan
+dtd_halvings   coef=  0.232 se= 0.120 z=  1.94  claim=  0.336
+dtf_hinge      coef= -0.019 se= 0.247 z= -0.08  claim=  0.470
+gp_log2        coef= -0.396 se= 0.107 z= -3.71  claim= -0.799
+
+== multivariate logit, the note features together (n=570)
+loglik null -354.71 full -322.90
+resp_log2      coef=  0.090 se= 0.136 z=  0.66  claim=  0.405
+no_request     coef= -0.548 se= 0.224 z= -2.45  claim= -0.431
+synd_log2      coef=  0.372 se= 0.114 z=  3.27  claim=  0.916
+quart_steps    coef=  0.177 se= 0.103 z=  1.71  claim=  0.263
+first_time     coef=  0.245 se= 0.221 z=  1.11  claim= -0.357
+lev            coef=  0.176 se= 0.099 z=  1.78  claim=  0.405
+prem25         coef=  0.287 se= 0.104 z=  2.77  claim=  0.336
+secmed         coef=  0.047 se= 0.059 z=  0.79  claim=    nan
+roll10         coef=  0.032 se= 0.054 z=  0.58  claim= -0.223
+roll_miss      coef= -0.547 se= 0.458 z= -1.20  claim=    nan
+dtd_halvings   coef=  0.013 se= 0.151 z=  0.08  claim=  0.336
+dtf_hinge      coef=  0.002 se= 0.260 z=  0.01  claim=  0.470
+gp_log2        coef= -0.417 se= 0.114 z= -3.66  claim= -0.799
+
+== halves stability, multivariate: years 0-7 then 8-14
+A resp_log2=0.09(0.18) no_request=-0.86(0.32) synd_log2=0.47(0.16) quart_steps=0.16(0.15) first_time=0.34(0.31) lev=-0.05(0.14) prem25=0.26(0.15) secmed=0.05(0.08) roll10=0.06(0.08) roll_miss=0.10(0.60) dtd_halvings=0.10(0.20) dtf_hinge=-0.22(0.39) gp_log2=-0.43(0.16)
+B resp_log2=0.05(0.22) no_request=-0.16(0.34) synd_log2=0.27(0.17) quart_steps=0.20(0.15) first_time=0.16(0.34) lev=0.43(0.15) prem25=0.33(0.16) secmed=0.05(0.09) roll10=-0.03(0.08) roll_miss=-1.35(0.80) dtd_halvings=-0.06(0.24) dtf_hinge=0.11(0.36) gp_log2=-0.47(0.17)
+
+== leverage by sector group (N05: sectors 1,4,6)
+sectors 1,4,6 n=199 lev coef=0.442 se=0.176
+other sectors n=371 lev coef=0.009 se=0.130
+  sector 0 n=60 univariate lev coef=0.399 se=0.296
+  sector 1 n=61 univariate lev coef=0.877 se=0.324
+  sector 2 n=104 univariate lev coef=0.131 se=0.205
+  sector 3 n=74 univariate lev coef=0.195 se=0.288
+  sector 4 n=82 univariate lev coef=0.528 se=0.238
+  sector 5 n=66 univariate lev coef=0.159 se=0.273
+  sector 6 n=56 univariate lev coef=0.026 se=0.296
+  sector 7 n=67 univariate lev coef=-0.558 se=0.334
+
+== OLS of log(multiple) clipped to [0.2, 8] on the same features
+resid sd 0.628  sd of log mult 0.676  R2 0.159
+resp_log2      coef= -0.061 se= 0.038 t= -1.61
+no_request     coef=  0.158 se= 0.059 t=  2.67
+synd_log2      coef= -0.110 se= 0.030 t= -3.62
+quart_steps    coef= -0.109 se= 0.028 t= -3.93
+first_time     coef= -0.047 se= 0.063 t= -0.75
+lev            coef= -0.046 se= 0.027 t= -1.68
+prem25         coef= -0.104 se= 0.028 t= -3.75
+secmed         coef= -0.009 se= 0.016 t= -0.55
+roll10         coef= -0.014 se= 0.015 t= -0.91
+roll_miss      coef=  0.169 se= 0.112 t=  1.52
+dtd_halvings   coef= -0.031 se= 0.041 t= -0.74
+dtf_hinge      coef= -0.036 se= 0.072 t= -0.50
+gp_log2        coef=  0.118 se= 0.031 t=  3.83

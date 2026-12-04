@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000005",
+  "ts": "2026-12-04T06:36:43Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.10",
+  "kind": "fact",
+  "subtask": "How many resolved public deals fall in each absence pattern, and does the loss rate rise with the number of unreported items?",
+  "result": "Seven fields can be absent (response days, previous-fund quartile, rollover, growth, margin, customer concentration, CEO tenure). The 570 resolved deals show 46 distinct absence patterns; 5 of them hold 50 deals or more, so one model per pattern is out of reach. Loss rate by number of unreported company items: 0.312 with none (234 deals), 0.323 with one (279), 0.265 with two (49), 0.375 with three (8): no gradient. Loss rate 0.227 without a request for information (185 deals) against 0.356 with one; 0.375 for sponsors without a previous fund (144 deals) against 0.293 for the others.",
+  "rationale": "Computed by explore1.py; output in explore1.txt. Counts asked for by field note 'Absence coding: flag with fixed fill, pooled to a count' (about 50 resolved deals per pattern).",
+  "refs": [
+    "file:groups/I/seat-10/explore1.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore1.txt",
+    "artifact_sha256": "af15322bc2c0e5181f01004a1cd1fe20e53623e4e4f122edb105e906cf84286a",
+    "quotes": [
+      "number of distinct patterns: 46 patterns with >=50 resolved: 5",
+      "U=0: n= 234 loss rate=0.312",
+      "U=1: n= 279 loss rate=0.323",
+      "U=2: n= 49 loss rate=0.265",
+      "response_days n_miss= 185 loss|miss=0.227 loss|present=0.356",
+      "sponsor_prior_quartile n_miss= 144 loss|miss=0.375 loss|present=0.293"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore1.py"
+  },
+  "tags": [
+    "missing-indicator",
+    "absence-pattern"
+  ]
+}

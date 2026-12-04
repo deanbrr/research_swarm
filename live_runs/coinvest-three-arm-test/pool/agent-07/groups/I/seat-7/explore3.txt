@@ -1,0 +1,79 @@
+== 1. within- vs between-sponsor variance share of cues (all 773 deals) ==
+gp_commitment            within-sponsor share of variance = 0.860
+syndicate_breadth        within-sponsor share of variance = 0.877
+days_to_decide           within-sponsor share of variance = 0.876
+leverage                 within-sponsor share of variance = 0.874
+deal_to_fund_ratio       within-sponsor share of variance = 0.879
+fee_terms                within-sponsor share of variance = 0.865
+sponsor_prior_quartile   within-sponsor share of variance = 0.259
+
+== 2. does sponsor_prior_quartile change within sponsor over time? ==
+sponsors 106 with a changing quartile/missing status 74
+
+== 3. stability: joint model on years 0-7 vs 8-14 (year FE) ==
+years 0-7 n= 306
+   N01 log2(resp/6)         coef=+0.026 se=0.194 z=+0.13
+   N09 resp missing         coef=-0.808 se=0.325 z=-2.49
+   N03 quartile step        coef=+0.155 se=0.159 z=+0.98
+   N04 quartile missing     coef=+0.475 se=0.328 z=+1.45
+   N05 lev (sect 1,4,6)     coef=-0.017 se=0.258 z=-0.06
+   N05x lev (other sect)    coef=-0.130 se=0.188 z=-0.69
+   N07 log prem/log1.25     coef=+0.306 se=0.157 z=+1.95
+   N02 log2(synd/2)         coef=+0.471 se=0.167 z=+2.83
+   N12 log2(gp/2)           coef=-0.464 se=0.174 z=-2.67
+   N10 -log2(days/15)       coef=+0.105 se=0.213 z=+0.49
+   N11 dtf hinge            coef=-0.042 se=0.416 z=-0.10
+years 8-14 n= 264
+   N01 log2(resp/6)         coef=+0.146 se=0.218 z=+0.67
+   N09 resp missing         coef=-0.144 se=0.347 z=-0.41
+   N03 quartile step        coef=+0.261 se=0.158 z=+1.65
+   N04 quartile missing     coef=+0.134 se=0.373 z=+0.36
+   N05 lev (sect 1,4,6)     coef=+0.869 se=0.277 z=+3.14
+   N05x lev (other sect)    coef=+0.210 se=0.188 z=+1.12
+   N07 log prem/log1.25     coef=+0.355 se=0.164 z=+2.16
+   N02 log2(synd/2)         coef=+0.260 se=0.174 z=+1.49
+   N12 log2(gp/2)           coef=-0.455 se=0.170 z=-2.67
+   N10 -log2(days/15)       coef=-0.026 se=0.245 z=-0.11
+   N11 dtf hinge            coef=+0.067 se=0.382 z=+0.18
+all n= 570
+   N01 log2(resp/6)         coef=+0.083 se=0.142 z=+0.58
+   N09 resp missing         coef=-0.525 se=0.231 z=-2.27
+   N03 quartile step        coef=+0.205 se=0.109 z=+1.87
+   N04 quartile missing     coef=+0.325 se=0.239 z=+1.36
+   N05 lev (sect 1,4,6)     coef=+0.414 se=0.175 z=+2.37
+   N05x lev (other sect)    coef=+0.019 se=0.130 z=+0.15
+   N07 log prem/log1.25     coef=+0.348 se=0.108 z=+3.21
+   N02 log2(synd/2)         coef=+0.373 se=0.118 z=+3.16
+   N12 log2(gp/2)           coef=-0.431 se=0.119 z=-3.62
+   N10 -log2(days/15)       coef=+0.018 se=0.157 z=+0.11
+   N11 dtf hinge            coef=+0.057 se=0.275 z=+0.21
+
+== 4. premium vs level: log(entry) and log(sector median) jointly, year FE ==
+log entry / log1.25   coef=+0.384 se=0.098   log sector median / log1.25 coef=-0.001 se=0.188
+
+== 5. deal_to_fund_ratio bins: n, loss rate ==
+  [0.000,0.030) n= 65 loss rate=0.354
+  [0.030,0.050) n=145 loss rate=0.310
+  [0.050,0.075) n=155 loss rate=0.290
+  [0.075,0.100) n= 88 loss rate=0.330
+  [0.100,0.125) n= 64 loss rate=0.281
+  [0.125,0.150) n= 24 loss rate=0.417
+  [0.150,0.200) n= 21 loss rate=0.333
+  [0.200,0.410) n=  8 loss rate=0.250
+
+== 6. correlations among note cues (all deals) ==
+                             0      1      2      3      4      5      6      7      8      9     10
+ 0 N01 log2(resp/6)      +1.00  -0.07  +0.04  +0.02  -0.01  -0.02  -0.03  +0.27  +0.08  +0.45  -0.02
+ 1 N09 resp missing      -0.07  +1.00  -0.11  -0.22  -0.01  -0.01  +0.04  -0.12  -0.05  -0.10  -0.04
+ 2 N03 quartile step     +0.04  -0.11  +1.00  -0.04  +0.05  +0.02  +0.04  +0.04  +0.01  -0.02  -0.03
+ 3 N04 quartile missing  +0.02  -0.22  -0.04  +1.00  -0.02  +0.02  -0.03  -0.01  -0.04  -0.01  +0.03
+ 4 N05 lev (sect 1,4,6)  -0.01  -0.01  +0.05  -0.02  +1.00  +0.00  +0.14  +0.03  -0.02  -0.05  -0.05
+ 5 N05x lev (other sect) -0.02  -0.01  +0.02  +0.02  +0.00  +1.00  +0.25  +0.01  +0.01  +0.05  +0.02
+ 6 N07 log prem/log1.25  -0.03  +0.04  +0.04  -0.03  +0.14  +0.25  +1.00  +0.04  -0.04  -0.00  -0.01
+ 7 N02 log2(synd/2)      +0.27  -0.12  +0.04  -0.01  +0.03  +0.01  +0.04  +1.00  +0.06  +0.34  -0.01
+ 8 N12 log2(gp/2)        +0.08  -0.05  +0.01  -0.04  -0.02  +0.01  -0.04  +0.06  +1.00  +0.00  -0.03
+ 9 N10 -log2(days/15)    +0.45  -0.10  -0.02  -0.01  -0.05  +0.05  -0.00  +0.34  +0.00  +1.00  +0.00
+10 N11 dtf hinge         -0.02  -0.04  -0.03  +0.03  -0.05  +0.02  -0.01  -0.01  -0.03  +0.00  +1.00
+
+== 7. sponsor effect beyond cues: sponsor's earlier resolved record vs later losses ==
+deals whose sponsor has >=3 resolved earlier deals: n=132; coef on shrunk past sponsor loss rate (prior weight 4) = -0.284 se=2.225 z=-0.13

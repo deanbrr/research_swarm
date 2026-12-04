@@ -1,0 +1,28 @@
+{
+ "kind": "dead_end",
+ "author": "I.3",
+ "round": 1,
+ "subtask": "Do the fields no research note covers (company, process and presentation fields), interactions of the note signals, or deal-flow and market-heat proxies predict a loss once the note signals and the sector are in the model?",
+ "result": "None found. Each of 23 fields was added as quintile bins (plus a missing flag) to a model with the ten note features and sector dummies, tested on log(multiple) (F-test) and on loss (likelihood ratio). Smallest p-values: employees 0.0842 on the multiple, days_to_decide 0.1461 on loss. management_rollover 0.5601 and 0.6605; revenue_growth 0.8907 and 0.3656; customer_concentration 0.3319 and 0.9454. Seventeen pairwise interactions of the note signals: the smallest is syndicate x premium, 0.0355 on the multiple and 0.3612 on loss. Deals offered in the trailing four quarters: 0.8379 and 0.8755. Market heat (the year's mean sector_median_multiple against earlier years): 0.0772 and 0.0157, but it takes one value per year and there are 15 years with outcomes, so the deal-level p-value overstates it.",
+ "rationale": "Computed by eda8.py; output in eda8.txt. Quotes: the lines for employees, days_to_decide, management_rollover, revenue_growth, customer_concentration, the syndicate x premium interaction, trailing deal flow and market heat.",
+ "refs": [
+  "file:groups/I/seat-3/eda8.py"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-3/eda8.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda8.py > groups/I/seat-3/eda8.txt",
+  "quotes": [
+   "employees (quintile bins)          df=4 OLS F= 2.06 p=0.0842 | logit LR= 2.17 p=0.7048",
+   "days_to_decide (quintile bins)     df=4 OLS F= 1.32 p=0.2611 | logit LR= 6.81 p=0.1461",
+   "management_rollover (quintile bins+miss) df=5 OLS F= 0.79 p=0.5601 | logit LR= 3.26 p=0.6605",
+   "revenue_growth (quintile bins+miss) df=5 OLS F= 0.34 p=0.8907 | logit LR= 5.43 p=0.3656",
+   "customer_concentration (quintile bins+miss) df=5 OLS F= 1.15 p=0.3319 | logit LR= 1.20 p=0.9454",
+   "lsynd x prem                       df=1 OLS F= 4.44 p=0.0355 | logit LR= 0.83 p=0.3612",
+   "deals in trailing 4 quarters       df=1 OLS F= 0.04 p=0.8379 | logit LR= 0.02 p=0.8755",
+   "market heat (year mean secmed vs past) df=1 OLS F= 3.13 p=0.0772 | logit LR= 5.84 p=0.0157"
+  ]
+ },
+ "tags": [
+  "feature-scan"
+ ]
+}

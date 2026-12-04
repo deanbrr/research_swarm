@@ -1,0 +1,24 @@
+{
+ "kind": "fact",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Has the recording process drifted between the resolved deals (years 0-14) and the unresolved ones (years 15-19), judged without outcomes?",
+ "result": "Membership model: logistic regression of 'decided in years 15-19' on 14 absence and process cues, all 773 deals. In-sample c-statistic 0.658; for five whole years drawn at random as the target (400 draws) the mean is 0.593 and the 95th percentile 0.630; 0.5% of draws reach the observed value. The difference comes mostly from the first-fund flag (coefficient -0.95, se 0.24; share 0.253 among resolved deals, 0.123 among unresolved), site visits (+0.23, se 0.07) and board seats (-0.33, se 0.13); the no-request share is 0.325 against 0.291. Random whole years ignore that neighbouring years resemble each other, so the reference is lenient towards a block of five consecutive years. The check shows how often a cue is absent, not what its absence means.",
+ "rationale": "Computed by explore4.py part (d); output in explore4.txt. This is the check of field note 'Outcome-free check that the recording process has not drifted', with whole years shuffled as that note asks.",
+ "refs": [
+  "file:groups/I/seat-10/explore4.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-10/explore4.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py",
+  "quotes": [
+   "c-statistic (in-sample) years 15-19 vs 0-14: 0.658; five random whole years: mean 0.593, 95th pct 0.630, share >= observed 0.005",
+   "absence rate resolved vs unresolved: f_noreq 0.325/0.291  f_first 0.253/0.123",
+   "f_noreq -0.40 (0.19)  x_resp +0.13 (0.12)  f_first -0.95 (0.24)"
+  ]
+ },
+ "tags": [
+  "drift",
+  "membership-model"
+ ]
+}

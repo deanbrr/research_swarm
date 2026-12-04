@@ -1,0 +1,24 @@
+{
+ "kind": "fact",
+ "author": "I.8",
+ "round": 1,
+ "subtask": "How large are decision-year cohort effects in the loss rate, and can a cohort's loss rate be forecast from the cohort five years earlier?",
+ "result": "The 15 matured yearly loss rates have standard deviation 0.101 against 0.076 expected from binomial noise alone (chi-square 25.4 on 14 degrees of freedom). The correlation of a cohort's rate with the cohort five years earlier is 0.22 on ten pairs, the only lag available at decision time. The check asked for by the notes' 'Long-run level' method passes: nothing forecastable, so the level stays at the pooled matured rate.",
+ "rationale": "Computed by look1.py on the public table; output in look1.txt.",
+ "refs": [
+  "file:groups/I/seat-8/look1.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-8/look1.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-8/look1.py",
+  "quotes": [
+   "yearly rates sd 0.10103922549878265 binomial sd expected 0.07588446839394918",
+   "chi2 (14 df approx) 25.403406407090653",
+   "lag 5 corr 0.2208964972483882 pairs 10"
+  ]
+ },
+ "tags": [
+  "cohort",
+  "level"
+ ]
+}

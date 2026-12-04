@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Is the association of the process block and of the reported-values block with loss larger than chance when loss is shuffled within decision year (570 resolved public deals)?",
+ "result": "Logistic models with year dummies on the 570 resolved deals; likelihood-ratio statistic of each block against 300 shuffles of loss within year. Values alone (4 cues) 19.00, shuffled mean 4.16 and 95th percentile 10.77. Process alone (13 cues: no-request flag, response time, decision window, data room, deck, site visits, breadth, board seats, five reporting flags) 33.28, shuffled mean 13.46 and 95th percentile 22.26. Process added to values 34.84 (95th percentile 22.59); values added to process 20.56 (95th percentile 11.06). Each of the four is reached by 1 of the 300 shuffles; in a second run with another seed and 400 shuffles by none (explore4f.txt). In-sample statistics, not scores of a candidate. One process cue at a time with year dummies (explore2.txt): no-request flag z -2.98, breadth +3.77, decision window -1.82 (-0.20 in the joint fit), response time +1.55, growth-unreported flag +1.54; the other eight are below 1.4 in size.",
+ "rationale": "Computed by explore4.py part (f); output in explore4.txt. file:groups/I/seat-10/explore4f.txt is the re-run with another seed and file:groups/I/seat-10/explore2.txt has the single-cue fits. In-sample counterpart of the within-year shuffle asked for by field note 'Process cues as their own block, tested against reported values'.",
+ "refs": [
+  "file:groups/I/seat-10/explore4.txt",
+  "file:groups/I/seat-10/explore4f.txt",
+  "file:groups/I/seat-10/explore2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-10/explore4.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py",
+  "quotes": [
+   "values alone (4 df)       : LR  19.00; shuffled-within-year mean   4.16, 95th pct  10.77, share >= observed 0.003",
+   "process alone (13 df)     : LR  33.28; shuffled-within-year mean  13.46, 95th pct  22.26, share >= observed 0.003",
+   "process added to values   : LR  34.84; shuffled-within-year mean  13.55, 95th pct  22.59, share >= observed 0.003",
+   "values added to process   : LR  20.56; shuffled-within-year mean   4.25, 95th pct  11.06, share >= observed 0.003"
+  ]
+ },
+ "tags": [
+  "process-cues",
+  "permutation"
+ ]
+}

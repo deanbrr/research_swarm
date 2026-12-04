@@ -1,0 +1,19 @@
+{
+ "kind": "fact",
+ "author": "I.12",
+ "round": 1,
+ "subtask": "Does the deal-to-fund hinge of note N11 (no effect to 10% of the fund, 1.6x odds per 5 points up to 20%) help on the dev split?",
+ "result": "Not measurably. Removing the hinge from cand_L1.py changes the dev score by +0.00052 per deal (year-cluster se 0.00050). In the public table the hinge coefficient is 0.005 (se 0.261) against the note's 0.470; 117 of 570 known deals are above 10% of the fund.",
+ "rationale": "E000007 is the run without the hinge, E000004 the run with it (prior mean 0.35, sd 0.25).",
+ "refs": [
+  "E000007",
+  "E000004"
+ ],
+ "evidence": {
+  "eval_id": "E000007"
+ },
+ "tags": [
+  "N11",
+  "ablation"
+ ]
+}

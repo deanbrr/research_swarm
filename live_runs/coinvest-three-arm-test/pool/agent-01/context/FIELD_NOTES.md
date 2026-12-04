@@ -1,0 +1,37 @@
+# Notes: clinical-trial borrowing of historical evidence
+
+## Methods
+
+### Single-source prior: centre, width, weight
+- **Source:** Röver & Friede, 2026, "Meta-analytic-predictive priors based on a single study", Research Synthesis Methods, https://doi.org/10.1017/rsm.2026.10081 (open-access text).
+- **Quote:** "due to the particular sparsity of data, prior specification within the model receives special importance"
+- **What it does, and the evidence that it works where it comes from:** An outside estimate y (standard error s) becomes a prior centred at y with variance s² + 2τ²; τ, the between-population SD, must be assumed (half-normal scale 0.25 for similar designs, 0.5 "reasonably conservative", log-ratio scale). Equivalent power-prior exponent: 1/(1 + 2τ²/s²). Worked examples, no simulation: 70 observational patients count as 26 at scale 0.5; a 3,445-patient trial as 399 (12%) at 0.25.
+- **Mapping:** y = ln(odds ratio) in the note's unit. No standard error is given: use s² = 1/(n·i), n the note's sample, i the information one resolved deal carries (p(1−p) ≈ 0.21 times the cue's residual variance). Weight in local resolved deals (prior precision over one deal's information; Morita et al. 2008, https://pmc.ncbi.nlm.nih.gov/articles/PMC3081791/): n/(1 + 2τ²·n·i); with the cue scaled to two SDs per unit it caps near 150 at τ = 0.25 and 38 at 0.5, whatever n (my arithmetic, normal approximation). Centre: shrink by z = y/s after van Zwet et al. 2021 (https://doi.org/10.1002/sim.9173; 23,551 trials; just-significant estimates overstate 1.7-fold): multipliers near 0.55, 0.63, 0.74, 0.85 at |z| = 1, 2, 3, 5 (my arithmetic; from trial primary effects, so mild for hand-picked claims). N10, unadjusted: add the local multivariable-minus-univariable coefficient (Debray et al. 2012, https://pmc.ncbi.nlm.nih.gov/articles/PMC3548751/).
+- **What must hold for it to carry over, and how to check that on the public table.** Trials learn τ from several historical trials of one effect; here each effect has one source, so τ is assumed. Check: across the eleven usable claims, the spread of local estimate minus centre beyond se² + s² estimates one pooled 2τ².
+- **How it would enter a candidate:** Eleven (centre, variance) pairs in code, τ set by provenance (Turner et al. 2009, https://pmc.ncbi.nlm.nih.gov/articles/PMC2667303/, add rigour and relevance variances likewise). Keep (small τ): N01, N03, N07, N11. Discount (medium): N09 (N01's data again), N10, N05 outside its three sectors. Discount most (large): N04 (growth deals), N08 (survey). Near-drop (s² large, τ large, centre shrunk): N02 (n = 64), N12 (n = 48). Drop: N06, since `add_ons` exists only at resolution.
+
+### Conflict-adaptive weight (commensurate prior)
+- **Source:** Hobbs, Sargent & Carlin, 2012, "Commensurate priors for incorporating historical information in clinical trials using general and generalized linear models", Bayesian Analysis, https://pmc.ncbi.nlm.nih.gov/articles/PMC4007051/ (author manuscript).
+- **Quote:** "The proposed methodology provides the most gains for the case of only one historical study."
+- **What it does, and the evidence that it works where it comes from:** One extra prior variance per coefficient; Gaussian closed form: squared difference between local and outside estimates minus that difference's sampling variance, clipped to [0.005, 200]. Simulation (180 current patients, one historical arm of 60): risk against no borrowing −13% when the source is right, +7% and +8% when it is off by 0.25 and 0.5 SD (1.5 and 3 standard errors, my conversion); full pooling −19%, +25%, +152%. Robust-mixture alternative (Weber et al. 2021, https://doi.org/10.18637/jss.v100.i19): a vague component with prior weight 0.2 cut the false-positive rate at a true rate of 0.75, against a prior mean of 0.26, from 0.598 to 0.173; reduced, not removed.
+- **Mapping:** New data: deals with `loss` known at the quarter. Local estimate: the cue's coefficient from a fit without the claims, with a year-clustered sampling variance.
+- **What must hold for it to carry over, and how to check that on the public table.** Conflict shows only in resolved deals, five years late, forty a year: weights move slowly. Trials test one scalar; here a dozen coefficients share a fit, so a wrong claim on a correlated cue can look like conflict elsewhere. Check: replay the weights walk-forward over years 5 to 14 from history alone, then with `loss` permuted within year, where weights should fall.
+- **How it would enter a candidate:** Each quarter: recompute every claim's extra variance, floor it at the assumed 2τ², refit. So data can only take weight away.
+
+### One penalised logistic fit per quarter
+- **Source:** Discacciati, Orsini & Greenland, 2015, "Approximate Bayesian logistic regression via penalized likelihood by data augmentation", Stata Journal, https://doi.org/10.1177/1536867X1501500306 (open full text).
+- **Quote:** "the prior contained almost three times the information in the likelihood"
+- **What it does, and the evidence that it works where it comes from:** Maximises log-likelihood minus the sum of (coefficient − centre)²/(2 × variance): the posterior mode under independent normal priors, intercept unpenalised. Cohort of 2,992 births, 17 deaths, 14 covariates: an odds ratio of 60 (one death among nine exposed) became 6.1 (1.6–23) under a prior centred at 4; 6.0 by MCMC.
+- **Mapping:** Cues on the notes' scales: log2(`response_days`/6), log2(`syndicate_breadth`/2), quartile steps, `leverage`, ln(`entry_multiple`/`sector_median_multiple`)/ln 1.25, `management_rollover`/10, −log2(`days_to_decide`), `deal_to_fund_ratio` clipped to 10–20% in 5-point steps, log2(`gp_commitment`), missing-quartile (N04) and missing-response (N09) indicators.
+- **What must hold for it to carry over, and how to check that on the public table.** Linearity on those scales; independent records, whereas a year's deals share a shock (local information overstated). Check: with 17 outcomes known at the first dev quarter the priors are the model, so test the prior-only score against the 570 resolved outcomes.
+- **How it would enter a candidate:** Newton steps on resolved history: information matrix plus the diagonal of prior precisions; gradient plus precision times (centre − coefficient).
+
+## Known failures and cautions
+- Pooling 100 historical with 200 current controls cut MSE only for true rates 0.58–0.73, historical 0.65 (Viele et al. 2014, https://pmc.ncbi.nlm.nih.gov/articles/PMC3951812/); adaptive discounting adds no power at strict type I error (Kopp-Schneider et al. 2020, https://doi.org/10.1002/bimj.201800395).
+- A near-flat vague mixture component keeps the claim's weight under conflict (Weru et al. 2024, preprint, https://arxiv.org/abs/2412.03185).
+- Full trust in external coefficients cost 12–14 times local-only MSE when populations differed; an adaptive version 1.1 (Estes et al. 2018, https://doi.org/10.1007/s12561-018-9217-4).
+
+## Looked for and not found
+- Tests of these schemes by a proper score on sequential probabilities with delayed, period-clustered outcomes (trials report type I error, power, MSE).
+- Adaptive borrowing validated for a dozen coefficients with one source each; empirical discounts for unadjusted or survey evidence.
+- Full texts of Schmidli 2014, Greenland 2007, Steyerberg 2000, Ibrahim & Chen 2000: abstracts and open companions only.

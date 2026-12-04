@@ -1,0 +1,30 @@
+{
+ "kind": "result",
+ "subtask": "Note N05 (leverage) was measured in industrials, consumer discretionary and energy and materials only: does leverage get a separate coefficient inside and outside those sectors?",
+ "result": "Yes. RM with leverage split into a coefficient inside sectors 1, 4, 6 (tight-prior weight .8) and one outside (.6), against RM with one leverage coefficient, paired on dev walk-forward: +0.00290 per deal, year-clustered se 0.00130, 7 of 10 years. Leave-one-year-out diagnostic (not walk-forward): +0.00184, se 0.00109, 7 of 10 years. On the 570 resolved deals the leverage slope outside the three sectors is +0.023 (se .101) and the extra slope inside is +0.428 (year-clustered se .209); the claim is +0.405. Against the incumbent on dev: +0.01975, se 0.01076, 7 of 10 years (by year: -0.0061 +0.0790 +0.0078 +0.0418 +0.0018 -0.0059 +0.0400 -0.0425 +0.0244 +0.0281). Against the prior-only model: -0.00123, se 0.00345. AUC 0.678, calibration slope 0.88.",
+ "rationale": "Scored as E000015. E000010 is RM without the split (M000006). E000014 and E000011 are the leave-one-year-out diagnostics with and without the split. E000001 is the incumbent, E000005 the prior-only model. explore3.txt has the in-sample interaction, cmp_final_wf.txt and cmp_ord_split.txt the paired differences.",
+ "refs": [
+  "E000015",
+  "E000010",
+  "E000014",
+  "E000011",
+  "E000001",
+  "E000005",
+  "M000006",
+  "file:groups/I/seat-1/explore3.txt",
+  "file:groups/I/seat-1/cmp_final_wf.txt",
+  "file:groups/I/seat-1/cmp_ord_split.txt",
+  "file:groups/I/seat-1/cands/rm_split_wf.py"
+ ],
+ "evidence": {
+  "eval_id": "E000015"
+ },
+ "tags": [
+  "leverage",
+  "N05",
+  "sector",
+  "relevance"
+ ],
+ "author": "I.1",
+ "round": 1
+}

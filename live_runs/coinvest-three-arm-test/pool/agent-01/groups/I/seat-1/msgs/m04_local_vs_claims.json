@@ -1,0 +1,28 @@
+{
+ "kind": "fact",
+ "subtask": "Which of the published claims do the 570 resolved public deals contradict, and by how much?",
+ "result": "Multivariable logistic fit of the eleven claim cues on the 570 resolved deals (years 0-14, unpenalised, year-clustered se), local ln OR against the claim: consistent: N03 quartile step +0.186 (se .089) vs +0.263; N07 price premium +0.290 (.086) vs +0.336; N09 no request -0.556 (.210) vs -0.431. Right sign, smaller: N01 response days +0.118 (.119) vs +0.405; N02 syndicate +0.369 (.175) vs +0.916; N05 leverage +0.180 (.097) vs +0.405; N12 GP commitment -0.423 (.120) vs -0.799. Not found locally: N08 rollover +0.032 (.038) vs -0.223; N10 decision window -0.006 (.096) vs +0.336 (univariable +0.232: it is carried by response days and syndicate breadth); N11 deal-to-fund -0.020 (.158) vs +0.470. Wrong sign: N04 first-time sponsor +0.253 (.187) vs -0.357. Spread of local minus claim beyond se^2 + s^2 pooled over the eleven: tau = 0.196. These are in-sample estimates over all resolved years, dev years included.",
+ "rationale": "Computed by explore2.py; output in explore2.txt.",
+ "refs": [
+  "file:groups/I/seat-1/explore2.txt",
+  "file:groups/I/seat-1/explore2.py"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-1/explore2.txt",
+  "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B explore2.py > explore2.txt",
+  "quotes": [
+   "first  N04 local=+0.253 se_cl=0.187 se_model=0.221 claim=-0.357 (local-claim)/se=+3.26 local/se=+1.35",
+   "roll   N08 local=+0.032 se_cl=0.038 se_model=0.055 claim=-0.223 (local-claim)/se=+6.68 local/se=+0.83",
+   "days   N10 local=-0.006 se_cl=0.096 se_model=0.150 claim=+0.336 (local-claim)/se=-3.59 local/se=-0.06",
+   "dfr    N11 local=-0.020 se_cl=0.158 se_model=0.260 claim=+0.470 (local-claim)/se=-3.09 local/se=-0.13",
+   "price  N07 local=+0.290 se_cl=0.086 se_model=0.104 claim=+0.336 (local-claim)/se=-0.54 local/se=+3.39",
+   "mean excess (all 11) = 0.0767 -> pooled tau = 0.196"
+  ]
+ },
+ "tags": [
+  "claims",
+  "local estimates"
+ ],
+ "author": "I.1",
+ "round": 1
+}

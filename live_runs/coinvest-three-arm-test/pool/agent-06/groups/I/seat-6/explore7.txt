@@ -1,0 +1,37 @@
+== continuous (logistic-error) fit vs binary logistic fit, both flat priors except sectors (sd 0.4); n=570
+scale s = 1/g = 0.3426 (se of g 0.103)
+              cont beta     se  bin beta     se    note (cont-note)/se
+intercept        -1.024  0.195    -1.074  0.227
+resp_log2        +0.190  0.105    +0.111  0.136  +0.405          -2.06
+no_request       -0.502  0.165    -0.530  0.227  -0.431          -0.44
+synd_log2        +0.347  0.084    +0.379  0.115  +0.916          -6.81
+quart_c          +0.957  0.233    +0.534  0.315  +0.788          +0.72
+first_time       +0.167  0.174    +0.269  0.226  -0.357          +3.01
+lev_cyc          +0.298  0.117    +0.451  0.167  +0.405          -0.92
+lev_non          +0.047  0.096    +0.010  0.126  +0.405          -3.75
+prem             +0.311  0.077    +0.303  0.105  +0.336          -0.33
+dtf_hinge        +0.091  0.192    -0.007  0.262  +0.470          -1.97
+gp_log2          -0.320  0.085    -0.416  0.115  -0.799          +5.66
+roll10           +0.037  0.043    +0.032  0.055  -0.223          +6.08
+dtd_halv         +0.084  0.111    +0.018  0.153  +0.336          -2.28
+sector0          +0.294  0.232    +0.364  0.259
+sector1          +0.237  0.227    +0.098  0.263
+sector2          +0.106  0.207    +0.216  0.234
+sector3          -0.281  0.220    -0.507  0.262
+sector4          -0.006  0.215    -0.004  0.247
+sector5          -0.481  0.228    -0.094  0.259
+sector6          +0.136  0.236    +0.050  0.271
+sector7          -0.006  0.227    -0.124  0.263
+
+== calibration of the continuous-fit index against the binary outcome (logistic regression of loss on eta)
+intercept -0.043 (se 0.128), slope 0.983 (se 0.129)   [ideal 0 and 1]
+mean sigmoid(eta) = 0.3201, observed loss rate = 0.3140
+  predicted [0.038,0.173) n=114 mean pred=0.121 observed=0.088
+  predicted [0.173,0.257) n=114 mean pred=0.212 observed=0.228
+  predicted [0.257,0.333) n=114 mean pred=0.297 observed=0.316
+  predicted [0.333,0.464) n=114 mean pred=0.397 observed=0.368
+  predicted [0.464,0.778) n=114 mean pred=0.574 observed=0.570
+
+== year-block stability of the continuous fit (years 0-7 vs 8-14), same priors
+years 0-7 n=306 s=0.359: resp_log2=+0.21(0.14)  no_request=-0.67(0.23)  synd_log2=+0.40(0.12)  quart_c=+1.08(0.33)  first_time=+0.11(0.24)  lev_cyc=+0.03(0.18)  lev_non=+0.00(0.13)  prem=+0.22(0.11)  dtf_hinge=-0.19(0.28)  gp_log2=-0.37(0.12)  roll10=+0.04(0.06)  dtd_halv=+0.09(0.15)
+years 8-14 n=264 s=0.313: resp_log2=+0.17(0.16)  no_request=-0.22(0.25)  synd_log2=+0.26(0.12)  quart_c=+0.74(0.34)  first_time=+0.14(0.26)  lev_cyc=+0.55(0.17)  lev_non=+0.14(0.14)  prem=+0.41(0.12)  dtf_hinge=+0.36(0.27)  gp_log2=-0.32(0.12)  roll10=+0.00(0.06)  dtd_halv=+0.07(0.17)

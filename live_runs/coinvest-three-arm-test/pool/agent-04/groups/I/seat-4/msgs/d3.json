@@ -1,0 +1,10 @@
+{"kind": "dead_end", "author": "I.4", "round": 1,
+ "subtask": "Can add_ons, recorded with the outcome, be used at decision time through the sponsor's earlier resolved deals (a second recorded trait)?",
+ "result": "No. Within a deal add_ons goes with the outcome (normal-score liability +0.273 per add-on, t +12.51), but it is known only when the outcome is. Sponsors do not repeat it: the intraclass correlation of add_ons by sponsor is +0.0196 (F 1.117, p 0.2292) on the 570 resolved public deals. The shrunk mean add_ons of a sponsor's deals resolved before the decision quarter predicts neither the liability of the next deal (t +0.34 added to the cue model) nor its add_ons (t -0.32). 211 of the 570 deals have a sponsor with at least one earlier resolved deal.",
+ "rationale": "Computed by explore6.py; output in explore6.txt. Tests the multi-trait idea of genetic evaluation: an indicator trait helps only if it is repeatable within the family, here the sponsor.",
+ "evidence": {"artifact": "groups/I/seat-4/explore6.txt", "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore6.py",
+   "quotes": ["liability coefficient per add-on +0.273 (t +12.51)",
+              "between-sponsor variance +0.0518, within 2.5903, intraclass corr +0.0196, F 1.117 p 0.2292",
+              "shrunk sponsor mean add_ons (lambda  3.0): coef +0.055 t +0.34",
+              "this deal's add_ons on shrunk sponsor earlier mean add_ons: coef -0.091 t -0.32"]},
+ "tags": ["add_ons", "multi-trait", "sponsor-effect", "N06"]}

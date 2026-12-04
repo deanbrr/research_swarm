@@ -1,0 +1,21 @@
+{
+ "kind": "fact",
+ "author": "I.12",
+ "round": 1,
+ "subtask": "Do shrunk sector effects help when the model is trained on about 530 outcomes (leave-one-year-out on the public table)?",
+ "result": "Yes, by more than in the walk-forward run: without sector effects the leave-one-year-out diagnostic (cross-validated, not walk-forward) is lower by 0.00164 per deal (year-cluster se 0.00142), lower in 7 of 10 decision years.",
+ "rationale": "E000015 is the diagnostic without sector effects, E000011 the diagnostic with them. Extends M000008 (walk-forward ablation, 0.00114).",
+ "refs": [
+  "E000015",
+  "E000011",
+  "M000008"
+ ],
+ "evidence": {
+  "eval_id": "E000015"
+ },
+ "tags": [
+  "sector",
+  "leave-one-year-out",
+  "diagnostic"
+ ]
+}

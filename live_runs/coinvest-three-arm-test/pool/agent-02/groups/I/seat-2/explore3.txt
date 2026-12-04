@@ -1,0 +1,109 @@
+-- core model (8 terms): n=570 loglik=-321.82
+   const                        b=-1.323 se=0.237 z=-5.59
+   resp log2                    b=+0.115 se=0.123 z=+0.93
+   resp missing                 b=-0.547 se=0.223 z=-2.46
+   synd log2                    b=+0.368 se=0.109 z=+3.38
+   quartile lin                 b=+0.539 se=0.308 z=+1.75
+   q missing(vs mid)            b=+0.281 se=0.222 z=+1.27
+   lev in cyc                   b=+0.451 se=0.167 z=+2.70
+   relprice                     b=+0.305 se=0.101 z=+3.03
+   gp log2                      b=-0.421 se=0.113 z=-3.71
+
+== un-noted fields, each added alone to the core model (z of the added term; LR for factors) ==
+   sector dummies (vs 0)              LR= 13.63 df=7 b=-0.378 -0.259 -1.338 -0.537 -0.676 -0.457 -0.726 z=-0.93 -0.73 -3.17 -1.42 -1.68 -1.07 -1.77
+   cyc main effect                    LR=  0.18 df=1 b=+0.087 z=+0.43
+   sector 0 software                  LR=  3.95 df=1 b=+0.598 z=+2.01
+   sector 3 business services         LR=  8.71 df=1 b=-0.923 z=-2.77
+   region dummies                     LR=  0.35 df=2 b=-0.076 +0.072 z=-0.33 +0.31
+   fee_terms dummies                  LR=  3.58 df=2 b=+0.400 +0.094 z=+1.82 +0.35
+   auction_rounds linear              LR=  2.06 df=1 b=+0.197 z=+1.43
+   advisor_tier linear                LR=  0.96 df=1 b=-0.131 z=-0.98
+   board_seats linear                 LR=  0.40 df=1 b=+0.092 z=+0.63
+   site_visits linear                 LR=  1.17 df=1 b=+0.096 z=+1.09
+   log data_room_size (std)           LR=  0.06 df=1 b=-0.024 z=-0.25
+   deck_pages (std)                   LR=  0.57 df=1 b=-0.072 z=-0.76
+   log company_age (std)              LR=  0.35 df=1 b=-0.057 z=-0.59
+   log employees (std)                LR=  0.06 df=1 b=-0.023 z=-0.24
+   revenue_growth (std, missing)      LR=  2.01 df=2 b=-0.008 +0.571 z=-0.08 +1.43
+   ebitda_margin (std, missing)       LR=  1.67 df=2 b=+0.009 -0.662 z=+0.09 -1.23
+   customer_conc (std, missing)       LR=  0.08 df=2 b=+0.027 -0.039 z=+0.21 -0.20
+   ceo_tenure (std, missing)          LR=  0.85 df=2 b=+0.050 +0.231 z=+0.48 +0.79
+   mgmt rollover (std, missing)       LR=  1.92 df=2 b=+0.050 -0.562 z=+0.51 -1.24
+   days_to_decide halvings            LR=  0.04 df=1 b=+0.030 z=+0.20
+   fund share hinge                   LR=  0.00 df=1 b=-0.007 z=-0.03
+   log fund share (std)               LR=  0.24 df=1 b=-0.047 z=-0.49
+   lev in rest                        LR=  0.02 df=1 b=+0.019 z=+0.15
+   log smm (std)                      LR=  0.70 df=1 b=+0.083 z=+0.84
+   log entry multiple (std)           LR=  0.70 df=1 b=+0.151 z=+0.84
+   debt to value (std)                LR=  0.02 df=1 b=+0.017 z=+0.12
+   quarter linear                     LR=  0.10 df=1 b=+0.028 z=+0.32
+   year linear                        LR=  0.25 df=1 b=-0.078 z=-0.50
+   q1 top dummy                       LR=  1.09 df=1 b=-0.444 z=-1.04
+   q4 bottom dummy                    LR=  2.19 df=1 b=-0.591 z=-1.48
+   synd >= 6 dummy                    LR=  4.05 df=1 b=+0.627 z=+2.01
+   resp log2 squared                  LR=  3.84 df=1 b=-0.182 z=-1.86
+   gp log2 squared                    LR=  0.02 df=1 b=+0.012 z=+0.12
+   relprice squared                   LR=  0.22 df=1 b=+0.034 z=+0.47
+   relprice positive part             LR=  0.44 df=1 b=+0.218 z=+0.66
+
+== stability: core model on years 0-7 and 8-14 ==
+   years  0- 7 n=306: const -1.26(0.32) | resp_log2 +0.11(0.16) | resp_missing -0.88(0.31) | synd_log2 +0.50(0.15) | quartile_lin +0.46(0.44) | q_missing(vs +0.32(0.30) | lev_in +0.10(0.24) | relprice +0.23(0.14) | gp_log2 -0.44(0.16)
+   years  8-14 n=264: const -1.45(0.36) | resp_log2 +0.11(0.20) | resp_missing -0.12(0.34) | synd_log2 +0.21(0.16) | quartile_lin +0.63(0.45) | q_missing(vs +0.23(0.34) | lev_in +0.89(0.27) | relprice +0.32(0.15) | gp_log2 -0.44(0.16)
+   years  0- 4 n=196: const -1.23(0.42) | resp_log2 -0.01(0.20) | resp_missing -0.69(0.39) | synd_log2 +0.46(0.19) | quartile_lin +0.30(0.53) | q_missing(vs +0.50(0.37) | lev_in -0.05(0.29) | relprice +0.17(0.17) | gp_log2 -0.41(0.19)
+   years  5- 9 n=196: const -1.19(0.39) | resp_log2 +0.58(0.25) | resp_missing -0.73(0.40) | synd_log2 +0.35(0.19) | quartile_lin +0.71(0.55) | q_missing(vs -0.22(0.44) | lev_in +0.75(0.32) | relprice +0.49(0.20) | gp_log2 -0.58(0.22)
+   years 10-14 n=178: const -1.55(0.49) | resp_log2 -0.19(0.24) | resp_missing -0.21(0.41) | synd_log2 +0.23(0.20) | quartile_lin +0.70(0.60) | q_missing(vs +0.31(0.41) | lev_in +0.68(0.31) | relprice +0.24(0.18) | gp_log2 -0.50(0.21)
+
+== year effect: residual by year under the core model ==
+   year  0 n=42 observed=7 expected=12.7 z=-1.97 mean lev=5.01 mean smm=12.21
+   year  1 n=33 observed=12 expected=10.9 z=+0.42 mean lev=4.96 mean smm=13.06
+   year  2 n=42 observed=18 expected=14.9 z=+1.08 mean lev=4.86 mean smm=11.45
+   year  3 n=39 observed=9 expected=10.6 z=-0.59 mean lev=4.95 mean smm=10.46
+   year  4 n=40 observed=18 expected=13.1 z=+1.77 mean lev=4.99 mean smm=10.62
+   year  5 n=31 observed=7 expected=8.5 z=-0.65 mean lev=4.84 mean smm=10.12
+   year  6 n=42 observed=20 expected=12.6 z=+2.69 mean lev=5.17 mean smm=11.08
+   year  7 n=37 observed=6 expected=10.3 z=-1.65 mean lev=5.12 mean smm=11.45
+   year  8 n=41 observed=15 expected=13.1 z=+0.68 mean lev=4.98 mean smm=10.53
+   year  9 n=45 observed=13 expected=13.5 z=-0.18 mean lev=4.88 mean smm=11.08
+   year 10 n=35 observed=11 expected=10.5 z=+0.18 mean lev=5.08 mean smm=10.91
+   year 11 n=40 observed=14 expected=12.6 z=+0.51 mean lev=5.11 mean smm=11.16
+   year 12 n=28 observed=5 expected=10.0 z=-2.13 mean lev=4.89 mean smm=13.01
+   year 13 n=39 observed=12 expected=13.4 z=-0.51 mean lev=4.98 mean smm=11.53
+   year 14 n=36 observed=12 expected=12.2 z=-0.08 mean lev=4.71 mean smm=12.30
+   sum z^2 = 24.64 on 15 years (expected about 15 - a few if no year effect)
+   lag-1 autocorrelation of yearly z: -0.465
+   corr(yearly z, year mean leverage) = 0.232
+   corr(yearly z, year mean sector multiple) = -0.367
+   corr(yearly z, year mean entry multiple) = -0.418
+   year random effect (logit scale) by profile likelihood over tau:
+      tau=0.0 marginal loglik (core coefficients held) = -321.82
+      tau=0.2 marginal loglik (core coefficients held) = -320.98
+      tau=0.3 marginal loglik (core coefficients held) = -320.73
+      tau=0.4 marginal loglik (core coefficients held) = -320.94
+      tau=0.5 marginal loglik (core coefficients held) = -321.53
+      tau=0.6 marginal loglik (core coefficients held) = -322.35
+      tau=0.8 marginal loglik (core coefficients held) = -324.31
+
+== sponsor record known at decision time (outcome known 20 quarters after the deal) ==
+   deals with at least 1 known sponsor outcome at decision: 211 of 570 ; with >=3: 132 ; mean count when >0: 5.15
+   shrunk sponsor loss rate (prior weight  4), per 10 points: b=-0.082 se=0.177 z=-0.46 LR=0.22
+   shrunk sponsor loss rate (prior weight  8), per 10 points: b=-0.077 se=0.269 z=-0.29 LR=0.08
+   shrunk sponsor loss rate (prior weight 16), per 10 points: b=-0.061 se=0.436 z=-0.14 LR=0.02
+   shrunk sponsor loss rate (prior weight 24), per 10 points: b=-0.044 se=0.595 z=-0.07 LR=0.01
+   shrunk sponsor loss rate (prior weight 48), per 10 points: b=+0.007 se=1.057 z=+0.01 LR=0.00
+   shrunk sponsor RESIDUAL record (prior weight  4), per 10 points: b=+0.008 se=0.190 z=+0.04 LR=0.00
+   shrunk sponsor RESIDUAL record (prior weight  8), per 10 points: b=+0.059 se=0.290 z=+0.20 LR=0.04
+   shrunk sponsor RESIDUAL record (prior weight 16), per 10 points: b=+0.158 se=0.471 z=+0.33 LR=0.11
+   shrunk sponsor RESIDUAL record (prior weight 24), per 10 points: b=+0.252 se=0.644 z=+0.39 LR=0.15
+   log(1 + sponsor's earlier offers): b=+0.275 se=0.116 z=+2.37
+   sponsor's past mean add-ons (shrunk, weight 4): b=-0.567 se=0.474 z=-1.20
+   sponsor's past mean log multiple (shrunk, weight 4): b=+0.344 se=0.767 z=+0.45
+   sponsor loss rate years 0-9 against years 10-14 (sponsors with >=3 known deals in each):
+     sponsors: 17 corr: -0.024
+     sponsors with >=3 deals: 68; sum of squared standardised residual totals = 81.2 (about 68 if no sponsor effect)
+
+== the multiple ==
+   log multiple: mean 0.305 sd 0.704 skew 0.183 quantiles 5/25/50/75/95: [-0.777 -0.114  0.3    0.749  1.459]
+   OLS of log multiple within losses (n=179): resp t=-1.87 | resp t=-0.69 | synd t=-0.42 | quartile t=-0.67 | q t=+0.52 | lev t=+0.21 | relprice t=-1.05 | gp t=+1.91
+   OLS of log multiple within non-losses (n=391): resp t=-1.27 | resp t=+1.84 | synd t=-1.81 | quartile t=-3.84 | q t=-0.18 | lev t=-0.18 | relprice t=-2.42 | gp t=+1.08
+   OLS of log multiple on core, all: const b=+0.528 t=+8.24 | resp log2 b=-0.079 t=-2.17 | resp missing b=+0.169 t=+2.78 | synd log2 b=-0.115 t=-3.82 | quartile lin b=-0.345 t=-4.01 | q missing(vs mid) b=-0.056 t=-0.86 | lev in cyc b=-0.091 t=-2.04 | relprice b=-0.113 t=-4.07 | gp log2 b=+0.127 t=+3.98
+   residual sd 0.655 ; implied probit-style loss index = -(x'b)/sd; R2 = 0.15

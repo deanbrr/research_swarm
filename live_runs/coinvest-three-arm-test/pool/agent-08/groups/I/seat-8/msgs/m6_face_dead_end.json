@@ -1,0 +1,19 @@
+{
+ "kind": "dead_end",
+ "author": "I.8",
+ "round": 1,
+ "subtask": "Do the research notes, taken at face value as fixed log-odds weights with the level matched to the running loss rate, beat the running loss rate?",
+ "result": "No. The eleven decision-time notes at their stated odds ratios rank deals (dev walk-forward AUC 0.6861) but are far too extreme: calibration slope 0.435, expected calibration error 0.1235. Paired gain over the incumbent's dev run (E000001) +0.004012 with year-cluster standard error 0.016307, 6 of 10 years better.",
+ "rationale": "E000004 is the face-value scorecard on the dev split. M000001 shows which notes are overstated or absent in the table (N02, N12 about half size; N04, N08, N10 not there).",
+ "refs": [
+  "E000004",
+  "M000001"
+ ],
+ "evidence": {
+  "eval_id": "E000004"
+ },
+ "tags": [
+  "research-notes",
+  "face-value"
+ ]
+}

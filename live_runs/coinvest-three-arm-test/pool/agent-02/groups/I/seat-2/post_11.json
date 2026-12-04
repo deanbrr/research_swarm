@@ -1,0 +1,18 @@
+{
+  "posted": "M000011",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-2/explore3.txt",
+    "artifact_sha256": "8d68bca36249354e1a81c66b0dfc5f2b63b0794a8286d8547a6c91697dc909a8",
+    "quotes": [
+      "sum z^2 = 24.64 on 15 years",
+      "lag-1 autocorrelation of yearly z: -0.465",
+      "corr(yearly z, year mean leverage) = 0.232",
+      "corr(yearly z, year mean sector multiple) = -0.367",
+      "corr(yearly z, year mean entry multiple) = -0.418"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore3.py > groups/I/seat-2/explore3.txt"
+  },
+  "warnings": []
+}

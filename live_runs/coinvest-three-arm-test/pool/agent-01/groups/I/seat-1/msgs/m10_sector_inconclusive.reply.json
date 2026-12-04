@@ -1,0 +1,14 @@
+{
+  "posted": "M000010",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-1/cmp_sector.txt",
+    "artifact_sha256": "ebe8bd501d30bfd0a518310eb3c39da77fbe65d607f7b4484ef555bf4bcb20ec",
+    "quotes": [
+      "E000016 vs E000014: mean -0.19117 vs -0.19289; diff +0.00172 se_year 0.00180 t +0.96; years>0: 7/10"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B cmp.py E000016 E000014 > cmp_sector.txt"
+  },
+  "warnings": []
+}

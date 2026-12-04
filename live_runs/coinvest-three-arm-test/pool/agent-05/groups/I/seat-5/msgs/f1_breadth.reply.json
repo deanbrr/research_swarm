@@ -1,0 +1,18 @@
+{
+  "posted": "M000001",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-5/explore2.txt",
+    "artifact_sha256": "0ea01c65a3a624c355e86140938e63783c0d8085b72db3c70b15a8439b75ee84",
+    "quotes": [
+      "corr(log2 breadth, dfr) all rows: -0.011",
+      "br 1-2 n= 46 loss=0.130 (se 0.050) | br 3-4 n= 62 loss=0.306 (se 0.059) | br 5-7 n= 46 loss=0.413 (se 0.073) | br 8-99 n= 20 loss=0.600",
+      "br 1-2 n= 67 loss=0.328 (se 0.057) | br 3-4 n= 58 loss=0.276 (se 0.059) | br 5-7 n= 45 loss=0.244 (se 0.064) | br 8-99 n= 21 loss=0.381",
+      "br 1-2 n= 30 loss=0.267 (se 0.081) | br 3-4 n= 31 loss=0.290 (se 0.082) | br 5-7 n= 21 loss=0.381 (se 0.106) | br 8-99 n= 6 loss=0.667",
+      "br 1-2 n= 42 loss=0.190 (se 0.061) | br 3-4 n= 32 loss=0.344 (se 0.084) | br 5-7 n= 28 loss=0.321 (se 0.088) | br 8-99 n= 15 loss=0.600"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore2.py > groups/I/seat-5/explore2.txt"
+  },
+  "warnings": []
+}

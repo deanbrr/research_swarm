@@ -1,0 +1,140 @@
+{
+  "id": "E000006",
+  "ts": "2026-12-04T06:26:01Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.10",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "c7395abfa264",
+  "valid": true,
+  "error": null,
+  "n_units": 374,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.933,
+  "public_score": -0.21445412535038447,
+  "score_se": 0.01343602377858266,
+  "public_metrics": {
+    "brier": 0.21445412535038447,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.3034054135303206,
+    "n_deals": 374,
+    "n_years": 10
+  },
+  "champion_correlation": {
+    "champion": "f4a76fe15768",
+    "correlation": 0.93998,
+    "max_abs_unit_difference": 0.24283029334505601
+  },
+  "score": -0.21445412535038447,
+  "reported_score": -0.21445412535038447,
+  "metrics": {
+    "brier": 0.21445412535038447,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.3034054135303206,
+    "n_deals": 374,
+    "n_years": 10
+  },
+  "diagnostics": {
+    "log_score": -0.6201230489700733,
+    "auc": 0.547288903810643,
+    "calibration": {
+      "intercept": -0.47498032025882525,
+      "slope": 0.39776937869033424,
+      "expected_calibration_error": 0.05168003002149069,
+      "mean_probability": 0.3034054135303206,
+      "loss_rate": 0.3074866310160428
+    },
+    "reliability": [
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 28,
+        "mean_probability": 0.17894172571308697,
+        "loss_rate": 0.14285714285714285
+      },
+      {
+        "from": 0.2,
+        "to": 0.30000000000000004,
+        "n": 164,
+        "mean_probability": 0.25349174826921456,
+        "loss_rate": 0.3170731707317073
+      },
+      {
+        "from": 0.30000000000000004,
+        "to": 0.4,
+        "n": 145,
+        "mean_probability": 0.3438219183527107,
+        "loss_rate": 0.32413793103448274
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "n": 30,
+        "mean_probability": 0.44273993722263316,
+        "loss_rate": 0.36666666666666664
+      },
+      {
+        "from": 0.5,
+        "to": 0.6000000000000001,
+        "n": 7,
+        "mean_probability": 0.536319049485746,
+        "loss_rate": 0.14285714285714285
+      }
+    ],
+    "decisions": [
+      {
+        "decline_at": 0.25,
+        "share_declined": 0.7112299465240641,
+        "loss_rate_accepted": 0.2962962962962963,
+        "loss_rate_declined": 0.31203007518796994,
+        "mean_multiple_accepted": 1.8201851851851854
+      },
+      {
+        "decline_at": 0.35,
+        "share_declined": 0.2540106951871658,
+        "loss_rate_accepted": 0.27956989247311825,
+        "loss_rate_declined": 0.3894736842105263,
+        "mean_multiple_accepted": 1.8693548387096772
+      },
+      {
+        "decline_at": 0.5,
+        "share_declined": 0.01871657754010695,
+        "loss_rate_accepted": 0.3106267029972752,
+        "loss_rate_declined": 0.14285714285714285,
+        "mean_multiple_accepted": 1.8005449591280653
+      }
+    ],
+    "brier_by_year": {
+      "5": 0.17872053891988318,
+      "6": 0.30091408817785575,
+      "7": 0.1452024584474911,
+      "8": 0.21835635921207944,
+      "9": 0.2160534756969816,
+      "10": 0.2334574328704996,
+      "11": 0.22963078105587825,
+      "12": 0.18711259877838943,
+      "13": 0.20053122307263946,
+      "14": 0.2100970698919562
+    },
+    "loss_rate_brier": 0.21293860276244675,
+    "note": "over the deals with a usable probability. log_score: mean log-likelihood, probabilities clipped to [1e-6, 1 - 1e-6]. calibration: logistic regression of the outcome on the log-odds of the probability (intercept 0 and slope 1 when calibrated; null when it cannot be fitted); expected_calibration_error over ten equal-width bins. decisions: every deal with a probability at or above decline_at is declined. loss_rate_brier: the Brier score of the constant that equals the loss rate of these deals."
+  },
+  "evaluator_sha256": "df3cda8beaac62d061d745c7b2ff810f3b0c234b36135dae82dee1548c959a2a",
+  "proc": {
+    "runtime_s": 0.933,
+    "returncode": 0,
+    "timed_out": false
+  },
+  "health_full": {
+    "ok": true,
+    "violations": []
+  }
+}

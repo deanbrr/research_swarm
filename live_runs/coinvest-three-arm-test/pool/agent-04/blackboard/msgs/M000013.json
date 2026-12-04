@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000013",
+  "ts": "2026-12-04T06:41:04Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.4",
+  "kind": "result",
+  "subtask": "How many deals should a large-sample, adjusted research note count for as a prior on its cue's coefficient?",
+  "result": "More is better over the range tried. With the credible notes (N01, N03, N07, N09, N11, and N05 inside its three sectors) worth 1000 deals each the dev score is -0.190414; worth 300 deals -0.191710; worth 100 deals -0.194704. Paired against 300: 1000 gives +0.001296 (year-clustered se 0.000821, t +1.58; years 10-14 +0.000682), 100 gives -0.002994 (se 0.001173, t -2.55; years 10-14 -0.002464). REML on the 570 resolved public deals puts the variance of the deviations of these six coefficients from the notes' values at zero to 0.001 of the residual variance.",
+  "rationale": "E000011 is 1000 deals, E000004 is 300 (v1), E000012 is 100. explore3.txt section B holds the REML profile of the deviations.",
+  "refs": [
+    "E000011",
+    "E000004",
+    "E000012",
+    "file:groups/I/seat-4/explore3.txt",
+    "file:groups/I/seat-4/paired_abl3.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000011",
+    "split": "train",
+    "cand_id": "3492fc0fdf9e",
+    "valid": true,
+    "score": -0.19041434328482632,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19041434328482632,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.30765238968939645,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "research-notes",
+    "priors",
+    "shrinkage"
+  ]
+}

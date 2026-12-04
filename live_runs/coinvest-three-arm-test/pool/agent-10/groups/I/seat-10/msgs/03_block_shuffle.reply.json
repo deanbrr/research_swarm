@@ -1,0 +1,17 @@
+{
+  "posted": "M000003",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore4.txt",
+    "artifact_sha256": "23837558a3e9d36aed035d4480bfbf4bdc4c76100a112c767ceff4a287a0728b",
+    "quotes": [
+      "values alone (4 df) : LR 19.00; shuffled-within-year mean 4.16, 95th pct 10.77, share >= observed 0.003",
+      "process alone (13 df) : LR 33.28; shuffled-within-year mean 13.46, 95th pct 22.26, share >= observed 0.003",
+      "process added to values : LR 34.84; shuffled-within-year mean 13.55, 95th pct 22.59, share >= observed 0.003",
+      "values added to process : LR 20.56; shuffled-within-year mean 4.25, 95th pct 11.06, share >= observed 0.003"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore4.py"
+  },
+  "warnings": []
+}

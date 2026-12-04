@@ -1,0 +1,3 @@
+block-CV gain without sponsor effect +0.016279 ; increment from the real sponsor effect (tau 0.3) +0.001765 ; overdispersion statistic (chi-square minus count) +18.708
+  done 20
+  done 40

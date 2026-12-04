@@ -1,0 +1,42 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-12-04T06:36:48Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.10",
+  "kind": "result",
+  "subtask": "With the same eight cues and the same note-centred priors, does regressing log multiple beat logistic regression on loss, walk-forward on the dev split?",
+  "result": "Eight cues (no-request flag, response time, first-fund flag, previous-fund quartile, breadth, leverage, entry premium, GP commitment), prior sd 0.25 around the note values (N02, N12, N05 halved; first-fund flag on 0). Logistic on loss, E000008: -0.198704 (se 0.009760), AUC 0.6697, calibration slope 0.803; paired difference to the incumbent +0.018372 (year-clustered se 0.011009). Regression on log multiple with the residual distribution turned into a probability, E000009: -0.197582 (se 0.008929), AUC 0.6772, calibration slope 0.736; paired difference to the incumbent +0.019494 (se 0.014225). Logistic minus log-multiple, deal by deal: -0.001122 (se 0.003731), 5 of 10 years each. The mean of the two probabilities, E000016: -0.197430. On dev, where 17 to about 370 outcomes are known and the priors do most of the work, the two outcome models cannot be told apart. The zero-centred two-block model E000007 (-0.211988; other cues, none about the sponsor) is 0.013 behind; that gap mixes the note centres with the choice of cues.",
+  "rationale": "E000009 is the log-multiple model, E000008 the logistic one, E000016 their mean, E000007 the zero-centred two-block model, E000004 the incumbent. file:groups/I/seat-10/paired.txt holds the paired differences.",
+  "refs": [
+    "E000009",
+    "E000008",
+    "E000016",
+    "E000007",
+    "E000004",
+    "file:groups/I/seat-10/paired.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000009",
+    "split": "train",
+    "cand_id": "b0946f508c8e",
+    "valid": true,
+    "score": -0.1975821589708711,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1975821589708711,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.3089144707949165,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "log-multiple",
+    "logistic",
+    "priors"
+  ]
+}

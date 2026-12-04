@@ -1,0 +1,22 @@
+{
+  "posted": "M000008",
+  "kind": "result",
+  "evidence": {
+    "eval_id": "E000006",
+    "split": "train",
+    "cand_id": "a192e08e5e13",
+    "valid": true,
+    "score": -0.19229297028474618,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19229297028474618,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.32887747327842004,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "warnings": []
+}

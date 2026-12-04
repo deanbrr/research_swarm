@@ -1,0 +1,10 @@
+{"kind": "fact", "author": "I.4", "round": 1,
+ "subtask": "Does a normal threshold model on log multiple (loss = log multiple below 0) reproduce the loss rate on the public table?",
+ "result": "Partly. On the 570 resolved public deals, a linear model of log multiple on 18 cues leaves residual sd 0.6490, skew 0.260, excess kurtosis 1.577. Probabilities Phi(-mu/s) average 0.3351 against a loss rate of 0.3140; a t link fitted to the residuals (df 4.81) averages 0.3139. Chi-square over 6 fitted-probability classes: normal 3.64, t 3.12 (5% point 12.59), so neither link is rejected class by class, but the normal link is 0.02 too high at the pooled level. Residuals are more peaked than normal: P(z<-0.5) is 0.2772 empirical, 0.3085 normal, 0.2735 for t5. In-sample figures.",
+ "rationale": "Computed by explore2.py section (a); output in explore2.txt. Checks condition (a) of the field's threshold model.",
+ "evidence": {"artifact": "groups/I/seat-4/explore2.txt", "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore2.py",
+   "quotes": ["core model: 18 features, resid sd 0.6490, R2 0.1796, resid skew 0.260 exkurt 1.577",
+              "mean P normal 0.3351  mean P t 0.3139  loss rate 0.3140",
+              "chi-square over 6 classes: normal 3.64  t 3.12",
+              "P(z<-0.50) empirical 0.2772  normal 0.3085  t5 0.2735"]},
+ "tags": ["liability", "threshold-model", "link", "heavy-tail"]}

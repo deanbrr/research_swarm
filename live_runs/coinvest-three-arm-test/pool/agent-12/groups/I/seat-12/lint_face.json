@@ -1,0 +1,15 @@
+{
+  "clean": true,
+  "violations": [],
+  "allowed_imports": [
+    "numpy",
+    "scipy",
+    "math",
+    "statistics",
+    "itertools",
+    "functools",
+    "collections",
+    "bisect",
+    "heapq"
+  ]
+}

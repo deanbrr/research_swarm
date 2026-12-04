@@ -1,0 +1,26 @@
+{
+ "kind": "fact",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Do the absence flags (no request for information, no previous fund, unreported items) mean the same in decision years 8-14 as in years 0-7 of the public table?",
+ "result": "Logistic fit with year dummies, cues jointly, resolved deals. No-request flag: -0.840 (se 0.313) in years 0-7 and -0.158 (0.312) in years 8-14; same sign, weaker later, difference about 1.5 standard errors. In log multiple (explore4.txt part a) the same flag is +0.149, +0.160, +0.149 in years 0-4, 5-9, 10-14, so no fading there. First-fund flag: +0.333 (0.305) and +0.242 (0.337); positive in both halves, the opposite of note N04. Count of unreported items: +0.077 (0.198) and -0.015 (0.201). Of the single reporting flags, two change sign between the halves (rollover +0.085 then -1.405, tenure -0.238 then +0.652) and two keep it with standard errors of 0.5 to 1.1 (growth +0.519, +0.624; margin -0.236, -1.457); these four have 9 to 33 flagged deals per half. Customer concentration, absent for 245 resolved deals: -0.012 and -0.049.",
+ "rationale": "Computed by explore3.py part 1; output in explore3.txt. This is the carry-over check named by field note 'Absence coding: flag with fixed fill, pooled to a count'. file:groups/I/seat-10/explore4.txt holds the three-block profile in log multiple.",
+ "refs": [
+  "file:groups/I/seat-10/explore3.txt",
+  "file:groups/I/seat-10/explore4.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-10/explore3.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore3.py",
+  "quotes": [
+   "years 0-7  n=306: f_noreq -0.840 (0.313)  x_resp +0.174 (0.162)  f_first +0.333 (0.305)  x_quart +0.164 (0.153)  U +0.077 (0.198)",
+   "years 8-14 n=264: f_noreq -0.158 (0.312)  x_resp +0.119 (0.183)  f_first +0.242 (0.337)  x_quart +0.273 (0.146)  U -0.015 (0.201)",
+   "f_roll    years 0-7: +0.085 (0.576) n_flag=17 | years 8-14: -1.405 (0.769) n_flag=18",
+   "f_tenure  years 0-7: -0.238 (0.424) n_flag=32 | years 8-14: +0.652 (0.386) n_flag=33"
+  ]
+ },
+ "tags": [
+  "missing-indicator",
+  "stability"
+ ]
+}

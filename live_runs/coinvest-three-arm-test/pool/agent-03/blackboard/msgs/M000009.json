@@ -1,0 +1,30 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-12-04T06:40:14Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.3",
+  "kind": "fact",
+  "subtask": "Do the coefficients of the note signals drift over the fifteen decision years with known outcomes?",
+  "result": "No evidence of drift. Ten feature-by-trend interactions added to the model: F=1.161, p=0.314 on log(multiple); likelihood ratio 8.65 on 10 degrees of freedom, p=0.565 on loss. The largest single interaction is leverage in sectors 1, 4, 6 (t=-2.03 on the multiple, z=1.85 on loss): its effect is absent in years 0-7 and present in years 8-14, which one of ten interactions can do by chance.",
+  "rationale": "Computed by eda7.py; output in eda7.txt (quotes: the two global tests). The split-half coefficients are in eda6.txt.",
+  "refs": [
+    "file:groups/I/seat-3/eda7.py",
+    "file:groups/I/seat-3/eda6.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda7.txt",
+    "artifact_sha256": "f9a1e93dcff246c7da11ef4a998a10d9a34dea4144393c0b5aeae799f1459016",
+    "quotes": [
+      "global drift F-test (10 feature x trend interactions), OLS log multiple: F=1.161 p=0.314",
+      "global drift LR test, binary logit: 2*dLL=8.65 df=10 p=0.565"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda7.py > groups/I/seat-3/eda7.txt"
+  },
+  "tags": [
+    "drift",
+    "stationarity"
+  ]
+}

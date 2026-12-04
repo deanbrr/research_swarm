@@ -1,0 +1,8 @@
+{"kind": "dead_end", "author": "I.6", "round": 1,
+ "subtask": "Is there a decision-time route to note N06 (add-on acquisitions), for example through the sponsor's earlier add-on record?",
+ "result": "No. add_ons is recorded with the outcome and tracks the deal's own result (correlation 0.511 with log multiple). It has no sponsor component (one-way anova F=1.12, p=0.2292; net of the deal's own multiple F=0.96, p=0.5846), and a sponsor's mean add-ons over deals already resolved at the decision does not predict the new deal: correlation -0.079 with its add-ons, -0.042 with its loss, +0.061 with the model residual of log multiple (n=211, se about 0.069). Decision-time signals plus sector explain 9.5% of add_ons, 28.9% once the deal's own multiple is added. Related: residual log multiple has no usable sponsor effect either (between-sponsor sd 0.086 against 0.601 within, F=1.12, p=0.2254; earlier sponsor residual vs next residual -0.044, n=211).",
+ "rationale": "explore10.py for add_ons, explore5.py for the sponsor component; public table only, no candidate score.",
+ "refs": ["file:groups/I/seat-6/explore10.txt", "file:groups/I/seat-6/explore5.txt"],
+ "evidence": {"artifact": "groups/I/seat-6/explore10.txt", "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore10.py > explore10.txt",
+              "quote_lines": [["explore10.txt", "add_ons vs log multiple"], ["explore10.txt", "add_ons by sponsor"], ["explore10.txt", "add_ons net of own"], ["explore10.txt", "sponsor's earlier mean add_ons (>= 1 known)"], ["explore10.txt", "add_ons regressed"]]},
+ "tags": ["add_ons", "N06", "sponsor"]}

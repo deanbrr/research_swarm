@@ -1,0 +1,40 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000011",
+  "ts": "2026-12-04T06:36:58Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.10",
+  "kind": "dead_end",
+  "subtask": "Should the first-fund flag (previous-fund quartile missing) be centred on note N04 (odds ratio 0.7) or on zero?",
+  "result": "On zero. Centring the flag's prior on N04 (-0.357 on the log-odds scale, sd 0.25) instead of 0 gives E000012: -0.198805 against -0.197582 for E000009; paired difference -0.001223 with year-clustered se 0.000828 (ratio -1.48), behind in 8 of 10 years. In the public table first-time sponsors lose more often, not less: 0.375 against 0.293, flag coefficient +0.333 (0.305) in years 0-7 and +0.242 (0.337) in years 8-14. N04's sample is 410 minority growth investments.",
+  "rationale": "E000012 is the run with the N04 centre, E000009 the run with centre 0. file:groups/I/seat-10/paired.txt holds the paired difference; file:groups/I/seat-10/explore3.txt the split-half coefficients.",
+  "refs": [
+    "E000012",
+    "E000009",
+    "file:groups/I/seat-10/paired.txt",
+    "file:groups/I/seat-10/explore3.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000012",
+    "split": "train",
+    "cand_id": "40a439b90588",
+    "valid": true,
+    "score": -0.19880542283999375,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19880542283999375,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.31031541358876646,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "research-notes",
+    "n04",
+    "missing-indicator"
+  ]
+}

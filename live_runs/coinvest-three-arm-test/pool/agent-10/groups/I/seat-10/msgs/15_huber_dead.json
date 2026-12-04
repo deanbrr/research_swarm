@@ -1,0 +1,21 @@
+{
+ "kind": "dead_end",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Do Huber weights in the log-multiple regression, or averaging it with the logistic model, improve on the plain log-multiple model?",
+ "result": "No. Huber weights with cut-off 1.5 robust standard deviations, E000015: -0.197393 against -0.197582 for E000009; paired difference +0.000189 (year-clustered se 0.001514). Mean of the logistic and the log-multiple probabilities, E000016: -0.197430; paired difference +0.000152 (se 0.001733). Both changes are a tenth of their standard error; neither went into the finalist.",
+ "rationale": "E000015 is the run with Huber weights, E000016 the mean of the two models, E000009 the plain log-multiple model. file:groups/I/seat-10/paired.txt holds the paired differences.",
+ "refs": [
+  "E000015",
+  "E000016",
+  "E000009",
+  "file:groups/I/seat-10/paired.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000015"
+ },
+ "tags": [
+  "robust-regression",
+  "ensemble"
+ ]
+}

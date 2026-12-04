@@ -1,0 +1,17 @@
+{
+  "posted": "M000004",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore3.txt",
+    "artifact_sha256": "c91f41716d8d2b13848d6e561dc37d954b944b3ddf9ea0044f53d402d0617de8",
+    "quotes": [
+      "years 0-7 n=306: f_noreq -0.840 (0.313) x_resp +0.174 (0.162) f_first +0.333 (0.305) x_quart +0.164 (0.153) U +0.077 (0.198)",
+      "years 8-14 n=264: f_noreq -0.158 (0.312) x_resp +0.119 (0.183) f_first +0.242 (0.337) x_quart +0.273 (0.146) U -0.015 (0.201)",
+      "f_roll years 0-7: +0.085 (0.576) n_flag=17 | years 8-14: -1.405 (0.769) n_flag=18",
+      "f_tenure years 0-7: -0.238 (0.424) n_flag=32 | years 8-14: +0.652 (0.386) n_flag=33"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore3.py"
+  },
+  "warnings": []
+}

@@ -1,0 +1,24 @@
+{
+ "kind": "dead_end",
+ "author": "I.8",
+ "round": 1,
+ "subtask": "Does a sponsor's own record in the table (the outcomes of its earlier deals) predict its later deals beyond sponsor_prior_quartile?",
+ "result": "No. After the core signals and year effects, a deal's residual log multiple has correlation 0.030 with the leave-one-out mean residual of the same sponsor's other deals (556 deals) and 0.015 for sponsors with at least five other deals; one-way ANOVA across sponsors gives F 1.06, p 0.36; with only deals matured before the decision the correlation is -0.042 (211 deals).",
+ "rationale": "Computed by look5.py on the 570 matured deals of the public table; output in look5.txt.",
+ "refs": [
+  "file:groups/I/seat-8/look5.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-8/look5.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-8/look5.py",
+  "quotes": [
+   "sponsor effect: corr(resid, leave-one-out sponsor mean resid) all=0.030 (n=556); with >=5 others=0.015 (n=417",
+   "past-only sponsor mean resid: n with past=211 corr=-0.042 ; with >=3 past: n=132 corr=0.065",
+   "anova sponsor F: F_onewayResult(statistic=np.float64(1.0567799581485726"
+  ]
+ },
+ "tags": [
+  "sponsor",
+  "random-effect"
+ ]
+}

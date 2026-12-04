@@ -1,0 +1,23 @@
+--- ordinal vs binary RM (WF)
+E000012 vs E000010: mean -0.19899 vs -0.20023; diff +0.00124 se_year 0.00191 t +0.65; years>0: 6/10
+   by year: 05:-0.0028 06:+0.0144 07:+0.0034 08:+0.0015 09:+0.0006 10:-0.0019 11:-0.0017 12:-0.0094 13:+0.0020 14:+0.0015
+   first 5 dev years diff +0.00371 | last 5 dev years diff -0.00148
+--- ordinal vs binary RM (LOYO)
+E000013 vs E000011: mean -0.19443 vs -0.19473; diff +0.00030 se_year 0.00073 t +0.41; years>0: 7/10
+   by year: 05:+0.0022 06:+0.0013 07:+0.0013 08:+0.0012 09:-0.0012 10:+0.0010 11:-0.0017 12:-0.0062 13:+0.0034 14:+0.0005
+   first 5 dev years diff +0.00084 | last 5 dev years diff -0.00029
+--- lev split vs unsplit RM (LOYO)
+E000014 vs E000011: mean -0.19289 vs -0.19473; diff +0.00184 se_year 0.00109 t +1.68; years>0: 7/10
+   by year: 05:+0.0029 06:+0.0002 07:+0.0008 08:+0.0070 09:-0.0009 10:-0.0014 11:+0.0050 12:-0.0045 13:+0.0026 14:+0.0052
+   first 5 dev years diff +0.00192 | last 5 dev years diff +0.00176
+--- lev split RM (LOYO) vs prior-only LOYO
+E000014 vs E000007: mean -0.19289 vs -0.19372; diff +0.00083 se_year 0.00267 t +0.31; years>0: 5/10
+   by year: 05:+0.0097 06:-0.0115 07:-0.0058 08:-0.0003 09:-0.0070 10:+0.0093 11:+0.0039 12:+0.0176 13:+0.0055 14:-0.0040
+   first 5 dev years diff -0.00371 | last 5 dev years diff +0.00584
+--- ordinal RM WF vs incumbent, vs prior-only WF
+E000012 vs E000001: mean -0.19899 vs -0.21708; diff +0.01809 se_year 0.01147 t +1.58; years>0: 7/10
+   by year: 05:-0.0093 06:+0.0869 07:+0.0129 08:+0.0369 09:+0.0011 10:-0.0087 11:+0.0296 12:-0.0499 13:+0.0268 14:+0.0231
+   first 5 dev years diff +0.02755 | last 5 dev years diff +0.00767
+E000012 vs E000005: mean -0.19899 vs -0.19610; diff -0.00289 se_year 0.00364 t -0.80; years>0: 4/10
+   by year: 05:+0.0086 06:-0.0011 07:-0.0075 08:-0.0159 09:-0.0096 10:+0.0046 11:-0.0161 12:+0.0110 13:+0.0153 14:-0.0100
+   first 5 dev years diff -0.00583 | last 5 dev years diff +0.00034

@@ -1,0 +1,16 @@
+{
+  "posted": "M000011",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-1/explore7.txt",
+    "artifact_sha256": "e92a850e535e399c07f0520e8ad07afddcb653454d8aee6581da456f0bef735b",
+    "quotes": [
+      "n_deals r = +0.393",
+      "price r = -0.425",
+      "secmed r = -0.200"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B explore7.py > explore7.txt"
+  },
+  "warnings": []
+}

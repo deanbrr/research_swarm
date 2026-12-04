@@ -1,0 +1,19 @@
+{
+  "posted": "M000010",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-2/explore3.txt",
+    "artifact_sha256": "8d68bca36249354e1a81c66b0dfc5f2b63b0794a8286d8547a6c91697dc909a8",
+    "quotes": [
+      "deals with at least 1 known sponsor outcome at decision: 211 of 570 ; with >=3: 132 ; mean count when >0: 5.15",
+      "shrunk sponsor loss rate (prior weight 4), per 10 points: b=-0.082 se=0.177 z=-0.46 LR=0.22",
+      "shrunk sponsor loss rate (prior weight 24), per 10 points: b=-0.044 se=0.595 z=-0.07 LR=0.01",
+      "shrunk sponsor RESIDUAL record (prior weight 24), per 10 points: b=+0.252 se=0.644 z=+0.39 LR=0.15",
+      "sponsors: 17 corr: -0.024",
+      "sponsors with >=3 deals: 68; sum of squared standardised residual totals = 81.2"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore3.py > groups/I/seat-2/explore3.txt"
+  },
+  "warnings": []
+}

@@ -1,0 +1,125 @@
+<record>/pool\agent-09\groups\I\seat-9\explore3.py:32: RuntimeWarning: invalid value encountered in sqrt
+  se = np.sqrt(np.diag(np.linalg.inv(H)))
+=== base model (note features that survive) ===
+intercept      beta=-1.083 se=0.174 z=-6.23
+resp_log2      beta=+0.114 se=0.123 z=+0.92
+resp_missing   beta=-0.551 se=0.224 z=-2.46
+synd_log2      beta=+0.369 se=0.109 z=+3.39
+quart_lin      beta=+0.545 se=0.309 z=+1.77
+first_time     beta=+0.281 se=0.222 z=+1.26
+lev_cyc        beta=+0.451 se=0.168 z=+2.69
+lev_other      beta=+0.017 se=0.124 z=+0.13
+prem_25        beta=+0.322 se=0.109 z=+2.95
+dtf_hinge      beta=-0.002 se=0.261 z=-0.01
+gp_log2        beta=-0.424 se=0.114 z=-3.74
+nll 321.691
+
+=== add one extra feature to the base model: beta (per sd), se, z, LR chi2 ===
+log_data_room_size: -0.025 se 0.098 z -0.26   LR=0.07 (df 1)
+log_employees: -0.023 se 0.096 z -0.24   LR=0.06 (df 1)
+log_company_age: -0.059 se 0.097 z -0.60   LR=0.36 (df 1)
+deck_pages: -0.076 se 0.095 z -0.80   LR=0.64 (df 1)
+site_visits: +0.103 se 0.096 z +1.07   LR=1.14 (df 1)
+board_seats: +0.058 se 0.098 z +0.59   LR=0.35 (df 1)
+auction_rounds: +0.137 se 0.097 z +1.41   LR=2.00 (df 1)
+advisor_tier: -0.091 se 0.097 z -0.94   LR=0.88 (df 1)
+fee_terms: +0.066 se 0.096 z +0.69   LR=0.48 (df 1)
+region: +0.021 se 0.096 z +0.22   LR=0.05 (df 1)
+revenue_growth: -0.008 se 0.100 z -0.08  revenue_growth_missing: +0.569 se 0.398 z +1.43   LR=1.99 (df 2)
+ebitda_margin: +0.011 se 0.097 z +0.12  ebitda_margin_missing: -0.638 se 0.538 z -1.19   LR=1.55 (df 2)
+customer_concentration: +0.027 se 0.128 z +0.21  customer_concentration_missing: -0.038 se 0.195 z -0.19   LR=0.08 (df 2)
+ceo_tenure: +0.049 se 0.104 z +0.47  ceo_tenure_missing: +0.241 se 0.293 z +0.82   LR=0.89 (df 2)
+entry_multiple: +0.172 se 0.179 z +0.96   LR=0.93 (df 1)
+sector_median_multiple: +0.085 se 0.099 z +0.86   LR=0.73 (df 1)
+leverage: +0.147 se nan z +nan   LR=0.00 (df 1)
+management_rollover: +0.054 se 0.099 z +0.55  management_rollover_missing: -0.563 se 0.457 z -1.23   LR=1.96 (df 2)
+days_to_decide: -0.088 se 0.120 z -0.73   LR=0.55 (df 1)
+quarter: +0.033 se 0.097 z +0.34   LR=0.12 (df 1)
+year: -0.050 se 0.096 z -0.52   LR=0.27 (df 1)
+deal_to_fund_ratio: -0.094 se 0.171 z -0.55   LR=0.30 (df 1)
+log_dtf: -0.067 se 0.121 z -0.55   LR=0.30 (df 1)
+log_ceo_tenure: +0.049 se 0.105 z +0.47  log_ceo_tenure_missing: +0.242 se 0.293 z +0.83   LR=0.89 (df 2)
+log_cust_conc: +0.121 se 0.129 z +0.94  log_cust_conc_missing: -0.036 se 0.195 z -0.19   LR=0.92 (df 2)
+log_days: -0.018 se 0.115 z -0.16   LR=0.03 (df 1)
+
+=== categorical extras: LR chi2 vs base ===
+sector           LR=13.53 df=7 p=0.060  betas: -0.38 -0.26 -1.33 -0.54 -0.68 -0.46 -0.73
+region           LR=0.31 df=2 p=0.857  betas: -0.07 +0.07
+fee_terms        LR=3.56 df=2 p=0.169  betas: +0.40 +0.10
+auction_rounds   LR=2.05 df=2 p=0.359  betas: +0.24 +0.39
+advisor_tier     LR=1.99 df=2 p=0.370  betas: +0.09 -0.23
+board_seats      LR=0.55 df=2 p=0.759  betas: +0.02 +0.25
+quarter          LR=1.03 df=3 p=0.795  betas: -0.10 -0.14 +0.11
+
+=== year effects: residual by year under base model ===
+year  0 n= 42 obs=7 exp=12.6 z=-1.95 smm=12.21
+year  1 n= 33 obs=12 exp=10.9 z=+0.42 smm=13.06
+year  2 n= 42 obs=18 exp=14.9 z=+1.08 smm=11.45
+year  3 n= 39 obs=9 exp=10.6 z=-0.59 smm=10.46
+year  4 n= 40 obs=18 exp=13.1 z=+1.74 smm=10.62
+year  5 n= 31 obs=7 exp=8.5 z=-0.64 smm=10.12
+year  6 n= 42 obs=20 exp=12.7 z=+2.68 smm=11.08
+year  7 n= 37 obs=6 exp=10.3 z=-1.65 smm=11.45
+year  8 n= 41 obs=15 exp=13.1 z=+0.70 smm=10.53
+year  9 n= 45 obs=13 exp=13.4 z=-0.15 smm=11.08
+year 10 n= 35 obs=11 exp=10.5 z=+0.19 smm=10.91
+year 11 n= 40 obs=14 exp=12.6 z=+0.51 smm=11.16
+year 12 n= 28 obs=5 exp=10.1 z=-2.17 smm=13.01
+year 13 n= 39 obs=12 exp=13.5 z=-0.53 smm=11.53
+year 14 n= 36 obs=12 exp=12.2 z=-0.08 smm=12.30
+sum z^2 = 24.64 (df 15; >25 means year clusters)
+  lag-1 autocorr of yearly z: -0.46
+  lag-2 autocorr of yearly z: +0.33
+  lag-3 autocorr of yearly z: -0.20
+  lag-4 autocorr of yearly z: -0.02
+  lag-5 autocorr of yearly z: +0.26
+corr(yearly z, yearly mean sector_median_multiple) = -0.372
+
+=== sector_median_multiple by sector and year (first rows) ===
+0 12.9 14.1 12.5 10.6 10.4 10.6 11.4 11.3 11.8 11.5 10.9 11.0 11.8 11.4 10.8 11.1 12.8 11.1 9.2 9.4
+1 9.1 12.1 10.1 8.9 9.0 8.4 8.6 10.0 8.2 9.1 9.0 9.2 10.3 9.8 9.8 9.9 9.2 7.9 7.6 7.2
+2 14.4 14.9 13.0 12.8 12.2 11.0 12.4 12.9 13.0 12.0 12.9 12.0 13.9 14.2 13.9 13.2 13.3 10.2 11.1 11.1
+3 11.7 12.0 10.9 9.6 9.4 9.4 10.1 10.6 10.4 11.2 9.1 11.0  --  10.8 11.1 11.0 11.3 9.4 8.1 8.3
+4 12.8  --  13.4 12.5 11.8 11.3 11.2 12.3 11.5 12.8 11.6 12.5 14.3 12.1 13.7 14.0 13.2 10.0 10.6 9.5
+5 11.6 12.3 11.2 9.5 10.3 10.3 11.4 11.8 10.2 10.6 10.8 11.1 12.2 10.9 11.3 10.7 11.9 10.2 9.2 8.9
+6 13.9 14.5 12.7 13.0 12.0 11.7 13.1 12.2 11.6 12.1 11.8 12.7 14.2 12.9 13.0 12.7 13.1 10.8 10.3 11.3
+7 11.1 11.2 9.3 9.2 8.8 8.6 8.8 9.3 8.1 9.0 7.9 8.5 10.5 9.7 10.3 9.6 9.3 8.0 7.8 8.3
+
+=== sponsor effect ===
+sponsors with >= 8 known deals: 25
+  sponsor  13 n= 41 obs=19 exp=12.8 z=+2.17
+  sponsor  16 n= 16 obs=2 exp=3.8 z=-1.08
+  sponsor  25 n= 13 obs=4 exp=3.8 z=+0.12
+  sponsor  35 n= 20 obs=9 exp=6.6 z=+1.20
+  sponsor  44 n= 14 obs=5 exp=4.7 z=+0.15
+  sponsor  47 n= 19 obs=3 exp=5.1 z=-1.15
+  sponsor  52 n= 12 obs=4 exp=3.9 z=+0.08
+  sponsor  57 n= 12 obs=4 exp=4.5 z=-0.32
+  sponsor  58 n= 12 obs=5 exp=3.4 z=+1.06
+  sponsor  61 n= 21 obs=6 exp=5.5 z=+0.25
+  sponsor  65 n= 14 obs=8 exp=3.9 z=+2.60
+  sponsor  73 n= 17 obs=3 exp=4.5 z=-0.88
+  sponsor  91 n= 16 obs=4 exp=5.8 z=-0.99
+sum z^2 over sponsors = 108.3 df 96
+shrunk past-residual of the same sponsor (outcomes known at decision): beta=-0.102 se=1.918 LR=0.00; deals with any past known: 211
+
+=== multiple: shape ===
+log multiple: mean 0.305 sd 0.704 skew 0.183 kurt 1.337
+quantiles of multiple: [ 0.12   0.218  0.46   0.569  0.893  0.997  1.35   2.115  3.121  4.301
+  8.588 20.19 ]
+hist 0..3 step 0.1: [0, 6, 3, 5, 23, 31, 24, 22, 29, 36, 23, 34, 32, 36, 29, 20, 25, 14, 13, 10, 10, 17, 16, 15, 7, 6, 4, 11, 3, 3]
+loss==1 multiples: min 0.120 max 0.990 ; loss==0: min 1.000
+OLS of log(multiple): resid sd 0.656 R2 0.150
+  intercept      beta=+0.373 se=0.048 t=+7.74   logit beta=-1.083
+  resp_log2      beta=-0.079 se=0.037 t=-2.16   logit beta=+0.114
+  resp_missing   beta=+0.167 se=0.061 t=+2.73   logit beta=-0.551
+  synd_log2      beta=-0.116 se=0.030 t=-3.83   logit beta=+0.369
+  quart_lin      beta=-0.350 se=0.086 t=-4.05   logit beta=+0.545
+  first_time     beta=-0.055 se=0.066 t=-0.83   logit beta=+0.281
+  lev_cyc        beta=-0.093 se=0.045 t=-2.06   logit beta=+0.451
+  lev_other      beta=-0.014 se=0.036 t=-0.40   logit beta=+0.017
+  prem_25        beta=-0.117 se=0.031 t=-3.76   logit beta=+0.322
+  dtf_hinge      beta=-0.038 se=0.075 t=-0.50   logit beta=-0.002
+  gp_log2        beta=+0.129 se=0.032 t=+4.03   logit beta=-0.424
+resid skew 0.282 kurt 1.767
+add_ons vs loss: corr -0.373 ; add_ons mean by loss: 1.19 (loss) 2.50 (no loss)

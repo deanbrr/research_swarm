@@ -1,7 +1,9 @@
 # Live runs
 
 Run folders from the live tests of the kit, kept as records. Six are normal run directories;
-`toy-ladder-independent-agents` holds eight small ones (one per agent) and
+`toy-ladder-independent-agents` holds eight small ones (one per agent),
+`coinvest-three-arm-test` holds twelve under `pool/` with the notes, scripts and read-outs of a
+controlled comparison, and
 `trend-following-question-problem` is a problem folder, not a run. Commands that only read the
 board work on a run folder. From this folder, for example:
 
@@ -29,6 +31,7 @@ digests), `groups/<group>/charter-r<n>.md` (what each group was asked to do), `b
 | `two-sessions-toy` | Two sessions on one run: a lead and a wing, on a toy regression problem. | `state/wings/`, `context/digest-r1.md` |
 | `toy-first-run` | The first live run of an earlier build, on the toy regression problem, certified. | `reports/REPORT.md` |
 | `toy-ladder-independent-agents` | Eight independent agents on the same toy problem, the comparison pool of the equal-budget ladder. The swarm did not beat one of them (level 0). The recorded `ladder.json` predates the check of whether the independent agents can be told apart from each other. Run on copies afterwards, the ladder found the eight `unclear` on the vault and the pool check found them `apart` on the last confirmation slice: `regrade/` in that folder holds both outputs. | `../toy-first-run/reports/ladder.json` |
+| `coinvest-three-arm-test` | Twelve independent agents on the co-investment example, no swarm: four charged with a distant field and a reader's notes on it, four with an angle of the problem's own field and notes, four with nothing. On fresh worlds from the example's generator the three arms ended level (mean gains 0.0233, 0.0234 and 0.0236, against 0.0250 for the reference solution), all twelve were one line by the kit's measure, and the pool check called them `level`. The design was written down before the run. | its `README.md`, `PREREGISTRATION.md`, `analysis/readouts.txt` |
 
 These runs were made by agents of one model on small or synthetic problems. They show that the
 machinery works and what it does; they are not evidence that a swarm beats independent agents.
@@ -43,4 +46,7 @@ The papers, pages and data sets their agents downloaded are other people's work 
 the repository either. From those agents' working folders only their own notebooks and scripts
 are kept, so the scripts that read a downloaded file will not run from a clone. The sources
 themselves are cited in the messages on the blackboard. In `finance-different-starts` web
-research was off, but the synthesist still ran three web searches; it downloaded nothing.
+research was off, but the synthesist still ran three web searches; it downloaded nothing. In
+`coinvest-three-arm-test` eight readers used the web before the twelve agents started; what
+they downloaded was never in that folder, the eight note files they wrote are, and the twelve
+agents were told to use no web tools (their transcripts show that none loaded or used one).

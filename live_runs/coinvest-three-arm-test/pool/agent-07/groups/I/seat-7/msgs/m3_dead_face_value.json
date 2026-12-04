@@ -1,0 +1,23 @@
+{
+ "kind": "dead_end",
+ "author": "I.7",
+ "round": 1,
+ "subtask": "Can all usable research notes be coded at face value (their stated odds ratios, no fitting) as the loss forecast?",
+ "result": "No. With all 11 usable notes at their stated odds ratios and no damping, the paired gain over the incumbent is +0.003428 per deal with t over years +0.201 (6 of 10 years positive); the evaluator's calibration slope is 0.435. The departures are about twice too large: the same cue list with coefficients updated on history (E000006) gains +0.018330. Restricting to the five large-sample multivariate notes (N01, N03, N07, N09, N11) at face value (E000005) gains +0.008782, t +1.507.",
+ "rationale": "E000007 is the all-notes face-value run; E000005 the five-note run; E000006 the same cues with data-updated coefficients; E000001 the incumbent reference. Paired sums in pairs1.txt.",
+ "refs": [
+  "E000007",
+  "E000005",
+  "E000006",
+  "E000001",
+  "file:groups/I/seat-7/pairs1.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000007"
+ },
+ "tags": [
+  "research-notes",
+  "overconfidence",
+  "face-value"
+ ]
+}

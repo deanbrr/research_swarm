@@ -1,0 +1,2 @@
+E000014 - E000013: n=374 mean diff=-0.00033 deal se=0.00150 year-cluster se=0.00180 t_cl=-0.18 years won 3/10  mean a=-0.19352 mean b=-0.19319
+E000014 - E000001: n=374 mean diff=+0.02356 deal se=0.00793 year-cluster se=0.01361 t_cl=+1.73 years won 7/10  mean a=-0.19352 mean b=-0.21708

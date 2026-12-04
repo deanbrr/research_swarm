@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "I.3",
+ "round": 1,
+ "subtask": "Does leverage raise the odds of a loss in every sector, or only in the sectors of note N05's sample (industrials, consumer discretionary, energy and materials)?",
+ "result": "Only inside them, as far as 570 outcomes can tell. Logit with leverage split by sector group and the other note signals: inside sectors 1, 4, 6 the coefficient per turn is 0.452 (se 0.167; the note says 0.405), outside 0.019 (0.124). On log(multiple) the same split gives -0.093 (0.045), t=-2.07 inside and -0.014 (0.036), t=-0.39 outside. Per single sector the slopes are noisy: sector 6 alone shows none.",
+ "rationale": "Computed by eda4.py; output in eda4.txt (quotes: the two logit lines and the two OLS lines). eda3.txt holds the per-sector slopes and the interaction form.",
+ "refs": [
+  "file:groups/I/seat-3/eda4.py",
+  "file:groups/I/seat-3/eda3.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-3/eda4.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda4.py > groups/I/seat-3/eda4.txt",
+  "quotes": [
+   "lev_cyc      0.452 (0.167) z=  2.70",
+   "lev_oth      0.019 (0.124) z=  0.15",
+   "lev_cyc     -0.093 (0.045) t= -2.07",
+   "lev_oth     -0.014 (0.036) t= -0.39"
+  ]
+ },
+ "tags": [
+  "leverage",
+  "N05",
+  "sector"
+ ]
+}

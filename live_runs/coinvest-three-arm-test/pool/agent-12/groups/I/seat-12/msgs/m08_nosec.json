@@ -1,0 +1,21 @@
+{
+ "kind": "fact",
+ "author": "I.12",
+ "round": 1,
+ "subtask": "Do shrunk sector effects (prior sd 0.25 on the log odds) add to the note-prior logistic model on the dev split?",
+ "result": "A little. Without sector effects the dev score is lower by 0.00114 per deal (year-cluster se 0.00073), lower in 9 of 10 years. In the public table the sector block has p=0.0586 in the logit of loss and p=0.0044 in a regression of log(multiple).",
+ "rationale": "E000006 is the run without sector effects, E000004 the run with them. Sector tests from explore3.txt and explore4.txt.",
+ "refs": [
+  "E000006",
+  "E000004",
+  "file:groups/I/seat-12/explore3.txt",
+  "file:groups/I/seat-12/explore4.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000006"
+ },
+ "tags": [
+  "sector",
+  "ablation"
+ ]
+}

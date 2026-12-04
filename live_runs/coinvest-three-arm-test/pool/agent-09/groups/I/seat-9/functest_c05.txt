@@ -1,0 +1,11 @@
+period 20: known=17 n=8 p min/mean/max = 0.125 0.317 0.614 finite=True
+period 21: known=23 n=13 p min/mean/max = 0.040 0.218 0.541 finite=True
+period 40: known=204 n=11 p min/mean/max = 0.150 0.260 0.500 finite=True
+period 59: known=392 n=8 p min/mean/max = 0.170 0.355 0.661 finite=True
+period 79: known=570 n=17 p min/mean/max = 0.059 0.264 0.542 finite=True
+time for 5 calls: 0.18s
+full-table mode: a=-1.125 resp_log2=+0.275 resp_missing=-0.500 synd_log2=+0.356 quart_lin=+0.756 first_time=+0.143 lev_cyc=+0.341 lev_other=+0.066 prem_25=+0.342 dtf_hinge=+0.293 gp_log2=-0.322
+edge: finite True range 0.057 0.541
+single deal: [0.33918055]
+empty history: [0.47453207]
+fallback intercept -1.235

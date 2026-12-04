@@ -202,3 +202,11 @@ A conjecture:
     SW bb find --cand <candidate id> --seat A.1  the messages that report a given candidate (or --eval E000123)
     SW ledger evals --seat A.1       your own recent evaluations (other seats' work reaches you through the blackboard)
     SW state                         run status (champion, slices left, counts)
+
+`state` names the incumbent's scores in two places. `champion.dev_score` is its exact score on
+the dev split, the number your own dev scores compare with (`champion.dev_eval` is the
+evaluation that holds its per-unit scores; both are null while nobody has scored the incumbent
+there). The scores under `selection_feedback` are on the split named there, as a seat is shown
+them: coarse when `step` is above 0. "Public" in their names means what a seat is shown, not the
+public data. In most problems that split is the selection split; in a problem that uses one
+split for both, such as facility-location, they are dev scores again. Its `note` says which.

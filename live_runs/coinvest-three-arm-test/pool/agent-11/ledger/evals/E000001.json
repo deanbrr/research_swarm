@@ -1,0 +1,30 @@
+{
+  "id": "E000001",
+  "ts": "2026-12-04T05:18:58Z",
+  "round": 0,
+  "stage": "init",
+  "seat": "host",
+  "purpose": "baseline",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "f4a76fe15768",
+  "valid": true,
+  "error": null,
+  "n_units": 374,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 0.771,
+  "public_score": -0.21707659920840533,
+  "score_se": 0.015963078333894192,
+  "public_metrics": {
+    "brier": 0.21707659920840533,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.29750624951116167,
+    "n_deals": 374,
+    "n_years": 10
+  }
+}

@@ -1,0 +1,7 @@
+add_ons vs log multiple (same deal): corr = 0.511
+add_ons by sponsor: F=1.12 p=0.2292
+add_ons net of own log multiple, by sponsor: F=0.96 p=0.5846
+sponsor's earlier mean add_ons (>= 1 known): n=211 corr with own add_ons -0.079, with loss -0.042, with model residual of log multiple +0.061 (se about 0.069)
+sponsor's earlier mean add_ons (>= 3 known): n=132 corr with own add_ons +0.013, with loss -0.066, with model residual of log multiple -0.015 (se about 0.087)
+add_ons regressed on decision-time signals + sector: R2 = 0.095
+  adding the deal's own log multiple: R2 = 0.289

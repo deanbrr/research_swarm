@@ -1,0 +1,26 @@
+{
+ "kind": "dead_end",
+ "subtask": "Do sector main effects (exchangeable, shrunk) add to the claim cues?",
+ "result": "Not shown. On the 570 resolved deals seven sector dummies added to the claim cues with leverage split give a likelihood ratio of 13.68 on 7 df (5% point 14.07); business services is the low one (coefficient against the rest -0.923, year-clustered se .266, picked after looking at eight sectors). In the leave-one-year-out diagnostic an exchangeable sector effect with sd 0.3 on top of RM with the leverage split gains +0.00172 per deal, year-clustered se 0.00180, 7 of 10 years (first five dev years +0.00402, last five -0.00081). Below the bar set beforehand (gain of 0.001 with t of 1.5): left out of the finalist.",
+ "rationale": "E000016 is the leave-one-year-out diagnostic with sector effects, E000014 the one without. explore8.txt has the likelihood-ratio test, cmp_sector.txt the paired difference.",
+ "refs": [
+  "E000016",
+  "E000014",
+  "file:groups/I/seat-1/explore8.txt",
+  "file:groups/I/seat-1/cmp_sector.txt",
+  "file:groups/I/seat-1/cands/rm_split_sec_loyo.py"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-1/cmp_sector.txt",
+  "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B cmp.py E000016 E000014 > cmp_sector.txt",
+  "quotes": [
+   "E000016 vs E000014: mean -0.19117 vs -0.19289; diff +0.00172 se_year 0.00180 t +0.96; years>0: 7/10"
+  ]
+ },
+ "tags": [
+  "sector",
+  "dead end"
+ ],
+ "author": "I.1",
+ "round": 1
+}

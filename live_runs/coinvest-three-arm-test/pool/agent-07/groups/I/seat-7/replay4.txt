@@ -1,0 +1,11 @@
+Offline replay diagnostics on the public table (NOT evaluator scores). gain = Brier(reference) - Brier(candidate).
+== WALK-FORWARD years 5-14 ==
+B  base (no sponsor effect)        n=374 ref=0.21708 brier=0.19711 gain=+0.01997 t_year=+2.39 pos=9/10 b=+1.145 (se 0.262) S=0.01548 sec=0.9
+S3 sponsor EB tau 0.3              n=374 ref=0.21708 brier=0.19689 gain=+0.02018 t_year=+2.44 pos=9/10 b=+1.169 (se 0.268) S=0.01509 sec=0.6
+S5 sponsor EB tau 0.5              n=374 ref=0.21708 brier=0.19689 gain=+0.02019 t_year=+2.49 pos=9/10 b=+1.204 (se 0.278) S=0.01434 sec=0.7
+SM sponsor EB tau by moments       n=374 ref=0.21708 brier=0.19739 gain=+0.01969 t_year=+2.43 pos=9/10 b=+1.174 (se 0.270) S=0.01461 sec=0.8
+== BLOCK-CV 5 x 3 years ==
+B  base (no sponsor effect)        n=570 ref=0.21561 brier=0.19933 gain=+0.01628 t_year=+2.71 pos=11/15 b=+1.039 (se 0.203) S=0.01509 sec=2.8
+S3 sponsor EB tau 0.3              n=570 ref=0.21561 brier=0.19783 gain=+0.01778 t_year=+2.88 pos=12/15 b=+1.062 (se 0.200) S=0.01583 sec=2.3
+S5 sponsor EB tau 0.5              n=570 ref=0.21561 brier=0.19699 gain=+0.01862 t_year=+3.03 pos=12/15 b=+1.074 (se 0.197) S=0.01623 sec=2.7
+SM sponsor EB tau by moments       n=570 ref=0.21561 brier=0.19743 gain=+0.01818 t_year=+2.97 pos=12/15 b=+1.069 (se 0.199) S=0.01598 sec=3.2

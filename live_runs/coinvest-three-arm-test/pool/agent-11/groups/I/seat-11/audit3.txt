@@ -1,0 +1,36 @@
+== log multiple, 570 known: mean 0.305 sd 0.704 skew 0.183 excess kurt 1.337 ; share below 0 0.314
+quantiles of multiple: 0.22 0.46 0.57 0.89 1.35 2.12 3.12 4.30 8.59
+normal-implied loss share from mean/sd of log multiple: 0.333
+log multiple among losses: mean -0.456 sd 0.403 ; among non-losses: mean 0.653 sd 0.512
+histogram of log multiple (bin left edge: count): -2.25:2 -2.00:3 -1.75:1 -1.50:2 -1.25:3 -1.00:21 -0.75:36 -0.50:41 -0.25:70 0.00:85 0.25:98 0.50:65 0.75:65 1.00:36 1.25:16 1.50:9 1.75:6 2.00:6 2.25:1 2.50:2 2.75:1 3.00:1
+
+== OLS of log multiple on the 11 note signals: coef (se) t   vs logit z on loss
+residual sd 0.657  R2 0.1497
+N01  ols -0.072 (0.040) t -1.83 | logit +0.118 (0.134) z +0.87 | ratio -logit/ols 1.62
+N02  ols -0.109 (0.032) t -3.45 | logit +0.369 (0.113) z +3.26 | ratio -logit/ols 3.38
+N03  ols -0.352 (0.087) t -4.06 | logit +0.558 (0.308) z +1.81 | ratio -logit/ols 1.59
+N04  ols -0.226 (0.079) t -2.85 | logit +0.532 (0.276) z +1.92 | ratio -logit/ols 2.36
+N05  ols -0.045 (0.028) t -1.60 | logit +0.180 (0.099) z +1.82 | ratio -logit/ols 3.96
+N07  ols -0.109 (0.029) t -3.76 | logit +0.290 (0.104) z +2.80 | ratio -logit/ols 2.67
+N08  ols -0.015 (0.016) t -0.92 | logit +0.032 (0.055) z +0.58 | ratio -logit/ols 2.17
+N09  ols +0.163 (0.062) t +2.65 | logit -0.556 (0.223) z -2.49 | ratio -logit/ols 3.41
+N10  ols -0.024 (0.043) t -0.57 | logit -0.006 (0.150) z -0.04 | ratio -logit/ols -0.25
+N11  ols -0.029 (0.075) t -0.38 | logit -0.020 (0.260) z -0.08 | ratio -logit/ols -0.70
+N12  ols +0.125 (0.032) t +3.88 | logit -0.423 (0.113) z -3.73 | ratio -logit/ols 3.39
+skew of OLS residual 0.306 excess kurt 1.796
+
+== within outcome class: OLS of log multiple on signals among non-losses and among losses
+non-loss n 391 N01 -0.03(t-0.8) N02 -0.05(t-1.6) N03 -0.30(t-3.9) N04 -0.16(t-2.2) N05 -0.00(t-0.0) N07 -0.06(t-2.3) N08 -0.00(t-0.3) N09 +0.09(t+1.7) N10 -0.04(t-0.9) N11 -0.05(t-0.7) N12 +0.03(t+1.0)
+loss n 179 N01 -0.08(t-1.8) N02 -0.01(t-0.3) N03 -0.08(t-0.7) N04 -0.00(t-0.1) N05 -0.02(t-0.6) N07 -0.03(t-0.9) N08 -0.01(t-0.9) N09 -0.05(t-0.7) N10 -0.00(t-0.0) N11 -0.01(t-0.1) N12 +0.07(t+1.9)
+
+== sponsor past record (only outcomes known at the decision quarter)
+known deals with >=1 resolved past deal of the same sponsor: 211 ; with >=3: 132
+shrunk past loss rate of sponsor (k=2), all 570: slope -0.947 (1.244) z -0.76 LR 0.59 ; sd of feature 0.0817
+shrunk past loss rate of sponsor (k=5), all 570: slope -1.098 (2.012) z -0.55 LR 0.30 ; sd of feature 0.0499
+shrunk past loss rate of sponsor (k=10), all 570: slope -1.208 (3.130) z -0.39 LR 0.15 ; sd of feature 0.0317
+deals offered by sponsor so far (log1p count) as a feature:
+  slope +0.273 (0.116) LR 5.67
+
+== year effect in the latent scale: OLS of log multiple with year dummies
+R2 without year dummies 0.1497, with 0.1959
+year effects (vs year 0): +0.00 -0.19 -0.43 -0.08 -0.40 +0.02 -0.32 +0.10 -0.13 -0.27 -0.27 -0.10 +0.02 -0.11 -0.20

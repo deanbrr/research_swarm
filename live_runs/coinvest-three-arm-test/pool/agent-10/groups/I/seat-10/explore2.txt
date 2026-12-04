@@ -1,0 +1,117 @@
+UNIVARIATE (one cue + intercept; and one cue + year dummies). coef (se) z | note-implied coef
+  f_noreq    plain -0.632 (0.205) z=-3.08 | yearFE -0.633 (0.212) z=-2.98 | note -0.431
+  x_resp     plain +0.222 (0.116) z=+1.92 | yearFE +0.189 (0.122) z=+1.55 | note +0.405
+  f_first    plain +0.368 (0.202) z=+1.82 | yearFE +0.414 (0.214) z=+1.93 | note -0.357
+  x_quart    plain +0.212 (0.095) z=+2.23 | yearFE +0.227 (0.101) z=+2.24 | note +0.263
+  x_synd     plain +0.380 (0.100) z=+3.82 | yearFE +0.390 (0.103) z=+3.77 | note +0.916
+  x_lev      plain +0.246 (0.091) z=+2.70 | yearFE +0.258 (0.095) z=+2.73 | note +0.405
+  x_prem     plain +0.332 (0.094) z=+3.54 | yearFE +0.380 (0.098) z=+3.88 | note +0.336
+  x_roll     plain +0.035 (0.051) z=+0.68 | yearFE +0.032 (0.053) z=+0.61 | note -0.223
+  f_roll     plain -0.639 (0.433) z=-1.48 | yearFE -0.588 (0.446) z=-1.32 | note    -  
+  x_dtd      plain -0.232 (0.120) z=-1.94 | yearFE -0.225 (0.124) z=-1.82 | note -0.336
+  x_d2f      plain -0.019 (0.247) z=-0.08 | yearFE +0.068 (0.257) z=+0.26 | note +0.470
+  x_gp       plain -0.396 (0.107) z=-3.71 | yearFE -0.418 (0.111) z=-3.76 | note -0.799
+  x_growth   plain -0.008 (0.106) z=-0.07 | yearFE -0.026 (0.109) z=-0.24 | note    -  
+  f_growth   plain +0.508 (0.364) z=+1.39 | yearFE +0.580 (0.376) z=+1.54 | note    -  
+  x_margin   plain +0.016 (0.113) z=+0.14 | yearFE +0.030 (0.117) z=+0.26 | note    -  
+  f_margin   plain -0.518 (0.514) z=-1.01 | yearFE -0.647 (0.528) z=-1.23 | note    -  
+  x_conc     plain -0.035 (0.105) z=-0.33 | yearFE -0.063 (0.109) z=-0.58 | note    -  
+  f_conc     plain -0.098 (0.183) z=-0.54 | yearFE -0.030 (0.189) z=-0.16 | note    -  
+  x_tenure   plain +0.048 (0.151) z=+0.32 | yearFE +0.050 (0.155) z=+0.32 | note    -  
+  f_tenure   plain +0.354 (0.273) z=+1.30 | yearFE +0.232 (0.283) z=+0.82 | note    -  
+  U          plain -0.016 (0.133) z=-0.12 | yearFE -0.002 (0.137) z=-0.01 | note    -  
+  x_fee      plain +0.036 (0.119) z=+0.30 | yearFE +0.056 (0.123) z=+0.46 | note    -  
+  x_auct     plain +0.227 (0.129) z=+1.76 | yearFE +0.213 (0.134) z=+1.59 | note    -  
+  x_adv      plain -0.123 (0.124) z=-0.99 | yearFE -0.130 (0.128) z=-1.01 | note    -  
+  x_room     plain -0.003 (0.090) z=-0.04 | yearFE +0.013 (0.094) z=+0.13 | note    -  
+  x_deck     plain -0.057 (0.106) z=-0.54 | yearFE -0.108 (0.109) z=-0.99 | note    -  
+  x_site     plain +0.068 (0.082) z=+0.83 | yearFE +0.098 (0.086) z=+1.14 | note    -  
+  x_board    plain +0.025 (0.135) z=+0.19 | yearFE +0.018 (0.139) z=+0.13 | note    -  
+  x_age      plain -0.019 (0.090) z=-0.21 | yearFE -0.015 (0.092) z=-0.17 | note    -  
+  x_emp      plain -0.038 (0.062) z=-0.61 | yearFE -0.043 (0.065) z=-0.66 | note    -  
+  x_emult    plain +0.288 (0.077) z=+3.72 | yearFE +0.383 (0.085) z=+4.49 | note    -  
+  x_smed     plain +0.082 (0.055) z=+1.50 | yearFE +0.155 (0.065) z=+2.37 | note    -  
+  x_d2f_lin  plain -0.027 (0.105) z=-0.25 | yearFE -0.004 (0.110) z=-0.04 | note    -  
+
+JOINT (plain) loglik=-317.28
+  f_noreq    -0.570 (0.228) z=-2.50 | note -0.431
+  x_resp     +0.124 (0.139) z=+0.90 | note +0.405
+  f_first    +0.240 (0.228) z=+1.06 | note -0.357
+  x_quart    +0.193 (0.105) z=+1.84 | note +0.263
+  x_synd     +0.392 (0.117) z=+3.35 | note +0.916
+  x_lev      +0.152 (0.103) z=+1.48 | note +0.405
+  x_prem     +0.313 (0.106) z=+2.94 | note +0.336
+  x_roll     +0.028 (0.056) z=+0.49 | note -0.223
+  f_roll     -0.515 (0.466) z=-1.11 | note    -  
+  x_dtd      -0.021 (0.155) z=-0.13 | note -0.336
+  x_d2f      -0.008 (0.265) z=-0.03 | note +0.470
+  x_gp       -0.414 (0.117) z=-3.53 | note -0.799
+  x_growth   -0.005 (0.116) z=-0.05 | note    -  
+  f_growth   +0.664 (0.401) z=+1.66 | note    -  
+  x_margin   +0.024 (0.122) z=+0.19 | note    -  
+  f_margin   -0.651 (0.550) z=-1.18 | note    -  
+  x_conc     +0.042 (0.114) z=+0.37 | note    -  
+  f_conc     -0.008 (0.202) z=-0.04 | note    -  
+  x_tenure   +0.109 (0.168) z=+0.65 | note    -  
+  f_tenure   +0.375 (0.296) z=+1.27 | note    -  
+  x_fee      +0.105 (0.131) z=+0.80 | note    -  
+  x_auct     +0.211 (0.142) z=+1.49 | note    -  
+  x_adv      -0.109 (0.137) z=-0.79 | note    -  
+  x_room     -0.023 (0.101) z=-0.22 | note    -  
+  x_deck     -0.075 (0.114) z=-0.66 | note    -  
+  x_site     +0.089 (0.091) z=+0.99 | note    -  
+  x_board    +0.099 (0.150) z=+0.66 | note    -  
+  x_age      -0.056 (0.099) z=-0.57 | note    -  
+  x_emp      -0.021 (0.067) z=-0.32 | note    -  
+
+JOINT (yearFE) loglik=-303.45
+  f_noreq    -0.558 (0.237) z=-2.36 | note -0.431
+  x_resp     +0.094 (0.147) z=+0.64 | note +0.405
+  f_first    +0.290 (0.245) z=+1.18 | note -0.357
+  x_quart    +0.215 (0.112) z=+1.92 | note +0.263
+  x_synd     +0.406 (0.122) z=+3.33 | note +0.916
+  x_lev      +0.147 (0.108) z=+1.36 | note +0.405
+  x_prem     +0.359 (0.111) z=+3.23 | note +0.336
+  x_roll     +0.025 (0.059) z=+0.42 | note -0.223
+  f_roll     -0.394 (0.486) z=-0.81 | note    -  
+  x_dtd      -0.032 (0.162) z=-0.20 | note -0.336
+  x_d2f      +0.063 (0.276) z=+0.23 | note +0.470
+  x_gp       -0.423 (0.124) z=-3.42 | note -0.799
+  x_growth   -0.010 (0.120) z=-0.08 | note    -  
+  f_growth   +0.740 (0.419) z=+1.76 | note    -  
+  x_margin   +0.023 (0.127) z=+0.18 | note    -  
+  f_margin   -0.811 (0.572) z=-1.42 | note    -  
+  x_conc     +0.014 (0.118) z=+0.12 | note    -  
+  f_conc     +0.073 (0.211) z=+0.35 | note    -  
+  x_tenure   +0.106 (0.173) z=+0.61 | note    -  
+  f_tenure   +0.271 (0.308) z=+0.88 | note    -  
+  x_fee      +0.126 (0.136) z=+0.93 | note    -  
+  x_auct     +0.183 (0.146) z=+1.25 | note    -  
+  x_adv      -0.110 (0.142) z=-0.77 | note    -  
+  x_room     -0.014 (0.106) z=-0.13 | note    -  
+  x_deck     -0.125 (0.119) z=-1.05 | note    -  
+  x_site     +0.126 (0.096) z=+1.32 | note    -  
+  x_board    +0.126 (0.156) z=+0.81 | note    -  
+  x_age      -0.054 (0.102) z=-0.53 | note    -  
+  x_emp      -0.031 (0.071) z=-0.44 | note    -  
+
+sector loss rates (resolved):
+  sector 0: n= 60 loss=0.433
+  sector 1: n= 61 loss=0.344
+  sector 2: n=104 loss=0.365
+  sector 3: n= 74 loss=0.176
+  sector 4: n= 82 loss=0.354
+  sector 5: n= 66 loss=0.273
+  sector 6: n= 56 loss=0.304
+  sector 7: n= 67 loss=0.254
+region loss rates (resolved):
+  region 0: n=232 loss=0.315
+  region 1: n=181 loss=0.287
+  region 2: n=157 loss=0.344
+
+leverage slope by sector group (N05 sample = sectors 1,4,6), year FE:
+  sectors 1,4,6: n=199 coef=+0.474 (0.167)
+  other sectors: n=371 coef=+0.140 (0.120)
+
+log multiple: mean 0.305 sd 0.704 skew 0.183  quantiles 1/5/25/50/75/95/99: [-1.529 -0.777 -0.114  0.3    0.749  1.459  2.15 ]
+share with multiple<1: 0.3140350877192982

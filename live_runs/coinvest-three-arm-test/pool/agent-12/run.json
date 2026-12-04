@@ -1,0 +1,15 @@
+{
+  "schema": "swarm-run/1",
+  "run_id": "coinvest-screen-20261204T051859Z",
+  "created": "2026-12-04T05:18:59Z",
+  "label": "independent arm 12",
+  "kit_root": "<kit>",
+  "contract_name": "coinvest-screen",
+  "contract_sha256": "425b1911f24ecc6c002fe3e7e5c8016f17d46582d3622e5e891e2e18bf431153",
+  "domain": "predictive",
+  "regime": "statistical",
+  "host_token_sha256": "6afe81eef27ac62fb80ad637aa4f04a2574ba10857430f50e5e19397f958bfd0",
+  "seat_keys": false,
+  "selection_step": 0.006665439388314258,
+  "baseline_selection_public": -0.2132940604
+}

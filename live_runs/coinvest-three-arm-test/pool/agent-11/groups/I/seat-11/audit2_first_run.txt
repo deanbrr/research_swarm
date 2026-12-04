@@ -1,0 +1,79 @@
+== joint logit of the 11 note signals, 570 outcomes: slope (se) z | note
+loglik null -354.71  joint -323.94  (2*diff 61.54 on 11 df)
+N01 log2(resp/6)*asked       b +0.118 (0.134) z +0.87 | note +0.405
+N02 log2(synd/2)             b +0.369 (0.113) z +3.26 | note +0.916
+N03 (q-1)/3*has              b +0.558 (0.308) z +1.81 | note +0.788
+N04 first-time               b +0.532 (0.276) z +1.92 | note -0.357
+N05 leverage                 b +0.180 (0.099) z +1.82 | note +0.405
+N07 log(prem)/log1.25        b +0.290 (0.104) z +2.80 | note +0.336
+N08 rollover/10 (nan->mean)  b +0.032 (0.055) z +0.58 | note -0.223
+N09 no request               b -0.556 (0.223) z -2.49 | note -0.431
+N10 -log2(days/15)           b -0.006 (0.150) z -0.04 | note +0.336
+N11 clip(ratio)              b -0.020 (0.260) z -0.08 | note +0.470
+N12 log2(gp/2)               b -0.423 (0.113) z -3.73 | note -0.799
+yrs 0-7 N01 +0.10(0.18) N02 +0.47(0.16) N03 +0.49(0.44) N04 +0.58(0.38) N05 -0.05(0.14) N07 +0.27(0.15) N08 +0.06(0.08) N09 -0.87(0.32) N10 +0.11(0.20) N11 -0.22(0.39) N12 -0.43(0.16)
+yrs 8-14 N01 +0.13(0.21) N02 +0.26(0.17) N03 +0.65(0.45) N04 +0.49(0.43) N05 +0.45(0.15) N07 +0.32(0.15) N08 -0.03(0.08) N09 -0.16(0.34) N10 -0.09(0.24) N11 +0.07(0.36) N12 -0.47(0.17)
+
+== correlations among note signals, all 773 deals (|r| >= 0.10 shown)
+  N01 ~ N02 : +0.266
+  N01 ~ N10 : +0.454
+  N02 ~ N09 : -0.117
+  N02 ~ N10 : +0.344
+  N03 ~ N04 : -0.560
+  N04 ~ N09 : -0.225
+  N05 ~ N07 : +0.280
+
+== other decision-time fields, added one at a time to the joint note model: slope (se) z, LR chi2
+fee_terms                    joint +0.065 (0.126) z +0.52 LR 0.27 | alone +0.036 (0.119) | sd 0.755
+auction_rounds               joint +0.189 (0.138) z +1.37 LR 1.88 | alone +0.227 (0.129) | sd 0.703
+advisor_tier                 joint -0.137 (0.133) z -1.03 LR 1.05 | alone -0.123 (0.124) | sd 0.727
+log data_room_size           joint -0.043 (0.140) z -0.31 LR 0.09 | alone -0.005 (0.130) | sd 0.696
+deck_pages/10                joint -0.044 (0.056) z -0.79 LR 0.62 | alone -0.028 (0.053) | sd 1.707
+site_visits                  joint +0.100 (0.088) z +1.13 LR 1.28 | alone +0.068 (0.082) | sd 1.087
+board_seats                  joint +0.087 (0.147) z +0.59 LR 0.35 | alone +0.025 (0.135) | sd 0.667
+revenue_growth (nan->mean)   joint -0.000 (0.011) z -0.01 LR 0.00 | alone -0.001 (0.011) | sd 8.548
+revenue_growth missing       joint +0.637 (0.395) z +1.62 LR 2.54 | alone +0.508 (0.364) | sd 0.234
+ebitda_margin (nan->mean)    joint +0.002 (0.012) z +0.17 LR 0.03 | alone +0.002 (0.011) | sd 7.971
+ebitda_margin missing        joint -0.611 (0.541) z -1.13 LR 1.39 | alone -0.518 (0.514) | sd 0.197
+cust_conc (nan->mean)        joint +0.003 (0.011) z +0.28 LR 0.08 | alone -0.004 (0.011) | sd 8.674
+cust_conc missing            joint -0.036 (0.195) z -0.18 LR 0.03 | alone -0.098 (0.183) | sd 0.495
+ceo_tenure (nan->mean)       joint +0.011 (0.020) z +0.53 LR 0.28 | alone +0.005 (0.019) | sd 4.787
+ceo_tenure missing           joint +0.325 (0.289) z +1.13 LR 1.25 | alone +0.354 (0.273) | sd 0.318
+rollover missing             joint -0.530 (0.456) z -1.16 LR 1.45 | alone -0.639 (0.433) | sd 0.240
+log company_age              joint -0.073 (0.139) z -0.53 LR 0.28 | alone -0.027 (0.130) | sd 0.697
+log employees                joint -0.037 (0.095) z -0.39 LR 0.15 | alone -0.055 (0.090) | sd 1.007
+region==1                    joint -0.121 (0.209) z -0.58 LR 0.34 | alone -0.184 (0.197) | sd 0.466
+region==2                    joint +0.119 (0.213) z +0.56 LR 0.31 | alone +0.189 (0.199) | sd 0.447
+log entry_multiple           joint +0.466 (0.660) z +0.71 LR 0.50 | alone +1.292 (0.347) | sd 0.271
+log sector_median_multiple   joint +0.466 (0.660) z +0.71 LR 0.50 | alone +0.920 (0.615) | sd 0.149
+deal_to_fund_ratio (linear)  joint -0.203 (0.393) z -0.52 LR 0.27 | alone -0.053 (0.210) | sd 0.434
+leverage x sectors146        joint +0.433 (0.206) z +2.10 LR 4.55 | alone +0.505 (0.160) | sd 0.617
+sectors146                   joint +0.105 (0.201) z +0.52 LR 0.27 | alone +0.160 (0.188) | sd 0.477
+quarter                      joint +0.023 (0.087) z +0.27 LR 0.07 | alone +0.054 (0.081) | sd 1.109
+year                         joint -0.007 (0.022) z -0.30 LR 0.09 | alone -0.002 (0.021) | sd 4.289
+
+== sector dummies added to the joint note model
+LR chi2 13.55 on 7 df; s1 -0.36(0.40) s2 -0.28(0.36) s3 -1.35(0.43) s4 -0.51(0.38) s5 -0.66(0.41) s6 -0.48(0.42) s7 -0.74(0.41)
+
+== year dummies added to the joint note model (year random effect?)
+LR chi2 26.63 on 14 df
+variance of yearly loss rates 0.01021 ; binomial expectation 0.00576
+lag-1 autocorrelation of yearly loss rate -0.657
+
+== sponsor structure
+sponsors with known outcomes 96 ; deals per sponsor: median 4 max 41 ; sponsors with >=5: 42
+sponsors whose prior quartile changes over time: 38 of 106
+mean within-sponsor residual cross-product 0.00785 (0 = no sponsor effect; pairs 6160)
+Traceback (most recent call last):
+  File "<record>/pool\agent-11\groups\I\seat-11\audit2.py", line 168, in <module>
+    ba, sa, lla = logit_fit(np.column_stack([X, shr])[mk], y[mk])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<record>/pool\agent-11\groups\I\seat-11\audit2.py", line 32, in logit_fit
+    se = np.sqrt(np.diag(np.linalg.inv(H)))
+                         ^^^^^^^^^^^^^^^^
+  File "<local app data>\uv\cache\archive-v0\8YlIeJ_VNxMUpRo8\Lib\site-packages\numpy\linalg\_linalg.py", line 659, in inv
+    ainv = _umath_linalg.inv(a, signature=signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local app data>\uv\cache\archive-v0\8YlIeJ_VNxMUpRo8\Lib\site-packages\numpy\linalg\_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix

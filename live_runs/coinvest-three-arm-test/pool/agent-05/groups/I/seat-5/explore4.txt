@@ -1,0 +1,53 @@
+== (a) sponsor's earlier record ==
+  shrunk earlier residual mean (k=2): coef -0.675 se 1.350 z -0.50 dLL 0.13
+  shrunk earlier residual mean (k=5): coef -0.573 se 2.192 z -0.26 dLL 0.03
+  shrunk earlier residual mean (k=10): coef -0.308 se 3.425 z -0.09 dLL 0.00
+  shrunk earlier raw loss-rate excess (k=5): coef -1.097 se 2.012 z -0.55 dLL 0.15
+  labelled rows with >=1 earlier known outcome of the same sponsor: 211 of 570
+  one-way ANOVA of logit residuals by sponsor (>=3 deals, 68 sponsors): F=1.191 p=0.156
+  one-way ANOVA of logit residuals by sector: F=1.855 p=0.075
+  one-way ANOVA of logit residuals by year: F=1.853 p=0.029
+  yearly mean residual: -0.148 0.026 0.078 -0.043 0.128 -0.052 0.172 -0.121 0.048 -0.004 0.017 0.033 -0.182 -0.034 0.007
+  lag-1 autocorr of yearly mean residual: -0.435 ; lag-5: 0.294
+
+== (b) log(multiple) as target ==
+  log multiple: mean 0.305 sd 0.704 skew 0.183 kurt 1.337 ; share<0 0.314
+  OLS of log multiple on note terms: resid sd 0.657, R2 0.150
+  term             coef      se      t | logit z
+  resp           -0.072   0.040  -1.83 |   0.87
+  no_request      0.163   0.062   2.65 |  -2.49
+  breadth        -0.109   0.032  -3.45 |   3.26
+  quartile       -0.117   0.029  -4.06 |   1.81
+  first_time     -0.226   0.079  -2.85 |   1.92
+  leverage       -0.045   0.028  -1.60 |   1.82
+  premium        -0.109   0.029  -3.77 |   2.81
+  rollover       -0.015   0.016  -0.94 |   0.60
+  window         -0.024   0.043  -0.57 |  -0.04
+  dfr_excess     -0.029   0.075  -0.38 |  -0.08
+  gp              0.125   0.032   3.87 |  -3.73
+  resid skew 0.307 kurt 1.797 ; corr(|resid|, fitted) -0.032
+  log multiple | loss=1: mean -0.456 sd 0.403 ; | loss=0: mean 0.653 sd 0.512
+  add_ons: mean 2.09; corr with loss -0.373; corr with log multiple 0.511
+
+== (c) correlations among conduct fields (all 773 rows) ==
+  pairs with |corr| >= 0.12:
+    resp      breadth    0.312 (n=529)
+    resp      window     0.568 (n=529)
+    no_req    quart     -0.132 (n=604)
+    no_req    first     -0.225 (n=773)
+    breadth   window     0.344 (n=773)
+    lev       prem       0.280 (n=773)
+
+== (d) stability: note-term logit on years 0-7 vs years 8-14 ==
+  n early 306, late 264
+  resp         early   0.099 (0.180)  late   0.133 (0.212)
+  no_request   early  -0.867 (0.316)  late  -0.157 (0.338)
+  breadth      early   0.468 (0.159)  late   0.261 (0.168)
+  quartile     early   0.162 (0.148)  late   0.217 (0.149)
+  first_time   early   0.583 (0.378)  late   0.491 (0.429)
+  leverage     early  -0.049 (0.143)  late   0.448 (0.150)
+  premium      early   0.270 (0.149)  late   0.322 (0.155)
+  rollover     early   0.061 (0.076)  late  -0.027 (0.082)
+  window       early   0.110 (0.202)  late  -0.094 (0.235)
+  dfr_excess   early  -0.221 (0.389)  late   0.073 (0.359)
+  gp           early  -0.430 (0.163)  late  -0.470 (0.165)

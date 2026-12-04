@@ -1,0 +1,21 @@
+{
+  "posted": "M000006",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-10/explore2.txt",
+    "artifact_sha256": "378ca03b9f390cc694e9e6afda1619f557dee885cc47432d6c8f987d6e0ac52b",
+    "quotes": [
+      "f_noreq -0.558 (0.237) z=-2.36 | note -0.431",
+      "f_first +0.290 (0.245) z=+1.18 | note -0.357",
+      "x_synd +0.406 (0.122) z=+3.33 | note +0.916",
+      "x_gp -0.423 (0.124) z=-3.42 | note -0.799",
+      "x_roll +0.025 (0.059) z=+0.42 | note -0.223",
+      "x_dtd -0.032 (0.162) z=-0.20 | note -0.336",
+      "x_d2f +0.063 (0.276) z=+0.23 | note +0.470",
+      "x_resp +0.094 (0.147) z=+0.64 | note +0.405"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B explore2.py"
+  },
+  "warnings": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "S000007",
+  "ts": "2026-12-04T06:59:13Z",
+  "event": "eval_request",
+  "split": "confirm_3",
+  "role": "confirm",
+  "seat": "host",
+  "purpose": "ladder",
+  "round": 0,
+  "granted": true,
+  "candidate": "6d44a2de3a3e"
+}

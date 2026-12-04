@@ -1,0 +1,44 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-12-04T06:42:42Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.11",
+  "kind": "result",
+  "subtask": "Red-team: does the note model's dev gain survive when its probabilities are dealt at random among the deals of each quarter?",
+  "result": "No, and that is the expected outcome of a real deal-level signal. The capped note model's own probabilities, permuted within each decision quarter with a fixed seed (same values, same quarterly mean, deal assignment destroyed), score -0.217222 on dev: -0.000146 against the incumbent (standard error 0.006554 from yearly sums), where the unpermuted model is +0.018087 ahead. AUC falls from 0.6703 to 0.5707. One permutation is one draw: a random permutation keeps about one deal per quarter in place.",
+  "rationale": "E000011 is the permuted control, E000010 the model it permutes (M000007), E000002 the incumbent's per-deal scores. Differences in cmp_e7e8_vs_inc.txt.",
+  "refs": [
+    "E000011",
+    "E000010",
+    "E000002",
+    "M000007",
+    "file:groups/I/seat-11/cmp_e7e8_vs_inc.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000011",
+    "split": "train",
+    "cand_id": "5b3acff43fed",
+    "valid": true,
+    "score": -0.21722245113946717,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.21722245113946717,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.2861367313565799,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "red-team",
+    "control",
+    "permutation"
+  ],
+  "provenance": {
+    "M000007": "own"
+  }
+}

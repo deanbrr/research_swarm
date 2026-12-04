@@ -1,0 +1,99 @@
+fresh worlds: 96   (seed 9000 onward)
+
+== 1. each agent ==
+agent    arm charged with                      dev runs sel looks cands       dev selection   held-out gain (z)  true gain  of good of oracle  fail
+agent-01 F   clinical-trial borrowing                13         1    13   -0.1973   -0.1934       +0.0214 (7.1)    +0.0239     0.96      0.78     0
+agent-02 H   deal terms, sponsor record              12         1    12   -0.1898   -0.1949       +0.0186 (7.2)    +0.0220     0.88      0.71     0
+agent-03 N   (nothing)                               11         1    11   -0.1932   -0.1944       +0.0207 (6.7)    +0.0238     0.95      0.77     0
+agent-04 F   livestock genetic evaluation            13         1    13   -0.1904   -0.1927       +0.0212 (7.3)    +0.0243     0.97      0.79     0
+agent-05 H   co-investment selection, conduct        13         1    13   -0.1897   -0.1936       +0.0211 (7.0)    +0.0243     0.97      0.79     0
+agent-06 N   (nothing)                                9         1     9   -0.1887   -0.1940       +0.0210 (7.0)    +0.0242     0.97      0.78     0
+agent-07 F   weather forecast verification            8         1     8   -0.1971   -0.1932       +0.0218 (8.4)    +0.0235     0.94      0.76     0
+agent-08 H   credit-risk practice                    12         1    12   -0.1923   -0.1943       +0.0208 (6.7)    +0.0242     0.97      0.79     0
+agent-09 N   (nothing)                               12         1    12   -0.1937   -0.1929       +0.0220 (7.1)    +0.0242     0.97      0.78     0
+agent-10 F   health-record missingness               14         1    14   -0.1947   -0.1984       +0.0174 (6.1)    +0.0215     0.86      0.70     0
+agent-11 H   published predictors vs average         11         1    11   -0.1980   -0.1942       +0.0201 (7.4)    +0.0230     0.92      0.75     0
+agent-12 N   (nothing)                               13         1    13   -0.1913   -0.1959       +0.0190 (6.2)    +0.0223     0.89      0.72     0
+good.py                                                                   -0.1984   -0.1908       +0.0232 (7.8)    +0.0250   se 0.0004
+oracle                                                                          -         -                   -    +0.0308   se 0.0004
+oracle without sponsor effects                                                  -         -                   -    +0.0253   se 0.0004
+seconds per evaluation (median, only those of a second or more): {'good.py': 1.1, 'agent-01': 3.3, 'agent-02': 7.7, 'agent-04': 1.2, 'agent-05': 1.2, 'agent-06': 2.6, 'agent-07': 20.7, 'agent-08': 2.4}
+
+== 2. arms: true gain over the incumbent, per finalist ==
+F far field      +0.0239  +0.0243  +0.0235  +0.0215    mean +0.0233   min +0.0215   max +0.0243
+H home field     +0.0220  +0.0243  +0.0242  +0.0230    mean +0.0234   min +0.0220   max +0.0243
+N no assignment  +0.0238  +0.0242  +0.0242  +0.0223    mean +0.0236   min +0.0223   max +0.0242
+   F vs H: difference of means -0.0001, exact two-sided p 0.971 (70 arrangements), not separated
+   F vs N: difference of means -0.0003, exact two-sided p 0.629 (70 arrangements), not separated
+   H vs N: difference of means -0.0003, exact two-sided p 0.829 (70 arrangements), not separated
+
+== 3. what merging would give (true gain; mean over worlds, se over worlds) ==
+                   mean of four   best of four by selection  best in hindsight   blend of four
+F far field            +0.0233            +0.0238 (0.0004)            +0.0245+0.0242 (0.0004)
+H home field           +0.0234            +0.0236 (0.0004)            +0.0245+0.0243 (0.0004)
+N no assignment        +0.0236            +0.0239 (0.0004)            +0.0246+0.0242 (0.0004)
+all twelve                                 +0.0236 (0.0004)            +0.0248+0.0243 (0.0004)
+   F minus H: best of four +0.0002 (se 0.0001), blend -0.0001 (se 0.0000)
+   F minus N: best of four -0.0000 (se 0.0001), blend -0.0000 (se 0.0000)
+   H minus N: best of four -0.0002 (se 0.0001), blend +0.0000 (se 0.0000)
+
+== 4. apartness ==
+kit's alikeness on dev (residual correlation; 0.8 and above counts as one line):
+   mean within arm: {'F': 0.886, 'H': 0.948, 'N': 0.957}  lowest within arm: {'F': 0.831, 'H': 0.931, 'N': 0.936}  mean between arms: 0.932
+   lines among all twelve: [['agent-01', 'agent-02', 'agent-03', 'agent-04', 'agent-05', 'agent-06', 'agent-07', 'agent-08', 'agent-09', 'agent-10', 'agent-11', 'agent-12']]
+   lines by arm: {'F': [['agent-01', 'agent-04', 'agent-07', 'agent-10']], 'H': [['agent-02', 'agent-05', 'agent-08', 'agent-11']], 'N': [['agent-03', 'agent-06', 'agent-09', 'agent-12']]}
+correlation of predicted log-odds on fresh slices:
+   mean within arm: {'F': 0.954, 'H': 0.957, 'N': 0.973}  lowest within arm: {'F': 0.916, 'H': 0.916, 'N': 0.956}  mean between arms: 0.967
+spread verdict on the last confirmation slice of each fresh world (share of worlds):
+   F far field      {'apart': 0.06, 'unclear': 0.47, 'level': 0.47}
+   H home field     {'apart': 0.06, 'unclear': 0.32, 'level': 0.61}
+   N no assignment  {'apart': 0.15, 'unclear': 0.3, 'level': 0.55}
+   all twelve       {'apart': 0.07, 'unclear': 0.22, 'level': 0.71}
+
+== 5. what each finalist's log-odds carry (coefficient per unit; planted value first) ==
+term                                         planted good.py  oracle     a01     a02     a03     a04     a05     a06     a07     a08     a09     a10     a11     a12
+response time, per doubling                    +0.41   +0.40   +0.40   +0.38   +0.31   +0.39   +0.37   +0.38   +0.37   +0.31   +0.39   +0.39   +0.39   +0.35   +0.38
+no request made                                -0.43   -0.45   -0.42   -0.41   -0.36   -0.44   -0.40   -0.43   -0.41   -0.35   -0.44   -0.44   -0.44   -0.40   -0.43
+prior quartile, per step                       +0.26   +0.25   +0.26   +0.25   +0.19   +0.24   +0.24   +0.25   +0.24   +0.20   +0.26   +0.26   +0.25   +0.23   +0.25
+first-time sponsor                             +0.30   +0.15   +0.30   +0.24   +0.17   +0.22   +0.25   +0.24   +0.24   +0.21   +0.17   +0.23   +0.24   -0.00   +0.21
+deal share of fund, per 5 points above 10%     +0.47   +0.46   +0.46   +0.43   +0.00   +0.46   +0.44   +0.46   +0.45   +0.37   +0.47   +0.46   +0.00   +0.40   +0.00
+leverage per turn, cyclical sectors            +0.41   +0.38   +0.40   +0.37   +0.30   +0.38   +0.37   +0.38   +0.37   +0.30   +0.39   +0.38   +0.16   +0.16   +0.37
+leverage per turn, other sectors               +0.03   -0.00   +0.03   +0.05   +0.00   +0.04   +0.03   +0.04   +0.04   +0.02   +0.02   +0.04   +0.16   +0.16   +0.05
+entry premium, per 25%                         +0.34   +0.33   +0.33   +0.31   +0.26   +0.32   +0.31   +0.31   +0.31   +0.26   +0.32   +0.30   +0.32   +0.30   +0.31
+syndicate breadth, per doubling                +0.30   +0.25   +0.30   +0.29   +0.23   +0.31   +0.27   +0.28   +0.27   +0.24   +0.31   +0.30   +0.29   +0.30   +0.30
+GP commitment, per doubling                    -0.27   -0.23   -0.27   -0.27   -0.22   -0.28   -0.25   -0.26   -0.26   -0.22   -0.29   -0.28   -0.28   -0.28   -0.28
+days to decide, per halving (empty)            +0.00   -0.00   +0.00   +0.01   -0.00   -0.00   -0.00   -0.00   -0.00   +0.02   -0.00   -0.00   +0.00   +0.05   -0.00
+management rollover, per 10 points (empty)     +0.00   -0.00   +0.00   -0.01   -0.00   -0.00   -0.00   -0.00   -0.00   -0.01   -0.00   -0.00   -0.00   -0.02   -0.00
+true sponsor effect, per unit                  +1.00   +0.13   +0.98   +0.00   +0.01   +0.01   +0.01   +0.01   +0.01   -0.00   +0.01   -0.00   +0.01   -0.00   +0.01
+R2 of this description                                  0.95    1.00    0.95    0.94    0.95    0.96    0.96    0.96    0.94    0.97    0.97    0.95    0.98    0.95
+sd of predicted log-odds                                0.80    0.91    0.82    0.64    0.84    0.78    0.81    0.79    0.68    0.84    0.82    0.79    0.76    0.80
+
+short history: dev split of 96 fresh worlds, 404 scored deals a world, walk-forward
+  good.py                              +0.0239  (se 0.0007)
+  agent-01                          F  +0.0209  (se 0.0008)
+  agent-02                          H  +0.0229  (se 0.0006)
+  agent-03                          N  +0.0229  (se 0.0008)
+  agent-04                          F  +0.0231  (se 0.0008)
+  agent-05                          H  +0.0256  (se 0.0008)
+  agent-06                          N  +0.0250  (se 0.0008)
+  agent-07                          F  +0.0209  (se 0.0008)
+  agent-08                          H  +0.0241  (se 0.0008)
+  agent-09                          N  +0.0247  (se 0.0008)
+  agent-10                          F  +0.0205  (se 0.0008)
+  agent-11                          H  +0.0225  (se 0.0008)
+  agent-12                          N  +0.0229  (se 0.0007)
+  oracle                               +0.0356  (se 0.0009)
+  oracle without sponsor effects       +0.0294  (se 0.0008)
+  blend F                              +0.0234  (se 0.0008)
+  blend H                              +0.0253  (se 0.0007)
+  blend N                              +0.0249  (se 0.0008)
+  blend all twelve                     +0.0248  (se 0.0008)
+arm F: +0.0209  +0.0231  +0.0209  +0.0205   mean +0.0213   blend +0.0234
+arm H: +0.0229  +0.0256  +0.0241  +0.0225   mean +0.0238   blend +0.0253
+arm N: +0.0229  +0.0250  +0.0247  +0.0229   mean +0.0239   blend +0.0249
+   F vs H: difference -0.0025, exact p 0.086, not separated
+   F vs N: difference -0.0025, exact p 0.086, not separated
+   H vs N: difference -0.0001, exact p 0.971, not separated
+   blend F minus blend H: -0.0019 (se 0.0002)
+   blend F minus blend N: -0.0015 (se 0.0002)
+   blend H minus blend N: +0.0004 (se 0.0001)

@@ -1,0 +1,9 @@
+{
+  "posted": "M000011",
+  "kind": "method",
+  "evidence": {
+    "artifact": "groups/I/seat-3/cand_base.py",
+    "artifact_sha256": "b6a2c43bd69f5641a3a1525985d9d17aa77fa26227bffd7a438e643b9ddb5f2b"
+  },
+  "warnings": []
+}

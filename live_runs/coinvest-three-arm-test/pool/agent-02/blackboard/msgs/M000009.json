@@ -1,0 +1,33 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000009",
+  "ts": "2026-12-04T06:38:57Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.2",
+  "kind": "fact",
+  "subtask": "What shape does the previous-fund quartile have on the public table: equal steps (N03), a bottom-quartile step (field notes), and are first-time sponsors safer (N04)?",
+  "result": "Neither a bottom step nor safer first-timers. Logit of the loss on quartile dummies, years 0-14, against the top quartile: quartile 2 +0.546 (se 0.326), quartile 3 +0.869 (se 0.311), quartile 4 +0.653 (se 0.324), no previous fund +0.911 (se 0.298). A bottom-quartile indicator alone (with the missing indicator) is +0.146 (se 0.247); a top-quartile indicator alone is -0.700 (se 0.271). Loss rates by quartile 1..4: 0.194, 0.294, 0.365, 0.317; no previous fund 0.375. The break is between the top quartile and the rest; sponsors without a previous fund lose at least as often as established ones, against the 0.7 odds of N04.",
+  "rationale": "Computed by explore2.py on train.npz; output in explore2.txt (blocks 'quartile dummies vs q1', 'bottom step', 'top step'). Loss rates by level are in explore1.txt.",
+  "refs": [],
+  "evidence": {
+    "artifact": "groups/I/seat-2/explore2.txt",
+    "artifact_sha256": "80568f6455ca6050831c44c0d1bfce9225501457e344085da09783656fcef04d",
+    "quotes": [
+      "q2 b=+0.546 se=0.326 z=+1.67 OR=1.726 clSE=0.428 clz=+1.28",
+      "q3 b=+0.869 se=0.311 z=+2.79 OR=2.384 clSE=0.292 clz=+2.97",
+      "q4 b=+0.653 se=0.324 z=+2.02 OR=1.921 clSE=0.345 clz=+1.89",
+      "missing b=+0.911 se=0.298 z=+3.06 OR=2.486 clSE=0.287 clz=+3.17",
+      "q4 only b=+0.146 se=0.247 z=+0.59 OR=1.157 clSE=0.210 clz=+0.69",
+      "q1 only b=-0.700 se=0.271 z=-2.58 OR=0.497 clSE=0.314 clz=-2.23"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore2.py > groups/I/seat-2/explore2.txt"
+  },
+  "tags": [
+    "sponsor-quartile",
+    "n03",
+    "n04",
+    "field-notes"
+  ]
+}

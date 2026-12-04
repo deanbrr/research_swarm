@@ -1,0 +1,17 @@
+{
+  "posted": "M000003",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda4.txt",
+    "artifact_sha256": "7b5506275a381d9fce7619a072dab7cfcc51f2cf9cfb9c6dd9280e8e4b10df79",
+    "quotes": [
+      "lev_cyc 0.452 (0.167) z= 2.70",
+      "lev_oth 0.019 (0.124) z= 0.15",
+      "lev_cyc -0.093 (0.045) t= -2.07",
+      "lev_oth -0.014 (0.036) t= -0.39"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda4.py > groups/I/seat-3/eda4.txt"
+  },
+  "warnings": []
+}

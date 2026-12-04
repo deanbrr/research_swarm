@@ -1,0 +1,159 @@
+[
+ {
+  "agent": "I.4 F",
+  "id": "a394ef7a500088b4c",
+  "tool_calls": 63,
+  "by_tool": {
+   "Read": 10,
+   "Bash": 38,
+   "Write": 14,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.2 H",
+  "id": "a3cbe329218b40ac1",
+  "tool_calls": 61,
+  "by_tool": {
+   "Read": 7,
+   "Bash": 46,
+   "Write": 7,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.6 N",
+  "id": "a3f91c71e4ef4db48",
+  "tool_calls": 77,
+  "by_tool": {
+   "Read": 8,
+   "Bash": 47,
+   "Glob": 2,
+   "Write": 19,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.9 N",
+  "id": "a42d19d069d89fa66",
+  "tool_calls": 76,
+  "by_tool": {
+   "Read": 10,
+   "Bash": 43,
+   "Glob": 2,
+   "Write": 14,
+   "Grep": 2,
+   "Edit": 4,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.3 N",
+  "id": "a4e7e886dbc4ec5ec",
+  "tool_calls": 58,
+  "by_tool": {
+   "Read": 8,
+   "Bash": 43,
+   "Glob": 3,
+   "Write": 3,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.8 H",
+  "id": "a6e0691a5a05e393c",
+  "tool_calls": 42,
+  "by_tool": {
+   "Read": 8,
+   "Bash": 31,
+   "Glob": 2,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.10 F",
+  "id": "a6ea37a7bf5bd8648",
+  "tool_calls": 63,
+  "by_tool": {
+   "Read": 8,
+   "Bash": 38,
+   "Write": 8,
+   "Edit": 8,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.1 F",
+  "id": "a808d3d6640e58a89",
+  "tool_calls": 69,
+  "by_tool": {
+   "Read": 7,
+   "Bash": 45,
+   "Write": 15,
+   "Edit": 1,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.12 N",
+  "id": "ab91575b52c40222c",
+  "tool_calls": 64,
+  "by_tool": {
+   "Read": 7,
+   "Bash": 42,
+   "Glob": 2,
+   "Write": 12,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.5 H",
+  "id": "ae19a8cb84469e4af",
+  "tool_calls": 78,
+  "by_tool": {
+   "Read": 9,
+   "Bash": 50,
+   "Glob": 3,
+   "Write": 15,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.7 F",
+  "id": "aec09ef1e547f1fbc",
+  "tool_calls": 70,
+  "by_tool": {
+   "Read": 13,
+   "Bash": 48,
+   "Write": 5,
+   "ToolSearch": 1,
+   "TaskStop": 1,
+   "PowerShell": 1,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ },
+ {
+  "agent": "I.11 H",
+  "id": "aed958f193dcb3ced",
+  "tool_calls": 59,
+  "by_tool": {
+   "Read": 9,
+   "Bash": 42,
+   "Glob": 2,
+   "Write": 5,
+   "StructuredOutput": 1
+  },
+  "hits": []
+ }
+]

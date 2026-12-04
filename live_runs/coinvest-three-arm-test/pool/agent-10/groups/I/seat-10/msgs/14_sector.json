@@ -1,0 +1,21 @@
+{
+ "kind": "result",
+ "author": "I.10",
+ "round": 1,
+ "subtask": "Does a shrunken effect per sector add to the eight note-backed cues, walk-forward on the dev split?",
+ "result": "Yes on dev. Eight sector dummies with a zero-centred prior of sd 0.3 (log-odds scale) added to the eight-cue log-multiple model, E000014: -0.194743 (se 0.008814), AUC 0.6923, against -0.197582 for E000009. Paired difference +0.002839 with year-clustered se 0.001158 (ratio +2.45), ahead in 7 of 10 years. In the full public table the sector dummies give F = 2.74 on (7, 540) in log multiple; with all 570 resolved deals the fitted effects run from -0.406 (consumer staples) and -0.302 (business services) to +0.290 (software) on the log-odds scale. Sector is one of some 25 extra cues looked at in the public table, and the only one that stood out there.",
+ "rationale": "E000014 is the run with the sector effect, E000009 the run without. file:groups/I/seat-10/paired.txt holds the paired difference, file:groups/I/seat-10/explore5.txt the F test and file:groups/I/seat-10/final_state.txt the fitted effects.",
+ "refs": [
+  "E000014",
+  "E000009",
+  "file:groups/I/seat-10/paired.txt",
+  "file:groups/I/seat-10/explore5.txt",
+  "file:groups/I/seat-10/final_state.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000014"
+ },
+ "tags": [
+  "sector"
+ ]
+}

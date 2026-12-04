@@ -1,0 +1,142 @@
+{
+  "id": "E000010",
+  "ts": "2026-12-04T06:33:33Z",
+  "round": 1,
+  "stage": "ind",
+  "seat": "I.6",
+  "purpose": "explore",
+  "split": "train",
+  "split_role": "dev",
+  "cand_id": "bbbedc20eab9",
+  "valid": true,
+  "error": null,
+  "n_units": 374,
+  "health": {
+    "ok": true,
+    "violations": []
+  },
+  "cached_from": null,
+  "runtime_s": 3.447,
+  "public_score": -0.19091379329465566,
+  "score_se": 0.007154707970009609,
+  "public_metrics": {
+    "brier": 0.19091379329465566,
+    "coverage": 1.0,
+    "bad_probability_share": 0.0,
+    "mean_probability": 0.32299419025074116,
+    "n_deals": 374,
+    "n_years": 10
+  },
+  "champion_correlation": {
+    "champion": "f4a76fe15768",
+    "correlation": 0.68418,
+    "max_abs_unit_difference": 0.6041656638600201
+  },
+  "diagnostics": {
+    "log_score": -0.5620748255044579,
+    "auc": 0.700990431425214,
+    "calibration": {
+      "intercept": -0.11247960476089229,
+      "slope": 0.9517830303567701,
+      "expected_calibration_error": 0.03236786663345382,
+      "mean_probability": 0.32299419025074116,
+      "loss_rate": 0.3074866310160428
+    },
+    "reliability": [
+      {
+        "from": 0.0,
+        "to": 0.1,
+        "n": 18,
+        "mean_probability": 0.0782479210248248,
+        "loss_rate": 0.05555555555555555
+      },
+      {
+        "from": 0.1,
+        "to": 0.2,
+        "n": 81,
+        "mean_probability": 0.1543204580991098,
+        "loss_rate": 0.13580246913580246
+      },
+      {
+        "from": 0.2,
+        "to": 0.30000000000000004,
+        "n": 91,
+        "mean_probability": 0.24950501030310443,
+        "loss_rate": 0.25274725274725274
+      },
+      {
+        "from": 0.30000000000000004,
+        "to": 0.4,
+        "n": 70,
+        "mean_probability": 0.34634699920937634,
+        "loss_rate": 0.37142857142857144
+      },
+      {
+        "from": 0.4,
+        "to": 0.5,
+        "n": 56,
+        "mean_probability": 0.44520734128159534,
+        "loss_rate": 0.4107142857142857
+      },
+      {
+        "from": 0.5,
+        "to": 0.6000000000000001,
+        "n": 32,
+        "mean_probability": 0.5429882687010232,
+        "loss_rate": 0.4375
+      },
+      {
+        "from": 0.6000000000000001,
+        "to": 0.7000000000000001,
+        "n": 18,
+        "mean_probability": 0.6520582912593134,
+        "loss_rate": 0.5555555555555556
+      },
+      {
+        "from": 0.7000000000000001,
+        "to": 0.8,
+        "n": 8,
+        "mean_probability": 0.7372345792742361,
+        "loss_rate": 0.875
+      }
+    ],
+    "decisions": [
+      {
+        "decline_at": 0.25,
+        "share_declined": 0.6122994652406417,
+        "loss_rate_accepted": 0.15172413793103448,
+        "loss_rate_declined": 0.40611353711790393,
+        "mean_multiple_accepted": 2.3650344827586203
+      },
+      {
+        "decline_at": 0.35,
+        "share_declined": 0.39037433155080214,
+        "loss_rate_accepted": 0.21929824561403508,
+        "loss_rate_declined": 0.4452054794520548,
+        "mean_multiple_accepted": 2.085657894736842
+      },
+      {
+        "decline_at": 0.5,
+        "share_declined": 0.15508021390374332,
+        "loss_rate_accepted": 0.26582278481012656,
+        "loss_rate_declined": 0.5344827586206896,
+        "mean_multiple_accepted": 1.8891772151898736
+      }
+    ],
+    "brier_by_year": {
+      "5": 0.1977714713111161,
+      "6": 0.1863939235711864,
+      "7": 0.13768555513990136,
+      "8": 0.18405144741042695,
+      "9": 0.19796535026341278,
+      "10": 0.22689825757060508,
+      "11": 0.19040508133235348,
+      "12": 0.22069077267837584,
+      "13": 0.18707030705839323,
+      "14": 0.19057379908811592
+    },
+    "loss_rate_brier": 0.21293860276244675,
+    "note": "over the deals with a usable probability. log_score: mean log-likelihood, probabilities clipped to [1e-6, 1 - 1e-6]. calibration: logistic regression of the outcome on the log-odds of the probability (intercept 0 and slope 1 when calibrated; null when it cannot be fitted); expected_calibration_error over ten equal-width bins. decisions: every deal with a probability at or above decline_at is declined. loss_rate_brier: the Brier score of the constant that equals the loss rate of these deals."
+  },
+  "series_file": "<record>/pool/agent-06/ledger/series/E000010.json"
+}

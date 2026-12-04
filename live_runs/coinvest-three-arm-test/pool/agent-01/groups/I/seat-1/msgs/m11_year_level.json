@@ -1,0 +1,25 @@
+{
+ "kind": "fact",
+ "subtask": "Is the loss rate of a decision year related to anything known at decision time at the level of the year?",
+ "result": "No relation is detectable in 15 resolved years. Correlation of the yearly loss rate with the year's number of deals +0.393, mean price premium -0.425, mean response-days cue +0.381, mean fee terms -0.354, mean entry multiple -0.279, mean sector median multiple -0.200, mean leverage +0.118, calendar index -0.053; the two-sided 5% point for 15 points is 0.51. After the claim cues the yearly residuals have sum of z^2 = 25.5 over 15 years (15 expected without a shared shock), lag-1 autocorrelation -0.469. The year shock is there and nothing at hand predicts it.",
+ "rationale": "Computed by explore7.py (output explore7.txt) and explore3.py (output explore3.txt).",
+ "refs": [
+  "file:groups/I/seat-1/explore7.txt",
+  "file:groups/I/seat-1/explore3.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-1/explore7.txt",
+  "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B explore7.py > explore7.txt",
+  "quotes": [
+   "n_deals  r = +0.393",
+   "price    r = -0.425",
+   "secmed   r = -0.200"
+  ]
+ },
+ "tags": [
+  "year shock",
+  "base rate"
+ ],
+ "author": "I.1",
+ "round": 1
+}

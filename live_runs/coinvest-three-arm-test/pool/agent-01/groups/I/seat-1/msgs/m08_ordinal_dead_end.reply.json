@@ -1,0 +1,15 @@
+{
+  "posted": "M000008",
+  "kind": "dead_end",
+  "evidence": {
+    "artifact": "groups/I/seat-1/cmp_ord_split.txt",
+    "artifact_sha256": "ff8043a368423a6bf093b9bc1bbb465cf4b6e69b2fabd844edf7a0aa029f91f3",
+    "quotes": [
+      "E000012 vs E000010: mean -0.19899 vs -0.20023; diff +0.00124 se_year 0.00191 t +0.65; years>0: 6/10",
+      "E000013 vs E000011: mean -0.19443 vs -0.19473; diff +0.00030 se_year 0.00073 t +0.41; years>0: 7/10"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B cmp.py E000012 E000010 ; cmp.py E000013 E000011 (cmp_ord_split.txt holds these and four more pairings)"
+  },
+  "warnings": []
+}

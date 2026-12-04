@@ -1,0 +1,108 @@
+n 773 keys 34
+known 570 loss rate 0.3140350877192982
+
+-- per year: n, known, loss rate, mean multiple, mean sector_median_multiple, mean entry multiple, mean leverage
+0 42 42 0.167 2.021 12.21 12.61 5.01
+1 33 33 0.364 2.351 13.06 13.83 4.96
+2 42 42 0.429 1.269 11.45 11.47 4.86
+3 39 39 0.231 1.978 10.46 10.9 4.95
+4 40 40 0.45 1.324 10.62 11.21 4.99
+5 31 31 0.226 2.431 10.12 10.05 4.84
+6 42 42 0.476 1.503 11.08 11.29 5.17
+7 37 37 0.162 2.282 11.45 12.18 5.12
+8 41 41 0.366 2.158 10.53 10.69 4.98
+9 45 45 0.289 1.421 11.08 11.56 4.88
+10 35 35 0.314 1.463 10.91 11.08 5.08
+11 40 40 0.35 1.955 11.16 11.56 5.11
+12 28 28 0.179 1.752 13.01 14.62 4.89
+13 39 39 0.308 1.544 11.53 11.43 4.98
+14 36 36 0.333 1.552 12.3 12.59 4.71
+15 38 0 nan nan 11.67 11.41 5.16
+16 40 0 nan nan 12.0 11.74 5.22
+17 37 0 nan nan 9.99 9.31 4.76
+18 38 0 nan nan 9.44 9.64 5.33
+19 50 0 nan nan 9.78 10.06 5.03
+
+-- field summaries
+add_ons                    miss=0.263 min=0.000 p25=1.000 med=2.000 p75=3.000 max=8.000 nuniq=9
+advisor_tier               miss=0.000 min=1.000 p25=2.000 med=2.000 p75=3.000 max=3.000 nuniq=3
+auction_rounds             miss=0.000 min=1.000 p25=1.000 med=2.000 p75=2.000 max=3.000 nuniq=3
+board_seats                miss=0.000 min=0.000 p25=0.000 med=1.000 p75=1.000 max=2.000 nuniq=3
+ceo_tenure                 miss=0.119 min=0.100 p25=3.400 med=6.100 p75=9.800 max=42.700 nuniq=180
+company_age                miss=0.000 min=2.000 p25=14.000 med=22.000 p75=34.000 max=153.000 nuniq=96
+customer_concentration     miss=0.427 min=2.000 p25=9.000 med=14.000 p75=20.000 max=90.000 nuniq=51
+data_room_size             miss=0.000 min=88.000 p25=392.000 med=631.000 p75=978.000 max=5646.000 nuniq=589
+days_to_decide             miss=0.000 min=3.000 p25=11.000 med=15.000 p75=21.000 max=98.000 nuniq=51
+deal_id                    miss=0.000 min=0.000 p25=193.000 med=386.000 p75=579.000 max=772.000 nuniq=773
+deal_to_fund_ratio         miss=0.000 min=0.008 p25=0.041 med=0.059 p75=0.092 max=0.400 nuniq=166
+deck_pages                 miss=0.000 min=15.000 p25=50.000 med=63.000 p75=76.000 max=119.000 nuniq=87
+ebitda_margin              miss=0.035 min=2.000 p25=16.400 med=21.750 p75=26.275 max=45.100 nuniq=287
+employees                  miss=0.000 min=55.000 p25=460.000 med=871.000 p75=1721.000 max=14653.000 nuniq=672
+entry_multiple             miss=0.000 min=5.000 p25=9.100 med=11.000 p75=13.400 max=26.700 nuniq=137
+fee_terms                  miss=0.000 min=0.000 p25=0.000 med=1.000 p75=1.000 max=2.000 nuniq=3
+gp_commitment              miss=0.000 min=0.230 p25=1.340 med=2.070 p75=2.910 max=10.370 nuniq=372
+leverage                   miss=0.000 min=1.700 p25=4.300 med=5.000 p75=5.700 max=8.800 nuniq=58
+loss                       miss=0.263 min=0.000 p25=0.000 med=0.000 p75=1.000 max=1.000 nuniq=2
+management_rollover        miss=0.065 min=0.000 p25=23.000 med=34.000 p75=47.000 max=93.000 nuniq=84
+multiple                   miss=0.263 min=0.120 p25=0.893 med=1.350 p75=2.115 max=20.190 nuniq=274
+outcome_period             miss=0.000 min=-1.000 p25=-1.000 med=38.000 p75=58.000 max=79.000 nuniq=61
+period                     miss=0.000 min=0.000 p25=19.000 med=39.000 p75=61.000 max=79.000 nuniq=80
+quarter                    miss=0.000 min=1.000 p25=2.000 med=3.000 p75=4.000 max=4.000 nuniq=4
+region                     miss=0.000 min=0.000 p25=0.000 med=1.000 p75=2.000 max=2.000 nuniq=3
+response_days              miss=0.316 min=1.000 p25=4.000 med=6.000 p75=10.000 max=46.000 nuniq=34
+revenue_growth             miss=0.052 min=-24.600 p25=1.600 med=7.500 p75=13.500 max=29.900 nuniq=304
+sector                     miss=0.000 min=0.000 p25=2.000 med=3.000 p75=5.000 max=7.000 nuniq=8
+sector_median_multiple     miss=0.000 min=7.200 p25=9.800 med=11.100 p75=12.400 max=14.900 nuniq=66
+site_visits                miss=0.000 min=0.000 p25=0.000 med=1.000 p75=2.000 max=6.000 nuniq=7
+sponsor                    miss=0.000 min=1.000 p25=33.000 med=61.000 p75=89.000 max=125.000 nuniq=106
+sponsor_prior_quartile     miss=0.219 min=1.000 p25=2.000 med=3.000 p75=4.000 max=4.000 nuniq=4
+syndicate_breadth          miss=0.000 min=1.000 p25=2.000 med=3.000 p75=5.000 max=20.000 nuniq=18
+year                       miss=0.000 min=0.000 p25=4.000 med=9.000 p75=15.000 max=19.000 nuniq=20
+
+-- sponsors
+n sponsors 106 deals per sponsor: min/med/max 1 5.0 64
+counts sorted [64, 32, 26, 24, 23, 22, 19, 17, 15, 15, 14, 14, 14, 13, 12, 11, 11, 11, 11, 11, 11, 11, 10, 10, 10, 10, 10, 9, 9, 9, 9, 9, 8, 8, 8, 8, 7, 7, 7, 7]
+sponsor first year hist [27, 11, 9, 8, 3, 5, 3, 3, 4, 3, 1, 3, 4, 5, 7, 2, 2, 2, 2, 2]
+sponsor last year hist [6, 2, 2, 5, 5, 1, 2, 3, 2, 5, 6, 4, 3, 6, 3, 2, 6, 6, 10, 27]
+sponsors whose quartile changes over time 74 of 106
+sponsors whose gp_commitment changes 92
+
+-- categorical loss rates (known only)
+sector 0: n=60 lr=0.433 | 1: n=61 lr=0.344 | 2: n=104 lr=0.365 | 3: n=74 lr=0.176 | 4: n=82 lr=0.354 | 5: n=66 lr=0.273 | 6: n=56 lr=0.304 | 7: n=67 lr=0.254
+region 0: n=232 lr=0.315 | 1: n=181 lr=0.287 | 2: n=157 lr=0.344
+fee_terms 0: n=217 lr=0.290 | 1: n=230 lr=0.348 | 2: n=123 lr=0.293
+auction_rounds 1: n=157 lr=0.268 | 2: n=287 lr=0.317 | 3: n=126 lr=0.365
+advisor_tier 1: n=134 lr=0.321 | 2: n=267 lr=0.337 | 3: n=169 lr=0.272
+board_seats 0: n=266 lr=0.308 | 1: n=243 lr=0.321 | 2: n=61 lr=0.311
+site_visits 0: n=193 lr=0.275 | 1: n=202 lr=0.351 | 2: n=114 lr=0.307 | 3: n=41 lr=0.317 | 4: n=17 lr=0.294 | 5: n=2 lr=1.000 | 6: n=1 lr=0.000
+quarter 1: n=142 lr=0.310 | 2: n=140 lr=0.293 | 3: n=151 lr=0.311 | 4: n=137 lr=0.343
+sponsor_prior_quartile 1: n=108 lr=0.194 | 2: n=102 lr=0.294 | 3: n=115 lr=0.365 | 4: n=101 lr=0.317 | nan: n=144 lr=0.375
+
+-- missingness vs loss
+response_days              missing: n=185 lr=0.227 | present: n=385 lr=0.356
+management_rollover        missing: n=35 lr=0.200 | present: n=535 lr=0.321
+revenue_growth             missing: n=33 lr=0.424 | present: n=537 lr=0.307
+ebitda_margin              missing: n=23 lr=0.217 | present: n=547 lr=0.318
+customer_concentration     missing: n=245 lr=0.302 | present: n=325 lr=0.323
+ceo_tenure                 missing: n=65 lr=0.385 | present: n=505 lr=0.305
+sponsor_prior_quartile     missing: n=144 lr=0.375 | present: n=426 lr=0.293
+
+-- continuous: loss rate by tercile/quintile (known only)
+gp_commitment            [0.23,1.21) n=114 lr=0.404 | [1.21,1.82) n=114 lr=0.333 | [1.82,2.42) n=114 lr=0.333 | [2.42,3.34) n=113 lr=0.310 | [3.34,10.37) n=115 lr=0.191
+response_days            [1.00,4.00) n=67 lr=0.299 | [4.00,5.00) n=38 lr=0.316 | [5.00,8.00) n=121 lr=0.331 | [8.00,12.00) n=81 lr=0.420 | [12.00,46.00) n=78 lr=0.397
+days_to_decide           [3.00,10.00) n=112 lr=0.339 | [10.00,13.00) n=95 lr=0.337 | [13.00,17.00) n=130 lr=0.323 | [17.00,22.00) n=113 lr=0.327 | [22.00,85.00) n=120 lr=0.250
+syndicate_breadth        [1.00,2.00) n=68 lr=0.235 | [2.00,3.00) n=117 lr=0.239 | [3.00,4.00) n=105 lr=0.286 | [4.00,6.00) n=137 lr=0.277 | [6.00,17.00) n=143 lr=0.469
+data_room_size           [88.00,354.40) n=114 lr=0.281 | [354.40,528.00) n=111 lr=0.297 | [528.00,762.40) n=117 lr=0.393 | [762.40,1108.00) n=114 lr=0.272 | [1108.00,4706.00) n=114 lr=0.325
+deck_pages               [15.00,48.80) n=114 lr=0.307 | [48.80,58.00) n=109 lr=0.349 | [58.00,68.00) n=110 lr=0.336 | [68.00,78.00) n=113 lr=0.265 | [78.00,119.00) n=124 lr=0.315
+deal_to_fund_ratio       [0.01,0.04) n=114 lr=0.342 | [0.04,0.05) n=113 lr=0.319 | [0.05,0.07) n=110 lr=0.291 | [0.07,0.10) n=116 lr=0.302 | [0.10,0.40) n=117 lr=0.316
+leverage                 [1.70,4.10) n=102 lr=0.255 | [4.10,4.70) n=116 lr=0.259 | [4.70,5.20) n=114 lr=0.316 | [5.20,5.80) n=109 lr=0.358 | [5.80,8.60) n=129 lr=0.372
+entry_multiple           [5.60,8.98) n=114 lr=0.246 | [8.98,10.50) n=107 lr=0.271 | [10.50,12.30) n=118 lr=0.246 | [12.30,14.20) n=114 lr=0.351 | [14.20,26.70) n=117 lr=0.453
+sector_median_multiple   [7.90,9.60) n=105 lr=0.286 | [9.60,11.06) n=123 lr=0.244 | [11.06,11.80) n=107 lr=0.318 | [11.80,12.90) n=119 lr=0.387 | [12.90,14.90) n=116 lr=0.336
+management_rollover      [0.00,18.00) n=102 lr=0.343 | [18.00,29.00) n=108 lr=0.222 | [29.00,38.00) n=103 lr=0.330 | [38.00,49.20) n=115 lr=0.391 | [49.20,93.00) n=107 lr=0.318
+revenue_growth           [-24.60,-0.28) n=108 lr=0.259 | [-0.28,5.60) n=106 lr=0.368 | [5.60,9.62) n=108 lr=0.333 | [9.62,15.20) n=106 lr=0.321 | [15.20,29.60) n=109 lr=0.257
+ebitda_margin            [2.00,15.40) n=109 lr=0.303 | [15.40,19.60) n=109 lr=0.358 | [19.60,23.60) n=107 lr=0.318 | [23.60,28.30) n=111 lr=0.270 | [28.30,45.10) n=111 lr=0.342
+customer_concentration   [2.00,8.00) n=50 lr=0.280 | [8.00,12.00) n=74 lr=0.338 | [12.00,15.00) n=56 lr=0.321 | [15.00,23.00) n=75 lr=0.347 | [23.00,90.00) n=70 lr=0.314
+ceo_tenure               [0.10,2.90) n=97 lr=0.299 | [2.90,4.90) n=101 lr=0.307 | [4.90,7.10) n=104 lr=0.308 | [7.10,10.40) n=100 lr=0.290 | [10.40,35.80) n=103 lr=0.320
+company_age              [2.00,13.00) n=111 lr=0.315 | [13.00,19.00) n=113 lr=0.265 | [19.00,26.00) n=108 lr=0.380 | [26.00,40.00) n=123 lr=0.350 | [40.00,151.00) n=115 lr=0.261
+employees                [55.00,366.00) n=112 lr=0.357 | [366.00,704.00) n=115 lr=0.270 | [704.00,1099.20) n=115 lr=0.322 | [1099.20,2033.80) n=114 lr=0.325 | [2033.80,14214.00) n=114 lr=0.298
+premium                  [0.56,0.84) n=114 lr=0.228 | [0.84,0.96) n=114 lr=0.289 | [0.96,1.07) n=114 lr=0.246 | [1.07,1.23) n=114 lr=0.395 | [1.23,2.19) n=114 lr=0.412

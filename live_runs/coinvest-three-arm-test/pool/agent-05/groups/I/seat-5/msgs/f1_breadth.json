@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Does syndicate_breadth predict loss within bands of deal_to_fund_ratio (carry-over check for note N02, adverse selection by breadth)?",
+ "result": "Yes, on the 570 labelled public deals. Breadth is unrelated to deal size here: corr(log2 breadth, deal_to_fund_ratio) = -0.011. In each of four deal_to_fund_ratio bands the loss rate at breadth 8+ is above that at breadth 1-2: 0.600 vs 0.130 (ratio below 0.045), 0.381 vs 0.328 (0.045-0.075), 0.667 vs 0.267 (0.075-0.10), 0.600 vs 0.190 (0.10 and above). Cells hold 6 to 67 deals. deal_to_fund_ratio alone shows no gradient above 10% of the fund.",
+ "rationale": "Tabulation by explore2.py, output explore2.txt. Tests the field notes' condition for the same-fund comparison method: breadth must predict within size bands.",
+ "refs": [
+  "file:groups/I/seat-5/explore2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-5/explore2.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore2.py > groups/I/seat-5/explore2.txt",
+  "quotes": [
+   "corr(log2 breadth, dfr) all rows: -0.011",
+   "br 1-2 n=  46 loss=0.130 (se 0.050) | br 3-4 n=  62 loss=0.306 (se 0.059) | br 5-7 n=  46 loss=0.413 (se 0.073) | br 8-99 n=  20 loss=0.600",
+   "br 1-2 n=  67 loss=0.328 (se 0.057) | br 3-4 n=  58 loss=0.276 (se 0.059) | br 5-7 n=  45 loss=0.244 (se 0.064) | br 8-99 n=  21 loss=0.381",
+   "br 1-2 n=  30 loss=0.267 (se 0.081) | br 3-4 n=  31 loss=0.290 (se 0.082) | br 5-7 n=  21 loss=0.381 (se 0.106) | br 8-99 n=   6 loss=0.667",
+   "br 1-2 n=  42 loss=0.190 (se 0.061) | br 3-4 n=  32 loss=0.344 (se 0.084) | br 5-7 n=  28 loss=0.321 (se 0.088) | br 8-99 n=  15 loss=0.600"
+  ]
+ },
+ "tags": [
+  "syndicate_breadth",
+  "N02",
+  "adverse-selection"
+ ]
+}

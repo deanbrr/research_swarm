@@ -1,0 +1,15 @@
+{
+  "posted": "M000010",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-3/eda6.txt",
+    "artifact_sha256": "c510269d05a77a621375f2274f1d9ae54e8d707a89393a6949b34c8ed2b5de7e",
+    "quotes": [
+      "sector ANOVA on OLS residuals: F=2.998 p=0.0043 var_between=0.0116",
+      "sector-year interaction (after sector and year main effects): F=1.150 p=0.1775"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-3/eda6.py > groups/I/seat-3/eda6.txt"
+  },
+  "warnings": []
+}

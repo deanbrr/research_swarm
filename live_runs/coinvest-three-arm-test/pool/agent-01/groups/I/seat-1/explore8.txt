@@ -1,0 +1,9 @@
+claims with leverage split: loglik -321.66
+  resp:+0.110(0.122) noreq:-0.541(0.211) synd:+0.361(0.174) quart:+0.182(0.088) first:+0.282(0.184) price:+0.303(0.086) roll:+0.028(0.041) days:+0.027(0.099) dfr:-0.006(0.155) gp:-0.417(0.118) lev_in:+0.453(0.194) lev_out:+0.020(0.097)
+  + 7 sector dummies: loglik -314.82, LR = 13.68 on 7 df (5% point 14.07, 1% point 18.48)
+  sector coefs vs software: s1:-0.39(0.41) s2:-0.27(0.36) s3:-1.34(0.42) s4:-0.55(0.38) s5:-0.69(0.40) s6:-0.46(0.43) s7:-0.74(0.41)
+  + indicator of N05 sectors only: LR = 0.17 on 1 df
+  + sector 0 indicator alone: coef +0.611 (se_cl 0.325) LR = 4.06 on 1 df (picked after looking: 8 sectors)
+  + sector 3 indicator alone: coef -0.923 (se_cl 0.266) LR = 8.68 on 1 df (picked after looking: 8 sectors)
+  sector 0 loss rate by era: y0-4: 0.38 (n=21) y5-9: 0.67 (n=15) y10-14: 0.33 (n=24)
+  sector 3 loss rate by era: y0-4: 0.21 (n=33) y5-9: 0.17 (n=24) y10-14: 0.12 (n=17)

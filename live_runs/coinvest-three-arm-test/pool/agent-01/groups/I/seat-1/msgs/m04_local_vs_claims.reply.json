@@ -1,0 +1,19 @@
+{
+  "posted": "M000004",
+  "kind": "fact",
+  "evidence": {
+    "artifact": "groups/I/seat-1/explore2.txt",
+    "artifact_sha256": "f1a4960b3e3f1f725d3cdee818c4bbe214ba96315070dfa8f3f3577271dde149",
+    "quotes": [
+      "first N04 local=+0.253 se_cl=0.187 se_model=0.221 claim=-0.357 (local-claim)/se=+3.26 local/se=+1.35",
+      "roll N08 local=+0.032 se_cl=0.038 se_model=0.055 claim=-0.223 (local-claim)/se=+6.68 local/se=+0.83",
+      "days N10 local=-0.006 se_cl=0.096 se_model=0.150 claim=+0.336 (local-claim)/se=-3.59 local/se=-0.06",
+      "dfr N11 local=-0.020 se_cl=0.158 se_model=0.260 claim=+0.470 (local-claim)/se=-3.09 local/se=-0.13",
+      "price N07 local=+0.290 se_cl=0.086 se_model=0.104 claim=+0.336 (local-claim)/se=-0.54 local/se=+3.39",
+      "mean excess (all 11) = 0.0767 -> pooled tau = 0.196"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B explore2.py > explore2.txt"
+  },
+  "warnings": []
+}

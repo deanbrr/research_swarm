@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-12-04T06:22:47Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.11",
+  "kind": "result",
+  "subtask": "Do the research notes beat the running loss rate when each note's slope is cut by the haircut schedule for published effects (no slope estimated)?",
+  "result": "Yes on dev. Same candidate as the face-value one, each note's log odds ratio multiplied by a fixed factor chosen before looking at the outcomes: 0.825 for N01, N03, N07, N09, N11 (large samples), 0.4125 for N04, N05 (narrower or other population), 0.375 for N02, N12 (one small sample), N08 (survey), N10 (uncontrolled comparison). Dev score -0.198789 against the incumbent's -0.217077: paired difference +0.018288, standard error 0.008816 from the ten yearly sums (t 2.07); ahead in 8 of 10 years (behind in year 10 by 0.0134 and year 12 by 0.0452). First half of dev (years 5-9) +0.029115, second half +0.006366. Calibration slope 0.811, AUC 0.678. Against the face-value candidate the only change is the multipliers.",
+  "rationale": "E000005 is the haircut candidate; E000004 the same candidate at face value; E000002 the incumbent's per-deal dev scores. Paired differences from the per-deal score files by cmp.py (cmp_e1e3.txt).",
+  "refs": [
+    "E000005",
+    "E000004",
+    "E000002",
+    "file:groups/I/seat-11/cmp_e1e3.txt",
+    "file:groups/I/seat-11/cand_e2_haircut.py"
+  ],
+  "evidence": {
+    "eval_id": "E000005",
+    "split": "train",
+    "cand_id": "0ec35d006ef9",
+    "valid": true,
+    "score": -0.19878853305105923,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19878853305105923,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.28267612612934984,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "notes",
+    "haircut",
+    "fixed-slopes"
+  ]
+}

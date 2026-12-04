@@ -1,0 +1,26 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Does dropping the decision window (N10) and management rollover (N08) from the loss-probability model cost anything?",
+ "result": "No. Removing both terms from E000008 gives dev AUC 0.7100 and calibration slope 0.984. Paired against E000008: +0.000569, year-clustered se 0.000995. Paired against the incumbent's dev evaluation E000001: +0.027379, year-clustered se 0.013613, ahead in 7 of 10 years.",
+ "rationale": "Scored as E000012. E000008 is the model with both terms; E000001 is the incumbent on the dev split; paired differences in pair_03.txt. M000004 shows both terms absent in the joint logit and M000005 shows why the window looks predictive on its own.",
+ "refs": [
+  "E000012",
+  "E000008",
+  "E000001",
+  "M000004",
+  "M000005",
+  "file:groups/I/seat-5/pair_03.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000012"
+ },
+ "tags": [
+  "days_to_decide",
+  "management_rollover",
+  "N08",
+  "N10",
+  "ablation"
+ ]
+}

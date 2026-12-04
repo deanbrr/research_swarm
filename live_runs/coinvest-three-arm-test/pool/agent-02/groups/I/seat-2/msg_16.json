@@ -1,0 +1,35 @@
+{
+ "kind": "result",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "Finalist of seat I.2 on the selection split: walk-forward Bayesian logit on the deal-term and sponsor notes that survived the public-table check, with sector effects and sponsor deal flow, blended with the running loss rate.",
+ "result": "finalist.py (cand 829a76719fe6): no fit(); at every decision quarter a MAP logit with normal priors is refitted on the outcomes known so far (Laplace predictive correction), and the answer is rate + 0.85 (p - rate), rate = loss rate of the known outcomes. Terms and prior means in log-odds: response time per doubling +0.405 and no request -0.431 (N01, N09 as stated); syndicate breadth per doubling +0.30 (N02, stated +0.916); previous-fund quartile linear, bottom against top +0.60 (N03); no previous fund 0 (N04, stated -0.357); leverage per turn inside sectors 1, 4, 6 only +0.405 (N05); entry multiple over sector median per 25% +0.336 (N07); GP commitment per doubling -0.30 (N12, stated -0.799); eight sector effects and log1p(offers of the same sponsor in the previous 8 quarters), both centred on 0. Not used: N06 (known only after the decision), N08, N10, N11. Selection split, look 1 of 2: coarse score -0.1932977423 against the incumbent's -0.2132940604 (bucket step 0.006665), beats_incumbent_by_one_paired_se true, both health gates passed, 480 deals. Dev (E000015): -0.18977 (se 0.00888); paired against the incumbent's dev series +0.02731, se 0.01209 from yearly sums (t +2.26); by decision year 5:+0.0055 6:+0.0944 7:+0.0168 8:+0.0552 9:+0.0087 10:-0.0040 11:+0.0434 12:-0.0431 13:+0.0299 14:+0.0344. The second selection look was not used.",
+ "rationale": "The finalist rests on the research notes that survived the check on the public table and walk-forward (N01, N02, N03, N07, N09, N12, used as priors of a logit refitted every quarter), read through the field notes on deal terms and sponsor record: leverage counts inside the cyclical sectors only and first-time sponsors are not safer. The field notes' bottom-quartile step, price sign reversal, sponsor loss record and credit-cycle shift failed here and are left out. E000016 is the selection evaluation; E000015 the same file on dev, with per-deal scores identical to E000012 (the template build). M000003, M000004: weighted notes and what the prior sizes buy. M000008, M000009: public-table checks of the notes and of the quartile shape. M000013: leverage by sector group. M000014: N11 fails. M000006, M000007: sector effects and sponsor deal flow. M000015: the blend. M000010, M000011: sponsor record and year level carry nothing. M000012: the pruned model and its in-sample caution.",
+ "refs": [
+  "E000016",
+  "E000015",
+  "E000012",
+  "M000003",
+  "M000004",
+  "M000006",
+  "M000007",
+  "M000008",
+  "M000009",
+  "M000010",
+  "M000011",
+  "M000012",
+  "M000013",
+  "M000014",
+  "M000015"
+ ],
+ "evidence": {
+  "eval_id": "E000016"
+ },
+ "tags": [
+  "finalist",
+  "selection",
+  "bayesian-logit",
+  "deal-terms",
+  "sponsor-record"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "fact",
+ "author": "I.7",
+ "round": 1,
+ "subtask": "Is there a persistent sponsor or sector component in the realised multiple once decision year and the note cues are taken out?",
+ "result": "570 resolved public deals, residual of log(multiple) on decision-year effects and the 12 note-coded cues. Between-sponsor F (82 sponsors with at least 2 resolved deals, 556 deals) 1.108; label-permutation null mean 1.004, 95th percentile 1.316; F exceeds 1473 of 2000 permutations. Between-sector F (8 sectors) 2.840; null 95th percentile 1.985; exceeds 1981 of 2000. For the loss flag itself: sponsor F 1.183 (1707 of 2000), sector F 1.949 (1882 of 2000). Sponsor mean residuals in even against odd decision years (27 sponsors with at least 3 deals in each half) correlate +0.039 for log multiple and +0.205 for loss. In-sample description, one look per family; sector was one of about 20 families screened (M000006).",
+ "rationale": "explore7.py on train.npz; output in explore7.txt. Used with M000006 and the sponsor null to leave both effects out.",
+ "refs": [
+  "M000006",
+  "file:groups/I/seat-7/explore7.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-7/explore7.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-7/explore7.py",
+  "quotes": [
+   "log multiple  by sponsor : F=1.108 over 82 groups, 556 deals ; permutation null mean 1.004 p95 1.316 ; F exceeds 1473 of 2000",
+   "log multiple  by sector  : F=2.840 over 8 groups, 570 deals ; permutation null mean 1.001 p95 1.985 ; F exceeds 1981 of 2000",
+   "loss (0/1)    by sponsor : F=1.183 over 82 groups, 556 deals ; permutation null mean 1.009 p95 1.315 ; F exceeds 1707 of 2000",
+   "sponsors with >=3 resolved deals in even and in odd years: 27 ; correlation of their mean log-multiple residuals between the two halves: +0.039"
+  ]
+ },
+ "tags": [
+  "sponsor",
+  "sector",
+  "multiple"
+ ]
+}

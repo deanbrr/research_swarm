@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-12-04T06:40:22Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.1",
+  "kind": "result",
+  "subtask": "Does centring the per-quarter penalised logistic refit on the published claims (single-source prior, variance s^2 + 2 tau^2) beat the same refit centred on zero?",
+  "result": "Posterior-mode logistic refit each quarter on resolved history, independent normal priors centred on the shrunk claims, tau by provenance .25 (N01 N03 N07 N11) / .35 (N09 N10 N05) / .5 (N04 N08 N02 N12). Against the identical refit with the same variances centred on zero (E000006), paired on dev: +0.00492 per deal, year-clustered se 0.00287, 8 of 10 years; first five dev years +0.00924, last five +0.00016. Against the incumbent: +0.01343, se 0.01170, 6 of 10 years. Calibration slope 0.66. So the centring helps while resolved outcomes are few (17 to about 200) and stops mattering once there are a few hundred.",
+  "rationale": "Scored as E000004. E000006 is the zero-centred control, E000001 the incumbent; cmp_e1e2e3.txt has the paired differences by year from the evaluator's series files.",
+  "refs": [
+    "E000004",
+    "E000006",
+    "E000001",
+    "file:groups/I/seat-1/cmp_e1e2e3.txt",
+    "file:groups/I/seat-1/cands/e3_claims_wf.py"
+  ],
+  "evidence": {
+    "eval_id": "E000004",
+    "split": "train",
+    "cand_id": "7d4fa4660c0a",
+    "valid": true,
+    "score": -0.2036487958819812,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.2036487958819812,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.2955151503410675,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "claims",
+    "map prior",
+    "walk-forward"
+  ]
+}

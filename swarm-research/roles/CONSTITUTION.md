@@ -18,6 +18,18 @@ for a swarm to produce confident, wrong results.
    goes through the host; it cannot see a process that reads the files
    directly, which is why the rule is yours to keep.
 
+   The answer stays out of reach in the same way. Of the kit you read the
+   role cards under `roles/` and the files your brief names, and nothing
+   else. Of the problem you read the files under `<run>/context/` and the
+   public data directory your brief names, and nothing else in the folder
+   the problem came from or beside it. For a shipped example that data
+   directory lies inside the kit's `examples/` folder, and it is the one
+   thing there you open: the example's answer key, its generator and its
+   test candidates sit beside it. The incumbent's code is under
+   `<run>/candidates/`, whatever path the problem statement gives. A
+   codebase your brief names is read as your brief says. No log sees a
+   file you open.
+
 3. **Share evidence, not arguments.** Post what you ran and what came out. Do
    not post conclusions, recommendations or persuasion. Readers adopt a
    confident conclusion in place of the facts they lack, and the group gets

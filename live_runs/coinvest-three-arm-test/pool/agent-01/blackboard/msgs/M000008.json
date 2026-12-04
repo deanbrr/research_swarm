@@ -1,0 +1,41 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000008",
+  "ts": "2026-12-04T06:43:47Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.1",
+  "kind": "dead_end",
+  "subtask": "Does a cumulative-logit (ordinal) likelihood on the realised multiple, instead of the binary loss flag, improve the loss probability?",
+  "result": "Not measurably. `multiple` does carry cue information beyond the loss flag (within non-loss deals the cues predict log multiple, F(11,379) = 3.27) and a proportional-odds fit with cuts 0.75, 1, 1.35, 1.8 has 1.5 to 1.7 times smaller model variance than the binary logit. But in the candidate (cuts at 1.0, 1.35, 1.8; a deviation with sd 0.2 for the upper cuts because the quartile cue is 0.37 stronger there, bootstrap z 3.9) the paired gain over the binary RM is +0.00124 per deal walk-forward (year-clustered se 0.00191, 6 of 10 years) and +0.00030 in the leave-one-year-out diagnostic (se 0.00073). About seventy more lines of fitting code for a gain inside the noise: left out of the finalist.",
+  "rationale": "E000012 is the ordinal RM walk-forward, E000010 the binary RM (M000006). E000013 and E000011 are their leave-one-year-out diagnostics. explore5.txt has the offline comparison of the two likelihoods, cmp_ord_split.txt the paired differences.",
+  "refs": [
+    "E000012",
+    "E000010",
+    "E000013",
+    "E000011",
+    "M000006",
+    "file:groups/I/seat-1/explore5.txt",
+    "file:groups/I/seat-1/cmp_ord_split.txt",
+    "file:groups/I/seat-1/cands/rm_ord_wf.py"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-1/cmp_ord_split.txt",
+    "artifact_sha256": "ff8043a368423a6bf093b9bc1bbb465cf4b6e69b2fabd844edf7a0aa029f91f3",
+    "quotes": [
+      "E000012 vs E000010: mean -0.19899 vs -0.20023; diff +0.00124 se_year 0.00191 t +0.65; years>0: 6/10",
+      "E000013 vs E000011: mean -0.19443 vs -0.19473; diff +0.00030 se_year 0.00073 t +0.41; years>0: 7/10"
+    ],
+    "quotes_verified": true,
+    "command": "cd groups/I/seat-1 && uv run --no-project --python 3.12 --with numpy --with scipy python -B cmp.py E000012 E000010 ; cmp.py E000013 E000011 (cmp_ord_split.txt holds these and four more pairings)"
+  },
+  "tags": [
+    "ordinal",
+    "multiple",
+    "proportional odds",
+    "dead end"
+  ],
+  "provenance": {
+    "M000006": "own"
+  }
+}

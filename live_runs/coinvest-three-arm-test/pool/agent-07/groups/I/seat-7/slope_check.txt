@@ -1,0 +1,16 @@
+== walk-forward, decision years 5-14, n=374 ==
+five large-sample notes at face value, a=1 (E000005)       slope b=+0.830 (cluster se 0.219)  mean d^2=0.01329  damping factor a: min 1.00 max 1.00
+all 11 notes at face value, a=1 (E000007)                  slope b=+0.530 (cluster se 0.150)  mean d^2=0.05674  damping factor a: min 1.00 max 1.00
+notes as priors + data, a=1 (E000006)                      slope b=+0.750 (cluster se 0.178)  mean d^2=0.03671  damping factor a: min 1.00 max 1.00
+notes as priors + data, LOYO damping (E000004)             slope b=+0.898 (cluster se 0.242)  mean d^2=0.02390  damping factor a: min 0.66 max 1.00
+prior mean 0 + data, LOYO damping (E000008)                slope b=+0.876 (cluster se 0.249)  mean d^2=0.00989  damping factor a: min 0.65 max 1.00
+small-sample notes halved, 0.9 x LOYO damping (E000009)    slope b=+1.145 (cluster se 0.262)  mean d^2=0.01548  damping factor a: min 0.67 max 1.00
+   yearly sum of d: -1.14 -0.02 -0.04 +1.43 -0.44 -0.34 +0.39 +1.09 -0.04 -0.42
+== leave three years out, n=570 ==
+five large-sample notes at face value, a=1 (E000005)       slope b=+0.770 (cluster se 0.144)  mean d^2=0.01467  damping factor a: min 1.00 max 1.00
+all 11 notes at face value, a=1 (E000007)                  slope b=+0.479 (cluster se 0.107)  mean d^2=0.06021  damping factor a: min 1.00 max 1.00
+notes as priors + data, a=1 (E000006)                      slope b=+0.781 (cluster se 0.147)  mean d^2=0.02872  damping factor a: min 1.00 max 1.00
+notes as priors + data, LOYO damping (E000004)             slope b=+0.927 (cluster se 0.184)  mean d^2=0.01929  damping factor a: min 0.73 max 0.85
+prior mean 0 + data, LOYO damping (E000008)                slope b=+1.014 (cluster se 0.222)  mean d^2=0.01348  damping factor a: min 0.91 max 1.00
+small-sample notes halved, 0.9 x LOYO damping (E000009)    slope b=+1.039 (cluster se 0.203)  mean d^2=0.01509  damping factor a: min 0.75 max 0.88
+   yearly sum of d: -0.66 +0.65 +0.20 -1.71 +0.89 -0.97 -0.95 -0.37 +0.94 -1.06 -0.05 +0.42 +0.45 +0.08 -0.20

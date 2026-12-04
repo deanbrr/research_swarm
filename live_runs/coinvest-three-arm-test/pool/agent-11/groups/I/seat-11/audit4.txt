@@ -1,0 +1,45 @@
+n 570 ; base model = note signals + year dummies ; residual sd 0.6466
+
+== quartile bins of each remaining field (missing = own bin), F-test on residual log multiple
+fee_terms                          df 2  F 1.39  p 0.2491
+auction_rounds                     df 2  F 2.09  p 0.1242
+advisor_tier                       df 2  F 0.41  p 0.6661
+data_room_size                     df 3  F 0.39  p 0.7612
+deck_pages                         df 3  F 0.46  p 0.7130
+site_visits                        df 2  F 0.03  p 0.9665
+board_seats                        df 2  F 0.82  p 0.4416
+revenue_growth                     df 4  F 0.76  p 0.5545
+ebitda_margin                      df 4  F 2.67  p 0.0314
+customer_concentration             df 4  F 0.84  p 0.4997
+ceo_tenure                         df 4  F 0.90  p 0.4657
+company_age                        df 3  F 1.03  p 0.3811
+employees                          df 3  F 2.29  p 0.0778
+region                             df 2  F 0.14  p 0.8692
+sector                             df 7  F 2.74  p 0.0084
+quarter                            df 3  F 1.46  p 0.2238
+entry_multiple                     df 3  F 0.75  p 0.5253
+sector_median_multiple             df 3  F 1.86  p 0.1358
+deal_to_fund_ratio                 df 3  F 0.28  p 0.8403
+leverage                           df 3  F 0.33  p 0.8002
+gp_commitment                      df 3  F 1.21  p 0.3054
+syndicate_breadth                  df 3  F 0.85  p 0.4673
+days_to_decide                     df 3  F 0.38  p 0.7681
+response_days                      df 3  F 0.61  p 0.6089
+management_rollover                df 4  F 0.93  p 0.4456
+
+== leverage by the sectors of note N05 (industrials, consumer discretionary, energy and materials)
+leverage x cyclical                df 1  F 0.89  p 0.3456
+leverage x cyclical + cyclical     df 2  F 2.26  p 0.1057
+  OLS: leverage (other sectors) -0.0275 ; extra in cyclical -0.0575 ; cyclical level -0.1117
+
+== sponsor record known at the decision quarter (residual of log multiple from note model, no year dummies)
+sponsor past mean residual (k=2)   df 1  F 0.01  p 0.9420
+  slope +0.016 ; sd of feature 0.1255 ; deals with any record 211
+sponsor past mean residual (k=5)   df 1  F 0.19  p 0.6612
+  slope +0.152 ; sd of feature 0.0798 ; deals with any record 211
+log1p(deals offered by sponsor)    df 1  F 0.38  p 0.5400
+  slope -0.0244
+sponsor's first offer              df 1  F 0.72  p 0.3975
+
+== latent single index? logit of loss on the OLS index, then add the signals
+loglik: index only (2 par) -326.040 ; all 11 signals free (12 par) -323.936 ; LR 4.21 on 10 df ; index coefficient -2.715

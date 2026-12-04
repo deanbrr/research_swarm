@@ -1,0 +1,31 @@
+year count adj_level d_adj  loss_rate mean_logmult
+0 42 +1.16 +nan 0.167 +0.457
+1 33 +2.15 +0.99 0.364 +0.235
+2 42 +0.60 -1.54 0.429 -0.007
+3 39 -0.35 -0.95 0.231 +0.448
+4 40 -0.47 -0.12 0.450 +0.075
+5 31 -0.81 -0.34 0.226 +0.571
+6 42 -0.20 +0.61 0.476 +0.177
+7 37 +0.29 +0.48 0.162 +0.632
+8 41 -0.38 -0.66 0.366 +0.358
+9 45 +0.00 +0.38 0.289 +0.232
+10 35 -0.35 -0.35 0.314 +0.229
+11 40 +0.04 +0.40 0.350 +0.348
+12 28 +1.55 +1.51 0.179 +0.387
+13 39 +0.56 -0.99 0.308 +0.295
+14 36 +0.77 +0.21 0.333 +0.242
+15 38 +0.46 -0.31 pending
+16 40 +0.76 +0.30 pending
+17 37 -1.37 -2.13 pending
+18 38 -1.72 -0.35 pending
+19 50 -1.77 -0.05 pending
+deal count                       corr with year loss rate +0.393 (p=0.148); with year mean log multiple -0.359 (p=0.189); n=15
+market level (sector-adjusted)   corr with year loss rate -0.196 (p=0.484); with year mean log multiple -0.076 (p=0.789); n=15
+change in market level           corr with year loss rate -0.219 (p=0.452); with year mean log multiple +0.207 (p=0.478); n=14
+mean leverage                    corr with year loss rate +0.118 (p=0.675); with year mean log multiple +0.126 (p=0.655); n=15
+mean log2 syndicate              corr with year loss rate +0.202 (p=0.470); with year mean log multiple -0.220 (p=0.431); n=15
+autocorrelation of year mean log multiple at lag 1: -0.453 (n=14)
+autocorrelation of year mean log multiple at lag 2: +0.295 (n=13)
+autocorrelation of year mean log multiple at lag 3: -0.436 (n=12)
+autocorrelation of year mean log multiple at lag 5: -0.100 (n=10)
+autocorrelation of year mean log multiple at lag 6: -0.255 (n=9)

@@ -1,0 +1,39 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000002",
+  "ts": "2026-12-04T06:28:22Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.12",
+  "kind": "result",
+  "subtask": "Does a walk-forward MAP logistic model with Gaussian priors centred on discounted research notes beat the running loss rate?",
+  "result": "cand_L1.py: logistic model of loss refitted at every quarter on the outcomes known in `history` (no fit()), ten note features plus eight shrunk sector effects. Prior means: N01, N03, N05 (sectors 1/4/6), N07, N09 at face value; N02 and N12 halved; N05 halved outside its sample sectors; N04 set to 0; N11 at 0.75; N08, N10 left out. Dev: beats the incumbent's dev evaluation E000001 in 7 of 10 decision years (paired gain per year from +0.100 in year 6 to -0.059 in year 12).",
+  "rationale": "Scored as E000004. E000001 is the incumbent on the dev split (host's evaluation), used for the paired by-year comparison computed with pairdiff.py from the evaluator's per-deal series.",
+  "refs": [
+    "E000004",
+    "E000001",
+    "file:groups/I/seat-12/cand_L1.py"
+  ],
+  "evidence": {
+    "eval_id": "E000004",
+    "split": "train",
+    "cand_id": "939b0f835867",
+    "valid": true,
+    "score": -0.19179384379901546,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19179384379901546,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.30391143251616487,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "map-logit",
+    "note-priors",
+    "walk-forward"
+  ]
+}

@@ -1,0 +1,21 @@
+held-out log-likelihood per deal (higher is better), leave one decision year out, 570 deals, 15 folds
+intercept only                 mean loglik -0.62565   minus c03 -0.04332 (year-clustered se 0.02117)
+trusted notes fixed            mean loglik -0.57967   minus c03 +0.00266 (year-clustered se 0.00465)
+map sd x0.5                    mean loglik -0.58100   minus c03 +0.00132 (year-clustered se 0.00187)
+map sd x1 (c03)                mean loglik -0.58232   minus c03 +0.00000 (year-clustered se 0.00000)
+map sd x2                      mean loglik -0.58438   minus c03 -0.00206 (year-clustered se 0.00159)
+map sd x4                      mean loglik -0.58607   minus c03 -0.00374 (year-clustered se 0.00236)
+map sd x1 + trust scale 0.3    mean loglik -0.58238   minus c03 -0.00006 (year-clustered se 0.00115)
+map sd x1 + trust scale 0.6    mean loglik -0.58252   minus c03 -0.00019 (year-clustered se 0.00151)
+data only sd 0.5 (c04)         mean loglik -0.58658   minus c03 -0.00426 (year-clustered se 0.00310)
+ordinal 0.8/1/1.25 sd x1       mean loglik -0.58145   minus c03 +0.00088 (year-clustered se 0.00198)
+ordinal 0.8/1/1.25 sd x2       mean loglik -0.58241   minus c03 -0.00009 (year-clustered se 0.00204)
+ordinal 0.6..1.6 sd x1         mean loglik -0.58052   minus c03 +0.00180 (year-clustered se 0.00187)
+ordinal 0.6..3.0 sd x1         mean loglik -0.57997   minus c03 +0.00235 (year-clustered se 0.00231)
+
+full-table posterior modes (all 570 deals)
+map sd x1 (c03)                a=-1.128 resp_log2=+0.237 resp_missing=-0.464 synd_log2=+0.351 quart_lin=+0.723 first_time=+0.194 lev_cyc=+0.428 lev_other=+0.041 prem_25=+0.322 dtf_hinge=+0.298 gp_log2=-0.428
+map sd x2                      a=-1.103 resp_log2=+0.160 resp_missing=-0.504 synd_log2=+0.358 quart_lin=+0.641 first_time=+0.253 lev_cyc=+0.442 lev_other=+0.025 prem_25=+0.319 dtf_hinge=+0.142 gp_log2=-0.425
+map sd x1 + trust scale 0.3    a=-1.121 resp_log2=+0.209 resp_missing=-0.417 synd_log2=+0.348 quart_lin=+0.629 first_time=+0.198 lev_cyc=+0.392 lev_other=+0.039 prem_25=+0.303 dtf_hinge=+0.248 gp_log2=-0.416
+ordinal 0.8/1/1.25 sd x1       a=-1.125 resp_log2=+0.304 resp_missing=-0.503 synd_log2=+0.362 quart_lin=+0.796 first_time=+0.142 lev_cyc=+0.394 lev_other=+0.139 prem_25=+0.304 dtf_hinge=+0.284 gp_log2=-0.387
+ordinal 0.6..3.0 sd x1         a=-1.136 resp_log2=+0.277 resp_missing=-0.503 synd_log2=+0.357 quart_lin=+0.880 first_time=+0.152 lev_cyc=+0.338 lev_other=+0.068 prem_25=+0.342 dtf_hinge=+0.286 gp_log2=-0.323

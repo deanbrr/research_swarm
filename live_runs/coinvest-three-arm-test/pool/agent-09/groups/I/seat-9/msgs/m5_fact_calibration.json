@@ -1,0 +1,25 @@
+{
+ "kind": "fact",
+ "author": "I.9",
+ "round": 1,
+ "subtask": "Are the probabilities of the note-prior regressions calibrated on held-out decision years of the public table?",
+ "result": "Leave-one-decision-year-out fits on the 570 known deals, then a logistic regression of the held-out losses on the held-out log-odds (slope 1 when calibrated). Binary logit with note priors: slope 0.807 (se 0.123), mean probability 0.314 against a loss rate of 0.314. Slopes fixed at the trusted notes: 0.763 (se 0.112). Ordinal version with seven cuts: 0.853 (se 0.128). Every variant is below 1 by 1.2 to 2.1 standard errors: the probabilities are somewhat too spread, which fits the joint fit of M000001, where response days (N01) and the deal-to-fund hinge (N11) come out below their notes. The variants share the same 570 outcomes, so these are not independent confirmations.",
+ "rationale": "Computed by explore9.py on train.npz; output in explore9.txt. Standard errors come from the inverse Hessian of the calibration fit and ignore clustering by decision year. M000001 is the joint fit referred to.",
+ "refs": [
+  "M000001",
+  "file:groups/I/seat-9/explore9.py"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-9/explore9.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-9/explore9.py",
+  "quotes": [
+   "binary sd x1 (c03)   held-out loglik -0.58232  calibration intercept -0.137 slope 0.807 (se 0.123)  mean p 0.314 vs loss rate 0.314",
+   "binary fixed         held-out loglik -0.57967  calibration intercept -0.169 slope 0.763 (se 0.112)  mean p 0.315 vs loss rate 0.314",
+   "ord7 q-step x1       held-out loglik -0.57962  calibration intercept -0.091 slope 0.853 (se 0.128)  mean p 0.311 vs loss rate 0.314"
+  ]
+ },
+ "tags": [
+  "calibration",
+  "leave-one-year-out"
+ ]
+}

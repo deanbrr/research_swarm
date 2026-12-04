@@ -1,0 +1,38 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000010",
+  "ts": "2026-12-04T06:45:38Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.11",
+  "kind": "fact",
+  "subtask": "Which of the research notes hold on the 570 known outcomes of the public table, and at what size against the stated odds ratio?",
+  "result": "Joint logistic regression of loss on the eleven usable note signals, each on its note's scale (slope, standard error, then the note's stated log odds ratio). Hold near the stated size: N07 entry premium +0.290 (0.104) against +0.336; N03 prior quartile +0.558 (0.308) against +0.788; N09 no request -0.556 (0.223) against -0.431. Right sign at about half or less: N02 syndicate +0.369 (0.113) against +0.916; N12 GP commitment -0.423 (0.113) against -0.799; N05 leverage +0.180 (0.099) against +0.405; N01 response days +0.118 (0.134) against +0.405. Not visible: N08 rollover +0.032 (0.055) against -0.223; N10 decision window -0.006 (0.150) against +0.336 (alone it is +0.232 (0.120): it is correlated +0.454 with N01 and +0.344 with N02); N11 deal share of fund -0.020 (0.260) against +0.470. Wrong sign: N04 first-time sponsors +0.532 (0.276) against the top quartile, where the note says -0.357 against established sponsors (loss rate 0.375 first-time, 0.293 established). N06 is not usable: add_ons is recorded after the decision. Likelihood ratio of the joint model 61.54 on 11 df. Of 25 other decision-time fields tested on the residual of log multiple, none passes a Bonferroni threshold (smallest p: sector 0.0084).",
+  "rationale": "audit2.py fits the joint model (output audit2.txt); audit1.txt holds the one-signal fits and the two halves; audit4.txt the test of the remaining fields.",
+  "refs": [
+    "file:groups/I/seat-11/audit2.txt",
+    "file:groups/I/seat-11/audit1.txt",
+    "file:groups/I/seat-11/audit4.txt"
+  ],
+  "evidence": {
+    "artifact": "groups/I/seat-11/audit2.txt",
+    "artifact_sha256": "cc36f4755a62c3aaac835a1c84d624cb30b6b8a7ca91d0fe08bca0d72db7b3e9",
+    "quotes": [
+      "N01 log2(resp/6)*asked b +0.118 (0.134) z +0.87 | note +0.405",
+      "N02 log2(synd/2) b +0.369 (0.113) z +3.26 | note +0.916",
+      "N04 first-time b +0.532 (0.276) z +1.92 | note -0.357",
+      "N07 log(prem)/log1.25 b +0.290 (0.104) z +2.80 | note +0.336",
+      "N08 rollover/10 (nan->mean) b +0.032 (0.055) z +0.58 | note -0.223",
+      "N10 -log2(days/15) b -0.006 (0.150) z -0.04 | note +0.336",
+      "N11 clip(ratio) b -0.020 (0.260) z -0.08 | note +0.470",
+      "N12 log2(gp/2) b -0.423 (0.113) z -3.73 | note -0.799"
+    ],
+    "quotes_verified": true,
+    "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B audit2.py <problem>/data/public/train.npz"
+  },
+  "tags": [
+    "notes",
+    "public-table",
+    "audit"
+  ]
+}

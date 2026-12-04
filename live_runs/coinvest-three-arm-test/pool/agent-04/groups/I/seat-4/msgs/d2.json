@@ -1,0 +1,6 @@
+{"kind": "dead_end", "author": "I.4", "round": 1,
+ "subtask": "Do the cues that no research note mentions (fees, auction rounds, data room, growth, margin, concentration, tenure, age, head count, region) add anything when shrunk toward zero?",
+ "result": "No. Adding 22 un-noted cues to candidate v1, each with a zero prior worth 300 deals, lowers the dev score from -0.191710 to -0.193118: paired difference -0.001408, year-clustered se 0.001476 (t -0.95); years 10-14 -0.002533. AUC falls from 0.7009 to 0.6909. REML on the 570 resolved public deals puts the common variance of these cues at zero (every positive ratio lowers the likelihood).",
+ "rationale": "E000010 is v1 with the un-noted cues, E000004 is v1. explore3.txt section A holds the REML profile.",
+ "refs": ["E000010", "E000004", "file:groups/I/seat-4/explore3.txt", "file:groups/I/seat-4/paired_abl2.txt"],
+ "evidence": {"eval_id": "E000010"}, "tags": ["un-noted-cues", "ridge", "noise-features"]}

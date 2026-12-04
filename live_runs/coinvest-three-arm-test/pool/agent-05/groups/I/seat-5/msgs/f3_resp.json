@@ -1,0 +1,29 @@
+{
+ "kind": "fact",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Is response_days better read against the sponsor's own earlier norm than in absolute days (disclosure-timing check for note N01), and what does 'no request' show (N09)?",
+ "result": "The sponsor's own norm adds nothing. On the 219 labelled deals whose sponsor had two or more earlier answers, loss correlates 0.142 with log2(days/6), 0.125 with log2(days / the sponsor's earlier median) and -0.013 with the sponsor's earlier median itself. Sponsors have no stable norm: the sd of log2 days is 0.859 within sponsors against 0.979 overall. Deals with no request lose 0.227 (n=185) against 0.356 with a request (n=385).",
+ "rationale": "Tabulation by explore2.py, output explore2.txt. The field notes' disclosure-timing method asks for delay against the sponsor's own usual date; that reading does not improve on absolute days here.",
+ "refs": [
+  "file:groups/I/seat-5/explore2.txt"
+ ],
+ "evidence": {
+  "artifact": "groups/I/seat-5/explore2.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-5/explore2.py > groups/I/seat-5/explore2.txt",
+  "quotes": [
+   "corr(loss, log2(days/6)) on those rows: 0.142",
+   "corr(loss, log2(days/own earlier median)) on those rows: 0.125",
+   "corr(loss, log2(own earlier median/6)) on those rows: -0.013",
+   "no request: n= 185 loss=0.227",
+   "request   : n= 385 loss=0.356",
+   "mean within-sponsor sd of log2 days (sponsors with >=4 answers, n=55): 0.859"
+  ]
+ },
+ "tags": [
+  "response_days",
+  "N01",
+  "N09",
+  "disclosure-timing"
+ ]
+}

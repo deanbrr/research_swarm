@@ -1,0 +1,49 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000006",
+  "ts": "2026-12-04T06:30:08Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.11",
+  "kind": "dead_end",
+  "subtask": "Does learning the slopes from the continuous outcome (log of the five-year multiple) instead of the binary loss improve a note-prior model walk-forward on dev?",
+  "result": "No. On the 570 known outcomes the loss is well described as [log multiple < 0] around one index (logit of loss on the least-squares index of log multiple: log-likelihood -326.040 with 2 parameters against -323.936 with all 11 note signals free, LR 4.21 on 10 df; index coefficient -2.715), and the least-squares t-statistics are as large or larger than the logit z (N03 -4.06 against 1.81). But a candidate that learns the slopes from log multiple with a logistic-noise likelihood, same prior and clamp as the binary version, scores -0.199010 on dev: -0.000217 against the binary version (se 0.000688) and -0.000221 against the fixed haircut slopes (se 0.000884).",
+  "rationale": "E000009 is the continuous-outcome candidate, E000008 its binary twin (M000005), E000005 the fixed haircut slopes (M000002). audit4.txt holds the one-index test, audit3.txt the least-squares fit; differences in cmp_e6_vs_e5.txt and cmp_e6_vs_e2.txt.",
+  "refs": [
+    "E000009",
+    "E000008",
+    "E000005",
+    "M000005",
+    "M000002",
+    "file:groups/I/seat-11/audit4.txt",
+    "file:groups/I/seat-11/audit3.txt",
+    "file:groups/I/seat-11/cmp_e6_vs_e5.txt",
+    "file:groups/I/seat-11/cmp_e6_vs_e2.txt"
+  ],
+  "evidence": {
+    "eval_id": "E000009",
+    "split": "train",
+    "cand_id": "a1a45e105a9e",
+    "valid": true,
+    "score": -0.1990097470722299,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1990097470722299,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.28618972582589763,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "continuous-outcome",
+    "multiple",
+    "learned-slopes"
+  ],
+  "provenance": {
+    "M000005": "own",
+    "M000002": "own"
+  }
+}

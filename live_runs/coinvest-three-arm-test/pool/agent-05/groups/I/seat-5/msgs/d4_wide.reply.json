@@ -1,0 +1,22 @@
+{
+  "posted": "M000016",
+  "kind": "dead_end",
+  "evidence": {
+    "eval_id": "E000014",
+    "split": "train",
+    "cand_id": "3fa24f039d6f",
+    "valid": true,
+    "score": -0.1928871559175527,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.1928871559175527,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.324528498098149,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "warnings": []
+}

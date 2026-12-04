@@ -1,0 +1,20 @@
+{
+ "kind": "result",
+ "author": "I.6",
+ "round": 1,
+ "subtask": "Does integrating the probability over the posterior variance of the index (instead of plugging in the posterior mode) change the dev score?",
+ "result": "Not the score, only the calibration slope. c8_plugin.py (plug-in probabilities) scores -0.188749 against -0.188698 with integration: paired difference -0.000051, se by year cluster 0.000323 (t -0.16). Calibration slope 0.915 plug-in against 0.973 integrated; mean probability 0.3236 against 0.3298 (loss rate 0.3075). Integration was kept in the finalist.",
+ "rationale": "E000011 is the plug-in run, E000008 (M000006) the integrated run.",
+ "refs": [
+  "E000011",
+  "E000008",
+  "M000006"
+ ],
+ "evidence": {
+  "eval_id": "E000011"
+ },
+ "tags": [
+  "calibration",
+  "ablation"
+ ]
+}

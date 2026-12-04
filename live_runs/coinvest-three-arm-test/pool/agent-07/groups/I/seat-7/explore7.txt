@@ -1,0 +1,6 @@
+log multiple  by sponsor : F=1.108 over 82 groups, 556 deals ; permutation null mean 1.004 p95 1.316 ; F exceeds 1473 of 2000
+log multiple  by sector  : F=2.840 over 8 groups, 570 deals ; permutation null mean 1.001 p95 1.985 ; F exceeds 1981 of 2000
+loss (0/1)    by sponsor : F=1.183 over 82 groups, 556 deals ; permutation null mean 1.009 p95 1.315 ; F exceeds 1707 of 2000
+loss (0/1)    by sector  : F=1.949 over 8 groups, 570 deals ; permutation null mean 0.987 p95 2.000 ; F exceeds 1882 of 2000
+sponsors with >=3 resolved deals in even and in odd years: 27 ; correlation of their mean log-multiple residuals between the two halves: +0.039
+same for the loss residual: +0.205

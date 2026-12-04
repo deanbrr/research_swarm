@@ -1,0 +1,102 @@
+core model ll=-321.81
+  const        -1.343    0.237 z= -5.67
+  lrd           0.115    0.123 z=  0.93
+  rd_miss      -0.547    0.223 z= -2.46
+  lsb           0.368    0.109 z=  3.38
+  spq           0.539    0.308 z=  1.75
+  first         0.279    0.222 z=  1.25
+  lev_cyc       0.452    0.167 z=  2.70
+  lev_non       0.019    0.124 z=  0.15
+  prem          0.301    0.104 z=  2.89
+  lgp          -0.421    0.113 z= -3.71
+
+add one feature to core model: coef, se, z, LR chi2
+  ldd             0.029    0.152 z=  0.19 LR=  0.04
+  dfr_hinge      -0.008    0.261 z= -0.03 LR=  0.00
+  dfr_lin        -0.076    0.220 z= -0.35 LR=  0.12
+  roll            0.029    0.055 z=  0.54 LR=  0.29
+  roll_miss      -0.563    0.456 z= -1.23 LR=  1.65
+  growth         -0.008    0.113 z= -0.07 LR=  0.01
+  growth_miss     0.572    0.399 z=  1.44 LR=  2.01
+  margin          0.014    0.120 z=  0.11 LR=  0.01
+  margin_miss    -0.661    0.539 z= -1.23 LR=  1.65
+  conc            0.025    0.110 z=  0.23 LR=  0.05
+  conc_miss      -0.038    0.195 z= -0.20 LR=  0.04
+  tenure          0.067    0.124 z=  0.53 LR=  0.29
+  tenure_miss     0.237    0.293 z=  0.81 LR=  0.65
+  log_age        -0.081    0.139 z= -0.58 LR=  0.34
+  log_emp        -0.023    0.095 z= -0.25 LR=  0.06
+  log_room       -0.035    0.140 z= -0.25 LR=  0.06
+  deck           -0.085    0.112 z= -0.76 LR=  0.58
+  visits          0.096    0.088 z=  1.09 LR=  1.19
+  board           0.093    0.147 z=  0.63 LR=  0.40
+  fee             0.085    0.127 z=  0.67 LR=  0.45
+  fee1            0.365    0.197 z=  1.86 LR=  3.44
+  auction         0.197    0.138 z=  1.42 LR=  2.04
+  advisor        -0.130    0.134 z= -0.97 LR=  0.94
+  advisor3       -0.300    0.217 z= -1.39 LR=  1.96
+  region1        -0.105    0.209 z= -0.50 LR=  0.25
+  region2         0.105    0.214 z=  0.49 LR=  0.24
+  year           -0.077    0.157 z= -0.49 LR=  0.24
+  log_mult        0.556    0.668 z=  0.83 LR=  0.70
+  log_secmed      0.556    0.668 z=  0.83 LR=  0.70
+  lev_sq          0.057    0.070 z=  0.81 LR=  0.65
+  quarter4        0.189    0.222 z=  0.85 LR=  0.72
+  sector0         0.597    0.298 z=  2.00 LR=  3.93
+  sector1         0.165    0.313 z=  0.53 LR=  0.28
+  sector2         0.334    0.243 z=  1.38 LR=  1.87
+  sector3        -0.924    0.334 z= -2.77 LR=  8.72
+  sector4        -0.018    0.274 z= -0.06 LR=  0.00
+  sector5        -0.170    0.306 z= -0.56 LR=  0.31
+  sector6         0.082    0.333 z=  0.24 LR=  0.06
+  sector7        -0.226    0.315 z= -0.72 LR=  0.53
+sector block LR=13.61 df=7 p=0.0586
+
+time stability (years 0-7 vs 8-14)
+ years 0-7 n=306: const=-1.30(0.33) lrd=0.11(0.16) rd_miss=-0.87(0.31) lsb=0.50(0.15) spq=0.48(0.44) first=0.34(0.30) lev_cyc=0.10(0.24) lev_non=-0.12(0.18) prem=0.27(0.15) lgp=-0.45(0.16)
+ years 8-14 n=264: const=-1.49(0.36) lrd=0.12(0.20) rd_miss=-0.10(0.34) lsb=0.21(0.16) spq=0.65(0.45) first=0.21(0.34) lev_cyc=0.90(0.27) lev_non=0.21(0.18) prem=0.29(0.16) lgp=-0.45(0.17)
+
+year residuals under core model (O-E, sd under binomial)
+  year  0 n=42 O=7 E=12.7 z=-1.98
+  year  1 n=33 O=12 E=10.9 z=+0.41
+  year  2 n=42 O=18 E=14.8 z=+1.09
+  year  3 n=39 O=9 E=10.6 z=-0.59
+  year  4 n=40 O=18 E=13.1 z=+1.77
+  year  5 n=31 O=7 E=8.5 z=-0.65
+  year  6 n=42 O=20 E=12.7 z=+2.68
+  year  7 n=37 O=6 E=10.3 z=-1.66
+  year  8 n=41 O=15 E=13.1 z=+0.68
+  year  9 n=45 O=13 E=13.5 z=-0.17
+  year 10 n=35 O=11 E=10.5 z=+0.18
+  year 11 n=40 O=14 E=12.6 z=+0.50
+  year 12 n=28 O=5 E=10.0 z=-2.12
+  year 13 n=39 O=12 E=13.4 z=-0.51
+  year 14 n=36 O=12 E=12.2 z=-0.06
+  sum z^2 = 24.63 on ~15 df (p=0.0384); lag-1 autocorr of z = -0.465
+  quarter-level: sum z^2 = 62.14 on 60; lag-1 autocorr = 0.109
+
+sponsors: 96 with known outcomes; deals per sponsor: min 1 median 4 max 41
+  sum z^2 = 108.81 on 96 (p=0.1574)
+  sponsors with >=4 deals: 50; corr(first-half residual, second-half residual) = 0.182
+  sponsors whose prior quartile changes over time: 38 of 106
+  sponsors whose gp_commitment changes: 92
+
+multiple: quantiles [0.22 0.46 0.57 0.89 1.35 2.12 3.12 4.3  8.59]
+log multiple: mean 0.305 sd 0.704 skew 0.183
+loss==(multiple<1) agreement: 1.0
+OLS log(multiple) on core: resid sd 0.655 R2 0.150
+  const         0.534    0.064 t=  8.32   (logit coef -1.343; ratio 0.40)
+  lrd          -0.079    0.037 t= -2.16   (logit coef 0.115; ratio 0.69)
+  rd_miss       0.170    0.061 t=  2.78   (logit coef -0.547; ratio 0.31)
+  lsb          -0.115    0.030 t= -3.82   (logit coef 0.368; ratio 0.31)
+  spq          -0.345    0.086 t= -4.00   (logit coef 0.539; ratio 0.64)
+  first        -0.054    0.066 t= -0.83   (logit coef 0.279; ratio 0.19)
+  lev_cyc      -0.092    0.045 t= -2.05   (logit coef 0.452; ratio 0.20)
+  lev_non      -0.014    0.036 t= -0.40   (logit coef 0.019; ratio 0.76)
+  prem         -0.110    0.029 t= -3.83   (logit coef 0.301; ratio 0.37)
+  lgp           0.127    0.032 t=  3.98   (logit coef -0.421; ratio 0.30)
+ within losers n=179: const=-0.37(t-4.5) lrd=-0.08(t-1.9) rd_miss=-0.04(t-0.6) lsb=-0.01(t-0.4) spq=-0.07(t-0.7) first=0.04(t0.6) lev_cyc=0.01(t0.2) lev_non=-0.04(t-0.9) prem=-0.03(t-0.8) lgp=0.07(t1.9)
+ within winners n=391: const=0.79(t14.0) lrd=-0.04(t-1.3) rd_miss=0.10(t1.8) lsb=-0.05(t-1.8) spq=-0.29(t-3.8) first=-0.01(t-0.2) lev_cyc=-0.01(t-0.2) lev_non=0.00(t0.1) prem=-0.06(t-2.3) lgp=0.03(t1.1)
+
+add_ons: mean 2.09; corr with log multiple 0.511; by loss: 1.19 (loss) vs 2.50 (no loss)
+  add_ons in logit: -0.646 (0.086) note -0.598

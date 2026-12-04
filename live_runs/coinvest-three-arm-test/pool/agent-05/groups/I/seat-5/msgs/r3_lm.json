@@ -1,0 +1,21 @@
+{
+ "kind": "result",
+ "author": "I.5",
+ "round": 1,
+ "subtask": "Is log(multiple) a better training target than the loss flag for the probability of a loss?",
+ "result": "Same terms and priors as E000005, but a Bayesian linear regression on log(multiple) of the known outcomes, turned into P(multiple < 1) by a logistic link with scale = residual sd * sqrt(3)/pi. Dev AUC 0.6999 against 0.6955; level too high (mean probability 0.3289 against a loss rate of 0.3075, calibration intercept -0.141). Paired against E000005 the difference is +0.000966 with a year-clustered se of 0.003548: not separable on the dev split.",
+ "rationale": "Scored as E000006. Paired difference from the series files of E000006 and E000005 (pair_01.txt).",
+ "refs": [
+  "E000006",
+  "E000005",
+  "file:groups/I/seat-5/pair_01.txt"
+ ],
+ "evidence": {
+  "eval_id": "E000006"
+ },
+ "tags": [
+  "log-multiple",
+  "latent-threshold",
+  "walk-forward"
+ ]
+}

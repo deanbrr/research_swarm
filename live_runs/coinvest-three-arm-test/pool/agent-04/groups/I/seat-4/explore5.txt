@@ -1,0 +1,77 @@
+yearly means of the cues (all 773 deals), and the loss rate where known
+year   n  loss   rd_log2  rd_miss syn_log2      q_c   q_miss     prem  gp_log2  lev_seg dfr_band dtd_halv     roll roll_miss
+   0  42 0.167   +0.184   +0.381   +0.778   -0.036   +0.167   +0.017   -0.109   -0.148   +0.171   +0.029   -0.017   +0.071
+   1  33 0.364   +0.357   +0.364   +0.928   +0.227   +0.303   +0.035   +0.169   -0.112   +0.039   +0.226   -0.261   +0.000
+   2  42 0.429   +0.215   +0.214   +0.670   +0.131   +0.310   -0.024   -0.335   +0.002   +0.054   +0.025   +0.167   +0.048
+   3  39 0.231   +0.228   +0.462   +0.814   -0.179   +0.333   +0.008   +0.320   -0.103   +0.169   +0.105   -0.162   +0.051
+   4  40 0.450   +0.314   +0.300   +0.906   -0.250   +0.300   +0.016   +0.156   +0.030   +0.115   +0.100   -0.135   +0.075
+   5  31 0.226   -0.381   +0.290   +0.556   -0.355   +0.290   -0.027   -0.163   -0.100   +0.190   -0.028   -0.061   +0.065
+   6  42 0.476   +0.184   +0.429   +0.920   -0.107   +0.119   -0.007   +0.147   +0.024   +0.098   +0.144   +0.067   +0.024
+   7  37 0.162   -0.118   +0.432   +0.641   -0.338   +0.324   +0.046   +0.122   -0.076   +0.150   -0.144   -0.027   +0.108
+   8  41 0.366   +0.071   +0.244   +0.738   -0.256   +0.293   -0.001   -0.013   -0.017   +0.057   -0.002   +0.454   +0.024
+   9  45 0.289   -0.090   +0.289   +0.642   -0.044   +0.156   +0.023   +0.095   +0.051   +0.075   +0.053   +0.202   +0.022
+  10  35 0.314   -0.100   +0.286   +0.469   -0.043   +0.114   -0.002   -0.118   +0.034   +0.238   -0.015   +0.109   +0.057
+  11  40 0.350   -0.079   +0.300   +0.554   +0.362   +0.125   +0.008   -0.046   -0.003   +0.189   -0.146   +0.158   +0.150
+  12  28 0.179   +0.164   +0.250   +0.889   +0.339   +0.179   +0.086   +0.021   -0.132   +0.094   +0.167   +0.014   +0.071
+  13  39 0.308   +0.202   +0.308   +0.989   +0.423   +0.308   -0.040   +0.082   +0.018   +0.186   +0.193   +0.197   +0.128
+  14  36 0.333   +0.086   +0.306   +0.679   +0.083   +0.500   +0.001   -0.219   -0.047   +0.167   +0.017   -0.283   +0.028
+  15  38   nan   +0.301   +0.316   +0.658   +0.487   +0.237   -0.041   +0.013   -0.182   +0.299   +0.057   +0.337   +0.053
+  16  40   nan   +0.031   +0.300   +0.644   +0.400   +0.150   -0.045   +0.014   +0.010   +0.104   -0.168   +0.345   +0.050
+  17  37   nan   -0.257   +0.270   +0.738   +0.081   +0.081   -0.092   -0.087   -0.200   +0.066   -0.125   +0.135   +0.108
+  18  38   nan   +0.277   +0.316   +0.654   +0.276   +0.079   +0.003   -0.249   +0.216   +0.098   -0.125   +0.374   +0.079
+  19  50   nan   +0.019   +0.260   +0.600   +0.280   +0.080   +0.003   -0.051   +0.144   +0.206   +0.050   +0.200   +0.080
+
+trend of each cue over the 20 years: slope per year of the yearly mean (t), and mean of years 0-9 vs 10-19 in sd units
+   rd_log2   slope -0.0068 (t -0.87)  shift -0.051 sd
+   rd_miss   slope -0.0043 (t -1.75)  shift -0.103 sd
+   syn_log2  slope -0.0074 (t -1.36)  shift -0.085 sd
+   q_c       slope +0.0260 (t +2.98)  shift +0.400 sd
+   q_miss    slope -0.0075 (t -1.81)  shift -0.179 sd
+   prem      slope -0.0022 (t -1.56)  shift -0.102 sd
+   gp_log2   slope -0.0072 (t -1.17)  shift -0.119 sd
+   lev_seg   slope +0.0056 (t +1.40)  shift +0.058 sd
+   dfr_band  slope +0.0028 (t +1.05)  shift +0.147 sd
+   dtd_halv  slope -0.0076 (t -1.75)  shift -0.085 sd
+   roll      slope +0.0183 (t +2.60)  shift +0.075 sd
+   roll_miss slope +0.0021 (t +1.46)  shift +0.134 sd
+
+fitted index (higher = safer) by year, all deals; realised mean normal score where known
+   year  0: mean index +0.051   realised mean score +0.217
+   year  1: mean index -0.083   realised mean score -0.136
+   year  2: mean index -0.072   realised mean score -0.423
+   year  3: mean index +0.135   realised mean score +0.238
+   year  4: mean index -0.031   realised mean score -0.334
+   year  5: mean index +0.167   realised mean score +0.396
+   year  6: mean index +0.013   realised mean score -0.193
+   year  7: mean index +0.111   realised mean score +0.486
+   year  8: mean index -0.012   realised mean score +0.022
+   year  9: mean index +0.004   realised mean score -0.102
+   year 10: mean index -0.012   realised mean score -0.094
+   year 11: mean index +0.025   realised mean score +0.042
+   year 12: mean index -0.189   realised mean score +0.123
+   year 13: mean index -0.081   realised mean score -0.010
+   year 14: mean index -0.057   realised mean score -0.073
+   year 15: mean index +0.004   realised mean score +nan
+   year 16: mean index -0.030   realised mean score +nan
+   year 17: mean index +0.112   realised mean score +nan
+   year 18: mean index -0.140   realised mean score +nan
+   year 19: mean index -0.106   realised mean score +nan
+   trend of the yearly mean index: -0.0053 per year (t -1.52); years 0-4 mean -0.000, 5-9 +0.057, 10-14 -0.063, 15-19 -0.032
+   between-year regression of realised yearly mean score on yearly mean index (15 years): slope +1.629 (se 0.599); 1 would mean between-year cue differences count in full
+   deal-level: within-year slope +0.970 (se 0.085), between-year slope +1.810 (naive se 0.444; years are clusters, so the true se is larger)
+
+contribution of each cue to the shift in mean index, years 10-14 minus years 0-9 (coefficient x shift in mean)
+   rd_log2   coef -0.101  shift -0.053  contribution +0.0053
+   rd_miss   coef +0.242  shift -0.047  contribution -0.0114
+   syn_log2  coef -0.169  shift -0.050  contribution +0.0085
+   q_c       coef -0.164  shift +0.353  contribution -0.0580
+   q_miss    coef -0.048  shift -0.008  contribution +0.0004
+   prem      coef -0.736  shift -0.002  contribution +0.0018
+   gp_log2   coef +0.175  shift -0.095  contribution -0.0166
+   lev_seg   coef -0.150  shift +0.020  contribution -0.0031
+   dfr_band  coef -0.057  shift +0.068  contribution -0.0039
+   dtd_halv  coef -0.054  shift -0.015  contribution +0.0008
+   roll      coef -0.021  shift +0.010  contribution -0.0002
+   roll_miss coef +0.226  shift +0.041  contribution +0.0094
+   sector mix contribution -0.0138
+   total -0.0809; and years 15-19 minus 0-9: -0.0623

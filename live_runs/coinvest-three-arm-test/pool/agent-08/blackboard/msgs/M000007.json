@@ -1,0 +1,44 @@
+{
+  "schema": "swarm-msg/1",
+  "id": "M000007",
+  "ts": "2026-12-04T06:30:42Z",
+  "round": 1,
+  "channel": "I",
+  "author": "I.8",
+  "kind": "result",
+  "subtask": "How far do the research notes go as a fixed scorecard when each note is weighted by its provenance instead of taken at face value?",
+  "result": "Fixed weights, nothing fitted but the level: notes from large multi-variable samples at face value (N01, N03, N07, N09, N11), small-sample notes halved (N02, N12), other-segment, survey and one-variable notes at zero (N04, N08, N10), leverage (N05) only in sectors 1, 4, 6. Dev walk-forward AUC 0.6973, calibration slope 0.750. Paired gain over the incumbent's dev run (E000001) +0.021857 with year-cluster standard error 0.013128, 7 of 10 years better. The weighting was chosen after looking at all 570 matured outcomes, so on the dev split it is partly in-sample.",
+  "rationale": "Scored as E000005. Differs from the face-value scorecard E000004 (M000006) only in the weights; the weighting follows the estimates in M000001.",
+  "refs": [
+    "E000005",
+    "E000004",
+    "M000001",
+    "M000006"
+  ],
+  "evidence": {
+    "eval_id": "E000005",
+    "split": "train",
+    "cand_id": "86fccd6d2a64",
+    "valid": true,
+    "score": -0.19521973955437227,
+    "n_units": 374,
+    "health_ok": true,
+    "metrics": {
+      "brier": 0.19521973955437227,
+      "coverage": 1.0,
+      "bad_probability_share": 0.0,
+      "mean_probability": 0.28952556882170316,
+      "n_deals": 374,
+      "n_years": 10
+    }
+  },
+  "tags": [
+    "research-notes",
+    "provenance",
+    "scorecard"
+  ],
+  "provenance": {
+    "M000001": "own",
+    "M000006": "own"
+  }
+}

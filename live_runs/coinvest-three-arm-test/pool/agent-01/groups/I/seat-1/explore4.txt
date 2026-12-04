@@ -1,0 +1,81 @@
+log multiple: mean 0.305 median 0.300 sd 0.704 skew 0.183 exkurt 1.337 min -2.120 max 3.005
+quantiles of log multiple: [-1.529 -0.777 -0.564 -0.114  0.3    0.749  1.138  1.459  2.15 ]
+check loss == (multiple<1): 0 mismatches; multiple==1 count 1
+  [-2.25,-2.00)   2 ##
+  [-2.00,-1.75)   3 ###
+  [-1.75,-1.50)   1 #
+  [-1.50,-1.25)   2 ##
+  [-1.25,-1.00)   3 ###
+  [-1.00,-0.75)  21 #####################
+  [-0.75,-0.50)  36 ####################################
+  [-0.50,-0.25)  41 #########################################
+  [-0.25,+0.00)  70 ######################################################################
+  [+0.00,+0.25)  85 #####################################################################################
+  [+0.25,+0.50)  98 ##################################################################################################
+  [+0.50,+0.75)  65 #################################################################
+  [+0.75,+1.00)  65 #################################################################
+  [+1.00,+1.25)  36 ####################################
+  [+1.25,+1.50)  16 ################
+  [+1.50,+1.75)   9 #########
+  [+1.75,+2.00)   6 ######
+  [+2.00,+2.25)   6 ######
+  [+2.25,+2.50)   1 #
+  [+2.50,+2.75)   2 ##
+  [+2.75,+3.00)   1 #
+  [+3.00,+3.25)   1 #
+
+residual sd of OLS on log multiple: 0.657; R2 0.150
+residual skew 0.306 exkurt 1.796
+
+cue: logistic coef (z_cl, z_model) | OLS coef on log multiple (z_cl, z_model) | implied logit coef = -gamma * k
+  resp   logit +0.118 (z_cl +0.99, z_m +0.87) | ols -0.072 (z_cl -2.39, z_m -1.83) | ratio logit/ols -1.62
+  noreq  logit -0.556 (z_cl -2.64, z_m -2.49) | ols +0.163 (z_cl +2.68, z_m +2.65) | ratio logit/ols -3.41
+  synd   logit +0.369 (z_cl +2.11, z_m +3.26) | ols -0.109 (z_cl -3.37, z_m -3.45) | ratio logit/ols -3.38
+  quart  logit +0.186 (z_cl +2.10, z_m +1.81) | ols -0.117 (z_cl -4.88, z_m -4.06) | ratio logit/ols -1.59
+  first  logit +0.253 (z_cl +1.35, z_m +1.15) | ols -0.050 (z_cl -1.36, z_m -0.76) | ratio logit/ols -5.07
+  lev    logit +0.180 (z_cl +1.85, z_m +1.82) | ols -0.045 (z_cl -1.51, z_m -1.60) | ratio logit/ols -3.96
+  price  logit +0.290 (z_cl +3.39, z_m +2.80) | ols -0.109 (z_cl -5.24, z_m -3.76) | ratio logit/ols -2.67
+  roll   logit +0.032 (z_cl +0.83, z_m +0.58) | ols -0.015 (z_cl -1.00, z_m -0.92) | ratio logit/ols -2.17
+  days   logit -0.006 (z_cl -0.06, z_m -0.04) | ols -0.024 (z_cl -0.69, z_m -0.57) | ratio logit/ols +0.25
+  dfr    logit -0.020 (z_cl -0.13, z_m -0.08) | ols -0.029 (z_cl -0.35, z_m -0.38) | ratio logit/ols +0.70
+  gp     logit -0.423 (z_cl -3.54, z_m -3.73) | ols +0.125 (z_cl +3.01, z_m +3.88) | ratio logit/ols -3.39
+
+location-shift check: logistic for other thresholds of the multiple (coef, z_model)
+  P(multiple<0.6) rate 0.112: resp:+0.35(+1.8) noreq:-0.33(-1.0) synd:+0.28(+1.7) quart:+0.17(+1.2) first:-0.23(-0.7) lev:+0.20(+1.4) price:+0.31(+2.1) roll:+0.10(+1.3) days:-0.11(-0.5) dfr:+0.08(+0.2) gp:-0.30(-1.9)
+  P(multiple<1.0) rate 0.314: resp:+0.12(+0.9) noreq:-0.56(-2.5) synd:+0.37(+3.3) quart:+0.19(+1.8) first:+0.25(+1.1) lev:+0.18(+1.8) price:+0.29(+2.8) roll:+0.03(+0.6) days:-0.01(-0.0) dfr:-0.02(-0.1) gp:-0.42(-3.7)
+  P(multiple<1.5) rate 0.584: resp:+0.27(+1.9) noreq:-0.64(-3.1) synd:+0.39(+3.6) quart:+0.46(+4.6) first:+0.03(+0.1) lev:+0.14(+1.4) price:+0.28(+2.8) roll:-0.01(-0.2) days:+0.28(+1.9) dfr:+0.01(+0.1) gp:-0.45(-4.0)
+  P(multiple<2.5) rate 0.842: resp:+0.04(+0.2) noreq:-0.40(-1.6) synd:+0.23(+1.7) quart:+0.34(+2.7) first:+0.16(+0.6) lev:+0.03(+0.2) price:+0.38(+3.0) roll:-0.02(-0.2) days:+0.21(+1.2) dfr:+0.15(+0.4) gp:-0.07(-0.5)
+
+residual quantiles (OLS): [-1.581 -1.008 -0.369  0.005  0.3    1.057  1.91 ]
+
+year means of OLS residual (n, mean, sd):
+  year  0 n=42 mean +0.167 sd 0.616
+  year  1 n=33 mean -0.017 sd 0.855
+  year  2 n=42 mean -0.253 sd 0.620
+  year  3 n=39 mean +0.082 sd 0.711
+  year  4 n=40 mean -0.233 sd 0.606
+  year  5 n=31 mean +0.175 sd 0.836
+  year  6 n=42 mean -0.150 sd 0.477
+  year  7 n=37 mean +0.255 sd 0.634
+  year  8 n=41 mean +0.039 sd 0.781
+  year  9 n=45 mean -0.107 sd 0.467
+  year 10 n=35 mean -0.106 sd 0.543
+  year 11 n=40 mean +0.062 sd 0.619
+  year 12 n=28 mean +0.186 sd 0.506
+  year 13 n=39 mean +0.057 sd 0.498
+  year 14 n=36 mean -0.035 sd 0.617
+sd of year means 0.155 (expected from noise alone 0.107)
+lag-1 autocorr of year means -0.349
+
+add_ons distribution: {0: 95, 1: 144, 2: 133, 3: 89, 4: 62, 5: 26, 6: 15, 7: 4, 8: 2}
+  add_ons=0 n=95 loss rate 0.589 mean log multiple -0.166
+  add_ons=1 n=144 loss rate 0.458 mean log multiple +0.051
+  add_ons=2 n=133 loss rate 0.241 mean log multiple +0.325
+  add_ons=3 n=89 loss rate 0.202 mean log multiple +0.497
+  add_ons=4 n=62 loss rate 0.097 mean log multiple +0.709
+  add_ons=5 n=26 loss rate 0.038 mean log multiple +0.910
+  add_ons=6 n=15 loss rate 0.000 mean log multiple +1.143
+  add_ons=7 n=4 loss rate 0.000 mean log multiple +1.806
+  add_ons=8 n=2 loss rate 0.000 mean log multiple +1.331
+  logistic with add_ons: add_ons coef -0.641 (claim N06 -0.598); other coefs: resp:+0.04 noreq:-0.47 synd:+0.29 quart:+0.16 first:+0.24 lev:+0.12 price:+0.25 roll:+0.01 days:+0.07 dfr:+0.07 gp:-0.44
+  OLS add_ons on cues: R2 0.082; coefs resp:-0.11 noreq:+0.34 synd:-0.27 quart:-0.13 first:-0.10 lev:-0.15 price:-0.21 roll:-0.02 days:+0.10 dfr:+0.04 gp:+0.06

@@ -1,0 +1,7 @@
+E000004 minus E000001: n=374 mean gain per deal=+0.019018 yearly sums G=[-1.000 +3.068 +0.416 +2.116 +0.000 -0.162 +1.583 -1.046 +1.188 +0.949] t_year=+1.690 years positive=7/10
+E000005 minus E000001: n=374 mean gain per deal=+0.008782 yearly sums G=[+0.106 +1.725 +0.128 +1.102 +0.580 -0.155 +0.083 -0.746 +0.464 -0.002] t_year=+1.507 years positive=7/10
+E000006 minus E000001: n=374 mean gain per deal=+0.018330 yearly sums G=[-1.000 +3.636 +0.349 +2.320 -0.387 -0.580 +1.813 -1.512 +1.272 +0.943] t_year=+1.339 years positive=6/10
+E000007 minus E000001: n=374 mean gain per deal=+0.003428 yearly sums G=[-1.220 +3.330 +0.578 +2.676 -1.156 -2.238 +0.777 -2.946 +0.789 +0.692] t_year=+0.201 years positive=6/10
+E000008 minus E000001: n=374 mean gain per deal=+0.007428 yearly sums G=[-0.211 +0.854 -0.154 +0.718 -0.256 -0.017 +0.944 -0.632 +0.884 +0.647] t_year=+1.497 years positive=5/10
+E000004 minus E000006: n=374 mean gain per deal=+0.000688 yearly sums G=[+0.000 -0.569 +0.067 -0.203 +0.387 +0.418 -0.230 +0.466 -0.084 +0.005] t_year=+0.249 years positive=5/10
+E000004 minus E000008: n=374 mean gain per deal=+0.011589 yearly sums G=[-0.789 +2.213 +0.569 +1.398 +0.256 -0.145 +0.639 -0.414 +0.304 +0.302] t_year=+1.580 years positive=7/10

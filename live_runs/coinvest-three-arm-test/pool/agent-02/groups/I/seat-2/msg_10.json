@@ -1,0 +1,25 @@
+{
+ "kind": "dead_end",
+ "author": "I.2",
+ "round": 1,
+ "subtask": "Does a sponsor's own record of known losses (shrunk to the pooled rate, as the variance-components literature suggests) predict its next deal's loss on the public table?",
+ "result": "No. For the 570 deals of years 0-14, the sponsor's loss rate among its outcomes already known at the decision (211 deals have at least one, 132 at least three), shrunk to 0.31 with prior weights 4 to 48 and added to the eight-term logit: coefficient per 10 points -0.082 (z -0.46) at weight 4, -0.044 (z -0.07) at weight 24. The same record built from residuals of the model: +0.252 (z +0.39) at weight 24. Sponsor loss rates in years 0-9 against years 10-14, 17 sponsors with at least three known deals in each: correlation -0.024. Over-dispersion of sponsor totals: 81.2 against about 68 expected without a sponsor effect, 68 sponsors. The record carries nothing measurable here, which agrees with a sponsor share of deal outcomes of a few percent; the previous-fund quartile, not the realised record, is what separates sponsors.",
+ "rationale": "Computed by explore3.py on train.npz; output in explore3.txt (block 'sponsor record known at decision time'). No candidate with a sponsor-record term was scored.",
+ "evidence": {
+  "artifact": "groups/I/seat-2/explore3.txt",
+  "command": "uv run --no-project --python 3.12 --with numpy --with scipy python -B groups/I/seat-2/explore3.py > groups/I/seat-2/explore3.txt",
+  "quotes": [
+   "deals with at least 1 known sponsor outcome at decision: 211 of 570 ; with >=3: 132 ; mean count when >0: 5.15",
+   "shrunk sponsor loss rate (prior weight  4), per 10 points: b=-0.082 se=0.177 z=-0.46 LR=0.22",
+   "shrunk sponsor loss rate (prior weight 24), per 10 points: b=-0.044 se=0.595 z=-0.07 LR=0.01",
+   "shrunk sponsor RESIDUAL record (prior weight 24), per 10 points: b=+0.252 se=0.644 z=+0.39 LR=0.15",
+   "sponsors: 17 corr: -0.024",
+   "sponsors with >=3 deals: 68; sum of squared standardised residual totals = 81.2"
+  ]
+ },
+ "tags": [
+  "sponsor-record",
+  "variance-components",
+  "field-notes"
+ ]
+}
