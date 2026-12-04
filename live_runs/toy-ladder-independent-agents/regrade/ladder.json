@@ -1,0 +1,88 @@
+{
+  "how_this_was_made": "Produced on 2026-12-03 by running the command on scratch copies of ../ (the pool) and ../../toy-first-run (the swarm run). The recorded runs themselves were not touched; file paths of the copies are left out. Command: ladder --independent <pool> --swarm-cost 1642869 --independent-cost 594601.",
+  "problem": "e2e-toy-regression",
+  "regime": "statistical",
+  "comparison_split": "vault",
+  "level": 0,
+  "rungs": [
+    {
+      "level": 1,
+      "reference": "single",
+      "reference_value": -0.8560917661678136,
+      "margin": -0.004962450775010674,
+      "se": 0.0028914263212468055,
+      "z": -1.7162639554553223,
+      "p_one_sided": 0.9569431288609556,
+      "confirmed": false
+    },
+    {
+      "level": 2,
+      "reference": "selected",
+      "reference_value": -0.8526789676756007,
+      "margin": -0.00837524926722355,
+      "se": 0.006528261265933181,
+      "z": -1.2829218877817616,
+      "p_one_sided": 0.9002402781489813,
+      "confirmed": false
+    },
+    {
+      "level": 3,
+      "reference": "oracle",
+      "reference_value": -0.8482743154835171,
+      "margin": -0.012779901459307186,
+      "se": 0.005106468891082161,
+      "z": -2.5026885959543903,
+      "p_one_sided": 0.9938373031095762,
+      "confirmed": false
+    }
+  ],
+  "champion_score": -0.8610542169428242,
+  "pool_scores": [
+    -0.8526789676756007,
+    -0.8526789676756009,
+    -0.861055195642695,
+    -0.8568284656819292,
+    -0.8610590276625185,
+    -0.8482743154835171,
+    -0.8550590939344024,
+    -0.861100095586245
+  ],
+  "pool_size": 8,
+  "graded_at_n": 8.0,
+  "capped_at_pool_size": true,
+  "budget": {
+    "n_budget": 22.10381751796583,
+    "basis": "measured cost (swarm cost / mean cost of one independent agent)",
+    "swarm_cost": 1642869.0,
+    "independent_cost": 594601.0,
+    "cost_of_one_independent_agent": 74325.125
+  },
+  "independent_agents": 8,
+  "independent_agents_without_a_finalist": 0,
+  "spread": {
+    "measured": true,
+    "agents": 8,
+    "distinct_candidates": 7,
+    "units": 500,
+    "best": -0.8482743154835171,
+    "worst": -0.861100095586245,
+    "sd": 0.004787017307057696,
+    "range": 0.012825780102727946,
+    "pairs": 21,
+    "pairs_told_apart": 0,
+    "pairs_untested": 0,
+    "pairs_apart_by_less_than_min_effect": 0,
+    "smallest_p": 0.4251752499449911,
+    "z_needed": 3.038074304924211,
+    "widest_gap": {
+      "gain": 0.01282578010272799,
+      "se": 0.005506504160796141,
+      "p": 0.4251752499449911
+    },
+    "verdict": "unclear",
+    "agents_differ": false,
+    "test": "the contract's paired test (gate.se = iid) on every pair of distinct candidates, each p-value made two-sided and multiplied by the number of pairs. Apart: the smallest is at most 0.05. Level: it is above 0.5. Unclear: in between, or a pair could not be tested. This holds its error rate only as well as the contract's test holds its level on the data."
+  },
+  "reading": "Level 0: at a budget of about 8.0 independent agents the swarm did not confirm a gain over a single independent agent. On this problem the same compute spent on one agent, or on independent attempts, did as well. The independent agents were neither clearly apart nor clearly level (the contract's paired test tells apart none of the 21 pairs among their 7 distinct candidates once the number of pairs is allowed for, though the most distinct pair stands out more than the most distinct pair of equally good agents usually does; the best and the worst are 0.0128 apart, with a standard error of 0.00551; two agents have to be about 3.0 standard errors apart to be told apart here). This split cannot say whether there was anything to gain here, so read this level as weak evidence about swarms. The swarm cost about 22 independent agents but only 8 were run, so it was graded against 8: a more lenient test than its budget calls for. Failing even that is conclusive. This is one swarm run against one pool: it grades this result, not swarms in general.",
+  "test": "one-sided paired block bootstrap at 0.025, rungs tested in order"
+}

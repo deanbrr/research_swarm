@@ -141,7 +141,7 @@ What the caller is told depends on the split's role:
 |---|---|---|---|---|---|
 | dev, aux | exact, with standard error | all | yes | yes (file) | any seat, with its key; unlimited |
 | selection | coarse; none when a hard health rule fails | health pass/fail and the rule that failed | no | no | any seat, with its key; within the look budget |
-| confirm | none | health pass/fail and the rule that failed | no | no | the gate |
+| confirm | none | health pass/fail and the rule that failed | no | no | the gate (and the pool check, for the last slice, in a run of its own: "Designing the slices") |
 | vault | none until certification | no | no | no | certification, once |
 | placebo | none | no | no | no | `verify` and `certify` |
 
@@ -363,6 +363,15 @@ evaluator as a service on another machine or account.
   `swarm stats units_needed` and `swarm stats min_detectable_effect` do the arithmetic; every gate
   decision also reports the gain it could have detected (`mde80`).
 - Keep the vault at least as large as a confirmation slice, and never look at it.
+- The pool check (`ladder --pool-only`, described in the operating guide) scores the finalists
+  of independent agents once on the **last** confirmation slice. It does so in a run it creates
+  for itself, which can never be certified, and what it prints and writes beside the pool is a
+  verdict and counts: the scores stay under that run's `.host`. No run's slice is marked as
+  spent by it, but the data is the same: a swarm run that reaches its last release attempt on
+  that problem is then tested on a slice that the decision to run it was partly based on. Give
+  the contract one slice more than the gates you plan if you mean to use the check. It refuses
+  a contract with one slice for every gate to test on (a single slice, or `gate.reuse:
+  alpha_spending`).
 - A placebo split is the same kind of data with the link between inputs and outcomes destroyed
   (for example, outcomes permuted in time). Check that an honest strong candidate shows no gain on
   it before relying on it. Two rules from the examples:

@@ -55,12 +55,15 @@ function __fill(schema, label) {
     return /(^|\.)(ok|created|evaluator_intact|measured)$/.test(label) || (!!globalThis.__also_true && new RegExp(globalThis.__also_true).test(label));
   }
   if (schema.type === 'integer' && /rounds_completed$/.test(label)) return globalThis.__rounds_done || 0;
+  if (schema.type === 'integer' && /foreign_runs$/.test(label)) return globalThis.__foreign_runs || 0;
+  if (schema.type === 'integer' && /looked_before$/.test(label)) return globalThis.__looked_before || 0;
   if (schema.type === 'integer') return /confirm_left|fresh_slices_left/.test(label) ? 2 : (/rounds_completed|flat_streak|refuted/.test(label) ? 0 : 1);
   if (schema.type === 'number') return 0.5;
   if (schema.enum) return schema.enum[0];
   if (/seat_secret$/.test(label)) return globalThis.__no_keys ? '' : (globalThis.__secret || '');
   if (/seat_key_fingerprint$/.test(label)) return globalThis.__no_keys ? '' : (globalThis.__fingerprint || '');
   if (/regime$/.test(label)) return globalThis.__regime || 'statistical';
+  if (/\.verdict$/.test(label)) return globalThis.__verdict !== undefined ? globalThis.__verdict : 'level';
   if (/domain$/.test(label)) return 'finance';
   if (/\.error$/.test(label)) return '';
   if (/does_without$/.test(label) && globalThis.__does_without !== undefined) return globalThis.__does_without;
@@ -201,6 +204,32 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
             dup = sorted({x for x in seats if x != "host" and seats.count(x) > 1 and x.startswith("skeptic")})
             if dup:
                 problems.append(f"{path.name} [{label}]: two reviewers share a seat (and so a directory and a budget): {dup}")
+        elif path.name == "swarm-ladder.js" and isinstance(out, dict) and out.get("ok") and out.get("mode") == "pool":
+            # a pool alone: no swarm run exists, so nothing may carry a key, and the check is the one host command
+            check_prompt = prompts.get("host:pool", "")
+            first = f'--run "{args["independent_run"]}/agent-01"'
+            if f"{first} ladder --pool-only --independent" not in check_prompt or f"{first} token --seat host" not in check_prompt:
+                problems.append(f"{path.name} [{label}]: the pool check must run `ladder --pool-only` under the token of the pool's first run")
+            if "host:grade" in prompts:
+                problems.append(f"{path.name} [{label}]: a pool alone has no swarm to grade")
+            if any("--key" in t or SECRET in t for t in prompts.values()):
+                problems.append(f"{path.name} [{label}]: a key or a seat secret appears although no swarm run is involved")
+            if f'init-many --contract "{args["contract"]}"' not in prompts.get("host:preflight", ""):
+                problems.append(f"{path.name} [{label}]: the pool must be created from the contract that was passed")
+            if sum(1 for k in prompts if k.startswith("independent")) != args.get("agents", 8):
+                problems.append(f"{path.name} [{label}]: the pool did not launch one agent per requested seat")
+            # what the script makes of the host's verdict: three words it knows, written any way; anything else is no verdict
+            said = str(tweaks.get("__verdict", "level")).strip().lower()
+            known = said in ("apart", "unclear", "level")
+            want = {"verdict": said if known else None, "measured": known, "agents_differ": (said == "apart") if known else None}
+            got = {k: out.get(k) for k in want}
+            if got != want:
+                problems.append(f"{path.name} [{label}]: the host said {tweaks.get('__verdict', 'level')!r}; expected {want}, got {got}")
+            if not known and not any("verdict" in w for w in out.get("warnings") or []):
+                problems.append(f"{path.name} [{label}]: a verdict the script does not know must be warned about")
+            exact = tweaks.get("__regime") == "exact"
+            if ("scores nothing" in check_prompt) != exact or ("distinct_scores" in (out.get("spread") or {})) != exact:
+                problems.append(f"{path.name} [{label}]: the pool check's prompt and result must follow the regime of the problem")
         elif path.name == "swarm-ladder.js" and isinstance(out, dict) and out.get("ok") and not tweaks.get("__no_keys"):
             grade = prompts.get("host:grade", "")
             if f"--key {seat_key(SECRET, 'host')} ladder" not in grade or "token --seat" in grade:
@@ -220,6 +249,26 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
             problems.append(f"{path.name} [{label}]: a secret that does not match the run's fingerprint must stop the run at preflight")
         if label == "a wing id that is not one" and not (isinstance(out, dict) and out.get("ok") is False and out.get("stage") == "arguments"):
             problems.append(f"{path.name} [{label}]: a wing id outside 2..9 must be refused before anything starts")
+        if label == "neither a swarm run nor a contract" and not (isinstance(out, dict) and out.get("ok") is False and out.get("stage") == "arguments"):
+            problems.append(f"{path.name} [{label}]: with nothing to grade and no contract the script must stop at its arguments")
+        if label == "a directory for the pool that holds other runs" and not (
+                isinstance(out, dict) and out.get("ok") is False and out.get("stage") == "preflight"
+                and not any(k.startswith("independent") for k in prompts)):
+            problems.append(f"{path.name} [{label}]: a pool directory with other runs in it must stop before any agent is started")
+        if label == "a pool in which held-out data had been looked at" and not any("held-out" in w for w in (out or {}).get("warnings") or []):
+            problems.append(f"{path.name} [{label}]: earlier looks at held-out data in the pool's runs must be warned about")
+        if label.startswith("a pool") and not label.startswith("a pool check that fails") and not (
+                isinstance(out, dict) and out.get("ok") and out.get("mode") == "pool"):
+            problems.append(f"{path.name} [{label}]: a contract without a swarm run must run the pool check")
+        if label == "a pool check that fails" and not (isinstance(out, dict) and out.get("ok") is False and out.get("stage") == "pool"):
+            problems.append(f"{path.name} [{label}]: a pool check that reports failure must not be returned as a success")
+        if label == "a contract that is not a path" and not (isinstance(out, dict) and out.get("ok") is False and out.get("stage") == "arguments"):
+            problems.append(f"{path.name} [{label}]: a contract argument that is not a path must stop the script at its arguments")
+        if label == "both a swarm run and a contract":
+            if not (isinstance(out, dict) and out.get("ok") and out.get("mode") != "pool" and "host:grade" in prompts):
+                problems.append(f"{path.name} [{label}]: with a swarm run the ladder is graded; a contract beside it must not turn it into a pool check")
+            elif not any("contract" in w for w in out.get("warnings") or []):
+                problems.append(f"{path.name} [{label}]: an ignored contract argument must be warned about")
         if label.startswith("wide") and isinstance(out, dict) and out.get("ok"):
             if any(" build" in c.get("label", "") for c in calls):
                 problems.append(f"{path.name} [{label}]: the wide preset ran an exchange stage")
@@ -245,6 +294,13 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
                     problems.append(f"{path.name} [{label}]: the next round's director must be told how alike the last round's lines were")
                 if "HOW ALIKE LAST ROUND" in prompts.get("director:r1", ""):
                     problems.append(f"{path.name} [{label}]: the first round has no earlier lines to report")
+            elif label.startswith("wide over three rounds"):
+                # independent lines for several rounds: each later round has its own director, and its briefs name the
+                # incumbent's code, so a line can restart from the leader without any exchange stage
+                need(["director:r2", "director:r3"], "the wide preset must run every round it is given")
+                later = [t for k, t in prompts.items() if k.endswith(" blind") and "r3e1" in t]
+                if not later or not all("INCUMBENT" in t and "/candidates/" in t for t in later):
+                    problems.append(f"{path.name} [{label}]: a later round's seats must be told where the incumbent's code is")
             elif label.startswith("quick research"):
                 need(["scout:field", "scout:far-field"], "quick research is one scout per web share")
                 never(["research:"], "quick research must not start researchers")
@@ -418,6 +474,7 @@ def check(path: Path, arg_sets: list[tuple[str, dict, dict]]) -> list[str]:
 def main() -> int:
     kit, run = "C:/kit", "C:/runs/demo"
     loop_args = {"kit": kit, "run": run, "contract": "C:/p/contract.json"}
+    pool_args = {"kit": kit, "contract": "C:/problems/demo/contract.json", "independent_run": "C:/runs/demo-pool", "agents": 4}
     sets = {
         "swarm-loop.js": [
             ("no args", {}, {}),
@@ -428,6 +485,7 @@ def main() -> int:
             ("args as a JSON string", json.dumps(dict(loop_args, scale="smoke", focus="costs matter")), {}),
             ("custom sizes, no certify", dict(loop_args, groups=4, seats=3, rounds=2, stages=3, certify=False, scout=False), {}),
             ("wide: independent lines, no exchange", dict(loop_args, scale="wide"), {}),
+            ("wide over three rounds: no exchange stage in any of them", dict(loop_args, scale="wide", rounds=3), {}),
             ("a run without seat keys", dict(loop_args, scale="smoke"), {"__no_keys": True}),
             ("a wrongly copied seat secret", dict(loop_args, scale="smoke"), {"__secret": "f" * 32}),
             ("quick research: one scout per web share", dict(loop_args, scale="standard", research="quick"), {}),
@@ -456,6 +514,19 @@ def main() -> int:
             ("statistical, certified swarm", {"kit": kit, "swarm_run": run, "independent_run": "C:/runs/demo-ind", "agents": 4, "swarm_tokens": 50000},
              {"__also_true": "vault_opened$"}),
             ("exact regime", {"kit": kit, "swarm_run": run, "independent_run": "C:/runs/demo-ind"}, {"__regime": "exact"}),
+            ("a pool alone, before any swarm", dict(pool_args), {}),
+            ("a pool whose agents are apart, as a host might write it", dict(pool_args), {"__verdict": " Apart"}),
+            ("a pool that is unclear", dict(pool_args), {"__verdict": "unclear"}),
+            ("a pool with a verdict the script does not know", dict(pool_args), {"__verdict": "same"}),
+            ("a pool on an exact problem", dict(pool_args, agents=2), {"__regime": "exact"}),
+            ("a pool check that fails", dict(pool_args), {"__fails": "^host:pool"}),
+            ("a directory for the pool that holds other runs", dict(pool_args), {"__foreign_runs": 1}),
+            ("a pool in which held-out data had been looked at", dict(pool_args), {"__looked_before": 2}),
+            ("a contract that is not a path", {"kit": kit, "contract": 5, "independent_run": "C:/runs/demo-pool"}, {}),
+            ("both a swarm run and a contract", {"kit": kit, "swarm_run": run, "contract": "C:/problems/demo/contract.json",
+                                                "independent_run": "C:/runs/demo-ind", "agents": 4, "swarm_tokens": 50000},
+             {"__also_true": "vault_opened$"}),
+            ("neither a swarm run nor a contract", {"kit": kit, "independent_run": "C:/runs/demo-pool"}, {}),
         ],
     }
     problems: list[str] = []

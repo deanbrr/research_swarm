@@ -60,6 +60,9 @@ Look at the first argument.
 - **A run folder followed by `wing <n>`**, or a request for another window to join a run that
   is already going: launch the loop in wing mode. See "More than one window" in step 4.
 - **A problem folder** (contains `contract.json`): a new run. Go to step 3.
+- **A problem folder followed by a question whether more agents would find anything, whether a
+  larger run can pay, or the words "pool check"**: do step 3, then the pool check of step 6
+  ("Is there anything for more agents to find?"). Do not launch the loop.
 - **A description, a dataset, or nothing**: the problem has no contract yet. A swarm must not start
   without one. Follow the framing skill (`/swarm-research:frame`, or read
   `${CLAUDE_PLUGIN_ROOT}/skills/frame/SKILL.md` and do it now with the user), then come back.
@@ -122,8 +125,12 @@ sessions, not in adjectives. A new problem always starts with `smoke`. The first
 it is `wide`: one seat per group and one blind stage, so nothing is exchanged between seats, one
 skeptic lens on the best three finalists, one round and so at most one release attempt. It is the
 cheapest configuration that still ends in a certificate. Exchange between seats (`standard`,
-`deep`) has to earn its cost, and the ladder in step 6 is how that is measured: do not move a
-problem to `standard` on the assumption that exchange helps.
+`deep`) has to earn its cost. The ladder in step 6 says whether a whole run beat independent
+agents, not which part of it did: do not move a problem to `standard` on the assumption that
+exchange helps. Before a `standard` or `deep` run, offer the pool check of step 6 ("Is there
+anything for more agents to find?"): it runs independent agents alone and says whether the
+contract's own test can tell separate attempts apart at all. If its verdict is `level`, say
+so, with what that does and does not mean, and let the user decide.
 
 Then launch the loop. **This command authorises the workflow.** Call the Workflow tool:
 
@@ -291,7 +298,15 @@ Read the result before you report:
   The published evidence is mixed and none of it is for models of this class on problems like
   this one (`references/principles.md`, "What the evidence does and does not show"); a single run
   that found something is not that evidence. The one ladder graded on this kit so far (a smoke
-  run on a toy regression problem) came out at level 0.
+  run on a toy regression problem) came out at level 0. And do not credit a level to exchange:
+  agents that only restart from the best state so far beat independent attempts too (Cai et
+  al., in the same file). When you report a ladder, give what its `reading` says about whether
+  the independent agents could be told apart from each other (`spread.verdict`: `apart`,
+  `unclear` or `level`), in the reading's own words. A level 0 against agents that were
+  `level` or `unclear` is weak evidence about swarms; against agents that were `apart`, there
+  was something to gain and the swarm did not gain it. That verdict is about scores on
+  held-out data. It is not the "alike" figure of the next bullet, which is about how
+  candidates move on the dev split.
 - **Say how different the lines were**, where it was measured. Give the number of distinct lines
   among the seats' first drafts from `rounds[i].lines` and the range of how alike they were. If
   `first_drafts_one_idea` is true for three or more seats, say that the round chose among
@@ -403,6 +418,41 @@ on held-out data, and scored runs end in the gate and the certificate as before.
   Report that second grading: the level, the `reading` in its own words, and the budget basis
   (`budget.basis` states whether costs were measured or assumed equal). One ladder grades one
   run against one pool; it does not grade swarms in general.
+- **Is there anything for more agents to find?** (the pool check.) Offer it before a `standard`
+  or `deep` run, or when the user asks whether a larger run can pay. It needs no swarm run and
+  launches no loop. Read `"Is there anything for more agents to find?"` in
+  `${CLAUDE_PLUGIN_ROOT}/references/operating-guide.md` first; in short:
+  - Look at the contract before you offer it. In the statistical regime it takes one look at
+    the last confirmation slice, and the command refuses a contract with one slice for every
+    gate to test on (a single confirmation slice, or `gate.reuse: alpha_spending`). Tell the
+    user about the look, and that a contract meant for the check should carry one slice more
+    than the gates planned.
+  - Launch `swarm-research:swarm-ladder` (or
+    `scriptPath: "${CLAUDE_PLUGIN_ROOT}/workflows/swarm-ladder.js"`) with
+    `args: { kit, contract: "<the problem's contract.json>", independent_run: "<new directory>", agents: <n> }`
+    and no `swarm_run` (optional: `experiments`, `models`, `efforts`; `agents` defaults to 8).
+    Use a new directory every time: a pool that has been checked takes no further agents.
+  - It creates one private run per agent, gives every agent the same brief and has each bring
+    one finalist. Agents that brought none are left out. In the statistical regime the finalists
+    are scored once on the last confirmation slice, in a run the command creates for itself and
+    marks as never certifiable; with an exact score nothing is scored. Every pair of distinct
+    candidates goes through the contract's own paired test.
+  - The result's `verdict` is `apart` (separate attempts differ by more than noise, so selection
+    among them has something to work with), `level` (the contract's test sees no difference
+    between them, so selection has nothing to work with) or `unclear` (the slice cannot say:
+    report the question as open, not as either). `measured: false` means no verdict: give the
+    `reading`.
+  - Report the `reading` in its own words, with the verdict and what the check cost. Say what
+    it is not: it compares agents that shared one brief with each other, it is not a result,
+    and it says nothing about what a swarm, or agents with different starting points, would
+    find. `level` is not proof that the agents are equal, and it is not a forecast of what a
+    larger run would show. Do not open the file the result names under `.host`: the numbers
+    behind the verdict are statistics of a slice no gate has spent.
+  - Save the workflow's result, with `subagent_tokens` from its completion notification, to
+    `<the independent directory>/workflow_result.json`. The same directory can then be graded
+    against later as the ladder's independent arm (step 2 of the ladder above, with
+    `--independent-cost` set to that number). Tell the user that a pool on disk before the
+    swarm runs could have been read by the swarm's agents, which the ladder cannot detect.
 - **Steer it yourself (coordinator mode)**: instead of the scripted loop, act as the coordinator
   and launch `swarm-research:explorer` subagents one brief at a time on the same toolkit. Closer
   to how the best-documented small swarms were actually run, at the cost of your own attention

@@ -168,7 +168,8 @@ def cmd_init_many(args):
 
     out = init_many(args.contract, args.root, args.count, kit_root=str(KIT_ROOT))
     out["note"] = ("each directory is a private run for ONE independent agent, created without seat keys; "
-                   "the comparison is graded from the swarm run with `ladder`")
+                   "the comparison is graded from the swarm run with `ladder`, and how far apart the agents ended can be "
+                   "read from the pool alone with `ladder --pool-only`")
     return out
 
 
@@ -804,6 +805,11 @@ def build_parser() -> argparse.ArgumentParser:
                    help="the independent arm: a directory holding one run directory per independent agent (see init-many)")
     s.add_argument("--swarm-cost", type=float)
     s.add_argument("--independent-cost", type=float)
+    s.add_argument("--pool-only", action="store_true",
+                   help="the pool check, with no swarm run: can the contract's own test tell the independent agents apart from "
+                        "each other? Statistical regime: their finalists are scored once on the last confirmation slice, in a run "
+                        "the command creates for itself. Exact regime: their own results are compared. Run it with --run set to "
+                        "one of the pool's own runs")
     s.set_defaults(fn=_lazy("ladder", "cli"))
 
     s = sub.add_parser("report", parents=[common], help="assemble the final report from the run directory")

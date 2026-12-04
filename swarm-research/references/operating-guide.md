@@ -48,7 +48,8 @@ What the presets are for:
   certificate. It is the cheapest configuration that still ends in a certificate, and it has one
   round, so it makes at most one release attempt.
 - `standard`, `deep`: several rounds, with an exchange stage inside each group. Exchange between
-  seats has to earn its cost; the ladder is how that is measured (see "Token accounting").
+  seats has to earn its cost. The ladder says whether the whole run beat independent agents, not
+  which part of it did (see "Token accounting" and the section after it).
 
 Every number is an argument you can override (`groups`, `seats`, `rounds`, `stages`, `scouts`,
 `skeptics`, `finalists`, `attack`, `experiments`, `redteam`, `patience`). `experiments` is the
@@ -71,6 +72,13 @@ Rules of thumb:
   One study with a weaker model in twelve-hour sessions found a team's advantage growing up to
   ten members, and found a pair no better than two separate attempts on the one task where it
   separated the two (Wang et al., see `principles.md`).
+- Before a `standard` or `deep` run, find out whether separate attempts differ on the problem at
+  all (the pool check, "Is there anything for more agents to find?" below). Where the contract's
+  own test cannot tell them apart, selection among them has nothing to work with.
+- `scale: "wide"` with `rounds` above 1 keeps the lines independent inside a round and lets each
+  restart from the incumbent in the next, with no exchange stage. Each round spends a
+  confirmation slice, seats still read earlier rounds' posts and the digest, and it has not been
+  run live.
 - A stronger model for skeptics, consolidator and director than for explorers is a sound way to
   cut cost: `models: {explorer: "sonnet"}`. A weaker reviewer than the workers is not.
 
@@ -226,6 +234,99 @@ ladder placed it at level 0.
 If a token target was set for the turn, the loop does not start a round with fewer than 150,000
 tokens left and a group skips its remaining stages below 75,000; `stop_reason` and `warnings` in
 the result say when that happened.
+
+## Is there anything for more agents to find?
+
+Keeping the best of several attempts and restarting from the leader both feed on one thing:
+separate attempts ending in different places (Cai et al., see `principles.md`). The kit asks
+that question in two places, with one measure.
+
+**The measure.** Agents whose candidates score the same on every unit, to rounding, count once.
+Every pair of the distinct candidates goes through the contract's own paired test, the one that
+decides releases, on data none of the agents chose their finalist on. Each p-value is made
+two-sided and multiplied by the number of pairs, and the smallest of those corrected p-values
+gives a verdict:
+
+| `verdict` | what was found | what it means |
+|---|---|---|
+| `apart` | the smallest corrected p-value is at most 0.05, for a gain the contract would release (above `gate.min_effect`) | separate attempts differ by more than noise: selection among them has something to work with |
+| `level` | it is above 0.5: the most distinct pair is no more distinct than the most distinct pair of equally good agents usually is | selection among attempts like these has nothing to work with. It is not proof that they are equal: with P pairs, a gap under about `z_needed` standard errors (3.0 for 21 pairs) is not told apart |
+| `unclear` | in between, or a pair could not be tested | the split cannot say. A longer slice could; more agents alone would not |
+
+With an exact score there is no noise: the agents are `apart` when two of their scores differ by
+more than `gate.exact_tolerance`, and `level` otherwise. The 0.5 is a convention, not a test.
+Equally good agents are called `apart` about one time in twenty and `level` more often than not,
+whatever the size of the pool, provided the contract's test holds its level on the data. That
+was measured at 0.04 to 0.06 under the default `gate.se: ewc` with lag-1 autocorrelation up to
+0.6, under `iid` on independent units and under the bootstrap. Where the test itself runs above
+its level, testing every pair makes it worse: up to 0.52 under `hac` and 0.78 under `iid` on
+dependent units. This `level` is not the "alike" of the next section, which compares how
+candidates move unit by unit on the dev split: candidates can be 0.99 alike there and `apart`
+here.
+
+**In a ladder.** The result's `spread` holds the verdict for the independent agents that brought
+a finalist, on the comparison split, and the reading uses it. A level 0 against agents that
+were `apart` means that there was something to gain and the swarm did not gain it. A level 0
+against agents that were `level` or `unclear` is weak evidence about swarms. A level above 0
+does not show that exchange produced the gain: agents that only restart from the best state so
+far beat independent attempts too.
+
+**Before a larger run: the pool check.** Launch `swarm-research:swarm-ladder` with a contract in
+place of a swarm run:
+`args: { kit, contract: "<problem>/contract.json", independent_run: "<new directory>", agents: <n> }`
+(8 agents unless you say otherwise; `experiments`, `models` and `efforts` as for the ladder).
+Each agent works alone in a run directory of its own, from the same brief, and brings one
+finalist. The host then runs `swarm ladder --pool-only --independent <directory>` under the
+token of the pool's first run, and the result is written to `<directory>/pool.json`. What the
+command does and does not do:
+
+- **It compares only agents that brought a finalist.** An agent that produced nothing did not
+  end anywhere, and the baseline is not scored in its place. With fewer than two finalists
+  nothing is scored.
+- **Statistical regime: one look at the last confirmation slice.** Each finalist is scored once
+  there, because on the selection split every finalist is the best of its agent's looks, which
+  overstates how far apart they are. The scoring happens in a run the command creates for
+  itself under `<directory>/.pool/scoring` and marks as one that can never be certified, so no
+  agent's run is touched and no slice is left looking fresh after it has been looked at.
+- **What it writes where agents could read it has no scores.** `pool.json` and the printed
+  result carry the verdict and the counts (agents, distinct candidates, pairs, pairs told
+  apart). The scores, gaps and p-values are statistics of a slice that no gate has spent; they
+  stay under the scoring run's `.host`.
+- **What it refuses.** A contract with one slice for every gate to test on (a single
+  confirmation slice, or `gate.reuse: alpha_spending`): that slice is the gate's, so give the
+  contract one slice more than the gates you plan. And a directory that holds any run that
+  `init-many` did not make, or one with seat keys, a gate or a closed round on record: a run
+  that a swarm works in keeps its slices for its gate.
+- **What it cannot know.** The runs of a pool have no seat keys, so an agent that broke its
+  role card could have evaluated held-out data there, as it could with `probe`. The command
+  counts the runs whose audit log shows such a look and says so in its reading.
+- **Exact regime.** Nothing is scored: the agents' own results are compared as they stand.
+
+What to keep in mind when you read a verdict:
+
+- It costs `agents` explorer sessions and two host sessions. Measured once, as the independent
+  arm of the ladder above: eight agents on the toy problem cost 594,601 tokens, a little over a
+  third of the smoke run they were compared with.
+- The slice it looks at is the last one a release gate would take, so it is the least likely to
+  be needed, but it is the same data: a swarm run that reaches its last release attempt on that
+  problem is then tested on a slice that the decision to run it was partly based on.
+- A verdict is one pool on one slice. On copies of the recorded toy runs, the ladder found the
+  eight independent agents `unclear` on the vault (no pair of their seven distinct candidates
+  after the correction; the best and the worst 0.0128 apart with a standard error of 0.0055),
+  and the pool check found the same eight `apart` on the last confirmation slice (12 of 21
+  pairs). Both outputs are in `live_runs/toy-ladder-independent-agents/regrade/`.
+- The agents of a pool share one brief. The check does not say what agents with different
+  starting points, or agents that exchange findings, would reach, and it says nothing about
+  what a swarm would find. It says whether the contract's test can see a difference between
+  separate attempts for selection to work with.
+- The pool can serve later as the independent arm of a ladder: grade the certified swarm run
+  against the same directory with `swarm ladder --independent <directory>` and both costs. A
+  pool that exists before the swarm runs sits on disk where the swarm's agents could read it,
+  and the ladder cannot detect that. For a strict comparison run a fresh pool afterwards.
+- Under a test that resamples (`gate.se: bootstrap`, or a median or RMSE objective) every pair
+  costs a resampling run, so a pool of several dozen agents takes minutes to compare.
+- The command has been run on copies of recorded runs and against stub agents. The workflow
+  that launches the agents for it has not been run live.
 
 ## How different the lines were
 

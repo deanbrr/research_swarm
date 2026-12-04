@@ -1,25 +1,32 @@
 export const meta = {
   name: 'swarm-ladder',
-  description: 'Equal-budget ladder: run independent agents (no communication) on the same contracted problem and grade a finished swarm run against them - did the swarm beat the same compute spent independently?',
-  whenToUse: 'After a swarm-loop run has a champion, to find out whether the swarm machinery earned its cost. Needs the swarm run directory and a new directory for the independent arm.',
+  description: 'Equal-budget ladder: run independent agents (no communication) on a contracted problem and grade a finished swarm run against them - did the swarm beat the same compute spent independently? Given a contract and no swarm run, it reports how far apart the independent agents ended (the pool check).',
+  whenToUse: 'After a swarm-loop run has a champion, to find out whether the swarm machinery earned its cost: needs the swarm run directory and a new directory for the independent arm. Or before a larger run, with the contract in place of the swarm run, to see whether separate attempts disagree on the problem at all.',
   phases: [
-    { title: 'Preflight', detail: 'create the independent run from the same frozen contract' },
+    { title: 'Preflight', detail: 'create the independent runs from the same frozen contract' },
     { title: 'Independent arm', detail: 'agents work alone: no blackboard, no shared context, no exchange' },
-    { title: 'Grade', detail: 'the three rungs, on data neither arm touched' },
+    { title: 'Grade', detail: 'the three rungs, on data neither arm touched; for a pool alone, how far apart its agents ended' },
   ],
 }
 
 let A = {}
 try { A = (typeof args === 'string') ? JSON.parse(args) : ((args && typeof args === 'object') ? args : {}) } catch (e) { A = {} }
-if (!A.kit || !A.swarm_run || !A.independent_run) {
+// Two uses.  With swarm_run: grade a finished swarm run against an independent arm.  With contract and no swarm_run:
+// the pool check, which runs the independent agents alone and reports whether they can be told apart from each other,
+// before any larger run is paid for.  The spread between separate attempts is what selection among them feeds on
+// (Cai et al., arXiv:2610.07447); where the contract's own test cannot see one, selection has nothing to work with.
+const HAS_CONTRACT = typeof A.contract === 'string' && A.contract.trim().length > 0
+const POOL_ONLY = !A.swarm_run && HAS_CONTRACT
+if (!A.kit || !A.independent_run || (!A.swarm_run && !HAS_CONTRACT)) {
   return {
     ok: false, stage: 'arguments',
-    error: 'swarm-ladder needs args: { kit: "<plugin root>", swarm_run: "<finished swarm run>", independent_run: "<new directory that will hold one run per independent agent>" }. Optional: agents (pool size), experiments, swarm_tokens (output tokens the swarm spent), models, efforts. Start it through the /swarm-research:solve skill.',
+    error: 'swarm-ladder needs args: { kit: "<plugin root>", swarm_run: "<finished swarm run>", independent_run: "<new directory that will hold one run per independent agent>" } to grade a swarm run, or { kit, contract: "<the contract.json of the problem>", independent_run } to run the independent agents alone and report how far apart they end. Optional: agents (pool size), experiments, swarm_tokens (output tokens the swarm spent), models, efforts. Start it through the /swarm-research:solve skill.',
   }
 }
 const norm = (p) => String(p).replace(/\\/g, '/').replace(/\/+$/, '')
 const KIT = norm(A.kit)
-const SWARM = norm(A.swarm_run)
+const SWARM = POOL_ONLY ? '' : norm(A.swarm_run)
+const CONTRACT = POOL_ONLY ? norm(A.contract) : ''
 const IND = norm(A.independent_run)
 const SWBIN = `uv run "${KIT}/scripts/swarm.py"`
 const SW_S = `${SWBIN} --run "${SWARM}"`
@@ -30,6 +37,7 @@ const EFFORTS = Object.assign({ host: 'low' }, A.efforts || {})
 const opt = (role) => { const o = {}; if (MODELS[role]) o.model = MODELS[role]; if (EFFORTS[role]) o.effort = EFFORTS[role]; return o }
 const warnings = []
 const warn = (m) => { warnings.push(m); log(`WARNING: ${m}`) }
+if (A.swarm_run && A.contract) warn('both swarm_run and contract were given: the swarm run is graded and the contract argument is ignored (the pool check takes a contract and no swarm run)')
 const safe = async (prompt, opts) => {
   try { return await agent(prompt, opts) } catch (e) { warn(`${(opts && opts.label) || 'agent'} failed: ${String((e && e.message) || e).slice(0, 300)}`); return null }
 }
@@ -104,7 +112,15 @@ const hostHead = [
 
 // ------------------------------------------------------------------------------------ preflight
 phase('Preflight')
-const pre = await safe([
+const pre = await safe((POOL_ONLY ? [
+  hostHead,
+  ``,
+  `TASK: prepare a pool of independent agents on one contracted problem. Every agent gets its OWN run directory, so that no agent can see another's files. No swarm run is involved.`,
+  `1. Run:  ${SWBIN} init-many --contract "${CONTRACT}" --root "${IND}" --count ${K}`,
+  `   It creates ${IND}/agent-01 ... and skips any that already exist. It can take a minute.`,
+  `2. Run:  ${SWBIN} --run "${IND}/agent-01" state     and note name, regime, domain, splits.dev, splits.selection, selection_feedback.budget_per_stage, files.public_data (the public data directory is the same for every agent).`,
+  `Report: ok (true when both steps succeeded), error ("" if none), name, regime, domain, dev_split, selection_split, public_data_dir ("" if null), selection_budget_per_stage (0 if null), runs_ready = the number of entries in the "runs" list of step 1, foreign_runs = the number of entries in the "not_independent_runs" list of step 1.`,
+] : [
   hostHead,
   ``,
   `TASK: prepare the independent arm. Every independent agent gets its OWN run directory, so that no agent can see another's files.`,
@@ -115,23 +131,27 @@ const pre = await safe([
   `   It creates ${IND}/agent-01 ... and skips any that already exist. It can take a minute.`,
   `4. Run:  ${SWBIN} --run "${IND}/agent-01" state     and note files.public_data (the public data directory is the same for every agent).`,
   `Report: ok (true when all steps succeeded), error ("" if none), name, regime, domain, dev_split, selection_split, vault_opened, swarm_champion, swarm_champion_is_baseline, public_data_dir ("" if null), selection_budget_per_stage (0 if null), runs_ready = the number of entries in the "runs" list of step 3, seat_keys, seat_key_fingerprint ("" if absent), seat_secret (copied character for character; "" if seat keys are off).`,
-].join('\n'), {
+]).join('\n'), {
   label: 'host:preflight', phase: 'Preflight', ...opt('host'),
   schema: S({ ok: bool, error: str, name: str, regime: str, domain: str, dev_split: str, selection_split: str, vault_opened: bool,
     swarm_champion: str, swarm_champion_is_baseline: bool, public_data_dir: str, selection_budget_per_stage: int, runs_ready: int,
-    seat_keys: bool, seat_key_fingerprint: str, seat_secret: str }, ['ok', 'error']),
+    foreign_runs: int, seat_keys: bool, seat_key_fingerprint: str, seat_secret: str }, ['ok', 'error']),
 })
 if (!pre || !pre.ok) return { ok: false, stage: 'preflight', error: pre ? pre.error : 'the preflight agent returned nothing' }
 if (pre.regime === 'judgment') return { ok: false, stage: 'preflight', error: 'the ladder needs a scored problem; this one is in the judgment regime' }
-if (pre.swarm_champion_is_baseline) {
+if (POOL_ONLY && pre.foreign_runs > 0) {
+  // The check refuses a directory that holds any run init-many did not make.  Better to stop here than after the agents.
+  return { ok: false, stage: 'preflight', error: `"${IND}" holds ${pre.foreign_runs} run(s) that are not runs of an independent arm. The pool check scores finalists on a confirmation slice and will not do that beside a run a swarm may work in: give it a new directory of its own. No agent was started.` }
+}
+if (!POOL_ONLY && pre.swarm_champion_is_baseline) {
   // Nothing to place on a ladder, and no reason to spend an independent arm finding that out.  (This test comes
   // before the vault test: a run that released nothing keeps its vault sealed, so "certify first" would be wrong.)
   return { ok: true, level: 0, reading: 'Level 0 by construction: the swarm released nothing, so its result is the baseline. No independent arm was run.', rungs: [], independent_agents: 0, warnings }
 }
-if (pre.regime === 'statistical' && pre.vault_opened === false) {
+if (!POOL_ONLY && pre.regime === 'statistical' && pre.vault_opened === false) {
   return { ok: false, stage: 'preflight', error: 'certify the swarm run first: the ladder scores candidates on the vault, and the single look that certifies the champion must come before anything else touches it' }
 }
-if (pre.seat_keys) {
+if (!POOL_ONLY && pre.seat_keys) {
   const reported = String(pre.seat_secret || '').trim()
   if (!/^[0-9a-f]{32}$/.test(reported) || (pre.seat_key_fingerprint && secretFingerprint(reported) !== String(pre.seat_key_fingerprint).trim())) {
     return { ok: false, stage: 'preflight', error: 'the swarm run uses seat keys, but the seat secret the preflight agent reported does not match the run (it must be the 32 characters of <swarm run>/.host/seat_secret). Nothing was started; launch again.' }
@@ -142,7 +162,9 @@ if (pre.seat_keys) {
 const SW_H = SEAT_SECRET ? `${SW_S} --key ${seatKey('host')}` : SW_S
 const DEV = pre.dev_split || 'train'
 const SEL = pre.selection_split || DEV
-log(`ladder for "${pre.name}": ${K} independent agents in separate run directories, about ${EXPERIMENTS} dev experiments each; swarm champion ${pre.swarm_champion}`)
+log(POOL_ONLY
+  ? `pool check for "${pre.name}": ${K} independent agents in separate run directories, about ${EXPERIMENTS} dev experiments each; no swarm run`
+  : `ladder for "${pre.name}": ${K} independent agents in separate run directories, about ${EXPERIMENTS} dev experiments each; swarm champion ${pre.swarm_champion}`)
 
 // ------------------------------------------------------------------------------ independent arm
 phase('Independent arm')
@@ -182,6 +204,57 @@ if (produced < 2) warn('fewer than two independent agents produced a finalist; t
 
 // --------------------------------------------------------------------------------------- grade
 phase('Grade')
+if (POOL_ONLY) {
+  // The pool's runs have no seat keys, so the capability is the token of one of them; nothing of a swarm run is involved.
+  const SW_P = `${SWBIN} --run "${IND}/agent-01"`
+  const EXACT = pre.regime === 'exact'
+  const checked = await safe([
+    hostHead,
+    ``,
+    `TASK: find out whether the independent agents can be told apart from each other.`,
+    `Capability of the pool:  ${SW_P} token --seat host     (use the returned host_token only in the next command)`,
+    `Run:  ${SW_P} ladder --pool-only --independent "${IND}" --token <host_token>`,
+    EXACT
+      ? `   The score of this problem is exact, so the command compares the results the agents already have and scores nothing.`
+      : `   It scores every finalist once on the last confirmation slice, in a run of its own that it creates under "${IND}/.pool" and that can never be certified. No run of an agent is touched. Let it finish; do not run it twice.`,
+    `Report, copied exactly from its JSON: ok=true, measured = spread.measured, verdict ("" if it is null), reading, split, agents = independent_agents, without_finalist = independent_agents_without_a_finalist, compared = agents_compared, looked_before = runs_with_held_out_looks_before, blackboard_reads = independent_blackboard_reads, pool_file = saved_to, and from "spread" (0 for any that is absent): distinct_candidates, pairs, pairs_told_apart, pairs_untested, distinct_scores, agents_at_best.`,
+    `Do not open the file named in details_for_the_host or anything under a .host directory: the command has printed everything that is to be reported.`,
+    `If a command prints an error, report ok=false and the error text. Do not retry with other arguments.`,
+  ].join('\n'), {
+    label: 'host:pool', phase: 'Grade', ...opt('host'),
+    schema: S({ ok: bool, error: str, measured: bool, verdict: str, reading: str, split: str, agents: int, without_finalist: int,
+      compared: int, looked_before: int, blackboard_reads: int, pool_file: str, distinct_candidates: int, pairs: int,
+      pairs_told_apart: int, pairs_untested: int, distinct_scores: int, agents_at_best: int }, ['ok']),
+  })
+  if (!checked || !checked.ok) {
+    return { ok: false, stage: 'pool', error: checked ? checked.error : 'the pool check returned nothing', independent_root: IND, warnings }
+  }
+  // apart: the contract's paired test separates some pair of agents; level: the most distinct pair is no more distinct
+  // than equally good agents usually show; unclear: in between, and the slice cannot say which
+  const said = String(checked.verdict || '').trim().toLowerCase()
+  const VERDICT = (checked.measured !== false && ['apart', 'unclear', 'level'].indexOf(said) >= 0) ? said : ''
+  if (!VERDICT && said) warn(`the pool check reported a verdict that is not one of apart, unclear, level ("${said.slice(0, 40)}"); read the reading and the pool file`)
+  if (checked.looked_before) warn(`held-out data had been evaluated in ${checked.looked_before} of the runs of the pool before the check`)
+  log(`pool check: the ${K} independent agents ${VERDICT ? `are ${VERDICT}` : 'could not be compared'}`)
+  return {
+    ok: true,
+    mode: 'pool',
+    measured: !!VERDICT,
+    verdict: VERDICT || null,
+    agents_differ: VERDICT ? VERDICT === 'apart' : null,
+    reading: checked.reading,
+    split: checked.split || '',
+    spread: EXACT
+      ? { distinct_scores: checked.distinct_scores, agents_at_best: checked.agents_at_best }
+      : { distinct_candidates: checked.distinct_candidates, pairs: checked.pairs, pairs_told_apart: checked.pairs_told_apart, pairs_untested: checked.pairs_untested },
+    independent_agents: K,
+    independent_agents_without_a_finalist: checked.without_finalist,
+    agents_compared: checked.compared,
+    independent_tokens: independentTokens,
+    files: { pool: checked.pool_file || `${IND}/pool.json`, independent_root: IND },
+    warnings,
+  }
+}
 const swarmTokens = (typeof A.swarm_tokens === 'number' && A.swarm_tokens > 0) ? A.swarm_tokens : null
 const costArgs = (swarmTokens && independentTokens) ? ` --swarm-cost ${swarmTokens} --independent-cost ${independentTokens}` : ''
 if (!costArgs) warn('token costs were not available for both arms, so budgets are ASSUMED equal (the pool size is used as the swarm budget)')

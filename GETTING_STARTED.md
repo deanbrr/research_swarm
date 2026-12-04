@@ -154,6 +154,16 @@ A run you continue leaves its vault sealed unless you say certify: the vault ope
 run takes no more rounds after it. "The ladder" runs independent agents at the same budget and
 tells you whether the swarm beat them; it is the only way to know whether a swarm was needed.
 
+Before paying for a larger size you can ask a cheaper question first (the pool check):
+
+    /swarm-research:solve <the problem folder> pool check: is there anything for more agents to find?
+
+That runs independent agents alone, with no swarm, and reports whether the problem's own release
+test can tell their results apart: `apart`, `level` or `unclear`. Where it cannot, keeping the
+best of several attempts has nothing to work with. It takes one look at the last of the
+problem's confirmation slices; `swarm-research/references/operating-guide.md` says what that
+means.
+
 To check a result that did not come from a swarm (a backtest, a model comparison, a claimed
 optimum), no swarm is launched:
 
@@ -184,7 +194,7 @@ folder keeps everything already posted; launching again on the same folder carri
   host command yourself after a run, the solve skill does it for you with the run's own token.
 - **Tests.** From `swarm-research/`:
   `uv run --no-project --python 3.12 --with numpy --with scipy --with pytest python -m pytest tests examples -q -p no:cacheprovider`
-  (1,797 tests; 8 to 15 minutes on the machine this was written on) and
+  (1,821 tests; 8 to 20 minutes on the machine this was written on) and
   `uv run tests/check_workflows.py` (a free dry run of the workflow scripts).
 
 ## 11. What has been run live, and what has not
@@ -196,8 +206,12 @@ question with no scorer. The records are in `live_runs/`.
 Not yet run live: a `wide` run past its plan (the six lines, the gate and the certificate; only
 its research and plan were run), the `standard` and `deep` sizes, the facility-location,
 demand-forecast, coinvest-screen, nonlinear-forecast and trade-check examples, the ladder on the
-current build, research the director requests in later rounds, and the scout that maps an existing
-codebase. These pass the tests and the dry run only.
+current build, the pool check (its command was run on copies of recorded runs, its workflow was
+not), research the director requests in later rounds, and the
+scout that maps an existing codebase. These pass the tests and the dry run only.
 
 Not shown at all: that a swarm beats the same budget spent on independent agents. The one
-comparison made, on a toy problem with an earlier build, came out level.
+comparison made, on a toy problem with an earlier build, came out at the lowest level: the swarm
+did not beat one independent agent. Its eight independent agents did differ from each other
+(clearly on one held-out slice, not clearly on the vault), and the swarm's result stood with the
+weakest of them.

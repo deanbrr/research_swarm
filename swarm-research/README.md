@@ -27,7 +27,7 @@ research on when agent groups actually help:
 | `skills/frame` | `/swarm-research:frame` - turn a problem into a contract and an evaluator that is hard to fool |
 | `skills/audit` | `/swarm-research:audit` - audit a backtest, forecast comparison or optimization result with the kit's statistics, no swarm |
 | `workflows/swarm-loop.js` | the loop: scout (data reconnaissance and deep research of the literature and of distant fields), leap conjectures, direct, explore (blind draft, then exchange where the preset has an exchange stage), verify, consolidate, gate, redirect, certify |
-| `workflows/swarm-ladder.js` | the equal-budget comparison against independent agents |
+| `workflows/swarm-ladder.js` | the equal-budget comparison against independent agents; given a contract and no swarm run, the pool check: whether independent agents can be told apart from each other at all |
 | `agents/` | the roles as subagents: explorer, scout, synthesist, skeptic, consolidator, director, judge, host, replicator, scribe |
 | `roles/` | the role cards those agents follow (source of `agents/`) |
 | `scripts/swarm.py`, `scripts/swarmlab/` | the host: seat keys and the host key, evidence blackboard, trial ledger, evaluator runner, candidate lint, release gate, vault, mechanical verification, credit, how different the lines were, ladder, certificate, report, statistics |
@@ -76,7 +76,10 @@ seat each (one of them a long shot), no exchange between seats, about thirty age
 the web research that precedes them, and the same verification,
 gate and certificate as the larger presets. `standard` and `deep` add rounds and an exchange
 stage inside each group; exchange has to earn its cost, and the ladder is how you measure
-whether it did.
+whether the whole run beat independent agents (not which part of it did). Before a larger
+preset, the pool check (`ladder --pool-only`, through the solve skill) runs independent agents
+alone and says whether the contract's own test can tell separate attempts apart at all; where it
+cannot, keeping the best of several has nothing to work with.
 
 ## Research and leaps
 
@@ -222,6 +225,12 @@ baseline on the vault by 5.38 with a standard error of 0.51. The ladder then ran
 independent agents, each alone, at about 74,000 tokens each, and scored everyone on the same
 vault. The swarm had cost as much as about 22 of them and came out at **level 0**: its champion
 scored -0.8611, the independent agents averaged -0.8561 and the best of them scored -0.8483.
+Regraded on a copy, the ladder now finds the eight agents `unclear` on the vault (no pair of
+their seven distinct candidates is told apart once the number of pairs is allowed for; the best
+and the worst are 0.0128 apart, with a standard error of 0.0055), and the pool check finds them
+`apart` on the last confirmation slice (12 of 21 pairs). So the separate attempts did differ,
+and the champion stood with the weakest of them on the vault: the level 0 is not explained by
+there having been nothing to gain.
 What this shows: that build of the loop ran end to end, and a certificate means that the
 champion beats the baseline on untouched data, not that a swarm was needed to find it; on that
 problem one agent did as well for about a twentieth of the cost. What it does not show: anything
@@ -284,7 +293,8 @@ beats independent agents.
   saves the written findings failed in that run and was fixed afterwards.
 
 Not yet run live: a `wide` run past its plan (its six lines, gate and certificate), the `standard`
-and `deep` presets, the exact regime, the ladder on the current build, the research the director
+and `deep` presets, the exact regime, the ladder on the current build, the pool check (its
+command was run on copies of recorded runs, its workflow was not), the research the director
 can request in later rounds, the scout that maps an existing codebase, a later round's director
 reading the line measurement, and the different-starts rule across wing sessions.
 

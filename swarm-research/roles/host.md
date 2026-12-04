@@ -62,6 +62,7 @@ Every host command, granted or refused, is written to the audit log.
 | final certificate | `SW certify` |
 | report | `SW report` |
 | equal-budget ladder | `SW ladder --independent <dir> [--swarm-cost <n> --independent-cost <n>]` |
+| whether independent agents can be told apart (no swarm run; `SW` names the pool's first run) | `SW ladder --pool-only --independent <dir> --token <host token>` |
 
 `gate --auto` chooses the challenger itself, by a fixed rule: the best
 verified, healthy finalist that beats the incumbent on the selection split,

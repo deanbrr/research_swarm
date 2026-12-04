@@ -7,7 +7,7 @@ change it when better evidence appears.
 
 ## What the evidence does and does not show
 
-Four kinds of source shaped the design: two controlled studies, first-party accounts of large
+Four kinds of source shaped the design: three controlled studies, first-party accounts of large
 efforts, the literature on fooling yourself with data and, since its first runs, the kit's own
 run records. They are not equally strong, and the kit leans on them in proportion.
 
@@ -65,6 +65,56 @@ below flat teams on all four tasks tested and below independent agents on three.
   The expected best is the attempts' mean plus their spread times a factor that grows slowly
   with N, so attempts that barely differ leave nothing to select. The paper's weak model varied
   a great deal from run to run; its frontier model did not, and more runs of it added little.
+
+**A third study, of one agent's runs against each other.** Cai et al., *Fork-and-Flush: Escaping
+Idea Basins in Autoresearch Agents* (arXiv:2610.07447, October 2026). On thirteen long
+optimisation tasks scored by a deterministic checker (on one of them the score is read on a
+sealed test split) it compares three ways of spending the same compute: one agent with the whole
+budget, four independent agents with a quarter each and the best kept, and its own scheme, in
+which four copies of the leading agent restart at fixed points from its files with an empty
+conversation and the best scorer carries on. Normalised mean scores were 0.47, 0.54 and 0.78.
+The scheme had the higher mean than the four independent agents on all thirteen tasks (our count
+from its table; four or five runs a cell, three of the gaps are tiny, and the paper reports no
+significance test).
+
+- What it adds: with frontier models, separate runs of one agent on one task end far apart and
+  stay there (eight runs on one task fell into five groups of approach and finished between
+  68.3 and 100.0), and that spread is what selection and restarts feed on. Its authors'
+  hypothesis is that the spread is largest at the edge of what a model can do. They tested it
+  on one family of problems of graded size, with small open models: the spread was largest
+  where the model reached about half of what a reference solver reaches, and vanished where
+  the problem was easy for it or out of its reach.
+- What it means for the ladder: agents that never communicate, but restart from the best state
+  so far, beat the best of the same compute spent on independent attempts. Beating independent
+  agents, even at level 3, is therefore not evidence that exchange produced the gain.
+- What limits it here: its scores are exact, so keeping the top-scoring copy is safe. Here a
+  score is an estimate from a data split, and picking the best of four is what the gate exists
+  to check. Its budgets were set where single runs had flattened, which is where a restart
+  helps most. The schedule was chosen on development runs of six of the thirteen tasks, and on
+  four of the six benchmark tasks added afterwards the gain over independent agents is under
+  3%. A fresh conversation alone beat one long run on six of eleven tasks and lost on five;
+  copies that kept the conversation, with the best kept, won on ten of eleven.
+- What it does not show: that its scheme beats this kit's. No arm has agents that exchange
+  anything (its authors name that as future work), and none has a blind stage, a gate or a
+  confirmation on fresh data. The loop already has the parts the study isolates: seats work in
+  parallel and the host selects among them, every stage is a new session on the seat's own
+  files, and every brief says where the incumbent's code is. The loop was left as it is. Its
+  nearest configuration to the scheme is `scale: "wide"` with `rounds` above 1: lines that
+  are independent inside a round and can restart from the incumbent in the next. It is not
+  the same thing (seats read earlier rounds' posts and the digest, and each round spends a
+  confirmation slice), and it has not been run live.
+- What the kit took from it: the ladder now reports whether the independent agents could be
+  told apart from each other by the contract's own paired test (`apart`, `unclear` or
+  `level`), and words its reading accordingly; the same check can be run on independent agents
+  alone, before a larger run is paid for (the pool check, `ladder --pool-only`; "Is there
+  anything for more agents to find?" in the operating guide); and the ladder's description no
+  longer steps from level 3 to exchange. Its readings of levels 2 and 3 name building on the
+  incumbent among the things that may have produced a gain.
+- A word that must not be confused: `level` here is a verdict on scores, from held-out data.
+  It is not the "alike" of `swarm diversity` below, which says how closely two candidates move
+  together unit by unit on the dev split. The eight agents of the toy pool were 0.98 to 1.00
+  alike by that measure and `apart` by this one on a confirmation slice: candidates can move
+  together almost perfectly and still differ in score by more than noise.
 
 **This kit's own records.** The kit's measurement of how alike candidates are (`swarm
 diversity`, described in the operating guide) applied to the recorded rounds. In round 1 of the
@@ -133,7 +183,7 @@ situation that literature is about.
 | Wrong claims cost their author | Credit penalises refuted messages, splits duplicates, and flows along citations. | He et al.'s Shapley credit; the alternatives reward volume. |
 | Lineage is logged | Append-only blackboard with citations, a read log, content-addressed candidate snapshots. An audit log records what goes through the host: host commands, requests to evaluate held-out data, rejected attempts to cite the host's files. It cannot see a process that reads the files directly, and the certificate says so. | Without it nobody can say where a result came from, including the swarm. |
 | The champion follows from the host's records | The host keeps its own copies of the gate records and its own champion pointer; the copies agents read decide nothing. `certify` checks that the champion is the one those records release and recomputes every statistical release from the stored per-unit series. A mismatch is decisive. | A pointer that anyone on the machine can edit must not be what names the winner. |
-| Measure whether the swarm was needed | The equal-budget ladder against independent agents. | Nobody else has measured it for you. |
+| Measure whether the swarm was needed | The equal-budget ladder against independent agents. It also reports whether those agents could be told apart from each other by the contract's own paired test, and the same check runs on a pool alone before a larger run (`ladder --pool-only`). | Nobody else has measured it for you. The spread between separate attempts is what selection among them feeds on (Cai et al.); where the contract's test cannot see one, a level 0 says little. |
 
 ## When not to use a swarm
 
@@ -143,6 +193,11 @@ situation that literature is about.
   and keep the best by the evaluator. That is the level-2 baseline, and it is strong. (Give the
   attempts different starting points: the same model given the same prompt eight times ended
   0.98 to 1.00 alike on this kit's toy problem, six of the eight on the identical score.)
+- The pool check finds the independent agents `level`: the contract's own test sees no
+  difference between separate attempts, so selection among them has nothing to work with.
+  (`unclear` is not this case: it means the slice could not say. And the check says nothing
+  about what agents that are given different starting points, or that exchange findings,
+  would reach.)
 - There is no executable check: a swarm then amplifies confident error as readily as insight.
 - The data cannot support fresh confirmation slices with useful power: more agents will not
   create evidence that is not there.
@@ -174,5 +229,12 @@ situation that literature is about.
   coordinator, or independent agents, on your problem. The one comparison recorded so far, a toy
   regression at `smoke` scale, came out at level 0: the swarm cost about 22 times one
   independent agent, and its champion did not beat the average of eight such agents on the
-  vault. That grades one run on one easy problem, not swarms in general. The ladder and the
+  vault. Regraded on a copy, the ladder now finds those eight agents `unclear` on the vault (no
+  pair of their seven distinct candidates could be told apart once the number of pairs was
+  allowed for; the best and the worst were 0.0128 apart with a standard error of 0.0055), and
+  the pool check finds them `apart` on the last confirmation slice (12 of 21 pairs). So the
+  separate attempts did differ, the swarm's champion stood with the weakest of them on the
+  vault, and the level 0 is not explained by there having been nothing to gain. (The two
+  outputs are in `live_runs/toy-ladder-independent-agents/regrade/`.)
+  That grades one run on one small problem, not swarms in general. The ladder and the
   coordinator mode (`coordinator-mode.md`) exist so that you can find out rather than assume.

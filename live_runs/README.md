@@ -28,7 +28,7 @@ digests), `groups/<group>/charter-r<n>.md` (what each group was asked to do), `b
 | `trend-following-question-problem` | The two files that framed that question (`contract.json`, `PROBLEM.md`): a template for your own unscored questions. | `PROBLEM.md` |
 | `two-sessions-toy` | Two sessions on one run: a lead and a wing, on a toy regression problem. | `state/wings/`, `context/digest-r1.md` |
 | `toy-first-run` | The first live run of an earlier build, on the toy regression problem, certified. | `reports/REPORT.md` |
-| `toy-ladder-independent-agents` | Eight independent agents on the same toy problem, the comparison pool of the equal-budget ladder. The swarm came out level with them. | `../toy-first-run/reports/ladder.json` |
+| `toy-ladder-independent-agents` | Eight independent agents on the same toy problem, the comparison pool of the equal-budget ladder. The swarm did not beat one of them (level 0). The recorded `ladder.json` predates the check of whether the independent agents can be told apart from each other. Run on copies afterwards, the ladder found the eight `unclear` on the vault and the pool check found them `apart` on the last confirmation slice: `regrade/` in that folder holds both outputs. | `../toy-first-run/reports/ladder.json` |
 
 These runs were made by agents of one model on small or synthetic problems. They show that the
 machinery works and what it does; they are not evidence that a swarm beats independent agents.
